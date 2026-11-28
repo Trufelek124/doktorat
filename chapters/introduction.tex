@@ -62,7 +62,14 @@ Robocza teza T4 odpada: klasyfikacja zostaje pytaniem badawczym (PB5) z odpowied
 W luce badawczej elementy (a)--(d) mają węższe brzmienie, a element o strukturze szumu usunięto (konspekt sekcji sec:lr:gap).
 Uwaga orkiestratora do rozważenia przez autora (to nie jest decyzja): teza T1 w brzmieniu ogólnym obejmuje wszystkie metody redukcji oparte na pomiarze, a wyniki rozdziałów 7 i 8 dla korekty typu PDU poza obliczeniami QCoSamp są w większości negatywne, więc T1 warto zawęzić do zakresu, w którym PDU zbadano w rozdziale 4.
 
-Teza T2 wymaga doprecyzowania: z jaką metodą kompresji i przy jakich parametrach następuje porównanie.
+DECYZJA AUTORA z 2026-11-28 (po wynikach eksperymentów X7 i X9): T2 odpada jako teza i staje się pytaniem badawczym PB7 z odpowiedzią negatywną, tak jak wcześniej T4 stała się pytaniem PB5.
+PB7. Czy błąd średniokwadratowy obrazu zrekonstruowanego po PDU osiąga poziom standardowej kompresji stratnej i ile można zyskać zmianą korekty i sposobu kodowania?
+Odpowiedź z danych (symulator, obie liczby zweryfikowane niezależnie): w 16 komórkach realistycznych błąd po PDU nieznającej oryginału jest od 7,8 do 188 razy większy niż błąd JPEG o jakości 50 (X7, jedno losowanie pomiarów; po pięciu powtórzeniach według plików 6,5--197).
+Korekta ważona niepewnością z rozkładem jasności ze zbioru uczącego, skala fazy pi oraz, tylko dla obrazów 16x16, kodowanie czterema fragmentami 8x8 zmniejszają razem błąd względem PDU z artykułów od 1,5 do 75 razy, lecz żadna komórka realistyczna nie osiąga poziomu JPEG o jakości 50 (X9; najlepsza równoważna jakość 31).
+Źródła liczb: \agentref{eksperymenty/kompresja-t2/README.md} i \agentref{eksperymenty/pdu-adaptacje/README.md}; raporty weryfikacji: \agentref{eksperymenty/_build/weryfikacja-x7/RAPORT.md} i \agentref{eksperymenty/_build/weryfikacja-x9/RAPORT.md}.
+Nie pisać T2 jako tezy ani jako wyniku potwierdzonego; wariantu korekty znającego obraz oryginalny nie wolno używać do odpowiedzi na PB7.
+Przy opisie rozdzielać: korekta ważona korzysta ze zbioru uczącego (PDU z artykułów tego nie robi), a skala fazy i fragmenty zmieniają kodowanie, nie korektę.
+Tezami pozostają T1 i T3; obie nadal czekają na zatwierdzenie (T3 także na uzgodnienie z promotorem).
 Tytuł pracy obejmuje klasyfikację obrazów, a dotychczasowe artykuły jej nie pokrywają; pokrycie dają nowe eksperymenty opisane w rozdziale 8 \agentref{chapters/classification.tex}.
 }
 

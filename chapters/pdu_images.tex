@@ -52,8 +52,8 @@ Niniejszy rozdział stosuje tę metodę do kodowania i rekonstrukcji obrazu w re
 Pierwszym celem rozdziału jest ilościowa ocena utraty danych w schemacie kodowanie--rekonstrukcja dla reprezentacji FRQI, NEQR i LPIQE, na symulatorze i na rzeczywistych urządzeniach.
 Drugim jest ustalenie, w jakiej postaci funkcję PDU można zastosować do obrazu odtworzonego z pomiarów, co musi być wtedy znane w chwili korekty i w jakim stopniu korekta ogranicza utratę danych.
 \agenttask{
-Po zatwierdzeniu przez autora tez i numeracji pytań badawczych (sekcja sec:introduction:theses) dopisać w tym akapicie numer pytania, na które rozdział odpowiada (roboczo PB3), i zdanie odnoszące rozdział do tez (roboczo T1 i T2); do tego czasu nie przytaczać brzmienia tez.
-Teza T2 w brzmieniu roboczym porównuje błąd po PDU z kompresją stratną i zakłada skuteczność korekty obrazu, która jest sprawą otwartą (zadanie w sekcji 5.3).
+Po zatwierdzeniu przez autora tez i numeracji pytań badawczych (sekcja sec:introduction:theses) dopisać w tym akapicie numer pytania, na które rozdział odpowiada (roboczo PB3), i zdanie odnoszące rozdział do tezy T1; do tego czasu nie przytaczać brzmienia tez.
+Decyzja autora z 2026-11-28: T2 nie jest już tezą, tylko pytaniem badawczym PB7 (czy błąd po PDU osiąga poziom kompresji stratnej i ile daje zmiana korekty i kodowania), na które ten rozdział odpowiada obok PB3; odpowiedź z symulatora jest negatywna (konspekt w sekcji sec:pdui:discussion).
 }
 
 Rozdział opiera się na dwóch publikacjach, których pierwszym autorem jest autor rozprawy.
@@ -239,7 +239,13 @@ Miary: MSE, odchylenie standardowe błędu, korelacja Pearsona z p-wartością.
 \section{Dyskusja}\label{sec:pdui:discussion}
 \agentinfo{
 Odpowiedź na PB3.
-Weryfikacja tezy T2: porównanie MSE po PDU z błędem standardowych metod kompresji stratnej; artykuły nie zawierają takiego porównania wprost, więc może być potrzebny dodatkowy, prosty eksperyment klasyczny (do decyzji autora).
+Odpowiedź na PB7 (dawna teza T2; decyzja autora z 2026-11-28): artykuły nie zawierają porównania z kompresją stratną, więc odpowiedź pochodzi z eksperymentów X7 i X9 na symulatorze, zweryfikowanych niezależnie.
+X7: w 16 komórkach realistycznych MSE po PDU nieznającej oryginału jest od 7,8 do 188 razy większy niż MSE JPEG o jakości 50 (jedno losowanie pomiarów; po pięciu powtórzeniach według plików 6,5--197), źródło \agentref{eksperymenty/kompresja-t2/README.md}.
+X9: korekta ważona niepewnością z rozkładem jasności ze zbioru uczącego, skala fazy pi oraz, tylko dla 16x16, cztery fragmenty 8x8 zmniejszają razem MSE względem PDU z artykułów od 1,5 do 75 razy, ale żadna komórka realistyczna nie osiąga poziomu JPEG 50 (najlepsza równoważna jakość 31), źródło \agentref{eksperymenty/pdu-adaptacje/README.md}.
+Liczby brać z plików wynikowych obu eksperymentów, nie z tabel README; raporty weryfikacji z zastrzeżeniami: \agentref{eksperymenty/_build/weryfikacja-x7/RAPORT.md}, \agentref{eksperymenty/_build/weryfikacja-x9/RAPORT.md}.
+Rozdzielać w tekście: korekta ważona korzysta ze zbioru uczącego (PDU z artykułów tego nie robi), a skala fazy i fragmenty zmieniają kodowanie, nie korektę; skala pi nie pomaga we wszystkich komórkach.
+Wariantu znającego obraz oryginalny nie używać do odpowiedzi na PB7.
+Objętość do ustalenia przy zleceniu sekcji 5.4--5.7: około pół strony tekstu i jedna tabela, reszta w dodatku.
 Kompromis między liczbą kubitów a jakością rekonstrukcji w FRQI, NEQR i LPIQE.
 Znaczenie dla platform fotonicznych i komunikacji kwantowej.
 Ograniczenia: małe rozmiary obrazów, operator definiowany macierzą i koszt jego transpilacji, eksperymenty wyłącznie na urządzeniach nadprzewodzących i symulatorach.
