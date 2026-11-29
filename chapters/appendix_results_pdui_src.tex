@@ -1,0 +1,90 @@
+% !TeX root = ./../main.tex
+
+\section{Rozbieżności źródeł do rozdziału~\ref{chapter:pdu_images}}\label{app:results:pdui:src}
+\agentinfo{
+Sekcja utworzona w zadaniu PHD-TS-44 (2026-11-29) dla rozdziału 5 (sekcja 5.4 i podrozdziały 5.5.1--5.5.4); wiersz input dla tego pliku dopisuje orkiestrator w pliku chapters/appendix_results.tex, w kolejności rozdziałów.
+Liczby ze wskazaniem miejsca w źródle: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-5-artykuly.md}.
+Zmiana orkiestratora (2026-11-29): z tabeli tab:pdui:app:discrepancies usunięto ocenę, że p-wartość r_S w pracy KES (równa współczynnikowi) to prawdopodobnie błąd przepisania; to hipoteza do potwierdzenia przez autora i współautorów, a tekst drukowany podaje tylko fakt. Dopóki autor nie zdecyduje inaczej, nie pisać w tekście drukowanym, że opublikowane prace zawierają błąd; rozbieżności opisywać jako różnice między źródłami.
+Poprawki po recenzji \agentref{eksperymenty/recenzje/rozdzial-5-sekcje-5.1-5.5.4.md} (zadanie PHD-TS-107, 2026-11-29): uśrednianie p-wartości oznaczone jako interpretacja własna (praca CoDIT o nim nie pisze); interpretacja o wspólnym zbiorze pomiarów U2 i U3 oznaczona w tekście z danymi przeciwnymi; w tabeli rozbieżności dodano wiersze o korelacjach przed korektą w U3, o tabeli korelacji 16x16, o rozmiarze tablicy PDU i uzupełniono wiersze o węzłach, odchyleniu i symulatorze; wykaz zmian \agentref{eksperymenty/_build/PHD-TS-107/a/zmiany.md}.
+Liczności zgodne z p-wartościami: obliczenie własne skryptem \agentref{eksperymenty/_build/PHD-TS-44/robocze/liczebnosc_z_p.py} (wynik w pliku liczebnosc_z_p.txt w tym samym katalogu); test dwustronny dla r Pearsona i r_S Spearmana z rozkładu t, dla tau Kendalla przybliżenie normalne.
+}
+\agenttask{
+Pytania do autora (PHD-TS-44), rozbieżności źródeł rozdziału 5; odpowiedzi zmieniają tabelę tab:pdui:app:discrepancies, tabelę tab:pdui:corr i podrozdziały 5.5.2--5.5.4.
+(1) Którego eksperymentu dotyczą wartości MSE 0,188 i sigma 0,278 (KES: obrazy 8x8 na symulatorze; CoDIT: obrazy 16x16 na symulatorze) oraz zestaw współczynników r 0,948853, r_S 0,811244, tau 0,699095 z wartościami przed korektą rzędu 1e-4 (KES: obrazy 8x8 na urządzeniach; CoDIT: obrazy 16x16 na symulatorze)?
+Materiał do pytania (1) z recenzji PHD-TS-63 (rozdzial-5-sekcje-5.1-5.5.4, D12 i I3): odczyt wykresów CoDIT imgs/stats/mse_simulator.png i stdde_simulator.png (przybliżony, skrypt eksperymenty/_build/PHD-TS-63/a/odczyt_symulator.py) daje przed korektą MSE 0,189--0,204 (średnia po kolumnach 0,197) i odchylenie 0,283--0,305 (0,294), po korekcie 0,006--0,010 i 0,071--0,093; podana średnia odchylenia przed korektą (0,278) leży poniżej najmniejszej wartości na wykresie, choć CoDIT pisze o jednym eksperymencie ze 100 przebiegami, a maksima wykresów (0,204 i 0,305) pokrywają się z maksimami LPIQE w U1 według KES (0,205 i 0,305); ponadto tekst CoDIT opisuje tabelę korelacji dla symulatora z trzema parami kolumn (w tym odtworzony--skorygowany: r około 0,19, tau 0,25, r_S 0,33), a grafika 16x16.PNG ma dwie pary, identyczne we wszystkich trzech wersjach artykułu.
+(2) Jak agregowano współczynniki korelacji i p-wartości w tabelach: średnie wyników dla pojedynczych obrazów czy jeden test dla pikseli wszystkich obrazów łącznie? (Podpis tabeli 8x8 w CoDIT mówi divided by images tested, ale tabela nie jest podzielona na obrazy; o uśrednianiu praca nie pisze.)
+(3) Ile obrazów 8x8 użyto w pracy KES i czy były to te same cztery obrazy co w pracy CoDIT; ile było obrazów 16x16 i skąd pochodzą grafiki twarzy postaci z gier (licencja; rysunków obrazów 16x16 nie przeniesiono do rozprawy)?
+(4) Czy urządzenie Oslo było używane w eksperymencie z korektą i czy korygowano te same pomiary LPIQE, z których pochodzą statystyki eksperymentu U2 (równe średnie MSE 0,321)?
+(5) Czy symulator wektora stanu działał z modelem szumu albo z próbkowaniem i z jaką liczbą pomiarów?
+(6) Od jakiej chwili liczono czas na wykresie MSE z urządzenia Nairobi (rysunek fig:pdui:nairobi, panel d): od kalibracji funkcji PDU czy od początku sesji?
+}
+
+Wyniki eksperymentów U1--U4 z podrozdziału~\ref{sec:pdui:methodology} pochodzą z dwóch prac, oznaczonych w tej sekcji skrótami nazw konferencji: KES~\cite{werner_data_loss_2023} i CoDIT~\cite{werner_error_reduction_2025}.
+Ich protokoły zestawia tabela~\ref{tab:pdui:app:protocols}, a rozbieżności między nimi tabela~\ref{tab:pdui:app:discrepancies}; dane pierwotne nie są dostępne, więc rozbieżności można tylko opisać, a nie rozstrzygnąć.
+Średni MSE przed korektą w U3 jest równy średniemu MSE reprezentacji LPIQE w U2 ($0{,}321$, tak samo $\sigma_e$ $0{,}533$), co według interpretacji autora rozprawy może wskazywać na wspólny zbiór pomiarów, opisany w obu pracach różnymi urządzeniami, okresami i liczbami wyników; przeciw temu przemawiają różne w obu pracach współczynniki korelacji przed korektą w U3 (tabela~\ref{tab:pdui:app:discrepancies}).
+% ŹRÓDŁO: KES k23-558.tex, tabela tab:mse_stdev_quan (LPIQE 0.321 i 0.533) i zdania pod tabelą tab:Table_after_corr (dropped from 0.321 to 0.026; 0.533 to 0.143); CoDIT root.tex, koniec sekcji real-comp (drop from 0.321 on average, to 0.026; 0.533 to 0.143); wniosek o wspólnym zbiorze: interpretacja własna; dane przeciwne: CoDIT imgs/stats/Agnieszka/8x8.png (przed korektą 0,047; 0,008; 0,012) wobec KES tab:Table_after_corr (-4.44765e-5; 0.0001523; 0.0001533); recenzja rozdzial-5-sekcje-5.1-5.5.4, I2.
+Ten sam przykład obrazu $8\times8$ z urządzenia Nairobi występuje w obu pracach (rysunek~\ref{fig:pdui:nairobi}), ale czy pozostałe obrazy były wspólne, źródła nie mówią.
+% ŹRÓDŁO: pliki KES imgs/correction/gr6*.png i CoDIT imgs/real_quantum/new/4_original_small_*_03_02_2023_14_21_09_ibm_nairobi.png mają identyczne sumy MD5 (sprawdzenie własne 2026-11-29).
+
+\begin{table}[htbp]
+\centering
+\caption[Eksperymenty z kodowaniem i rekonstrukcją obrazów w pracach źródłowych]{Eksperymenty z kodowaniem i rekonstrukcją obrazów opisane w pracach źródłowych rozdziału~\ref{chapter:pdu_images}; oznaczenia U1--U4 wprowadzono w rozprawie, a kreska oznacza, że źródło danej wielkości nie podaje.
+Opracowanie własne na podstawie~\cite{werner_data_loss_2023,werner_error_reduction_2025}.}
+\label{tab:pdui:app:protocols}
+\footnotesize
+\begin{tabular}{@{}p{0.45cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\toprule
+ & \textbf{Cel} & \textbf{Reprezentacje i obrazy} & \textbf{Wykonanie} & \textbf{Liczba pomiarów} & \textbf{Źródło} \\
+\midrule
+U1 & utrata danych na symulatorze & FRQI, NEQR, LPIQE; obrazy $8\times8$ & symulator wektora stanu & -- & \cite{werner_data_loss_2023} \\
+U2 & utrata danych na urządzeniach & FRQI, LPIQE; obrazy $8\times8$ & Nairobi, Oslo, Perth, Lagos; 02.2023--04.2023 & $10\,000$ & \cite{werner_data_loss_2023} \\
+U3 & korekta funkcją PDU (według wzoru CoDIT: wariant~O) & LPIQE; obrazy $8\times8$, według CoDIT cztery & Nairobi, Perth, Lagos; 02.2023--03.2023; kalibracja ($K=6$ albo $7$) i 10~cykli; paczki po 40 obrazów & -- & \cite{werner_data_loss_2023,werner_error_reduction_2025} \\
+U4 & korekta funkcją PDU (według wzoru CoDIT: wariant~O) & LPIQE; obrazy $16\times16$, liczba -- & symulator wektora stanu; kalibracja i 100~przebiegów & -- & \cite{werner_error_reduction_2025} \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: KES k23-558.tex, sekcja Experimental protocol (first experiment: statevector simulator, FRQI, NEQR, LPIQE; second experiment: physical quantum computer, only FRQI and LPIQE; Number of shots ... 10 000; third experiment: LPIQE and PDU, granularity 6) i sekcja ,,8x8 monochrome images encoding on real quantum devices'' (IBM Nairobi, IBM Oslo, IBM Perth, IBM Lagos; 02.2023--04.2023); CoDIT root.tex, sekcja Experimental protocol (IBM Nairobi, IBM Perth and IBM Lagos; larger images with statevector simulator), sekcja The parameters and dataset (four 8x8 images; 16x16; granularity 6; 40 at a time), sekcja real-comp (02.2023--03.2023; one calibration of PDU method and 10 cycles) i sekcja simulator (100 runs after one calibration).
+
+\begin{table}[htbp]
+\centering
+\caption[Rozbieżności między źródłami rozdziału o redukcji błędów obrazów]{Rozbieżności między źródłami rozdziału~\ref{chapter:pdu_images}: pracami~\cite{werner_data_loss_2023} (KES) i~\cite{werner_error_reduction_2025} (CoDIT) oraz wersja przyjęta w rozprawie.
+Kreska oznacza, że źródło danej wielkości nie podaje.
+Opracowanie własne.}
+\label{tab:pdui:app:discrepancies}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+\textbf{Wielkość} & \textbf{KES} & \textbf{CoDIT} & \textbf{W rozprawie} \\
+\midrule
+urządzenia & Nairobi, Oslo, Perth, Lagos & Nairobi, Perth, Lagos & U2 według KES, U3 według CoDIT \\
+okres zbierania danych na urządzeniach & 02.2023--04.2023 & 02.2023--03.2023 & jak wyżej \\
+liczba wyników & ponad 400 (U2) & ponad 300 (U3) & obie wersje \\
+liczba pomiarów & $10\,000$ (U2) & -- & $10\,000$ tylko dla U2 \\
+liczba węzłów kalibracji przy ziarnistości~6 & sześć wartości & sześć wartości w opisie i w kroku~1 algorytmu (podział na $g$ wartości), siedem według kroku~4 & $K=6$ albo $7$, nierozstrzygnięte \\
+argument korekty & intensywność piksela, bez wzoru & wartość piksela oryginału & wariant~O \\
+znak poprawki & -- & poprawka dodawana, choć błąd to wartość zmierzona minus oczekiwana & odjęcie (definicja~\ref{def:pdu:correction}) \\
+rozmiar tablicy PDU & -- & równy rozmiarowi obrazu (dyskusja), $K$ warstw po $M$ wartości (algorytm) & $KM$ błędów (akapit~\ref{par:pdui:procedure}) \\
+odchylenie standardowe & błędu & błędu bezwzględnego (protokół), obrazu różnicowego albo błędu (inne miejsca) & $\sigma_e$ z zastrzeżeniem (podrozdział~\ref{sec:pdui:methodology}) \\
+MSE $0{,}188$ i $\sigma_e$ $0{,}278$ LPIQE przed korektą & obrazy $8\times8$, symulator (U1) & obrazy $16\times16$, symulator (U4) & obie wersje, przypisanie nierozstrzygnięte \\
+zestaw $r=0{,}949$, $r_{\mathrm{S}}=0{,}811$, $\tau=0{,}699$ po korekcie, przed korektą rzędu $10^{-4}$ & obrazy $8\times8$, urządzenia (U3; przed korektą także U2) & obrazy $16\times16$, symulator (U4) & obie wersje, przypisanie nierozstrzygnięte \\
+korelacje przed korektą w U3 & $r=-4{,}45\cdot10^{-5}$, $r_{\mathrm{S}}=1{,}52\cdot10^{-4}$, $\tau=1{,}53\cdot10^{-4}$ & $r=0{,}047$, $r_{\mathrm{S}}=0{,}008$, $\tau=0{,}012$ & obie wersje \\
+korelacje po korekcie w U3 & $r=0{,}949$, $r_{\mathrm{S}}=0{,}811$, $\tau=0{,}699$ & $r=0{,}907$, $r_{\mathrm{S}}=0{,}811$, $\tau=0{,}710$ & obie wersje \\
+tabela korelacji dla obrazów $16\times16$ & -- & tekst: trzy pary kolumn, w tym odtworzony--skorygowany ($r\approx0{,}19$, $\tau\approx0{,}25$, $r_{\mathrm{S}}\approx0{,}33$); grafika: dwie pary & wartości z grafiki, przypisanie nierozstrzygnięte \\
+$r$ przed korektą i p-wartość $r$ po korekcie w zestawie wspólnym & $-4{,}44765\cdot10^{-5}$; $3{,}1593\cdot10^{-108}$ & $-4{,}47765\cdot10^{-5}$; $3{,}1595\cdot10^{-108}$ & wartości każdego źródła \\
+p-wartość $r_{\mathrm{S}}$ po korekcie w zestawie wspólnym & $0{,}8112443$, równa współczynnikowi & $1{,}02643\cdot10^{-51}$ & wartość CoDIT; wartość KES z oznaczeniem \\
+$\tau$ dla FRQI na urządzeniach (U2) & $0{,}0234986$ ($p=0{,}4723168$), tak samo jak $r$ & -- & jak w źródle, z oznaczeniem \\
+p-wartości przy współczynnikach bliskich zera & około $0{,}5$ & około $0{,}5$ & opisowe (akapit pod tabelą) \\
+źródło błędu na symulatorze & symulator obliczający wektory stanu, bez opisu szumu & przypuszczalnie deterministyczny szum symulatora, bez modelu & nieustalone (podrozdział~\ref{subsec:pdui:results:sim}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: KES artykuły/PROCS_KES2023_LATEX_Template/k23-558.tex: Experimental protocol, sekcja o urządzeniach, tabele tab:mse_stdev_dim, tab:mse_stdev_quan, tab:vals_quan, tab:Table_after_corr; CoDIT artykuły/CoDIT_2025_final_paper/root.tex: Experimental protocol, The parameters and dataset, sekcje real-comp i simulator, pliki imgs/stats/Agnieszka/8x8.png i 16x16.PNG; szczegóły i cytaty w pliku eksperymenty/weryfikacja-liczb/rozdzial-5-artykuly.md.
+% ŹRÓDŁO wierszy dodanych w zadaniu PHD-TS-107 (recenzja rozdzial-5-sekcje-5.1-5.5.4, I2, I3, D11): korelacje przed korektą w U3: KES tab:Table_after_corr (-4.44765e-5; 0.0001523; 0.0001533), CoDIT 8x8.png (0,047121408; 0,007733873; 0,011878687); tabela 16x16: CoDIT root.tex, sekcja simulator (Columns are organized in pairs ...; The middle one, present for the statevector only; The Pearson's correlation is on the level of 0.19 and Kendall's 0.25 ... Spearman's is weak (0.33)) i grafika 16x16.PNG (dwie pary; te same pliki we wszystkich trzech wersjach artykułu według recenzji); węzły: CoDIT algorytm, krok 1 (division of the range [0,1] into g values) i krok 4 (v z listy 0, 1/g, ..., r/g); tablica PDU: CoDIT, Discussion (the size of the table is the same as the size of the image); odchylenie: CoDIT, Experimental protocol (absolute error), lista kroków ER (difference image) i sekcje Results (standard deviation of error); symulator: KES, Experimental protocol (a simulator that calculates state vectors of qubits), CoDIT, sekcja simulator (We suspect ... deterministic); znak poprawki (wiersz przeniesiony z podrozdziału 5.3 dla objętości): CoDIT, Experimental protocol, wzór I_corrected = I_reconstructed + C R(...) oraz definicja General PDU function (błąd jako różnica wartości wyznaczonej i oczekiwanej).
+
+P-wartości przy współczynnikach bliskich zera wynoszą w obu pracach około $0{,}5$, podczas gdy dwustronny test istotności współczynnika Pearsona daje przy $r$ rzędu $10^{-5}$ p-wartość bliską jedności, na przykład $0{,}9994$ dla 256 par i ponad $0{,}96$ jeszcze dla $10^6$ par.
+Także po korekcie p-wartości trzech współczynników nie odpowiadają wspólnej liczbie par: są zgodne z testami na około 26--44 parach dla obrazów $8\times8$ i na 167--216 parach dla obrazów $16\times16$, a nie na 64 albo 256 pikselach jednego obrazu ani na pikselach wszystkich obrazów łącznie.
+% ŹRÓDŁO: obliczenie własne, eksperymenty/_build/PHD-TS-44/robocze/liczebnosc_z_p.py i liczebnosc_z_p.txt: 8x8 po korekcie: Pearson n = 44, Spearman 31, Kendall 26; 16x16 (zestaw wspólny): Pearson 214, Spearman 216, Kendall 167; dla n = 64 test dwustronny Pearsona daje p = 5,9e-25 (8x8), dla n = 256 p = 3,5e-129 (16x16).
+Wartości te byłyby zgodne z uśrednieniem współczynników i p-wartości obliczonych dla pojedynczych obrazów, bo przy braku korelacji p-wartość ma rozkład jednostajny o średniej $0{,}5$; jest to interpretacja autora rozprawy, bo praca CoDIT pisze o współczynnikach liczonych dla każdej trójki obrazów osobno i łącznie dla pikseli wszystkich obrazów, ale nie o uśrednianiu.
+Gdyby tak było, średnia p-wartości nie byłaby p-wartością żadnego testu, dlatego rozdział~\ref{chapter:pdu_images} traktuje p-wartości ze źródeł jako opisowe.
+% ŹRÓDŁO: CoDIT root.tex, koniec sekcji Experimental protocol (we used Spearman, Pearson and Kendall correlation coefficient for each triple of images separately. We also computed the aggregated results determined on the sets of pixels of all images put together); słowa average w pracy dotyczą tylko MSE i odchylenia (sekcje real-comp i simulator); recenzja rozdzial-5-sekcje-5.1-5.5.4, B1; p-wartość dla r = -4,45e-5: 0,9997 dla 64 par, 0,9886 dla 102 400 i 0,9645 dla 10^6 (skrypt eksperymenty/_build/PHD-TS-63/a/sprawdz_p.py, recenzja, D14; dąży do zera dopiero przy liczbie par rzędu 10^8).

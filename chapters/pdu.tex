@@ -8,24 +8,32 @@ Rozdział przedstawia główny wkład metodyczny pracy: funkcję odwracania znie
 artykuł ICCS 2022 \agentref{bib:werner_experiment_driven_2022} \agentref{artykuły/Quantum_Errors_ICCS/main.tex},
 praca magisterska autora \agentref{artykuły/magisterka_werner_final/chapters/02.tex} \agentref{artykuły/magisterka_werner_final/chapters/03.tex} \agentref{artykuły/magisterka_werner_final/chapters/04.tex},
 rysunki \agentref{artykuły/magisterka_werner_final/graf/Eksperymenty} \agentref{artykuły/Quantum_Errors_ICCS/imgs}.
-Oryginalnego kodu ani surowych danych nie ma: wszystkie liczby z urządzeń pochodzą z tekstu, tabel i rysunków obu źródeł, a pochodzenie każdej z nich opisuje komentarz w tym pliku (linie zaczynające się od słowa ŹRÓDŁO).
+Od zadania PHD-TS-108 (2026-11-29) źródłem liczb z urządzeń są oryginalne dane i kod eksperymentów z lat 2021--2022 \agentref{previous_experiments/quantumErrorCorrection} (tylko do odczytu; przegląd: \agentref{eksperymenty/przeglad-previous-experiments/quantumErrorCorrection.md}); decyzja autora: dane mają pierwszeństwo przed tekstem artykułu ICCS i pracy magisterskiej.
+Liczby przeliczyli dwaj niezależni weryfikatorzy: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane-a.md} (sekcje 4.1--4.7.2, identyfikatory A01--A87) i \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane-b.md} (4.7.3--4.9, identyfikatory B-*), uzgodnienie obu wykazów: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md}, wykaz zmian zdań: \agentref{eksperymenty/_build/PHD-TS-108/zmiany.md}; komentarz ŹRÓDŁO przy każdej liczbie wskazuje plik danych, filtr i identyfikator pozycji.
+Z prac źródłowych zostały tylko: twierdzenia o rysunku trendów (a) z artykułu, którego kodu nie zachowano (sekcja 4.7.2), konwencje i definicje (sekcje 4.2--4.5) oraz to, co tekst przytacza jako stwierdzenie danej pracy; różnice między danymi a pracami zestawia tabela tab:pdu:app:discrepancies, a zbiory danych i reguły ich czyszczenia dodatek app:results:pdu5 \agentref{chapters/appendix_results_pdu5.tex}.
+Hipotezy o przyczynach różnic (np. przestawione cyfry w pracy magisterskiej, inne wersje etykiet w tabeli artykułu) są tylko w konspektach i w wykazach weryfikatorów; tekst drukowany nie mówi, że opublikowana praca zawiera błąd.
 Wyjątkiem jest podrozdział 4.7.5 (subsec:pdu:results:sim, tabela tab:pdu:sim), dopisany w zadaniu PHD-TS-103 (2026-11-28): opisuje symulację metody z szumem, czyli eksperyment X8 \agentref{eksperymenty/pdu-qcosamp-symulator}, a jego liczby pochodzą z plików wynikowych tej symulacji (zestaw: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-x8.csv}); szczegóły są w dodatku, sekcja app:results:pdu3 \agentref{chapters/appendix_results_pdu3.tex}.
 W tym samym zadaniu uzgodniono z wynikami symulacji pojedyncze zdania sekcji 4.7.4, 4.8 i 4.9; wykaz starych i nowych brzmień: \agentref{eksperymenty/_build/PHD-TS-103/zmiany.md}.
+Podrozdział 4.7.6 (subsec:pdu:results:alg, tabela tab:pdu:alg), dopisany w zadaniu PHD-TS-105 (2026-11-29), opisuje symulację PDU w dwóch algorytmach spoza QCoSamp, czyli eksperyment X10, części A (próbkowanie fourierowskie znanej fazy, hipotezy A1--A5) i C (wzmacnianie amplitudy, C1--C3) \agentref{eksperymenty/pdu-algorytmy}; liczby z plików wynikowych X10 (zestaw: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-x10.csv}), szczegóły w dodatku, sekcja app:results:pdu4 \agentref{chapters/appendix_results_pdu4.tex}; część B (widmo obrazu) dotyczy rozdziału 5.
+W tym zadaniu zmieniono też po jednym zdaniu w sekcjach 4.8 i 4.9; wykaz brzmień: \agentref{eksperymenty/_build/PHD-TS-105/zmiany.md}.
+Objętość: decyzja autora z 2026-11-29: rozdział może mieć najwyżej 18,0 stron z treścią, dziewiętnasta strona nie może się zacząć; po PHD-TS-105 (prywatna kompilacja bez notatek) rozdział kończy się na osiemnastej stronie z zapasem około jednego wiersza, więc każde dopisanie wymaga cięcia o tej samej wielkości (skrypt pomiar.py nie liczy strony, na którą przechodzą jeden albo dwa wiersze: sprawdzać numer strony początku rozdziału 5).
+Po PHD-TS-108 (prywatna kompilacja bez notatek, eksperymenty/_build/PHD-TS-108/strony.sh): rozdział zajmuje strony 43--60, rozdział 5 zaczyna się na stronie 61, ostatnia strona ma 38 wierszy tekstu według txtwrite (przed zadaniem 37, pełna strona 40); miejsce na nowe zdania (PB1, E5, różnice źródeł) odzyskano z usuniętych zdań o braku danych, z odczytu końców linii trendu, ze zdania o porównaniu dwóch zbiorów i z przeniesienia szczegółów do dodatku app:results:pdu5; układ zależy od położenia rysunków, więc każde dopisanie trzeba zmierzyć.
 Tekst wykomentowany w źródle artykułu nie jest traktowany jako opublikowany wynik.
 Stan: sekcje 4.1--4.5 napisane w zadaniu PHD-TS-40, rysunki i tabele w PHD-TS-42, sekcje 4.6--4.7 w PHD-TS-41, sekcje 4.8--4.9 w PHD-TS-57; poprawki po niezależnej recenzji \agentref{eksperymenty/recenzje/rozdzial-4.md} wprowadzono w zadaniu PHD-TS-91 (2026-11-27), wykaz ustaleń i ich statusów: \agentref{eksperymenty/recenzje/rozdzial-4-poprawki.md}; cały rozdział czeka na przegląd autora.
 Skrócenie z 18 do 16 stron: zadanie PHD-TS-97 (2026-11-27), wykaz wyciętych fragmentów, objętość i zapas: \agentref{eksperymenty/recenzje/rozdzial-4-skracanie.md}; każde cięcie da się przywrócić z poprzedniej wersji pliku w repozytorium.
 W zadaniu PHD-TS-97 przeniesiono do dodatku trzy rysunki bez zmian treści i podpisów (plik \agentref{chapters/appendix_results_pdu2.tex}, sekcja app:results:pdu2): schemat blokowy fig:pdu:flowchart, wykres fig:pdu:pearson i przykład fig:pdu:two-comp; schemat blokowy wrócił do sekcji 4.5 decyzją autora z 2026-11-28, DO DECYZJI AUTORA, czy dwa pozostałe tam zostają (powrót któregokolwiek do rozdziału wymaga innego cięcia o podobnej wielkości).
 Po recenzji (PHD-TS-91): wnioski o stabilności i o przenoszeniu korekty doprowadzono do poziomu danych, rozbieżności źródeł nazwano w tekście i zestawiono w dodatku (tabela tab:pdu:app:discrepancies), a odczyty z rysunków rastrowych są w tekście oznaczone jako odczyty (skrypty recenzenta: \agentref{eksperymenty/recenzje/_robocze/PHD-TS-62}, wyniki powtórzone: \agentref{eksperymenty/recenzje/_robocze/PHD-TS-91}).
-Pytania do autora, każde jako zadanie w miejscu, którego dotyczy: podział wkładu w pracy ICCS (4.1); kontrola układu kubitów i transpilacji (4.6, środowisko); definicja próbki w testach korelacji (4.6, miary); odsetek 56 procent dla urządzenia Santiago (4.7.2); do czego odnoszą się liczby przykładu z urządzenia Quito (4.7.3); na jakich obwodach wyznaczano poprawkę dla składnika o częstotliwości 2 i dla szeregu dwuskładnikowego (4.7.4).
+Pytania do autora: podział wkładu w pracy ICCS (zadanie w 4.1); pytania, których dane nie rozstrzygają, zebrane w jednym zadaniu w sekcji 4.8 (PHD-TS-108). Pytania o układ kubitów i transpilację, definicję próbki, odsetek 56 procent dla urządzenia Santiago, liczby przykładu z urządzenia Quito i obwody tablicy dla cos 2x i szeregu rozstrzygnęły dane (zadania zamknięte w PHD-TS-108).
 Decyzja autora z 2026-11-27: PDU jest metodą rozwijaną w ramach tego doktoratu i ważnym wkładem rozprawy, a jej wyróżnikami względem metod pokrewnych (sekcja 3.3) są korekta indeksowana znanym argumentem, wyznaczana raz dla rodziny obwodów, oraz zbadanie stabilności błędu między kalibracjami urządzenia.
 Zakres potwierdzenia pierwszego wyróżnika (ustalenie I1 recenzji): dane rozdziału potwierdzają wyznaczanie korekty raz dla rodziny obwodów tylko dla obwodów jednej funkcji różniących się konfiguracją wejścia; napisano to w sekcjach 4.7.4, 4.8 i 4.9, a wyróżnik pozostaje.
+Dane pierwotne (PHD-TS-108) potwierdzają to ostrzej: tablicę dla cos 2x i dla szeregu wyznaczano zawsze na obwodach tej samej funkcji, więc przenoszenia tablicy między funkcjami (PB2, Z8) na urządzeniach nie badano; poza tym bada je tylko eksperyment E5 (addytywność poprawek rejestrów).
 Decyzje redakcyjne DO POTWIERDZENIA PRZEZ AUTORA:
 (1) konwencja znaku: błąd to wartość zmierzona minus oczekiwana, a korekta to odjęcie funkcji PDU (artykuł definiuje błąd tak samo, ale mówi o sumie rozkładu i PDU; praca magisterska raz odejmuje, raz dodaje, a jej pseudokod przechowuje różnicę o przeciwnym znaku); niespójność źródeł jest nazwana w sekcji 4.4;
 (2) dziedziną funkcji referencyjnej jest przedział od -pi do pi, jak w eksperymentach i w podrozdziale 2.4 (artykuł podaje przedział od -1 do 1 i kąty bramek bez czynnika pi).
 Notacja i nazwy są zgodne z podrozdziałem 2.4 \agentref{chapters/theoretical_background_04_QSAMP.tex}: rejestr argumentu o m kubitach, kubit odczytu a, składnik cosinusowy, obwód składnika, znormalizowany histogram.
 Definicje wspólne (eksperyment próbkowania, kodowanie argumentu, obwód składnika, twierdzenie o odczycie, rozkład błędu na składową systematyczną i statystyczną) są w rozdziale 2 i tutaj się ich nie powtarza.
 Terminologia (uzgodnienie z orkiestratorem): krok metody wykonywany po pomiarze to korekta wyniku, a nie korekcja; słowo korekcja jest zastrzeżone dla QEC (podrozdział 2.3) i pozostaje tylko w dosłownych tytułach sekcji źródeł.
-Etykiety do wykorzystania w rozdziałach 5--8: def:pdu:reference-function, def:pdu:errors, def:pdu:function, def:pdu:correction, def:pdu:general; założenia itm:pdu:Z1 do itm:pdu:Z8; wzory eq:pdu:decomposition, eq:pdu:stability, eq:pdu:error, eq:pdu:correction, eq:pdu:residual, eq:pdu:criterion; algorytmy alg:pdu:calibration i alg:pdu:correction; rysunek fig:pdu:flowchart (sekcja 4.5); podrozdział subsec:pdu:results:sim i tabela tab:pdu:sim (symulacja z szumem; tabele szczegółowe w dodatku: tab:pdu:app:sim:h1 do tab:pdu:app:sim:h4).
+Etykiety do wykorzystania w rozdziałach 5--8: def:pdu:reference-function, def:pdu:errors, def:pdu:function, def:pdu:correction, def:pdu:general; założenia itm:pdu:Z1 do itm:pdu:Z8; wzory eq:pdu:decomposition, eq:pdu:stability, eq:pdu:error, eq:pdu:correction, eq:pdu:residual, eq:pdu:criterion; algorytmy alg:pdu:calibration i alg:pdu:correction; rysunek fig:pdu:flowchart (sekcja 4.5); podrozdział subsec:pdu:results:sim i tabela tab:pdu:sim (symulacja z szumem; tabele szczegółowe w dodatku: tab:pdu:app:sim:h1 do tab:pdu:app:sim:h4); podrozdział subsec:pdu:results:alg i tabela tab:pdu:alg (transformata Fouriera i wzmacnianie amplitudy w symulacji; tabele szczegółowe w dodatku: tab:pdu:app:alg:a, tab:pdu:app:alg:c, tab:pdu:app:alg:przen, tab:pdu:app:alg:a4, tab:pdu:app:alg:est).
 Miejsce rozróżnienia argumentu znanego i wartości wyznaczanej, do którego ma się odwoływać rozdział 5: założenie itm:pdu:Z7 oraz akapit par:pdu:known-argument w sekcji 4.4; założenie przenoszalności błędu: itm:pdu:Z8.
 }
 
@@ -107,7 +115,8 @@ Założenie~(\ref{itm:pdu:Z4}) oznacza, że w okresie między kalibracjami fizyc
 \end{equation}
 gdzie $\langle\cdot\rangle$ oznacza średnią po argumentach.
 Czy warunek~\eqref{eq:pdu:stability} jest spełniony, rozstrzyga się eksperymentalnie (pytanie PB1, podrozdział~\ref{subsec:pdu:results:stability}).
-Drugą hipotezą empiryczną jest założenie~(\ref{itm:pdu:Z8}), którego dotyczy pytanie PB2 (podrozdziały~\ref{subsec:pdu:results:one} i~\ref{subsec:pdu:results:two}).
+Drugą hipotezą empiryczną jest założenie~(\ref{itm:pdu:Z8}), którego dotyczy pytanie PB2; na urządzeniach go nie sprawdzano (podrozdział~\ref{subsec:pdu:results:two}), w symulacji tak (podrozdział~\ref{subsec:pdu:results:sim}).
+% ŹRÓDŁO: wykaz A, pozycje A34, A35 i sekcja 4, punkt 6; wykaz B, sekcja 2.4 (tablica dla cos 2x i dla szeregu zawsze z obwodów tej samej funkcji; brak korekty cos 2x tablicą z cos x w danych).
 
 Z założeń wynikają granice metody.
 PDU usuwa wyłącznie powtarzalną część błędu: nie odtwarza informacji utraconej wskutek dekoherencji, nie zmniejsza rozrzutu wyników i nie stosuje się do algorytmów, w których liczy się wynik pojedynczego wykonania obwodu.
@@ -119,8 +128,8 @@ Krok metody wykonywany po pomiarze nazywa się w rozprawie korektą wyniku (podr
 \agentinfo{
 Funkcja referencyjna to składnik cosinusowy o n=1 i r=0, a obwód referencyjny to obwód tego składnika; obie definicje ogólne są w podrozdziale 2.4, więc tutaj jest tylko odwołanie.
 Definicję funkcji wyznaczonej i zbioru błędów wyznaczonych odtworzono z definicji wykomentowanych w źródle artykułu (sekcja Materials and methods) i z opisu w pracy magisterskiej (rozdz. 2, sekcja PDU), w notacji rozprawy.
-Liczba powtórzeń 8192 pochodzi wyłącznie z przypisu w artykule; praca magisterska liczby powtórzeń nie podaje (DO POTWIERDZENIA PRZEZ AUTORA, czy wszystkie eksperymenty wykonano z 8192 powtórzeniami).
-Wartości 0,0055 oraz 3,1e-5 są obliczeniem dodanym w rozprawie ze wzoru na wariancję estymatora częstości (eq:tb01:estimator).
+Liczba powtórzeń (PHD-TS-108): artykuł podaje w przypisie 8192, a w danych każdy obwód wykonano 1024 razy (od maja 2022 r. i w tomografii 4000; kod nie ustawia argumentu shots, 8192 to tylko max_shots w konfiguracji urządzenia; wykaz A, pozycja A03); tekst podaje wartość z danych i różnicę źródeł.
+Wartości 0,016 oraz 2,4e-4 są obliczeniem dodanym w rozprawie ze wzoru na wariancję estymatora częstości (eq:tb01:estimator) dla 1024 powtórzeń.
 Schemat obwodu referencyjnego: zgodnie z uzgodnieniem z orkiestratorem rozdział odwołuje się do rysunku obwodu składnika z podrozdziału 2.4 (fig:tb:qsamp:component), żeby nie dublować rysunków; wariant z zaznaczonymi etapami powstawania błędu dla węzła D=0010 jest przygotowany w pliku \agentref{rozprawa/figures/chp_pdu/pdu_reference_circuit.tex}, ale nie jest włączony do tekstu (DO DECYZJI AUTORA).
 }
 
@@ -153,11 +162,12 @@ a zbiorem błędów wyznaczonych zbiór par $\mathcal{V}_m=\{(x_D,\pdu_D)\colon 
 \end{Definition}
 
 Błąd wyznaczony jest sumą składowej systematycznej, która jest przedmiotem korekty, i składowej statystycznej estymatora $\tilde{\prob}_D$, czyli $\pdu_D=\bar{\pdu}(x_D)+\xi_{t_0}(x_D)$; odchylenie standardowe drugiej z nich nie przekracza $1/(2\sqrt{\nshots})$ (równanie~\eqref{eq:tb01:estimator}).
-Według pracy~\cite{werner_experiment_driven_2022} w eksperymentach przyjęto $\nshots=8192$.
-% ŹRÓDŁO: artykuły/Quantum_Errors_ICCS/main.tex, przypis w sekcji ,,Materials and methods'' (8.192 repetitions, maximal number on IBM Q Experience); w artykuły/magisterka_werner_final/chapters/02.tex--05.tex liczba powtórzeń nie występuje (sprawdzono wyszukiwaniem, PHD-TS-91).
-Odchylenie to nie przekracza wtedy $0{,}0055$, a wkład składowej statystycznej do błędu średniokwadratowego wartości $1/(4\nshots)\approx 3{,}1\cdot 10^{-5}$.
-% ŹRÓDŁO: obliczenie własne: 1/(2*sqrt(8192)) = 0,00552; 1/(4*8192) = 3,05e-5.
-Błędy średniokwadratowe obserwowane na urządzeniach są rzędu $10^{-2}$ (podrozdział~\ref{subsec:pdu:results:stability}), czyli o ponad dwa rzędy wielkości większe: o dokładności kalibracji decyduje sprzęt, a nie próbkowanie.
+Praca~\cite{werner_experiment_driven_2022} podaje $\nshots=8192$, a w danych każdy obwód wykonano $1024$ razy (od maja 2022~r. $4000$).
+% ŹRÓDŁO: previous_experiments/quantumErrorCorrection: wyniki.csv, wszystkie 13 085 wierszy (23.05.2021--20.01.2022) mają result0 + result1 = 1024; wyniki_5_v2.csv i wyniki_seven.csv: wielokrotności 1/1024 do IV 2022 r., 1/4000 w V--VI 2022 r.; retrieve_research_data.py, w. 86, 240, 438 (backend.run bez argumentu shots); wykaz A, pozycja A03 (skrypt s01_pomiary.py). Artykuł: ICCS main.tex, przypis w sekcji ,,Materials and methods'' (8.192 repetitions); praca magisterska liczby nie podaje.
+Odchylenie to nie przekracza wtedy $0{,}016$, a wkład składowej statystycznej do błędu średniokwadratowego wartości $1/(4\nshots)\approx 2{,}4\cdot 10^{-4}$.
+% ŹRÓDŁO: obliczenie własne dla N = 1024: 1/(2*sqrt(1024)) = 0,015625; 1/(4*1024) = 2,44e-4; wykaz A, pozycje A04 i A05.
+Błąd średniokwadratowy serii obwodu referencyjnego wynosił na urządzeniach od $0{,}007$ do $0{,}17$ (mediana $0{,}034$), czyli od $30$ do $700$ razy więcej: o dokładności kalibracji decyduje sprzęt, a nie próbkowanie.
+% ŹRÓDŁO: wyniki.csv, program 1/2(1+cosphi), 540 pełnych serii obwodu referencyjnego na siedmiu urządzeniach pięciokubitowych: MSE minimum 0,0070, mediana 0,0336, maksimum 0,172; ilorazy do 2,44e-4: 28,7, 137,8 i 706; wykaz A, pozycja A07 (skrypt s01_pomiary.py).
 
 \section{Definicja funkcji PDU}\label{sec:pdu:definition}
 \agentinfo{
@@ -167,7 +177,7 @@ Skróty z zadań PHD-TS-91 i PHD-TS-97 (wykazy w plikach wskazanych w konspekcie
 Dodane w rozprawie, nieobecne w źródłach (do akceptacji autora): wzór na błąd wyniku skorygowanego eq:pdu:residual, warunek opłacalności eq:pdu:criterion, postać funkcji PDU w modelu z kontrastem i przesunięciem fazy (model pochodzi z podrozdziału 2.2, eq:tb:noise:fringe), własność zerowania się sumy błędów po stanach bazy, porównanie interpolacji liniowej i sześciennej.
 W eksperymentach z lat 2021--2022 funkcję PDU stosowano jako tablicę błędów w węzłach (praca magisterska, rozdz. 2); interpolację sześcienną wprowadza dopiero praca CoDIT 2025.
 Źródła różnie opisują, czy wynik dla cos(2x) korygowano tablicą wyznaczoną na cos(x) i indeksowaną fazą (tak opisuje to artykuł), czy tablicą wyznaczoną na tych samych obwodach cos(2x) (tak opisują to tekst i pseudokod pracy magisterskiej); tekst definicji obejmuje oba warianty.
-Odczyt rysunku fig:pdu:example (recenzja, ustalenie I1; powtórzony w PHD-TS-91) jest zgodny z drugim wariantem i niezgodny z pierwszym; tekst sekcji 4.7.4 podaje to jako odczyt jednego przykładu, a pytanie do autora jest w zadaniu w tamtej sekcji.
+Dane pierwotne (PHD-TS-108; wykaz A, pozycja A34; wykaz B, sekcja 2.4) rozstrzygają to na rzecz drugiego wariantu: wszystkie 409 wierszy cos 2x zbioru artykułu i wszystkie grupy cos 2x z 2022 r. skorygowano tablicą z obwodów cos 2x; sekcje 4.6 i 4.7.4 mówią to wprost.
 }
 
 Funkcja PDU rozszerza zbiór błędów wyznaczonych z węzłów siatki na całą dziedzinę.
@@ -199,6 +209,7 @@ To, że błąd wyznaczony na funkcji referencyjnej jest właściwą poprawką dl
 Jeżeli faza kubitu odczytu zależy od danych nieznanych temu, kto koryguje wynik, definicji~\ref{def:pdu:correction} nie można zastosować wprost; przypadek ten wykracza poza eksperymenty tego rozdziału.
 
 Źródła nie są w sprawie znaku poprawki jednolite ani wewnętrznie spójne (dodatek, tabela~\ref{tab:pdu:app:discrepancies}); rozprawa stosuje konsekwentnie definicje~\ref{def:pdu:errors} i~\ref{def:pdu:correction}.
+% Dane (PHD-TS-108, wykaz A, pozycja A67): wszystkie wersje kodu korekty są równoważne definicjom rozprawy (różnią się tylko znakiem przechowywanej różnicy i działaniem).
 % ŹRÓDŁO: ICCS main.tex, streszczenie (the final result after correction is the sum of PDF and PDU) i sekcja Materials and methods (epsilon(x) = gamma-tilde(x) - gamma(x)); magisterka 02.tex, sekcja PDU (znalezioną wartość należy odjąć) oraz 03.tex, sekcja ,,Korekcja funkcji jednej zmiennej'' (dodawano wartość; listing lst:experiment_1: oczekiwany_wynik - wynik, wynik + blad).
 Wynik skorygowany może nieznacznie wyjść poza przedział $[0,1]$, gdy wartość oczekiwana leży blisko jego krańca (rysunek~\ref{fig:pdu:example}); jeżeli ma być dalej interpretowany jako prawdopodobieństwo, należy go zrzutować na ten przedział.
 
@@ -212,7 +223,8 @@ Uśredniając kwadraty po argumentach, otrzymujemy warunek wystarczający na to,
 \begin{equation}\label{eq:pdu:criterion}
 \bigl\langle(\bar{\pdu}+\delta_t)^2\bigr\rangle-\bigl\langle(\delta_t+\iota)^2\bigr\rangle>\frac{1}{4\nshots}.
 \end{equation}
-Przy $\nshots=8192$ prawa strona wynosi około $3{,}1\cdot10^{-5}$, więc o opłacalności korekty decyduje w praktyce relacja między składową systematyczną błędu a jej dryfem, czyli założenie~(\ref{itm:pdu:Z4}).
+Przy $\nshots=1024$ prawa strona wynosi około $2{,}4\cdot10^{-4}$, więc o opłacalności korekty decyduje w praktyce relacja między składową systematyczną błędu a jej dryfem, czyli założenie~(\ref{itm:pdu:Z4}).
+% ŹRÓDŁO: obliczenie własne 1/(4*1024) = 2,44e-4 (N = 1024 jak w danych, wiersz z liczbą powtórzeń w sekcji 4.3); wykaz A, pozycja A08.
 Dla obliczeń innych niż kalibracyjne dochodzi do tego błąd przenoszenia, czyli różnica między składową systematyczną ich błędu a funkcją PDU odczytaną dla ich fazy, pomijalna tylko na mocy założenia~(\ref{itm:pdu:Z8}).
 
 \paragraph{Co zawiera funkcja PDU.}
@@ -242,8 +254,9 @@ Gęstość węzłów ogranicza rejestr argumentu: $K=2^{m}$, a każdy dodatkowy 
 \section{Procedura kalibracji i korekty}\label{sec:pdu:procedure}
 \agentinfo{
 Algorytmy alg:pdu:calibration i alg:pdu:correction porządkują procedurę opisaną słownie w pracy magisterskiej (rozdz. 2, sekcja PDU) i jej pseudokod (rozdz. 3, listing lst:experiment_1); schemat blokowy fig:pdu:flowchart narysowano na nowo w TikZ \agentref{rozprawa/figures/chp_pdu/pdu_flowchart.tex}, w zadaniu PHD-TS-97 przeniesiono go do dodatku, a decyzją autora z 2026-11-28 wrócił do tej sekcji.
-Koszt kalibracji (16 obwodów, 131072 powtórzenia) to obliczenie z liczb źródłowych: 16 obwodów (praca magisterska) razy 8192 powtórzenia (artykuł).
-Limit 100 obwodów w jednym zadaniu pochodzi z pracy magisterskiej (rozdz. 3, sekcja Macierze sąsiedztwa).
+Koszt kalibracji (16 obwodów, 16384 powtórzenia) to obliczenie: 16 obwodów razy 1024 powtórzenia z danych (PHD-TS-108; wcześniej 131072 z liczby 8192 z artykułu).
+Limitu 100 obwodów w jednym zadaniu z pracy magisterskiej (rozdz. 3, sekcja Macierze sąsiedztwa) dane nie zawierają; wydruk konfiguracji urządzenia ibmqx2 podaje max_experiments 75, a od 2.12.2021 r. 16 obwodów serii wysyłano w jednym zadaniu (wykaz A, pozycje A09 i A10).
+Reguła ponownej kalibracji (PHD-TS-108): dane jej nie dowodzą ani nie obalają; tablica sprzed zmiany deklarowanych błędów odczytu działała prawie tak samo jak tablica z tej samej epoki (wykaz A, sekcja 4, punkt 1); tekst mówi, że reguła jest ostrożna.
 Praca magisterska podaje liczbę obwodów pełnej kalibracji dwóch rejestrów jako 2 do potęgi n razy m; poprawna wartość to 2 do potęgi n plus m (64 obwody dla dwóch rejestrów po 3 kubity) i taką podano w tekście.
 Propozycja do dyskusji w sekcji 4.8 (usunięta z tekstu z braku miejsca): test kontrolny, czyli ponowny pomiar kilku węzłów i porównanie błędów z zapamiętanymi jako praktyczne sprawdzenie warunku ponownej kalibracji; w eksperymentach nie był stosowany.
 Słowa kluczowe pseudokodu przetłumaczono lokalnie w obu algorytmach; jeśli inne rozdziały też używają algpseudocode, warto przenieść tłumaczenia do config/my-settings.tex (zgłoszone w raporcie).
@@ -311,96 +324,98 @@ Opracowanie własne.}
 
 \paragraph{Koszt.}
 Spośród kryteriów zasobów kwantowych K1--K3 z podrozdziału~\ref{subsec:tb:qec:cost} metoda obciąża tylko K3, czyli dodatkowe wykonania obwodu, i to wyłącznie w fazie kalibracji (założenie~\ref{itm:pdu:Z6}).
-Kalibracja wymaga wykonania $K=2^{m}$ obwodów referencyjnych, czyli $K\nshots$ powtórzeń: dla $m=4$ i $\nshots=8192$ jest to $16$ obwodów i $131\,072$ powtórzenia, co mieści się w jednym zadaniu przesyłanym do urządzenia.
-% ŹRÓDŁO: 16 obwodów: magisterka 03.tex; 8192: przypis w ICCS main.tex; limit 100 obwodów na zadanie: magisterka 03.tex, sekcja ,,Macierze sąsiedztwa''; iloczyn 131072 to obliczenie własne.
+Kalibracja wymaga wykonania $K=2^{m}$ obwodów referencyjnych, czyli $K\nshots$ powtórzeń: dla $m=4$ i $\nshots=1024$ jest to $16$ obwodów i $16\,384$ powtórzenia, co mieści się w jednym zadaniu przesyłanym do urządzenia.
+% ŹRÓDŁO: 16 obwodów i N = 1024: wyniki.csv (serie po 16 węzłów, result0 + result1 = 1024); iloczyn 16384 to obliczenie własne; jedno zadanie: od 2.12.2021 r. wszystkie obwody serii mają jedną chwilę zapisu (296 serii), konfiguracja ibmqx2: max_experiments 75 (wydruk w TestProgram.ipynb); wykaz A, pozycje A09 i A10.
 Narzut nie zależy od głębokości obwodu obliczeniowego, rośnie natomiast wykładniczo z rozmiarem rejestru argumentu.
 Dla dwóch rejestrów argumentów, liczących $m$ i $m'$ kubitów, pełna kalibracja wymaga $2^{m+m'}$ obwodów, a kalibracja każdego rejestru z osobna tylko $2^{m}+2^{m'}$; drugi wariant nie poprawił jednak wyników (podrozdział~\ref{subsec:pdu:results:two}).
 
 \paragraph{Warunek ponownej kalibracji.}
 W eksperymentach przyjmowano, że funkcja PDU zachowuje ważność do najbliższej kalibracji ustalającej nowe wartości błędów urządzenia~\cite{werner_experiment_driven_2022,werner_magisterka_2022}.
-Źródła odróżniają ją od częstszych kalibracji deklarowanych przez dostawcę (na rysunku~\ref{fig:pdu:app:scatter} w dodatku czas od takiej kalibracji nie przekracza trzech godzin): deklarowane błędy bramek zmieniały się raz na dobę, a w ciągu dnia urządzenia były prawdopodobnie tylko dostrajane.
-% ŹRÓDŁO: ICCS main.tex, sekcja Results (despite information provided by IBM regarding last calibration time, declared error values on gates changed once per day; tests for hours since initial calibration, which set error values on gates); magisterka 03.tex, sekcja ,,Stabilizacja błędów w czasie'' (korelacja błędu z czasem od pierwszej kalibracji danego dnia; kalibracja raz dziennie i mniejsze kalibracje w ciągu dnia, w źródle ze słowem ,,prawdopodobnie''); trzy godziny: odczyt z osi rysunków pdu_scatter_manila.png (punkty do około 66 minut) i pdu_scatter_santiago.png (do około 175 minut).
-Przy tym rozumieniu reguła oznacza jedną kalibrację PDU na dobę dla każdej pary urządzenia i układu kubitów, a algorytm~\ref{alg:pdu:correction} sprawdza ją na podstawie informacji podawanych przez dostawcę; zastrzeżenia omawia podrozdział~\ref{sec:pdu:discussion}.
+Źródła odróżniają ją od częstszych kalibracji deklarowanych przez dostawcę (na rysunku~\ref{fig:pdu:app:scatter} w dodatku czas od takiej kalibracji nie przekracza trzech godzin): w danych deklarowane błędy odczytu zmieniały się raz na dobę, a w ciągu dnia urządzenia były prawdopodobnie tylko dostrajane.
+% ŹRÓDŁO: ICCS main.tex, sekcja Results (declared error values on gates changed once per day); magisterka 03.tex, sekcja ,,Stabilizacja błędów w czasie'' (,,prawdopodobnie''); dane: wyniki.csv, kolumny errorq0..errorq4: jeden zestaw deklarowanych błędów odczytu w 226 z 234 par (urządzenie, dzień), deklarowanych błędów bramek jednokubitowych w danych nie ma (wykaz A, pozycja A13, skrypt s06_z4.py, część 1); trzy godziny: kolumna last_calibrated punktów rysunków, Manila 1--66 min, Santiago 1--173 min (A12).
+Przy tym rozumieniu reguła oznacza jedną kalibrację PDU na dobę dla każdej pary urządzenia i układu kubitów, a algorytm~\ref{alg:pdu:correction} sprawdza ją na podstawie informacji podawanych przez dostawcę; dane jej nie dowodzą (podrozdział~\ref{sec:pdu:discussion}).
 
 \section{Metodyka badań eksperymentalnych}\label{sec:pdu:methodology}
 \agentinfo{
 Źródła: praca magisterska \agentref{artykuły/magisterka_werner_final/chapters/02.tex} (Środowisko eksperymentalne, Metodologia) \agentref{artykuły/magisterka_werner_final/chapters/03.tex} (protokoły) oraz artykuł \agentref{artykuły/Quantum_Errors_ICCS/main.tex} (Experimental protocol).
 Daty wycofania urządzeń potwierdzono 2026-11-26 w dokumentacji IBM Quantum \agentref{bib:ibm_retired_qpus_2026}; parametrów urządzeń nie podano, bo nie ma ich w źródłach.
 Od zadania PHD-TS-97 akapit Środowisko nie wylicza urządzeń, dat ich wycofania ani wersji biblioteki Qiskit (0.36.2 jako najnowsza w czasie pisania pracy magisterskiej): odsyła do tabel tab:app:env:devices i tab:app:env:software oraz tekstu dodatku A \agentref{chapters/appendix_experiments.tex}, w którym te dane są ze źródłami.
-Rozbieżności źródeł zgłoszone w komentarzu do PHD-TS-41 (DO DECYZJI AUTORA):
-okres zbierania danych w eksperymencie stabilności (praca magisterska: luty 2021 -- maj 2022; artykuł: 05.2021 -- 01.2022);
-lista urządzeń (artykuł raz wymienia sześć urządzeń bez Athens, raz siedem; praca magisterska dodaje cztery urządzenia siedmiokubitowe);
-liczba serii po kalibracji w eksperymencie korekty (tekst pracy magisterskiej: 15, jej pseudokod: 10, wykomentowany tekst artykułu: 10);
-zakres argumentów w eksperymencie dwóch zmiennych (praca magisterska: do 7/8 pi przy kroku pi/4, co jest niespójne z rejestrem trzech kubitów; przyjęto 8 węzłów na rejestr, od -pi do 3/4 pi);
-postać funkcji dwóch zmiennych: praca magisterska podaje (1/2)(1+cos(x+y)), ale komentarze jej pseudokodu wskazują jedno przesunięcie fazy o -pi na kubicie odczytu, co przy kodowaniu obu argumentów od -pi daje fazę x+y+pi, czyli (1/2)(1-cos(x+y)); w tekście przyjęto zapis z pracy magisterskiej, bo tylko on jest w źródle podany wprost, a analiza PDU zależy od fazy kubitu odczytu, a nie od sposobu jej opisu (DO POTWIERDZENIA PRZEZ AUTORA, dla jakiej fazy liczono wartości oczekiwane);
-tomografia: 243 obwody odpowiadają pięciu kubitom, a prezentowane macierze są jednokubitowe;
-część rysunków w pracy magisterskiej ma daty z czerwca 2022 r. w nazwach plików, czyli po zadeklarowanym końcu zbierania danych (kwiecień i maj 2022 r.).
+Rozbieżności źródeł zgłoszone w komentarzu do PHD-TS-41 rozstrzygnięto w zadaniu PHD-TS-108 na danych pierwotnych (wykaz A, pozycje A15--A39; tabela tab:pdu:protocols i tab:pdu:app:discrepancies podają wartości z danych):
+okres zbierania danych obwodu referencyjnego (E2): 23.05.2021--20.01.2022 (jak w artykule; praca magisterska: luty 2021 -- maj 2022);
+liczba serii po kalibracji: program z 2021 r. 10 iteracji (tablica i 9 serii), eksperyment z 2022 r. tablica i 10 serii (33 z 49 grup), zbiór artykułu: tablica z pierwszej serii dnia i wszystkie dalsze serie tego dnia (tekst pracy magisterskiej: 15);
+postać funkcji dwóch zmiennych: wartości oczekiwane liczono dla fazy -pi+a+b (a, b: fazy rejestrów od 0), czyli (1/2)(1-cos(x+y)) dla argumentów od -pi (A37);
+tomografia: jednokubitowa, 3 obwody po 4000 powtórzeń na węzeł; 243 obwody ma tylko wersja skryptu z 16.12.2021 r. bez zapisanego wyniku (A15);
+zakres argumentów w E5: 8 węzłów na rejestr (fazy rejestrów od 0 do 7/4 pi co pi/4), zgodnie z tekstem;
+daty z czerwca 2022 r. w nazwach plików słupków szeregu (fig:pdu:two-comp): wartości słupków odpowiadają serii z 19.01.2022 r. (wykaz B, B-039).
+Układ kubitów i transpilacja (A32, B-060): kod nigdzie nie ustala układu (brak initial_layout, seed_transpiler, optimization_level); Program.py (2021, także E4) i experiment7.ipynb (E5) transpilują obwody od nowa w każdej serii, experiment_rework.ipynb (2022) raz na grupę, a te same obwody służą do tablicy i korekty; układu nie zapisywano.
 Przedziały ufności Fishera i uwaga o niewrażliwości korelacji na zniekształcenie afiniczne są dodane w rozprawie.
-Po recenzji (ustalenia I6, I11, D4 i D6; PHD-TS-91): tekst mówi, że źródła nie definiują próbki (przyjęta definicja jest rekonstrukcją; liczności 100, 1470, 1667, 1162 i 679 nie są wielokrotnościami 16, co opisano w dodatku), że p-wartości ze źródeł dotyczą hipotezy o braku korelacji, a nie poprawy, i że wnioski sprawdzono także dla liczby serii (N/16 w E3, N/64 w E5; szczegóły w dodatku); dodano zdanie, że źródła nie dokumentują kontroli układu kubitów i transpilacji (założenie Z5); wersję Qiskit podano jako najnowszą w czasie pisania pracy magisterskiej, bo wersji użytej źródło nie podaje.
+Po recenzji (ustalenia I6, I11, D4 i D6; PHD-TS-91): tekst mówił, że źródła nie definiują próbki; dane (PHD-TS-108, A40, B-068) potwierdzają definicję z kodu analizy (PearsonWilcoxonTest.ipynb), a liczności niepodzielne przez 16 wynikają z 134 wierszy niepełnych serii z 2021 r.; dalej po recenzji: p-wartości ze źródeł dotyczą hipotezy o braku korelacji, a nie poprawy, i że wnioski sprawdzono także dla liczby serii (N/16 w E3, N/64 w E5; szczegóły w dodatku); dodano zdanie, że źródła nie dokumentują kontroli układu kubitów i transpilacji (założenie Z5); wersję Qiskit podano jako najnowszą w czasie pisania pracy magisterskiej, bo wersji użytej źródło nie podaje.
 Niewprowadzone z recenzji (ustalenie I6 d): wariant współczynnika Kendalla przy wiązaniach nie jest w źródłach podany, a wartości oczekiwane mają tylko 9 (cos x) albo 5 (cos 2x) różnych wartości; w tekście jest tylko ogólne zastrzeżenie o rozkładzie w dodatku.
 Miary MSE, odchylenie standardowe błędu i współczynnik Pearsona są zdefiniowane w podrozdziale 2.5; współczynniki Kendalla i Spearmana nie mają definicji w rozdziale 2 (do rozważenia: dodać tam jedno zdanie).
 }
 
 Badania miały odpowiedzieć na pytania PB1 i PB2 na rzeczywistych urządzeniach i objęły pięć eksperymentów zestawionych w tabeli~\ref{tab:pdu:protocols}.
-Ich opis łączy informacje z pracy~\cite{werner_experiment_driven_2022} i z pracy magisterskiej autora~\cite{werner_magisterka_2022}, która opisuje większy zbiór danych; rozbieżności między źródłami zestawia tabela~\ref{tab:pdu:app:discrepancies} w dodatku.
-We wszystkich eksperymentach argumenty, a zatem i wartości oczekiwane, były znane dla każdego obwodu, bo tylko wtedy można wyznaczyć błąd: eksperymenty dotyczą założeń~(\ref{itm:pdu:Z4}) i~(\ref{itm:pdu:Z8}), a nie użycia metody do wyznaczenia nieznanej wartości.
+Liczby przeliczono z zachowanych danych (dodatek~\ref{app:results:pdu5}); różnice między nimi a pracami~\cite{werner_experiment_driven_2022,werner_magisterka_2022} zestawia tabela~\ref{tab:pdu:app:discrepancies}.
+We wszystkich eksperymentach argumenty, a zatem i wartości oczekiwane, były znane dla każdego obwodu, bo tylko wtedy można wyznaczyć błąd: eksperymenty dotyczą założenia~(\ref{itm:pdu:Z4}) i powtarzalności błędu, a nie użycia metody do wyznaczenia nieznanej wartości.
+% ŹRÓDŁO: previous_experiments/quantumErrorCorrection (pliki wyniki.csv, wyniki_5_v2.csv, wyniki_seven.csv, wyniki_corrected_summary.csv, katalog dm/; kod Program.py, retrieve_research_data.py, experiment_rework.ipynb, experiment7.ipynb); Z8 na urządzeniach niebadane: wykaz A, sekcja 4, punkt 6.
 
 \begin{table}[tb]
 \centering
 \caption[Eksperymenty z metodą PDU]{Eksperymenty z metodą PDU.
 Oznaczenia obwodów jak w podrozdziale~\ref{subsec:tb:qsamp:qcosamp}.
-Opracowanie własne na podstawie~\cite{werner_experiment_driven_2022,werner_magisterka_2022}.}
+Opracowanie własne na podstawie danych z~eksperymentów i~prac~\cite{werner_experiment_driven_2022,werner_magisterka_2022}.}
 \label{tab:pdu:protocols}
 \footnotesize
 \begin{tabular}{@{}p{0.45cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{3.3cm}p{2.3cm}@{}}
 \toprule
  & \textbf{Cel} & \textbf{Obwody} & \textbf{Urządzenia} & \textbf{Okres} \\
 \midrule
-E1 & stan kubitu odczytu & obwód referencyjny, jeden węzeł; tomografia stanu: $3^{5}=243$ obwody & Quito, Lima, Santiago, Belem & nie podano \\
-E2 & stabilność błędu w~czasie (PB1) & obwód referencyjny, 16 węzłów; 15 serii na dobę & pięciokubitowe oraz Lagos, Perth, Casablanca & 02.2021--05.2022 \\
-E3 & korekta funkcji jednej zmiennej (PB1, PB2) & $\coscomp_{1,0}$ i $\coscomp_{2,0}$, 16 węzłów; kalibracja i 15 serii & siedem pięciokubitowych & 05.2021--04.2022 \\
-E4 & korekta szeregu dwuskładnikowego (PB2) & $\tfrac{1}{2}(\coscomp_{1,0}+\coscomp_{2,0})$, 8 węzłów & Lima & nie podano \\
-E5 & korekta funkcji dwóch zmiennych (PB2) & funkcja dwóch zmiennych, 64 obwody; kalibracja na $8+8$ obwodach & Lagos, Casablanca, Perth, Jakarta & nie podano \\
+E1 & stan kubitu odczytu & obwód referencyjny, do 16 węzłów; tomografia kubitu odczytu & sześć pięciokubitowych (bez Athens) & 01.2022, 06.2022 \\
+E2 & stabilność błędu w~czasie (PB1) & obwód referencyjny, 16 węzłów; od 1 do 50 serii na dobę & siedem pięciokubitowych & 05.2021--01.2022 \\
+E3 & korekta funkcji jednej zmiennej (PB1) & $\coscomp_{1,0}$ i $\coscomp_{2,0}$, 16 węzłów; kalibracja i 9--10 serii & siedem pięciokubitowych & 06.2021--06.2022 \\
+E4 & korekta szeregu dwuskładnikowego (PB1) & $\tfrac{1}{2}(\coscomp_{1,0}+\coscomp_{2,0})$, 8 węzłów & pięć pięciokubitowych & 01.2022 \\
+E5 & korekta funkcji dwóch zmiennych (PB2) & funkcja dwóch zmiennych, 64 obwody; kalibracja na $8+8$ obwodach & Lagos, Casablanca, Perth, Jakarta & 02.2022--06.2022 \\
 \bottomrule
 \end{tabular}
 \end{table}
-% ŹRÓDŁO tabeli: artykuły/magisterka_werner_final/chapters/03.tex (sekcje: Macierze sąsiedztwa; Stabilizacja błędów w czasie; Korekcja funkcji jednej zmiennej; Korekcja funkcji dwóch zmiennych). Artykuł ICCS podaje dla E2 okres 05.2021--01.2022.
+% ŹRÓDŁO tabeli (PHD-TS-108, dane w previous_experiments/quantumErrorCorrection; wykaz A, pozycje A15--A28): E1: katalog dm/, 71 macierzy 2x2 (tomografia jednego kubitu, quantum_tomography_1q.py: 3 obwody, shots 4000), Bogota, Manila, Lima 11--13.01.2022, Quito, Santiago, Belem 12.06.2022 (A15--A17); E2: wyniki.csv, 555 pełnych serii cos x na 226 parach (urządzenie, dzień), mediana 1, maksimum 50 serii na dobę, siedem urządzeń pięciokubitowych (oraz 14 serii Yorktown i 1 seria Melbourne), 23.05.2021--20.01.2022 (A18--A20); E3: Program.py 10 iteracji (tablica i 9 serii), experiment_rework.ipynb tablica i 10 serii (33 z 49 grup), serie korygowane 23.06.2021--10.01.2022 (zbiór artykułu) i 06.03--11.04.2022 oraz jedna seria Quito z 12.06.2022 (część zbioru pracy magisterskiej z pliku wyniki_5_v2.csv; wykaz B, sekcja 2.1) (A21, A23); E4: 480 wierszy 20-polowych wyniki.csv, Belem, Bogota, Lima, Manila, Quito, 18--19.01.2022 (A25, A26; wykaz B, B-034); E5: wyniki_seven.csv, 13.02--12.06.2022 (A28). Cele: tablicę w E3 i E4 wyznaczano na obwodach korygowanej funkcji, więc oba dotyczą powtarzalności błędu (PB1), a przenoszenia (PB2) dotyczy tylko E5 (wykaz A, sekcja 4, punkt 6). Praca magisterska podaje dla E2 okres 02.2021--05.2022 i 15 serii na dobę, dla E1 Quito i 243 obwody, dla E3 15 serii, dla E4 tylko Lima.
 
 \paragraph{Środowisko.}
 Obwody budowano i uruchamiano za pomocą biblioteki Qiskit~\cite{Qiskit} na pięcio- i siedmiokubitowych urządzeniach nadprzewodzących IBM Quantum; urządzenia, okresy badań i oprogramowanie zestawiają tabele~\ref{tab:app:env:devices} i~\ref{tab:app:env:software} w dodatku~\ref{appendix:experiments}.
-Wszystkie te urządzenia już wycofano~\cite{ibm_retired_qpus_2026}, więc eksperymentów nie da się powtórzyć na tym samym sprzęcie, a parametrów kalibracyjnych z okresu badań w zachowanych materiałach nie ma.
-% ŹRÓDŁO: dokumentacja IBM Quantum, strona ,,Retired cloud QPUs'', odczyt 2026-11-26 (daty wycofania poszczególnych urządzeń: dodatek A, tabela tab:app:env:devices i komentarz źródłowy do jej kolumny ,,Wycofanie'').
-Dostęp do urządzeń odbywał się przez wspólną kolejkę zadań, więc chwili wykonania obwodu nie można było zaplanować: odstępy między kolejnymi seriami wynosiły od kilku minut do ponad godziny, a każdy wynik zapisywano razem z czasem od kalibracji deklarowanym przez dostawcę~\cite{werner_magisterka_2022}.
-% ŹRÓDŁO: magisterka 03.tex, sekcje ,,Stabilizacja błędów w czasie'' i ,,Korekcja funkcji jednej zmiennej''.
-Źródła nie podają, czy między kalibracją funkcji PDU a seriami korygowanymi ustalano przypisanie kubitów i transpilację, więc spełnienia założenia~(\ref{itm:pdu:Z5}) nie da się potwierdzić.
-% ŹRÓDŁO: w artykuły/magisterka_werner_final/chapters/02.tex--05.tex i w ICCS main.tex nie ma wzmianki o układzie kubitów ani o ustawieniach transpilacji (sprawdzono wyszukiwaniem, PHD-TS-91).
-\agenttask{
+Wszystkie te urządzenia już wycofano~\cite{ibm_retired_qpus_2026}, więc eksperymentów nie da się powtórzyć na tym samym sprzęcie, a z parametrów kalibracyjnych zachowały się tylko deklarowane błędy odczytu i średni błąd bramki CNOT, zapisane przy przebiegach do stycznia 2022~r.
+% ŹRÓDŁO: dokumentacja IBM Quantum, strona ,,Retired cloud QPUs'', odczyt 2026-11-26 (daty wycofania: dodatek A, tabela tab:app:env:devices); parametry: wyniki.csv (V 2021--I 2022), kolumny errorq0..errorq4 (deklarowane błędy odczytu pięciu kubitów, mediany 1,3--2,8 procent) i średni błąd CNOT (część wartości wpisana ręcznie w backend_dict w Program.py); brak T1, T2, błędów bramek jednokubitowych i topologii; wykaz A, pozycja A29 (skrypt s08_parametry.py).
+Dostęp do urządzeń odbywał się przez wspólną kolejkę zadań, więc chwili wykonania obwodu nie można było zaplanować: odstępy między kolejnymi seriami wynosiły od niespełna minuty do kilkunastu godzin (mediana $14$~min), a każdy wynik zapisywano razem z czasem od kalibracji deklarowanym przez dostawcę.
+% ŹRÓDŁO: wyniki.csv, 329 odstępów między kolejnymi seriami tego samego urządzenia i dnia: minimum 0,4 min, mediana 14,3 min, 90. percentyl 97 min, maksimum 823 min; kolumna last_calibrated w wyniki.csv i wyniki_5_v2.csv (w wyniki_seven.csv jej nie ma); wykaz A, pozycje A30 i A31. Praca magisterska (03.tex): od kilku minut do ponad godziny.
+Układu kubitów kod nie ustalał: w 2021~r. i w eksperymencie E5 obwody transpilowano od nowa w każdej serii, a w eksperymencie z 2022~r. raz na grupę serii, więc założenie~(\ref{itm:pdu:Z5}) jest z konstrukcji spełnione tylko w tym ostatnim.
+% ŹRÓDŁO: cała historia kodu bez initial_layout, seed_transpiler i optimization_level; Program.py i retrieve_research_data.py (w. 85, 234, 432) oraz experiment7.ipynb (komórka 36: run_circuits wywołuje create_circuits z transpile) transpilują w każdej serii; experiment_rework.ipynb (komórki 28--30) raz na grupę, te same obwody dla tablicy i serii; układu nie zapisywano; wykaz A, pozycja A32, wykaz B, B-060 (sprawdzone w PHD-TS-108: A pisał o E5 raz na grupę, B w każdej serii; kod potwierdza B).
+\agenttaskDONE{
 Pytanie do autora (recenzja rozdziału 4, ustalenie I11): czy między kalibracją funkcji PDU a seriami korygowanymi przypisanie kubitów fizycznych i ustawienia transpilacji były ustalone na stałe (na przykład jawny układ początkowy i ten sam poziom optymalizacji)?
-Po odpowiedzi zastąpić zdanie powyżej opisem tego, jak kontrolowano założenie Z5, i poprawić odpowiednie zdanie w sekcji 4.8.
+Odpowiedź z kodu (PHD-TS-108): nie; zdanie powyżej opisuje, kiedy transpilowano obwody, a sekcja 4.8 to powtarza.
 }
 
 \paragraph{Protokoły.}
 W eksperymencie E1 stan kubitu odczytu po wykonaniu obwodu referencyjnego odtwarzano metodą tomografii stanu (podrozdział~\ref{subsec:tb:noise:characterisation}) z użyciem modułu Qiskit Ignis.
-% ŹRÓDŁO: magisterka 03.tex, sekcja ,,Macierze sąsiedztwa'' (state_tomography_circuits, StateTomographyFitter, metoda lstsq, 243 układy w trzech zadaniach, limit 100 obwodów na zadanie).
+% ŹRÓDŁO: quantum_tomography_1q.py (qiskit.ignis: state_tomography_circuits i StateTomographyFitter dla kubitu odczytu, 3 obwody, shots 4000, w. 93); wykaz A, pozycje A15 i A33. Praca magisterska (03.tex, sekcja ,,Macierze sąsiedztwa'') podaje 243 układy w trzech zadaniach; taką wersję (pięć kubitów) ma tylko skrypt quantum_tomography.py z 16.12.2021 r., bez zapisanego wyniku.
 W eksperymencie E2 zestaw obwodów referencyjnych wykonywano w różnym czasie od deklarowanej kalibracji, a zależność błędu średniokwadratowego serii od czasu opisano linią trendu.
 W eksperymentach E3 i E4 po kalibracji funkcji PDU zestaw obwodów badanej funkcji wykonywano wielokrotnie i każdy wynik korygowano tablicą błędów wyznaczonych.
-Na jakich obwodach wyznaczano tę tablicę dla składnika $\coscomp_{2,0}$, źródła opisują różnie, a dla szeregu, którego obwód ma dwie fazy, więc tablicę można w nim indeksować tylko konfiguracją wejścia, nie podają (podrozdział~\ref{subsec:pdu:results:two}).
-% ŹRÓDŁO: ICCS main.tex, akapit Experimental protocol (once experimentally designated correction function basing on one component will improve the results of subsequent components); magisterka 03.tex, sekcja ,,Korekcja funkcji jednej zmiennej'' (15 razy wykonywano zestawy obwodów wykorzystanych podczas uzyskiwania funkcji PDU) i listing lst:experiment_1; dwie fazy: rozprawa, podrozdział 2.4, równanie eq:tb:qsamp:mixture i opis obwodu fig:tb:qsamp:two-components.
-W eksperymencie E5 funkcję dwóch zmiennych realizowano z dwoma rejestrami argumentu po trzy kubity, których fazy sumują się na kubicie odczytu (równanie~\eqref{eq:tb:qsamp:two-variables}); w pracy~\cite{werner_magisterka_2022} zapisano ją jako $\tfrac{1}{2}(1+\cos(x+y))$.
-% UWAGA: stałe przesunięcie fazy w tym obwodzie nie jest w źródle jednoznaczne (zob. konspekt sekcji); przyjęto zapis z pracy magisterskiej.
+Tablicę dla składnika $\coscomp_{2,0}$ wyznaczano na obwodach tego składnika, a dla szeregu, którego obwód ma dwie fazy, na pierwszej serii jego obwodu, indeksując ją konfiguracją wejścia (podrozdział~\ref{subsec:pdu:results:two}).
+% ŹRÓDŁO: zbiór artykułu (wyniki_corrected_summary.csv, table_corrected.ipynb, komórka 25): wszystkie 409 wierszy cos 2x skorygowano tablicą z pierwszej serii programu 1/2(1+cos2phi) tego samego dnia i urządzenia, 0 dopasowań do tablicy cos x; experiment_rework.ipynb (komórki 8, 28, 29): tablica z tych samych obwodów COS_2_PHI; E4: retrieve_research_data.py, w. 392--487 (program_parallel_three), tablica z pierwszej iteracji tego samego obwodu, indeks i = 0..7; wykaz A, pozycje A34 i A35 (skrypt s07_tablice.py), wykaz B, sekcja 2.4. Artykuł (main.tex, akapit Experimental protocol) opisuje tablicę wyznaczoną na jednym składniku; różnicę podaje tabela tab:pdu:app:discrepancies. Dwie fazy: podrozdział 2.4, równanie eq:tb:qsamp:mixture.
+W eksperymencie E5 funkcję dwóch zmiennych realizowano z dwoma rejestrami argumentu po trzy kubity, których fazy sumują się na kubicie odczytu (równanie~\eqref{eq:tb:qsamp:two-variables}); wartości oczekiwane liczono dla fazy $x+y+\pi$, czyli $\tfrac{1}{2}(1-\cos(x+y))$ (praca~\cite{werner_magisterka_2022} zapisuje $\tfrac{1}{2}(1+\cos(x+y))$).
+% ŹRÓDŁO: experiment7.ipynb (funkcja get_expected_values): wartość oczekiwana (1+cos(-pi+a+b))/2, a, b: fazy rejestrów z {0, pi/4, ..., 7pi/4}; przy argumentach rejestrów x = -pi+a, y = -pi+b, jak w obwodach kalibracyjnych, faza -pi+a+b = x+y+pi; wykaz A, pozycja A37.
 Funkcję PDU wyznaczano dla każdego rejestru z osobna, na ośmiu obwodach z bramkami działającymi tylko na ten rejestr, a wynik każdego z 64~obwodów korygowano sumą błędów odpowiadających obu rejestrom.
+% ŹRÓDŁO: experiment7.ipynb, komórka 30: w wersji z commitu bc4311c (27.03.2022) poprawka e1[a]+e2[b], w wersji b588481 (14.06.2022) e1[a]+e2[b]-e1[0]-e2[0] (z wyjątkami dla a = 0 albo b = 0); obie postacie są addytywne, więc dane nie rozstrzygają, której użyto w danej iteracji; kod 72 pierwszych iteracji (13--14.02.2022) się nie zachował; wykaz A, pozycja A39, wykaz B, sekcja 2.7.
 
 \paragraph{Miary i analiza statystyczna.}
 Jakość wyniku jednej serii opisują błąd średniokwadratowy MSE i odchylenie standardowe błędu $\sigma_e$ (równanie~\eqref{eq:tb:qimg:errors}), liczone po węzłach siatki.
 Zgodność wyników z wartościami oczekiwanymi w całym zbiorze danych mierzono współczynnikami korelacji: Pearsona $r$ oraz rangowymi $\tau$ Kendalla i $r_{\mathrm{S}}$ Spearmana~\cite{bib:statistics_wilc}, osobno przed korektą i po korekcie.
-Źródła nie definiują próbki; przyjęto, że jest nią para złożona z wyniku dla jednego węzła w jednej serii i jego wartości oczekiwanej.
+Próbką jest, jak w kodzie analizy, para złożona z wyniku dla jednego węzła w jednej serii i jego wartości oczekiwanej.
 P-wartości podane w źródłach dotyczą hipotezy o braku korelacji, a nie poprawy po korekcie; poprawę ocenia się w rozprawie $95$-procentowymi przedziałami ufności współczynnika $r$, wyznaczonymi przekształceniem Fishera.
 Przedziały te zakładają niezależność próbek, są więc optymistyczne, dlatego wnioski sprawdzono także dla liczby serii w miejsce liczby próbek (dodatek, strona~\pageref{tab:pdu:app:pvalues}).
 Współczynnik $r$ jest ponadto niewrażliwy na afiniczne zniekształcenie wyniku, takie jak samo zmniejszenie widoczności interferencji w modelu~\eqref{eq:tb:noise:fringe}: miarą zgodności wartości jest MSE, a korelacja ocenia zgodność kształtu.
-% ŹRÓDŁO: liczności z tabeli tab:pdu:corr: 100, 1470, 1667, 1162 i 679 nie dzielą się przez 16 (1248 i 3760 się dzielą), a wszystkie liczności eksperymentu E5 dzielą się przez 64; obliczenie własne.
-\agenttask{
+% ŹRÓDŁO: definicja próbki: PearsonWilcoxonTest.ipynb (współczynniki liczone po wierszach plików wynikowych, wiersz = wynik jednego węzła w jednej serii); liczności niepodzielne przez 16 (Athens 100, Lima 1470, Manila 1667, Quito 1162, Santiago 679) wynikają ze 134 wierszy niepełnych serii z trybu sekwencyjnego 2021 r. w zbiorze artykułu (Athens 4, Lima 14, Manila 67, Quito 26, Santiago 23); wykaz A, pozycja A40, wykaz B, B-068 (skrypty s09_probka.py i b2_iccs.py).
+\agenttaskDONE{
 Pytanie do autora (recenzja rozdziału 4, ustalenie I6): co było próbką w testach korelacji eksperymentu E3, skoro liczności 100, 1470, 1667, 1162 i 679 nie są wielokrotnościami 16 (niepełne serie czy inna definicja próbki)?
-Po odpowiedzi poprawić zdanie o definicji próbki i, jeśli trzeba, sposób szacowania liczby serii.
+Odpowiedź z danych (PHD-TS-108): próbka jak w przyjętej definicji; liczności niepodzielne przez 16 wynikają z niepełnych serii z 2021 r.; szacowanie liczby serii przez N/16 jest przybliżeniem (dodatek app:results:pdu).
 }
 
 \section{Wyniki}\label{sec:pdu:results}
@@ -409,24 +424,27 @@ Po odpowiedzi poprawić zdanie o definicji próbki i, jeśli trzeba, sposób sza
 \agentinfo{
 Tytuł sekcji źródłowej w pracy magisterskiej to Macierze sąsiedztwa, ale jej treścią są macierze gęstości z tomografii stanu; macierzy sąsiedztwa w źródłach nie ma.
 Rysunek fig:pdu:app:density (umieszczony w dodatku z braku miejsca w rozdziale) przeniesiono z pracy magisterskiej \agentref{artykuły/magisterka_werner_final/graf/Eksperymenty/densitymatrix_111_re_graph.png}; ten sam plik jest w katalogu artykułu.
-ROZBIEŻNOŚĆ (DO DECYZJI AUTORA): praca magisterska opisuje ten rysunek jako wynik z urządzenia Quito dla argumentu pi, a wykomentowany podpis w źródle artykułu jako wynik z urządzenia Lima dla 7/8 pi; wykomentowana tabela artykułu podaje dla Limy elementy 0.276 i 0.724, zgodne z rysunkiem.
-Dlatego tekst i podpis nie wskazują urządzenia ani węzła.
+ROZBIEŻNOŚĆ rozstrzygnięta danymi (PHD-TS-108, wykaz A, pozycje A41--A46, A71): rysunek to urządzenie Lima, węzeł 7/8 pi (konfiguracja 1111), 13.01.2022 r., tomografia jednego kubitu (3 obwody po 4000 powtórzeń), plik dm/densitymatrix_01_13_2022_09_38_16_ibmq_lima_1_1_1_1.csv; prawdziwa jest wersja robocza artykułu, a nie opis pracy magisterskiej (Quito, pi, 243 obwody); tekst i podpis podają urządzenie i węzeł.
+Twierdzenie pracy magisterskiej, że pozostałe macierze miały ten sam charakter, dane obalają dla urządzenia Bogota (stan bliski maksymalnie mieszanego); tekst podaje długości wektora Blocha z danych.
 Praca magisterska interpretuje ujemną część urojoną elementu pozadiagonalnego jako niepoprawność macierzy; jest to własność każdej macierzy hermitowskiej, więc tej uwagi nie przeniesiono.
 Po recenzji (ustalenie D3, PHD-TS-91): wniosek kontrolny oparto na długości wektora Blocha (około 0,5, obliczona z elementów odczytanych z rysunku), a nie na samej niezerowości elementów pozadiagonalnych; przy węźle 7/8 pi część urojona elementów pozadiagonalnych występuje także w stanie idealnym, więc nie wnioskuje się z niej o błędzie koherentnym.
 Dalsze macierze gęstości z pracy magisterskiej mają w podpisie argumenty spoza siatki (5/4 pi, -2 pi) i nie zostały przeniesione.
 }
 
-W eksperymencie E1 macierz gęstości kubitu odczytu, odtworzona dla węzła, w którym obwód idealny pozostawia ten kubit w stanie $\ket{1}$ lub bardzo blisko niego, opisuje stan mieszany: elementy diagonalne wynoszą około $0{,}27$ i $0{,}72$, a długość wektora Blocha, obliczona z elementów odczytanych z rysunku, około $0{,}5$ wobec $1$ dla stanu czystego (rysunek~\ref{fig:pdu:app:density} w dodatku).
-% ŹRÓDŁO: odczyt z rysunku densitymatrix_111_re_graph.png: elementy diagonalne około 0,27 i 0,72, elementy pozadiagonalne o części rzeczywistej około 0,05 i urojonej około 0,12 co do modułu; długość wektora Blocha: sqrt((0,27-0,72)^2 + (2*0,05)^2 + (2*0,12)^2) = 0,52 (obliczenie własne, PHD-TS-91); wartości 0.276, 0.724, 0.054 i 0.125 podaje wykomentowana tabela w artykuły/Quantum_Errors_ICCS/main.tex (IBMQ Lima), użyta tylko jako potwierdzenie odczytu.
-Odstępstwo elementu $\rho_{00}$ od wartości idealnej jest tym samym błędem, który w modelu próbkowania obserwuje się jako błąd wyznaczony $\pdu_D$; macierze uzyskane na pozostałych urządzeniach miały ten sam charakter~\cite{werner_magisterka_2022}.
-Wynik ma znaczenie kontrolne: stan kubitu odczytu nie jest maksymalnie mieszany, więc błąd wyniku nie jest skutkiem całkowitej utraty informacji kwantowej.
+W eksperymencie E1 macierz gęstości kubitu odczytu na urządzeniu Lima w węźle $\tfrac{7}{8}\pi$, w którym obwód idealny pozostawia ten kubit bardzo blisko stanu $\ket{1}$, opisuje stan mieszany: elementy diagonalne wynoszą $0{,}28$ i $0{,}72$, a długość wektora Blocha $0{,}52$ wobec $1$ dla stanu czystego (rysunek~\ref{fig:pdu:app:density} w dodatku).
+% ŹRÓDŁO: dm/densitymatrix_01_13_2022_09_38_16_ibmq_lima_1_1_1_1.csv: rho00 = 0,276, rho11 = 0,724, rho01 = 0,054 - 0,125i, długość wektora Blocha 0,524; idealne rho11 dla x = 7/8 pi: 0,962; plik rysunku identyczny (MD5) z plikiem repozytorium; wykaz A, pozycje A41--A43 i A71 (skrypt s05_macierze.py).
+Odstępstwo elementu $\rho_{00}$ od wartości idealnej jest tym samym błędem, który w modelu próbkowania obserwuje się jako błąd wyznaczony $\pdu_D$; na pozostałych urządzeniach mediana długości wektora Blocha wynosiła od $0{,}67$ (Quito) do $0{,}22$ (Bogota, stan bliski maksymalnie mieszanego).
+% ŹRÓDŁO: katalog dm/, 71 macierzy: mediana długości wektora Blocha Lima 0,667, Quito 0,670, Santiago 0,583, Manila 0,476, Belem 0,360, Bogota 0,224 (0,148--0,318; rho00 0,46--0,61 w sześciu węzłach przy wartościach idealnych od 0 do 0,85); znak odchylenia rho00 zgodny ze znakiem błędu wyznaczonego w 15 z 15 węzłów Quito; wykaz A, pozycje A44 i A45 (s05_macierze.py, s05b_tomografia_a_probkowanie.py). Praca magisterska (03.tex): pozostałe macierze miały ten sam charakter.
+Wynik ma znaczenie kontrolne: poza urządzeniem Bogota stan kubitu odczytu nie był maksymalnie mieszany, więc błąd wyniku nie jest skutkiem całkowitej utraty informacji kwantowej.
 
 \subsection{Stabilność błędu w czasie}\label{subsec:pdu:results:stability}
 \agentinfo{
-Rysunki fig:pdu:trends (a) i (b) przeniesiono bez zmian: (a) z artykułu \agentref{artykuły/Quantum_Errors_ICCS/imgs/time stability.jpg}, (b) z pracy magisterskiej \agentref{artykuły/magisterka_werner_final/graf/Eksperymenty/trendlines2.png}; danych liczbowych linii trendu nie ma, więc nie odtwarzano ich w pgfplots.
-Poziomy MSE (0,01--0,06 oraz 0,03--0,12) są odczytane z osi tych rysunków, a nie z danych.
+Rysunki fig:pdu:trends (a) i (b) przeniesiono bez zmian: (a) z artykułu \agentref{artykuły/Quantum_Errors_ICCS/imgs/time stability.jpg}, (b) z pracy magisterskiej \agentref{artykuły/magisterka_werner_final/graf/Eksperymenty/trendlines2.png}.
+Stan po PHD-TS-108 (wykaz A, pozycje A47--A61): rysunek (b) odtwarza notatnik Trendlines.ipynb na pliku wyniki_5_v2.csv w wersji z commitu 075a6fb i na wyniki_seven.csv (reszta dopasowania do pikseli do 14 px); oś to pora doby, a linie pięciokubitowe pochodzą z eksperymentu z 2022 r. (Manila, Lima: cos x; Bogota, Quito: cos x i cos 2x), siedmiokubitowe z E5, więc rysunek (b) nie dotyczy obwodu referencyjnego; nachylenia z przedziałami ufności są w tekście; kodu rysunku (a) nie ma, a rekonstrukcje z wyniki.csv nie odtwarzają opisu artykułu (4 malejące, 2 płaskie, 1 rosnąca), więc liczby o rysunku (a) są w tekście stwierdzeniami artykułu; hipoteza weryfikatora (niewpisana): oś (a) to czas od pierwszej serii dnia, a nie od kalibracji.
+Usunięto zdanie z odczytem końców linii rysunku (a) (zmiany do 0,022, Athens wzrost o ponad połowę), bo w rekonstrukcjach z danych Athens maleje (A53); odczyt zostaje w tabeli tab:pdu:app:discrepancies.
+Odsetek w paśmie 20 procent (A47--A49): rysunek rozrzutu pokazuje serie trybu sekwencyjnego (Manila 27.05--4.11.2021 r., Santiago 23.05--24.09.2021 r.; skrypt eksperymenty/_build/PHD-TS-108/skrypty/manila.py) po usunięciu wartości najmniejszej i największej, jak w kodzie autora (error_statistics_helper.py, funkcja retrieve_error_dataframe_for_backend_for_angle): Manila, węzeł -pi, 102 z 104 wartości, w paśmie 83,3 procent (z dwiema skrajnymi 79,8 procent ze 104, to wartość z przeliczenia orkiestratora); z 21 seriami równoległymi z grudnia 2021 r., których kod nie wybiera (stała etykieta kąta), 60,8 procent ze 125; Santiago, węzeł 3/4 pi, 82 z 84, w paśmie 43,9 procent (56,1 poza nim; z dwiema skrajnymi 42,9 procent).
 ROZBIEŻNOŚCI (DO DECYZJI AUTORA):
-(1) artykuł: ponad 56 procent wartości błędu na urządzeniu Santiago przekraczało średnią o więcej niż 20 procent; praca magisterska: warunek odchylenia do 20 procent spełnia 56 procent wartości; po recenzji (ustalenie B1, PHD-TS-91) tekst podaje obie wersje i odczyt z rysunku rozrzutu w dodatku (Santiago 40--43 procent w paśmie, Manila 82--83 procent), bez wyboru wersji; pytanie do autora jest w zadaniu pod akapitem;
+(1) artykuł: ponad 56 procent wartości błędu na urządzeniu Santiago przekraczało średnią o więcej niż 20 procent; praca magisterska: warunek odchylenia do 20 procent spełnia 56 procent wartości; dane (PHD-TS-108) potwierdzają wersję artykułu (43,9 procent w paśmie), tekst podaje wartość z danych i wersję pracy magisterskiej jako różnicę źródeł;
 (2) oś czasu: w artykule czas od kalibracji (0--20 h), w pracy magisterskiej godzina doby;
 (3) kierunki trendów: artykuł podaje 4 malejące, 2 stałe, 1 rosnący (Quito malejący); praca magisterska: malejące Bogota i Manila, rosnące Perth, Quito, Lima, Casablanca;
 (4) poziom MSE dla urządzenia Bogota: około 0,04--0,05 na rysunku z artykułu i około 0,11 na rysunku z pracy magisterskiej;
@@ -435,29 +453,25 @@ Dolne oszacowanie dryfu z nierówności trójkąta i uwaga o nachyleniach są do
 Hipotezy o związku rozrzutu na urządzeniu Santiago z częstszymi kalibracjami nie wpisano (zadanie w sekcji 3.5, które przywołuje wartości 56 i 83 procent; po rozstrzygnięciu pytania o 56 procent trzeba je uzgodnić).
 }
 
-Rozrzut pojedynczych pomiarów błędu zależał od urządzenia: na urządzeniu Manila $83\%$ zmierzonych wartości różniło się od średniej o nie więcej niż $20\%$~\cite{werner_experiment_driven_2022,werner_magisterka_2022}, a dla urządzenia Santiago źródła podają tę samą liczbę w przeciwnym znaczeniu: ponad $56\%$ wartości poza takim pasmem~\cite{werner_experiment_driven_2022} albo $56\%$ wartości w paśmie~\cite{werner_magisterka_2022}.
-% ŹRÓDŁO: ICCS main.tex, sekcja Results (83% of measured error values differed no more than 20% from an average; Over 56% of error values exceeded the average by more then 20%); magisterka 03.tex, sekcja ,,Stabilizacja błędów w czasie'' (83% zmierzonych błędów nie odbiegało o więcej niż 20% od średniej; dla Santiago ten warunek spełnia tylko 56% błędów).
-Odczyt punktów z rysunku~\ref{fig:pdu:app:scatter} w dodatku (jeden węzeł, około $80$ pomiarów, dokładność kilku punktów) daje dla urządzenia Santiago $40$--$43\%$ wartości w paśmie, a dla urządzenia Manila $82$--$83\%$.
-% ŹRÓDŁO: odczyt z plików rozprawa/figures/chp_pdu/pdu_scatter_manila.png i pdu_scatter_santiago.png skryptami eksperymenty/recenzje/_robocze/PHD-TS-62/odczyt_rozrzutu.py i odczyt_rozrzutu_warianty.py (powtórzony w PHD-TS-91, plik powt_odczyt_rozrzutu_warianty.txt): Manila 89--102 punkty, w paśmie 82,0--83,3%; Santiago 74--81 punktów, w paśmie 40,5--43,2%; rozrzut wynika ze sposobu liczenia zlepionych znaczników.
-\agenttask{
+Rozrzut pojedynczych pomiarów błędu zależał od urządzenia i węzła: w węźle $-\pi$ urządzenia Manila $83\%$ ze $102$ wartości z rysunku~\ref{fig:pdu:app:scatter} w dodatku różniło się od średniej o nie więcej niż $20\%$, a w węźle $\tfrac{3}{4}\pi$ urządzenia Santiago tylko $44\%$ z $82$, czyli $56\%$ leżało poza tym pasmem, jak podaje praca~\cite{werner_experiment_driven_2022} (praca~\cite{werner_magisterka_2022}: $56\%$ w paśmie).
+Mediany po węzłach wynoszą jednak $29\%$ i $38\%$, a z seriami z grudnia 2021~r. odsetek dla Manila w węźle $-\pi$ spada do $61\%$.
+% ŹRÓDŁO: wyniki.csv, program 1/2(1+cosphi), wiersze wybrane jak w kodzie autora (error_statistics_helper.py: etykieta kąta, usunięcie wartości najmniejszej i największej, pasmo [0,8 m; 1,2 m] wokół średniej m błędu bezwzględnego): Manila -pi 85/102 = 83,33% (ze skrajnymi 83/104 = 79,8%), Santiago 3/4 pi 36/82 = 43,90% (56,10% poza pasmem); mediany po 15 węzłach 28,9% (7,9--83,3%) i 37,5% (15,3--70,8%); Manila -pi wszystkie 125 wartości węzła z konfiguracji, także 21 serii równoległych z grudnia 2021 r.: 60,8%; wykaz A, pozycje A47--A49 (skrypt s02_pasmo.py, wariant A odtwarza wydruki notatnika error_statistics.ipynb co do bitu). Artykuł (main.tex, Results): 83% i ponad 56% poza pasmem; praca magisterska (03.tex): 83% i 56% w paśmie.
+\agenttaskDONE{
 Pytanie do autora (recenzja rozdziału 4, ustalenie B1): która wersja zdania o urządzeniu Santiago jest poprawna: ponad 56 procent wartości błędu poza pasmem 20 procent wokół średniej (artykuł ICCS) czy 56 procent w paśmie (praca magisterska)?
-Odczyt z rysunku w dodatku (węzeł 3/4 pi, około 80 pomiarów) daje 40--43 procent w paśmie, czyli wersję artykułu; po odpowiedzi albo po dostarczeniu danych zostawić w tekście jedną wersję.
+Odpowiedź z danych (PHD-TS-108): wersja artykułu (43,9 procent w paśmie, 56,1 procent poza nim); tekst podaje wartość z danych.
 }%
 Dla założenia~(\ref{itm:pdu:Z4}) istotna jest jednak systematyczna zmiana błędu, którą opisują linie trendu błędu średniokwadratowego (rysunek~\ref{fig:pdu:trends}).
-W zbiorze danych z artykułu, obejmującym siedem urządzeń pięciokubitowych, cztery linie trendu są malejące, dwie niemal poziome, a jedna rosnąca; MSE mieści się między $0{,}01$ a $0{,}06$, a jego zmiana w ciągu 20~godzin nie przekracza według artykułu $0{,}02$~\cite{werner_experiment_driven_2022}.
-% ŹRÓDŁO: ICCS main.tex, sekcja Results (4 downward, two stable, one upward; the difference of MSE over time doesn't exceed the threshold of 0.02 in the perspective of 20h); zakres 0,01--0,06 odczytany z rysunku time stability.jpg.
-Odczyt końców linii z rysunku daje zmiany do $0{,}022$, czyli do około $40\%$ wartości początkowej, a dla urządzenia Athens wzrost o ponad połowę; tylko dwie linie sięgają 20~godzin.
-% ŹRÓDŁO: odczyt z pliku rozprawa/figures/chp_pdu/pdu_trend_iccs.jpg skryptem eksperymenty/recenzje/_robocze/PHD-TS-62/odczyt_trendow.py (powtórzony w PHD-TS-91, plik powt_odczyt_trendow.txt): Manila 0,0563 -> 0,0353 (0--20 h, -37%), Belem 0,0509 -> 0,0293 (0--13,8 h, -42%), Bogota 0,0491 -> 0,0362 (0--13,8 h), Athens 0,0118 -> 0,0186 (0--12,3 h, +57%), Santiago 0,0180 -> 0,0164 (0--20 h), Lima 0,0326 -> 0,0330 (0--4,7 h); linii Quito skrypt nie wykrywa (wzrokowo około 0,022 -> 0,019 w 4,7 h).
-W zbiorze z pracy magisterskiej, w którym błąd odniesiono do pory doby i uwzględniono urządzenia siedmiokubitowe, MSE mieści się między $0{,}03$ a $0{,}12$, a jego zmiana w ciągu doby także nie przekracza $0{,}02$~\cite{werner_magisterka_2022}.
-% ŹRÓDŁO: magisterka 03.tex, sekcja ,,Stabilizacja błędów w czasie'' (0.02; trend malejący: Bogota i Manila, rosnący: Perth, Quito, Lima, Casablanca); zakres 0,03--0,12 odczytany z rysunku trendlines2.png.
-Kierunek trendu nie jest stałą cechą urządzenia (dla Quito jest w obu zbiorach przeciwny), a źródła nie podają rozrzutu punktów ani niepewności nachyleń, więc nie da się stwierdzić ani trendu, ani jego braku; możliwe, że nachylenia odzwierciedlają nierównomierny rozkład pomiarów w czasie.
+Według pracy~\cite{werner_experiment_driven_2022} na rysunku (a) cztery linie trendu są malejące, dwie niemal poziome, a jedna rosnąca, a zmiana MSE w ciągu 20~godzin nie przekracza $0{,}02$; kodu rysunku nie zachowano, a odtworzenia z danych tego nie powtarzają.
+% ŹRÓDŁO: ICCS main.tex, sekcja Results (4 downward, two stable, one upward; threshold of 0.02 in the perspective of 20h); rekonstrukcje z wyniki.csv (oś: godziny od zmiany deklarowanych błędów, od pierwszej serii dnia, pora doby) nie odtwarzają opisu 4/2/1 ani odczytu dla Athens (w rekonstrukcjach Athens maleje); mediany MSE serii 0,0168--0,0467; wykaz A, pozycje A50--A53 i A59 (skrypt s04_trendy.py, części 2 i 2b). Usunięty odczyt końców linii z rysunku (PHD-TS-91: zmiany do 0,022, Athens +57%) zostaje w tabeli tab:pdu:app:discrepancies.
+Rysunek (b) z pracy~\cite{werner_magisterka_2022} odnosi błąd do pory doby i nie dotyczy obwodu referencyjnego, lecz eksperymentu E3 z 2022~r. i eksperymentu E5; przedziały ufności nachyleń wykluczają w nim zero tylko dla urządzeń Manila (spadek o $0{,}008$ w ciągu doby), Lima, Lagos i Perth (wzrost o $0{,}005$, $0{,}011$ i $0{,}019$).
+% ŹRÓDŁO: Trendlines.ipynb odtworzony na wyniki_5_v2.csv (wersja z commitu 075a6fb, 5088 wierszy; Manila i Lima: cos x, Bogota i Quito: cos x i cos 2x) i wyniki_seven.csv (E5); dopasowanie do pikseli trendlines2.png: reszta maks. 13,8 px, średnio 3,8 px; nachylenie względem pory doby [MSE na dobę] (95% PU): Manila -0,0085 (-0,0131; -0,0039), Bogota -0,0044 (-0,042; 0,034), Quito 0,0125 (-0,0015; 0,0266), Lima 0,0048 (0,0001; 0,0095), Lagos 0,0108 (0,0009; 0,0207), Perth 0,0189 (0,0076; 0,0302), Casablanca 0,0046 (-0,016; 0,026); wykaz A, pozycje A56--A58 i A61 (skrypt s04_trendy.py, część 1). Lima granicznie (dolna granica 0,0001). Praca magisterska (03.tex): zmiana w ciągu doby nie przekracza 0,02 (dane: maksimum 0,0174, Perth; A55).
 
 \begin{figure}[tb]
 \centering
 \begin{subfigure}{0.63\textwidth}
 \centering
 \includegraphics[width=\textwidth]{figures/chp_pdu/pdu_trend_iccs.jpg}
-\caption{w funkcji czasu od kalibracji ustalającej błędy urządzenia~\cite{werner_experiment_driven_2022}}
+\caption{w funkcji czasu w godzinach (według pracy~\cite{werner_experiment_driven_2022} od kalibracji ustalającej błędy urządzenia)}
 \label{fig:pdu:trends:iccs}
 \end{subfigure}
 
@@ -468,28 +482,29 @@ Kierunek trendu nie jest stałą cechą urządzenia (dla Quito jest w obu zbiora
 \caption{w funkcji godziny doby~\cite{werner_magisterka_2022}}
 \label{fig:pdu:trends:msc}
 \end{subfigure}
-\caption[Linie trendu błędu średniokwadratowego obwodu referencyjnego]{Linie trendu błędu średniokwadratowego wyników obwodu referencyjnego przed korektą, wyznaczone dla dwóch zbiorów danych: (a)~siedem urządzeń pięciokubitowych, (b)~urządzenia pięcio- i siedmiokubitowe.
-Rysunki własne autora, przeniesione z~prac źródłowych bez zmian; na rysunku (a) oś pozioma to czas w~godzinach, a oś pionowa to błąd średniokwadratowy.}
+\caption[Linie trendu błędu średniokwadratowego przed korektą]{Linie trendu błędu średniokwadratowego wyników przed korektą: (a)~obwód referencyjny, siedem urządzeń pięciokubitowych, (b)~eksperyment E3 z 2022~r. ($\coscomp_{1,0}$, dla Bogota i Quito także $\coscomp_{2,0}$) i funkcja dwóch zmiennych z eksperymentu E5 (Lagos, Perth, Casablanca).
+Rysunki własne autora, przeniesione z~prac źródłowych bez zmian; na rysunku (a) oś pionowa to błąd średniokwadratowy.}
 \label{fig:pdu:trends}
 \end{figure}
+% ŹRÓDŁO podpisu (PHD-TS-108): (b) Trendlines.ipynb czyta wyniki_5_v2.csv i wyniki_seven.csv, filtrem jest tylko nazwa urządzenia, punkt to średni kwadrat błędu wierszy o tej samej godzinie zapisu (wykaz A, pozycja A61); (a) oś czasu nie do odtworzenia (A59), podpis podaje opis artykułu.
 
-Linie trendu dają jedynie warunek konieczny stabilności: z nierówności trójkąta wynika, że zmiana błędu średniokwadratowego wyniku nieskorygowanego z wartości $\mathrm{MSE}_0$ do $\mathrm{MSE}_t$ ogranicza średni kwadrat dryfu tylko od dołu, $\langle\delta_t^2\rangle\ge\bigl(\sqrt{\mathrm{MSE}_t}-\sqrt{\mathrm{MSE}_0}\bigr)^2$; bezpośrednim oszacowaniem dryfu jest dopiero błąd po korekcie (podrozdział~\ref{subsec:pdu:results:one}).
+Linie trendu dają jedynie warunek konieczny stabilności, bo z nierówności $\langle\delta_t^2\rangle\ge\bigl(\sqrt{\mathrm{MSE}_t}-\sqrt{\mathrm{MSE}_0}\bigr)^2$ zmiana MSE wyniku nieskorygowanego z $\mathrm{MSE}_0$ do $\mathrm{MSE}_t$ ogranicza średni kwadrat dryfu tylko od dołu; bezpośrednio szacuje go dopiero błąd po korekcie (podrozdział~\ref{subsec:pdu:results:one}).
 % Usunięto przykład liczbowy (PHD-TS-91, ustalenia I5 i D15 recenzji): dla największej zmiany odczytanej z rysunku time stability.jpg (Belem, 0,0509 -> 0,0293 w 13,8 h) ograniczenie wynosi (sqrt(0.0509)-sqrt(0.0293))^2 = 0.0030, a dla urządzenia Manila (0.0563 -> 0.0353) 0.0024; wartości są orientacyjne, bo linie dopasowano do pomiarów z wielu dni, a ograniczenie dolne nie świadczy o stabilności.
 
 \subsection{Korekta funkcji jednej zmiennej}\label{subsec:pdu:results:one}
 \agentinfo{
-Rysunek fig:pdu:example: cztery grafiki przeniesione z pracy magisterskiej (te same pliki są w katalogu artykułu): Quito, składnik o częstotliwości 2, zrzuty z 11.04.2022; Belem, MSE i odchylenie standardowe z 14.12.2021.
-Wartości 0,0190, 0,0016, 0,1333 i 0,0401 podaje tylko artykuł (sekcja Results, słowa: in the cases shown there); po recenzji (ustalenie B2, PHD-TS-91) tekst przypisuje je artykułowi i podaje obok odczyt ze słupków rysunku (MSE 0,046 i 0,0005; odchylenie 0,21 i 0,02), który im nie odpowiada; krotność 12 i iloraz 8 procent usunięto.
-Hipoteza recenzenta, niewpisana do tekstu: liczby artykułu są wartościami zbiorczymi dla urządzenia Quito (z r = 0,994 po korekcie wynika MSE około 0,0015 i odchylenie około 0,039).
-Uwaga recenzenta do rozważenia przez autora, niewprowadzona: zbiorcze MSE po korekcie można oszacować pośrednio z wartości r po korekcie jako 0,125 razy (1/r^2 - 1), przy założeniu, że reszta nie jest skorelowana z wartością oczekiwaną (łącznie około 0,0033, od 0,0008 dla Limy do 0,0090 dla Belem); usunęłoby to lukę braku zbiorczych MSE.
-Odczyt serii z urządzenia Belem (PHD-TS-91, skrypt recenzenta odczyt_serii.py): MSE przed korektą 0,029--0,062, po korekcie 0,006--0,015, iloraz 0,13--0,38 (mediana 0,25); oś czasu 33--162 minuty.
-ROZBIEŻNOŚCI (DO DECYZJI AUTORA; w tekście zestawia je tabela tab:pdu:app:discrepancies w dodatku):
-(1) dwa zbiory danych: artykuł ma 6006 próbek (tabela) albo 6005 (wykomentowany tekst: Belem 1248, Bogota 1857, Manila 1026, Quito 265), praca magisterska 10086; współczynniki Pearsona przed korektą różnią się (łącznie 0,876 wobec 0,761; Bogota 0,887 wobec 0,646);
+Rysunek fig:pdu:example: cztery grafiki przeniesione z pracy magisterskiej (te same pliki są w katalogu artykułu): Quito, składnik o częstotliwości 2, seria z 11.04.2022 01:55:25 (wiersze 5074--5089 wyniki_5_v2.csv, 10. seria z 10 w grupie); Belem, MSE i odchylenie standardowe dziewięciu serii z 14.12.2021 (tablica 15:34:32); identyfikacja: wykaz B, B-002--B-020 (skrypt b3_przyklady.py).
+Wartości 0,0190, 0,0016, 0,1333 i 0,0401 podaje artykuł przy tym rysunku (sekcja Results, słowa: in the cases shown there); w danych ma je seria cos x z urządzenia Quito z 14.12.2021 23:13:58 (tablica 19:35:47, 218 min), a pokazana seria ma MSE 0,0461 -> 0,00046 i odchylenie 0,208 -> 0,021 (PHD-TS-108); tekst podaje obie informacje bez oceny artykułu.
+Oś czasu dolnego wiersza liczy minuty od uruchomienia programu (Program.py: time_of_start), 17 min przed końcem serii tablicy; podpis to mówi.
+Zbiorcze MSE po korekcie podają teraz dane (311 serii zbioru odtworzonego C2 i 360 serii z 2022 r.); uwaga recenzenta o szacowaniu MSE z r jest nieaktualna.
+ROZBIEŻNOŚCI (w tekście zestawia je tabela tab:pdu:app:discrepancies w dodatku; stan po PHD-TS-108):
+(1) dwa zbiory danych: artykuł ma 6006 próbek, praca magisterska 10086 (zbiór pracy magisterskiej zawiera wiersze zbioru artykułu); dane dają dla zbioru pracy magisterskiej r przed korektą 0,798 i po 0,979 (praca: 0,761 i 0,987, czego dane nie odtwarzają; tau 0,580 -> 0,900 i r_S 0,741 -> 0,979 pochodzą z innego zbioru, 6414 próbek, w notatniku PearsonWilcoxonTest.ipynb, komórka 7); wiersz Lima w pracy magisterskiej ma r_S przed jako r przed i przestawione cyfry r po (0,979 -> 0,997; hipoteza weryfikatora B); tau i r_S dla Quito w pracy liczono dla 1338 próbek, a nie 1162; tekst i tabela tab:pdu:corr podają wartości z danych;
 (2) artykuł podaje przyrost dla Santiago 0.099, a plik pearson.png z katalogu artykułu 0.0099 (zgodne z wartościami 0.9785 i 0.99);
 (3) praca magisterska podaje w tekście, że najmniejszy przyrost (0.0895) dotyczy urządzenia Manila, a z jej tabeli wynika 0.121 dla Manila i najmniejszy przyrost dla Athens (0.003), potem Quito (0.081);
 (4) podpis rysunku z MSE i odchyleniem standardowym w artykule mówi o urządzeniu Lima i szeregu dwuskładnikowym, a włączone pliki pochodzą z urządzenia Belem (tak opisuje je praca magisterska);
 (5) część rysunków przykładowych z czerwca 2022 r. ma oś argumentów opisaną od -2 pi do 3/2 pi (podwojone etykiety); tych rysunków nie przeniesiono.
-Przedziały ufności w tabeli tab:pdu:corr obliczono w rozprawie przekształceniem Fishera z wartości r i N podanych w pracy magisterskiej.
+Tabela tab:pdu:corr (PHD-TS-108): wszystkie wartości przeliczone z danych skryptem weryfikatora B (b1_tab_corr.py, klucze msc:* i E5:*; zbiór pracy magisterskiej odtworzony jak w notatniku PearsonWilcoxonTest.ipynb: wiersz urządzenia = wyniki_5_v2.csv w stanie 5088 wierszy, dla Quito 5104, plus wiersze zbioru artykułu z tą etykietą); przedziały ufności przekształceniem Fishera z niezaokrąglonych r; różnice w ostatniej cyfrze względem pracy magisterskiej (obcięcie zamiast zaokrąglenia) zniknęły; wiersze generuje skrypt eksperymenty/_build/PHD-TS-108/skrypty/gen_tabele.py.
+Wady zapisu zbioru artykułu (wykaz B, sekcja 2.2) dotyczą też zbioru pracy magisterskiej, który go zawiera; tekst podaje wynik zbioru zapisanego i jedno zdanie o oczyszczeniu, szczegóły w dodatku app:results:pdu5 (wariant P2 dla zbioru pracy magisterskiej: 10736 próbek, r 0,793 -> 0,983, DO DECYZJI AUTORA, czy go użyć w tabeli).
 Wykres fig:pdu:pearson (wartości r z tabel tab:pdu:corr i tab:pdu:app:iccs) przeniesiono w zadaniu PHD-TS-97 do dodatku, sekcja app:results:pdu2.
 }
 
@@ -502,30 +517,29 @@ Wykres fig:pdu:pearson (wartości r z tabel tab:pdu:corr i tab:pdu:app:iccs) prz
 \includegraphics[width=0.30\textwidth]{figures/chp_pdu/pdu_belem_stddev.png}
 \end{tabular}
 \caption[Przykład korekty funkcją PDU na urządzeniach Quito i Belem]{Górny wiersz: wartości składnika $\coscomp_{2,0}$ uzyskane na urządzeniu Quito (słupki) na tle wartości oczekiwanych (linia), przed korektą (po lewej) i po korekcie (po prawej).
-Dolny wiersz: błąd średniokwadratowy (po lewej) i odchylenie standardowe błędu (po prawej) kolejnych serii na urządzeniu Belem w~funkcji czasu od kalibracji funkcji PDU w~minutach; linia czerwona oznacza wynik przed korektą, linia turkusowa po korekcie.
+Dolny wiersz: błąd średniokwadratowy (po lewej) i odchylenie standardowe błędu (po prawej) kolejnych serii na urządzeniu Belem w~funkcji czasu od uruchomienia programu w~minutach (tablicę wyznaczono w~17.~minucie); linia czerwona oznacza wynik przed korektą, linia turkusowa po korekcie.
 Rysunki własne autora, przeniesione z~prac~\cite{werner_experiment_driven_2022,werner_magisterka_2022}.}
 \label{fig:pdu:example}
 \end{figure}
 
-Działanie korekty na pojedynczym wyniku pokazuje górny wiersz rysunku~\ref{fig:pdu:example}: wartości składnika $\coscomp_{2,0}$ uzyskane na urządzeniu Quito 20~godzin po kalibracji urządzenia~\cite{werner_magisterka_2022}; czasu od kalibracji funkcji PDU źródła nie podają.
-Praca~\cite{werner_experiment_driven_2022} podaje przy tym rysunku spadek błędu średniokwadratowego z $0{,}0190$ do $0{,}0016$ i odchylenia standardowego błędu z $0{,}1333$ do $0{,}0401$, ale odczyt wysokości słupków (dokładność około $0{,}002$) daje dla pokazanej serii MSE około $0{,}046$ przed korektą i $0{,}0005$ po niej; przy obu parach liczb błąd średniokwadratowy maleje ponad dziesięciokrotnie.
-% ŹRÓDŁO: ICCS main.tex, sekcja Results, akapit ,,Significance of the PDU method'' (in the cases shown there); 20 godzin: magisterka 03.tex, opis rysunku fig:corrections_q.
-% ŹRÓDŁO: odczyt z plików rozprawa/figures/chp_pdu/pdu_quito_cos2x_before.png i pdu_quito_cos2x_after.png skryptem eksperymenty/recenzje/_robocze/PHD-TS-62/odczyt_rysunkow.py (powtórzony w PHD-TS-91, plik powt_odczyt_rysunkow.txt): MSE 0,0459 i 0,0005; odchylenie standardowe błędu 0,2084 i 0,0204; rozdzielczość 0,0017--0,0018 na piksel; niezależny odczyt wzrokowy w PHD-TS-91 daje MSE przed korektą 0,046.
-\agenttask{
+Działanie korekty na pojedynczym wyniku pokazuje górny wiersz rysunku~\ref{fig:pdu:example}: wartości składnika $\coscomp_{2,0}$ uzyskane na urządzeniu Quito około 19~godzin po deklarowanej kalibracji urządzenia i około kwadransa po wyznaczeniu tablicy.
+Błąd średniokwadratowy tej serii spada po korekcie z $0{,}046$ do $0{,}00046$, a $\sigma_e$ z $0{,}208$ do $0{,}021$; podane przy tym rysunku w pracy~\cite{werner_experiment_driven_2022} wartości $0{,}0190$, $0{,}0016$, $0{,}1333$ i $0{,}0401$ ma w danych seria składnika $\coscomp_{1,0}$ z urządzenia Quito z 14.12.2021~r.
+% ŹRÓDŁO: wyniki_5_v2.csv, ibmq_quito, COS_2_PHI, seria 11.04.2022 01:55:25 (wiersze 5074--5089; RMS różnicy do słupków rysunku 0,0019 przed i 0,0025 po korekcie): MSE 0,046142 -> 0,000464, sigma_e 0,2083 -> 0,0214; 1130 min od deklarowanej aktualizacji parametrów; 10. seria z 10 w grupie, 14,9 min po pierwszej serii (tablica tuż przed nią, bez znacznika czasu); wyniki.csv, ibmq_quito, 1/2(1+cosphi), seria 14.12.2021 23:13:58 (wiersz 11455), tablica 19:35:47: MSE 0,019018 -> 0,001671, sigma_e 0,133300 -> 0,040068; wykaz B, B-003--B-008 (skrypt b3_przyklady.py). Artykuł: ICCS main.tex, sekcja Results (in the cases shown there); praca magisterska (03.tex, opis rysunku fig:corrections_q): 20 godzin po kalibracji.
+\agenttaskDONE{
 Pytanie do autora (recenzja rozdziału 4, ustalenie B2): do której serii albo do jakiego zbioru odnoszą się wartości 0,0190, 0,0016, 0,1333 i 0,0401 z artykułu ICCS (pojedyncza seria z rysunku czy wartości zbiorcze dla urządzenia Quito) oraz ile czasu upłynęło między kalibracją funkcji PDU a serią pokazaną na rysunku?
-Słupki na rysunku dają MSE około 0,046 przed korektą i 0,0005 po korekcie, więc liczby artykułu nie opisują pokazanej serii.
+Odpowiedź z danych (PHD-TS-108): do serii cos x z Quito z 14.12.2021 r.; seria z rysunku jest około kwadransa po tablicy.
 }%
-Dolny wiersz przedstawia MSE i $\sigma_e$ dziewięciu kolejnych serii na urządzeniu Belem, od 33 do 162~minut po kalibracji funkcji PDU: według odczytu z rysunku błąd średniokwadratowy po korekcie stanowił od $13\%$ do $38\%$ błędu przed korektą.
-% ŹRÓDŁO: odczyt z pliku rozprawa/figures/chp_pdu/pdu_belem_mse.png skryptem eksperymenty/recenzje/_robocze/PHD-TS-62/odczyt_serii.py (powtórzony w PHD-TS-91, plik powt_odczyt_serii.txt) w dziewięciu wierzchołkach linii (33, 47, 62, 78, 93, 111, 128, 145 i 162 min): przed korektą 0,029--0,062, po korekcie 0,0057--0,0154 (0,006--0,012 w pierwszych pięciu seriach, 0,011--0,015 w czterech ostatnich); ilorazy 0,13--0,38, mediana 0,25.
+Dolny wiersz przedstawia MSE i $\sigma_e$ dziewięciu kolejnych serii na urządzeniu Belem z 14.12.2021~r., od 16 do 145~minut po wyznaczeniu tablicy: błąd średniokwadratowy po korekcie stanowił od $13\%$ do $38\%$ błędu przed korektą.
+% ŹRÓDŁO: wyniki.csv, ibmq_belem, 14.12.2021, tablica z serii 15:34:32 (wiersze 11199--11214), dziewięć serii 15:50:32--17:59:32: czas od tablicy 16,0--145,0 min, MSE przed 0,029--0,062, po 0,0054--0,0152, iloraz 0,128--0,378; oś rysunku (33--162 min) liczy czas od uruchomienia programu; wykaz B, B-002 i B-014 (b3_przyklady.py).
 Ponieważ węzły kalibracji i węzły korygowanych wyników pokrywają się, wynik skorygowany jest tu sumą wartości oczekiwanej i różnicy dwóch pomiarów, korygowanego i kalibracyjnego.
 Miary po korekcie oceniają zatem powtarzalność błędu między tymi pomiarami, a zgodnie ze wzorem~\eqref{eq:pdu:residual} błąd średniokwadratowy po korekcie jest bezpośrednim oszacowaniem średniego kwadratu dryfu.
-Już w pierwszej serii, pół godziny po kalibracji, przekracza on granicę próbkowania $2/(4\nshots)\approx 6\cdot10^{-5}$ o dwa rzędy wielkości, więc dryf zawiera składową zmienną między kolejnymi seriami, a warunek~\eqref{eq:pdu:stability} jest spełniony tylko w słabym sensie kilkakrotnego zmniejszenia błędu.
-% ŹRÓDŁO: obliczenie własne: 2/(4*8192) = 6,1e-5; MSE po korekcie w pierwszej serii około 0,010 (odczyt jak wyżej).
+Już w pierwszej serii, kwadrans po wyznaczeniu tablicy, przekracza on granicę próbkowania $2/(4\nshots)\approx 4{,}9\cdot10^{-4}$ około dwudziestokrotnie, więc dryf zawiera składową zmienną między kolejnymi seriami, a warunek~\eqref{eq:pdu:stability} jest spełniony tylko w słabym sensie kilkakrotnego zmniejszenia błędu.
+% ŹRÓDŁO: obliczenie własne: 2/(4*1024) = 4,88e-4; MSE po korekcie w pierwszej serii 0,01036 (seria 15:50:32, 16 min po tablicy), iloraz 21,2; wykaz B, B-018--B-020.
 
 \begin{table}[tb]
 \centering
 \caption[Współczynniki korelacji wyników z wartościami oczekiwanymi przed korektą i po korekcie funkcją PDU]{Współczynniki korelacji wyników z wartościami oczekiwanymi przed korektą i po korekcie funkcją PDU: $r$ Pearsona z $95$-procentowym przedziałem ufności, $\tau$ Kendalla i $r_{\mathrm{S}}$ Spearmana; $N$ oznacza liczbę próbek.
-Współczynniki i liczności według~\cite{werner_magisterka_2022}, przedziały ufności obliczone w rozprawie.}
+Współczynniki przeliczone z danych zbioru pracy~\cite{werner_magisterka_2022}, przedziały ufności obliczone w rozprawie.}
 \label{tab:pdu:corr}
 \footnotesize
 \begin{tabular}{@{}lrcccccc@{}}
@@ -535,76 +549,79 @@ Współczynniki i liczności według~\cite{werner_magisterka_2022}, przedziały 
 \textbf{Urządzenie} & $N$ & przed & po & przed & po & przed & po \\
 \midrule
 \multicolumn{8}{@{}l}{\emph{Funkcje jednej zmiennej (E3), urządzenia pięciokubitowe}} \\
-Athens & 100 & 0,978 [0,967; 0,985] & 0,981 [0,972; 0,987] & 0,886 & 0,913 & 0,973 & 0,982 \\
-Belem & 1248 & 0,836 [0,818; 0,852] & 0,966 [0,962; 0,970] & 0,653 & 0,843 & 0,828 & 0,956 \\
-Bogota & 3760 & 0,646 [0,627; 0,664] & 0,978 [0,977; 0,979] & 0,516 & 0,866 & 0,649 & 0,968 \\
-Lima & 1470 & 0,892 [0,881; 0,902] & 0,997 [0,997; 0,997] & 0,735 & 0,873 & 0,892 & 0,968 \\
-Manila & 1667 & 0,855 [0,842; 0,867] & 0,976 [0,974; 0,978] & 0,693 & 0,874 & 0,852 & 0,969 \\
-Quito & 1162 & 0,913 [0,903; 0,922] & 0,994 [0,993; 0,995] & 0,737 & 0,915 & 0,895 & 0,986 \\
-Santiago & 679 & 0,875 [0,856; 0,892] & 0,990 [0,988; 0,991] & 0,737 & 0,901 & 0,866 & 0,982 \\
-łącznie & 10\,086 & 0,761 [0,753; 0,769] & 0,987 [0,986; 0,987] & 0,580 & 0,900 & 0,741 & 0,979 \\
+Athens & 100 & 0,979 [0,968; 0,986] & 0,982 [0,973; 0,988] & 0,886 & 0,913 & 0,973 & 0,982 \\
+Belem & 1248 & 0,836 [0,819; 0,852] & 0,966 [0,962; 0,970] & 0,653 & 0,843 & 0,828 & 0,956 \\
+Bogota & 3760 & 0,646 [0,627; 0,665] & 0,978 [0,977; 0,980] & 0,516 & 0,866 & 0,649 & 0,968 \\
+Lima & 1470 & 0,896 [0,885; 0,906] & 0,979 [0,977; 0,981] & 0,736 & 0,873 & 0,892 & 0,968 \\
+Manila & 1667 & 0,855 [0,841; 0,867] & 0,976 [0,974; 0,978] & 0,693 & 0,874 & 0,852 & 0,969 \\
+Quito & 1162 & 0,913 [0,903; 0,922] & 0,994 [0,994; 0,995] & 0,722 & 0,912 & 0,886 & 0,985 \\
+Santiago & 679 & 0,875 [0,856; 0,892] & 0,991 [0,989; 0,992] & 0,738 & 0,902 & 0,866 & 0,982 \\
+łącznie & 10\,086 & 0,798 [0,791; 0,805] & 0,979 [0,978; 0,980] & 0,633 & 0,873 & 0,792 & 0,970 \\
 \midrule
 \multicolumn{8}{@{}l}{\emph{Funkcja dwóch zmiennych (E5), urządzenia siedmiokubitowe}} \\
-Casablanca & 5056 & 0,691 [0,676; 0,705] & 0,522 [0,502; 0,542] & 0,471 & 0,340 & 0,649 & 0,469 \\
-Jakarta & 6208 & 0,506 [0,487; 0,524] & 0,363 [0,341; 0,384] & 0,384 & 0,328 & 0,532 & 0,457 \\
-Lagos & 6272 & 0,378 [0,357; 0,399] & 0,355 [0,333; 0,376] & 0,239 & 0,236 & 0,343 & 0,331 \\
-Perth & 4224 & 0,525 [0,503; 0,547] & 0,491 [0,468; 0,514] & 0,335 & 0,327 & 0,488 & 0,468 \\
-łącznie & 21\,760 & 0,507 [0,497; 0,517] & 0,418 [0,407; 0,429] & 0,344 & 0,302 & 0,488 & 0,423 \\
+Casablanca & 5056 & 0,691 [0,676; 0,705] & 0,522 [0,501; 0,541] & 0,472 & 0,341 & 0,649 & 0,470 \\
+Jakarta & 6208 & 0,506 [0,487; 0,524] & 0,363 [0,341; 0,385] & 0,384 & 0,328 & 0,532 & 0,457 \\
+Lagos & 6272 & 0,378 [0,356; 0,399] & 0,355 [0,333; 0,377] & 0,239 & 0,236 & 0,343 & 0,331 \\
+Perth & 4224 & 0,525 [0,503; 0,546] & 0,491 [0,468; 0,513] & 0,335 & 0,327 & 0,488 & 0,468 \\
+łącznie & 21\,760 & 0,507 [0,497; 0,517] & 0,418 [0,407; 0,429] & 0,344 & 0,302 & 0,488 & 0,425 \\
 \bottomrule
 \end{tabular}
 \end{table}
-% ŹRÓDŁO tabeli: artykuły/magisterka_werner_final/chapters/03.tex, tabele tab:pearson_coefficients, tab:other_corrs_tau, tab:other_corrs_rho (E3) oraz tab:pearson_coefficients_seven, tab:other_corrs_seven (E5) i zdania z wartościami łącznymi; przedziały ufności: tanh(artanh(r) +/- 1,96/sqrt(N-3)).
+% ŹRÓDŁO tabeli (PHD-TS-108): wartości z danych, eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/b/wyniki/b1_tab_corr.tsv, klucze msc:<urządzenie>:* (E3; zbiór pracy magisterskiej: wyniki_5_v2.csv w stanie 5088 wierszy, dla Quito 5104, plus wiersze wyniki_corrected_summary.csv z tą etykietą), msc:lacznie10086 (suma wierszy urządzeń) i E5:* (wyniki_seven.csv, 21 760 wierszy); przedziały ufności tanh(artanh(r) +/- 1,96/sqrt(N-3)) z niezaokrąglonych r; wiersze wygenerowane skryptem eksperymenty/_build/PHD-TS-108/skrypty/gen_tabele.py; wykaz B, pozycje B-T001--B-T143 (niezgodne wcześniej: Lima B-T035--B-T040, Quito tau i r_S B-T063--B-T066, łącznie B-T079--B-T088, E5 r_S po B-T143). Praca magisterska (03.tex, tabele tab:pearson_coefficients, tab:other_corrs_tau, tab:other_corrs_rho, tab:pearson_coefficients_seven, tab:other_corrs_seven) podaje m.in. Lima 0,892 -> 0,997, łącznie 0,761 -> 0,987, tau 0,580 -> 0,900, r_S 0,741 -> 0,979; różnice w tabeli tab:pdu:app:discrepancies.
 
 W skali całego zbioru danych współczynniki korelacji wyników z wartościami oczekiwanymi wzrosły po korekcie na każdym urządzeniu (tabela~\ref{tab:pdu:corr}; rysunek~\ref{fig:pdu:pearson} w dodatku).
-W zbiorze z pracy magisterskiej, liczącym $10\,086$ próbek, współczynnik Pearsona wzrósł z $0{,}761$ do $0{,}987$~\cite{werner_magisterka_2022}, a w mniejszym zbiorze opisanym w artykule ($6006$ próbek) z $0{,}876$ do $0{,}971$~\cite{werner_experiment_driven_2022}.
-% ŹRÓDŁO: magisterka 03.tex, tabela tab:pearson_coefficients i zdanie pod nią; ICCS main.tex, sekcja Results (0.876, 0.9707) i tabela tab:coefficients (liczności; suma 6006 to obliczenie własne, w tekście artykułu nie pada).
-Oba zbiory różnią się licznością i, poza urządzeniami Athens i Belem, wartościami współczynników przed korektą, zgodnie natomiast dają po korekcie wartości od $0{,}96$ do $1{,}00$.
-Przedziały ufności współczynnika $r$ przed korektą i po korekcie są rozłączne dla wszystkich urządzeń z wyjątkiem Athens, także przy liczbie jednostek równej liczbie serii; dla urządzenia Athens zebrano tylko $100$ próbek, a korelacja już przed korektą wynosiła $0{,}978$, więc poprawy nie można uznać za wykazaną~\cite{werner_magisterka_2022}.
-% ŹRÓDŁO: obliczenie własne z wartości r i N z tabeli tab:pdu:corr: tanh(artanh(r) +/- 1,96/sqrt(n-3)) dla n = N oraz n = N/16 (część całkowita); skrypt eksperymenty/recenzje/_robocze/PHD-TS-62/analiza_wrazliwosci.py, wynik powtórzony w PHD-TS-91 (plik powt_analiza_wrazliwosci.txt).
+W zbiorze z pracy~\cite{werner_magisterka_2022}, liczącym $10\,086$ próbek, współczynnik Pearsona wzrósł według danych z $0{,}798$ do $0{,}979$ (praca podaje $0{,}761$ i $0{,}987$), a w mniejszym zbiorze z pracy~\cite{werner_experiment_driven_2022} ($6006$ próbek) z $0{,}876$ do $0{,}971$; wniosek utrzymuje się po usunięciu z tego zbioru powtórzeń i błędnych etykiet urządzeń (dodatek~\ref{app:results:pdu5}).
+% ŹRÓDŁO: zbiór pracy magisterskiej: b1_tab_corr.tsv, klucz msc:lacznie10086 (r 0,797760 -> 0,978789; wykaz B, B-024, B-025); zbiór artykułu: wyniki_corrected_summary.csv, 6006 wierszy (b2_iccs.tsv, zapis:lacznie: r 0,8760 -> 0,9707, zgodne z artykułem, main.tex, Results), po oczyszczeniu C1 (4940 próbek) r 0,874 -> 0,972, C2 (4976) 0,872 -> 0,972 (wykaz B, sekcja 2.2, B-040); praca magisterska: 03.tex, zdanie pod tabelą tab:pearson_coefficients.
+% Usunięto dla objętości (PHD-TS-108) zdanie o porównaniu zbiorów: oba dają po korekcie r od 0,96 do 0,99, a przed korektą różnią się poza urządzeniami Athens, Belem i Lima (tabele tab:pdu:corr i tab:pdu:app:iccs; r przed: Athens 0,979 i 0,979, Belem 0,836 i 0,836, Lima 0,896 i 0,898).
+Przedziały ufności współczynnika $r$ przed korektą i po korekcie są rozłączne dla wszystkich urządzeń z wyjątkiem Athens, także przy liczbie jednostek równej liczbie serii; dla Athens ($100$ próbek, $r=0{,}979$ już przed korektą) poprawy nie wykazano.
+% ŹRÓDŁO: tanh(artanh(r) +/- 1,96/sqrt(n-3)) dla n = N oraz n = N/16 (część całkowita), z wartości z danych: b1_tab_corr.tsv, klucze msc:*:PU_przed, PU_po, PU_serie_przed, PU_serie_po, PU_serie_rozlaczne (rozłączne dla wszystkich urządzeń poza Athens, także po zmianie wiersza Lima; wykaz B, sekcja 2.1).
 P-wartości oraz wyniki dla zbioru z artykułu zawiera dodatek (strona~\pageref{tab:pdu:app:pvalues}).
-Według pracy~\cite{werner_magisterka_2022} funkcja PDU zmniejszała błąd nawet wiele godzin po kalibracji, do najbliższej kalibracji ustalającej nowe błędy urządzenia; źródło nie podaje przy tym liczb, a przykłady z osią czasu obejmują niespełna trzy godziny.
-% ŹRÓDŁO: magisterka 03.tex, sekcja ,,Korekcja funkcji jednej zmiennej'', podsekcja ,,Wyniki eksperymentu'' (funkcja PDU skutecznie redukuje błąd nawet wiele godzin po kalibracji, dopóki nie nastąpiła kalibracja ustalająca nowe błędy); osie czasu rysunków fig:pdu:example (33--162 min) i fig:pdu:two-comp (18--94 min), odczyt skryptem odczyt_serii.py.
+W $311$ seriach z $34$ przebiegów na siedmiu urządzeniach, do $21{,}8$~godziny po wyznaczeniu tablicy, korekta nie zwiększyła błędu w żadnej serii, a mediana ilorazu MSE po korekcie do MSE przed nią wynosi od $0{,}16$ do $0{,}19$ do $12$~godzin i $0{,}28$ później, bez istotnego trendu (dodatek, tabela~\ref{tab:pdu:app:time}); tablica sprzed zmiany deklarowanych błędów odczytu działała prawie tak samo jak bieżąca (mediana $0{,}23$ wobec $0{,}18$).
+Po $12$~godzinach jest jednak tylko $7$ serii z trzech przebiegów: dane pokazują korzyść z korekty do około doby, lecz reguły ponownej kalibracji ani nie dowodzą, ani nie obalają.
+% ŹRÓDŁO: zbiór C2 odtworzony z wyniki.csv (dla każdego dnia, urządzenia i programu zbioru artykułu tablica = pierwsza pełna seria dnia, korygowane = następne pełne serie; czas = pierwszy wiersz serii minus ostatni wiersz serii tablicy): 311 serii, 34 grupy, 7 urządzeń, czas do 21,75 h, iloraz > 1 w 0 seriach (maksimum 0,64); mediany ilorazu 0,190 (0--1 h, 117 serii), 0,187 (1--3 h, 107), 0,160 (3--6 h, 43), 0,165 (6--12 h, 37), 0,275 (12--24 h, 7 serii z 3 grup); nachylenie log(ilorazu) na godzinę z efektami stałymi grup 0,0118, bootstrap grup [-0,0072; 0,0324], czynnik na 10 h 1,12 [0,93; 1,38]; wykaz B, sekcja 2.6 i wynik N1 (skrypty b2_iccs.py i b5_czas.py, pliki wyniki/b2_serie_C2.tsv i b5_czas.tsv). Epoki deklarowanych błędów odczytu (wyniki.csv, errorq0..errorq4): tablica z pierwszej serii epoki, 332 serie tej samej epoki, mediana ilorazu 0,179; tablica z ostatniej serii poprzedniej epoki zastosowana do pierwszej serii nowej, 201 par, mediana 0,233 (także 0,235 przy odstępie ponad 72 h); wykaz A, sekcja 4, punkt 1 i sekcja 5, punkt 1 (skrypt s06_z4.py, część 2). Praca magisterska (03.tex, ,,Wyniki eksperymentu''): korekta działa wiele godzin, do kalibracji ustalającej nowe błędy, bez liczb.
 Dla badanych urządzeń pięciokubitowych odpowiedź na pytanie PB1 jest zatem twierdząca tylko w postaci słabszej, omówionej w podrozdziale~\ref{sec:pdu:discussion}.
 
 \subsection{Korekta funkcji dwóch zmiennych i szeregów wieloskładnikowych}\label{subsec:pdu:results:two}
 \agentinfo{
-Rysunek fig:pdu:two-comp (od zadania PHD-TS-97 w dodatku, sekcja app:results:pdu2, razem z komentarzem źródłowym do dat w podpisie): trzy grafiki przeniesione z pracy magisterskiej (katalog wiele_komp; daty w nazwach plików 19.06.2022 i 19.01.2022); poziomy MSE (0,06--0,09 oraz poniżej 0,005) odczytano z osi wykresu, źródła nie podają dla tego eksperymentu statystyk zbiorczych ani sposobu kalibracji.
-Wyniki eksperymentu dwóch zmiennych pochodzą wyłącznie z pracy magisterskiej (tabele tab:pearson_coefficients_seven i tab:other_corrs_seven); artykuł ich nie zawiera.
+Rysunek fig:pdu:two-comp (od zadania PHD-TS-97 w dodatku, sekcja app:results:pdu2): trzy grafiki przeniesione z pracy magisterskiej (katalog wiele_komp; daty w nazwach plików 19.06.2022 i 19.01.2022); według danych (PHD-TS-108, wykaz B, sekcja 2.8, B-039) słupki to seria Lima 19.01.2022 01:10:14 (pierwsza po tablicy 00:57:21; RMS różnicy do słupków 0,003, następna kandydatka 0,049), a przebieg MSE ma ten sam plik co correction/01_19_2022_02_27_24_ibmq_lima_MSE_cos_phi.png, czyli ten sam przebieg; weryfikator A uznał datę słupków za nie do odtworzenia, bo nie szukał dopasowania wartości (A75), więc obowiązuje ustalenie B.
+E4 w danych: 480 wierszy, 60 serii po 8 węzłów, pięć urządzeń, 18--19.01.2022, 1024 powtórzenia; tablica z pierwszej serii tego samego obwodu dwuskładnikowego; pełna tabela w dodatku app:results:pdu5 (tab:pdu:app:e4).
+Wyniki eksperymentu dwóch zmiennych pochodzą z danych (wyniki_seven.csv, 340 iteracji po 64 obwody, 48 kalibracji, 13.02--12.06.2022) i są zgodne z tabelami pracy magisterskiej (tab:pearson_coefficients_seven i tab:other_corrs_seven); artykuł ich nie zawiera.
+E5 w danych łączy trzy wersje kodu korekty (wykaz B, sekcja 2.7): 72 pierwsze iteracje (13--14.02.2022, cztery urządzenia; wyniki skorygowane obcięte do [0, 1], kod niezachowany) r 0,513 -> 0,752, MSE zmalał w 72 z 72; 58 iteracji z 14.02.2022 z inną kolumną interpolated, r 0,540 -> 0,391; 210 iteracji zgodnych z kodem w repozytorium, r 0,499 -> 0,320; samo obcięcie nie tłumaczy różnicy (obcięcie zastosowane do 268 późniejszych iteracji: r 0,373); tekst podaje to bez rozstrzygania przyczyny (pytanie do autora w sekcji 4.8).
 Rysunków z katalogu dwie_zmienne nie przeniesiono, bo praca magisterska ich nie opisuje i nie da się ustalić znaczenia serii.
 Interpretacje dodane w rozprawie, DO AKCEPTACJI AUTORA: podwójne liczenie wspólnej części błędu przy sumowaniu poprawek oraz (po recenzji, ustalenie I7) uwaga, że sumowanie poprawek nie jest zastosowaniem definicji def:pdu:correction i że w modelu eq:tb:noise:fringe suma poprawek dla x i y nie jest poprawką dla x+y; praca magisterska mówi o pominiętym oddziaływaniu rejestrów i o możliwym współczynniku wagowym.
 Recenzent policzył ilustrację liczbową tej uwagi (dla widoczności 0,7 i zerowego przesunięcia fazy korelacja spada po dodaniu sumy poprawek z 1,00 do 0,86); zgodnie z jego zaleceniem nie wprowadzono jej do tekstu bez decyzji autora.
-Po recenzji (ustalenia I1, I2 i I6, PHD-TS-91): wniosek dla PB2 brzmi, że korekta poprawia wyniki obwodów, na których ją wyznaczono, a przenoszenia z funkcji referencyjnej na inne funkcje nie da się na podstawie źródeł potwierdzić; eksperyment E5 nazwano sprawdzeniem addytywności poprawek, a nie założenia Z8; dla E5 odporny jest wniosek o braku poprawy, nie o pogorszeniu (przedziały liczone dla serii zachodzą na siebie).
-Odczyt słupków z rysunku fig:pdu:two-comp: przed korektą MSE 0,087 i korelacja z wartościami oczekiwanymi -0,53, po korekcie 0,0037 i +0,97.
-Nazwa pliku z przebiegiem MSE na tym rysunku kończy się na MSE_cos_phi i ma datę 19.01.2022, a słupki pochodzą z 19.06.2022; praca magisterska opisuje przebieg jako wynik dla operatora wieloskładnikowego (pytanie do autora w zadaniu na końcu sekcji).
+Po recenzji (ustalenia I1, I2 i I6, PHD-TS-91): wniosek dla PB2 brzmi, że korekta poprawia wyniki obwodów, na których ją wyznaczono, a przenoszenia z funkcji referencyjnej na inne funkcje na urządzeniach nie badano (PHD-TS-108: tablica zawsze z obwodów korygowanej funkcji); eksperyment E5 nazwano sprawdzeniem addytywności poprawek, a nie założenia Z8; dla E5 odporny jest wniosek o braku poprawy, nie o pogorszeniu (przedziały liczone dla serii zachodzą na siebie).
+Odczyt słupków z rysunku fig:pdu:two-comp (PHD-TS-91): przed korektą MSE 0,087 i korelacja -0,53, po korekcie 0,0037 i +0,97; dane tej serii: MSE 0,0864 -> 0,0038, r -0,525 -> 0,972 (zgodne).
+Przebieg MSE z nazwą pliku MSE_cos_phi dotyczy szeregu dwuskładnikowego (ten sam przebieg E4 co słupki), więc pytanie z zadania na końcu sekcji jest rozstrzygnięte.
 Zdanie proponujące powtórzenie eksperymentu w dwóch wariantach usunięto z tekstu (zasada: rozdział nie proponuje nowych eksperymentów); propozycję z tego konspektu (E3 w dwóch wariantach kalibracji i E5 z pełną kalibracją na 64 obwodach, na symulatorze) zrealizował eksperyment X8, opisany w podrozdziale 4.7.5.
 Zmiana w zadaniu PHD-TS-103: zdanie o niesprawdzonych wyjaśnieniach wyniku E5 zaczyna się od słów Na urządzeniach, bo w symulacji (podrozdział 4.7.5) oba wyjaśnienia sprawdzono; pozostałe zdania tej sekcji mówią o źródłach i urządzeniach i pozostają prawdziwe.
 }
 
-Dla szeregu dwuskładnikowego $\tfrac{1}{2}(\coscomp_{1,0}+\coscomp_{2,0})$, badanego na urządzeniu Lima (eksperyment E4), błąd średniokwadratowy kolejnych serii maleje po korekcie z poziomu $0{,}06$--$0{,}09$ do wartości poniżej $0{,}005$ (rysunek~\ref{fig:pdu:two-comp} w dodatku).
-% ŹRÓDŁO: odczyt z rysunków wiele_komp/result_2_..., correctedResult_2_... i 01_19_2022_02_27_24_ibmq_lima_MSE_cos_phi.png (magisterka).
-W pokazanej serii wynik nieskorygowany nie odtwarza jednak funkcji (odczyt ze słupków: korelacja z wartościami oczekiwanymi około $-0{,}5$ przed korektą i $0{,}97$ po korekcie), więc kształt widoczny po korekcie wnosi poprawka, a nie pomiar.
-% ŹRÓDŁO: odczyt z plików rozprawa/figures/chp_pdu/pdu_lima_two_comp_before.png i pdu_lima_two_comp_after.png skryptem eksperymenty/recenzje/_robocze/PHD-TS-62/odczyt_rysunkow.py (powtórzony w PHD-TS-91, plik powt_odczyt_rysunkow.txt): r = -0,525 i +0,972; MSE 0,0866 i 0,0037 (osiem węzłów).
-Sposobu kalibracji ani statystyk zbiorczych źródła nie podają, więc wynik ma charakter jakościowy i nie dowodzi przenoszenia korekty z funkcji referencyjnej.
+Dla szeregu dwuskładnikowego $\tfrac{1}{2}(\coscomp_{1,0}+\coscomp_{2,0})$, badanego na pięciu urządzeniach (eksperyment E4), błąd średniokwadratowy $55$ serii maleje po korekcie z $0{,}034$--$0{,}089$ do $0{,}0008$--$0{,}0089$ (dodatek, tabela~\ref{tab:pdu:app:e4}, i rysunek~\ref{fig:pdu:two-comp}).
+% ŹRÓDŁO: wyniki.csv, 480 wierszy 20-polowych (E4), 18--19.01.2022, 60 serii po 8 węzłów, 1024 powtórzenia; 55 serii po tablicy (Belem 24, Bogota 9, Lima 9, Manila 4, Quito 9): MSE przed 0,0343--0,0890, po 0,0008--0,0089; wykaz B, sekcja 2.8, B-034 (skrypt b6_e4.py). Praca magisterska opisuje tylko urządzenie Lima.
+Wynik nieskorygowany nie odtwarza jednak funkcji (w $440$ próbkach $r=-0{,}11$ przed korektą i $0{,}97$ po niej), a tablicę wyznaczano na pierwszej serii tego samego obwodu, więc kształt po korekcie wnosi poprawka, a wynik mierzy powtarzalność błędu, nie przenoszenie korekty.
+% ŹRÓDŁO: b6_e4.tsv, lacznie: N = 440, r -0,105 -> 0,974 (tau -0,059 -> 0,848, r_S -0,078 -> 0,950); tablica: retrieve_research_data.py, w. 482--487 (pierwsza iteracja tego samego obwodu, indeks konfiguracji i = 0..7); seria z rysunku: Lima 19.01.2022 01:10:14, r -0,525 -> 0,972; wykaz B, B-038 i B-039.
 
-Eksperyment E5 dał wynik negatywny.
-Po korekcie sumą błędów obu rejestrów współczynniki korelacji zmalały na wszystkich czterech urządzeniach (tabela~\ref{tab:pdu:corr}): w zbiorze $21\,760$ próbek współczynnik Pearsona spadł z $0{,}507$ do $0{,}418$~\cite{werner_magisterka_2022}.
-% ŹRÓDŁO: magisterka 03.tex, sekcja ,,Korekcja funkcji dwóch zmiennych'', podsekcja ,,Wyniki eksperymentu''.
+Eksperyment E5 dał łącznie wynik negatywny.
+Po korekcie złożonej z poprawek obu rejestrów współczynniki korelacji zmalały na wszystkich czterech urządzeniach (tabela~\ref{tab:pdu:corr}): w zbiorze $21\,760$ próbek współczynnik Pearsona spadł z $0{,}507$ do $0{,}418$.
+% ŹRÓDŁO: wyniki_seven.csv, 340 iteracji po 64 obwody (b1_tab_corr.tsv, klucze E5:*; zgodne z pracą magisterską, 03.tex, sekcja ,,Korekcja funkcji dwóch zmiennych''); wykaz B, sekcja 2.7.
+W $72$ pierwszych iteracjach, liczonych niezachowaną wersją kodu, korekta jednak pomagała ($r$ z $0{,}51$ do $0{,}75$, MSE zmalał w każdej), a w pozostałych $268$ szkodziła (MSE zmalał w $14$); przyczyny dane nie rozstrzygają (dodatek, tabela~\ref{tab:pdu:app:e5}).
+% ŹRÓDŁO: wyniki_seven.csv, fazy kodu (wykaz B, sekcja 2.7, B-041; skrypt b7_e5.py): 72 iteracje z 13--14.02.2022 z wynikami skorygowanymi obciętymi do [0, 1] (Lagos, Perth, Casablanca, Jakarta): r 0,5128 -> 0,7521, MSE 0,1009 -> 0,0502, spadek MSE w 72 z 72; pozostałe 268 iteracji: r 0,5071 -> 0,3345, spadek MSE w 14 z 268; najwcześniejsza zachowana wersja experiment7.ipynb to bc4311c z 27.03.2022.
 Przedziały ufności liczone dla próbek są rozłączne dla zbioru łącznego oraz dla urządzeń Casablanca i Jakarta, a liczone dla serii zachodzą na siebie w każdym przypadku, więc odporny jest wniosek o braku poprawy, a nie o pogorszeniu.
 % ŹRÓDŁO: obliczenie własne z wartości r i N z tabeli tab:pdu:corr dla n = N/64: łącznie n = 340, r = 0,507: [0,423; 0,582]; r = 0,418: [0,326; 0,502]; Casablanca (n = 79): [0,555; 0,791] i [0,340; 0,666]; Jakarta (n = 97): [0,341; 0,641] i [0,176; 0,524]; skrypt eksperymenty/recenzje/_robocze/PHD-TS-62/analiza_wrazliwosci.py, wynik powtórzony w PHD-TS-91.
 Za prawdopodobną przyczynę uznano sposób kalibracji: błędy wyznaczone osobno dla każdego rejestru nie obejmowały oddziaływania rejestrów ani bramek drugiego rejestru~\cite{werner_magisterka_2022}.
-Sumowanie poprawek nie jest ponadto zastosowaniem definicji~\ref{def:pdu:correction}, która wymagałaby funkcji PDU odczytanej dla fazy łącznej $x+y$: już w modelu~\eqref{eq:tb:noise:fringe} suma poprawek dla $x$ i $y$ nie jest na ogół poprawką dla $x+y$, a błąd odczytu, wspólny dla obu kalibracji, jest liczony dwukrotnie.
-Na urządzeniach żadnego z tych wyjaśnień nie sprawdzono: kalibracji na obwodach zawierających bramki obu rejestrów, w granicznym przypadku na wszystkich $64$ konfiguracjach, nie przeprowadzono.
+Sumowanie poprawek nie jest ponadto zastosowaniem definicji~\ref{def:pdu:correction}, która wymagałaby funkcji PDU odczytanej dla fazy łącznej $x+y$: już w modelu~\eqref{eq:tb:noise:fringe} suma poprawek dla $x$ i $y$ nie jest na ogół poprawką dla $x+y$, a przy prostej sumie błąd odczytu, wspólny dla obu kalibracji, jest liczony dwukrotnie.
+% ŹRÓDŁO: prosta suma e1[a]+e2[b] w experiment7.ipynb z commitu bc4311c (komórka 30); wersja b588481 odejmuje błędy obu rejestrów w węźle -pi, co częściowo kompensuje podwójne liczenie; wykaz B, B-042 i B-048.
+Na urządzeniach żadnego z tych wyjaśnień nie sprawdzono, bo kalibracji na obwodach z bramkami obu rejestrów nie przeprowadzono.
 
 Odpowiedź na pytanie PB2 jest zatem warunkowa, przy czym eksperyment E5 sprawdza inną hipotezę niż założenie~(\ref{itm:pdu:Z8}): addytywność poprawek rejestrów.
-Korekta poprawia wyniki obwodów, na których ją wyznaczono, i nie przenosi się przez składanie poprawek wyznaczonych dla części układu; przenoszenia z funkcji referencyjnej na inne funkcje źródła nie pozwalają potwierdzić.
-Praca~\cite{werner_experiment_driven_2022} opisuje wprawdzie korektę składnika $\coscomp_{2,0}$ funkcją wyznaczoną na funkcji referencyjnej, ale na rysunku~\ref{fig:pdu:example} poprawki w węzłach $x$ i $x+\pi$, o tej samej fazie $2x$ kubitu odczytu, różnią się nawet o $0{,}22$ (odczyt ze słupków).
-% ŹRÓDŁO: odczyt jak w podrozdziale subsec:pdu:results:one (skrypt odczyt_rysunkow.py, plik powt_odczyt_rysunkow.txt): poprawka (wynik po korekcie minus przed korektą) w węzłach -3/8 pi i 5/8 pi: -0,209 i -0,431; w węzłach -1/8 pi i 7/8 pi: +0,321 i +0,136; błąd przed korektą w tych parach: +0,233 i +0,406 oraz -0,331 i -0,172; średnia kwadratowa różnic poprawek w ośmiu parach 0,109; niezależny odczyt wzrokowy w PHD-TS-91: -0,215 i -0,435 oraz +0,325 i +0,135.
-Jeżeli oba panele pokazują tę samą serię, to przykład jest zgodny z tablicą wyznaczoną na obwodach korygowanego składnika, opisaną w pracy~\cite{werner_magisterka_2022}, i niezgodny z poprawką odczytywaną według samej fazy.
+Korekta poprawia wyniki obwodów, na których ją wyznaczono, a złożona z poprawek dla części układu w eksperymencie E5 łącznie ich nie poprawiła; przenoszenia z funkcji referencyjnej na inne funkcje na urządzeniach nie badano.
+Praca~\cite{werner_experiment_driven_2022} opisuje korektę składnika $\coscomp_{2,0}$ funkcją wyznaczoną na funkcji referencyjnej, lecz według kodu i danych tablicę zawsze wyznaczano na obwodach korygowanej funkcji (na rysunku~\ref{fig:pdu:example} poprawki dla tej samej fazy $2x$ różnią się nawet o $0{,}22$).
+% ŹRÓDŁO: tablica dla cos 2x: wykaz A, pozycja A34, wykaz B, sekcja 2.4 (409 z 409 wierszy cos 2x zbioru artykułu, grupy COS_2_PHI z 2022 r., brak w danych korekty cos 2x tablicą z cos x); seria z rysunku (wyniki_5_v2.csv, Quito, 11.04.2022 01:55:25), poprawka (po minus przed) w konfiguracjach 5 i 13: -0,2110 i -0,4346, różnica 0,2236 (b3_przyklady.py, część c; zgodne z odczytem z rysunku w PHD-TS-91: 0,22). Artykuł: ICCS main.tex, akapit Experimental protocol i w. 253, 266.
 Wyznaczanie korekty raz dla rodziny obwodów jest więc potwierdzone dla obwodów jednej funkcji różniących się konfiguracją wejścia.
-\agenttask{
-Pytanie do autora (recenzja rozdziału 4, ustalenia I1 i I2): na jakich obwodach wyznaczano tablicę błędów użytą do korekty składnika o częstotliwości 2 (eksperyment E3) i szeregu dwuskładnikowego (eksperyment E4): na obwodach funkcji referencyjnej cos x, z odczytem poprawki dla fazy 2x, czy na tych samych obwodach, które potem korygowano?
-Odczyt rysunku fig:pdu:example wskazuje drugi wariant (poprawki w węzłach o tej samej fazie różnią się nawet o 0,22), ale to jeden przykład i odczyt z rysunku rastrowego; po odpowiedzi doprecyzować wniosek dla PB2, zakres pierwszego wyróżnika metody w sekcjach 4.8 i 4.9 oraz brzmienie założenia Z8.
-Dodatkowa obserwacja do tego samego pytania: nazwa pliku z przebiegiem MSE na rysunku fig:pdu:two-comp kończy się na MSE_cos_phi i ma datę 19.01.2022, a słupki pochodzą z 19.06.2022; czy ten przebieg dotyczy szeregu dwuskładnikowego?
+\agenttaskDONE{
+Pytanie do autora (recenzja rozdziału 4, ustalenia I1 i I2): na jakich obwodach wyznaczano tablicę błędów użytą do korekty składnika o częstotliwości 2 (eksperyment E3) i szeregu dwuskładnikowego (eksperyment E4)?
+Odpowiedź z kodu i danych (PHD-TS-108): na tych samych obwodach, które potem korygowano (E3: obwody cos 2x; E4: pierwsza seria obwodu szeregu); przebieg MSE na rysunku fig:pdu:two-comp dotyczy szeregu dwuskładnikowego (ten sam przebieg co słupki, 19.01.2022). Wniosek dla PB2, zakres wyróżnika w 4.8 i 4.9 i zdanie o Z8 w 4.2 poprawiono.
 }
 
 \subsection{Odtworzenie na symulatorze z szumem}\label{subsec:pdu:results:sim}
@@ -618,12 +635,13 @@ Zasady: wynik opisywać jako symulację przy podanym modelu szumu, a nie zachowa
 Nazwy: błędów koherentnych nie oznacza się w tekście symbolami K1 i K2 (K1--K6 to kryteria z podrozdziału 2.3), a metod pokrewnych symbolami M1--M5 (w rozdziale 8 to modele klasyfikatora).
 Nie przeniesiono zdania README o ponownej kalibracji (1,7--2,2 granicy próbkowania w każdej konfiguracji): jest prawdziwe tylko dla funkcji referencyjnej (ustalenie R1 raportu weryfikacji).
 Słowo migawka oznacza tu model szumu zbudowany z zapisanych danych kalibracyjnych urządzenia; poziom s jest symbolem lokalnym tego podrozdziału i dodatku (nie dodano go do wykazu symboli).
+Zmiany w zadaniu PHD-TS-108 (dane pierwotne, poza tym liczb podrozdziału nie zmieniano): pierwsze zdanie nie mówi już o braku danych pierwotnych, a przy liczbie powtórzeń dopisano, że na urządzeniach było ich zwykle 1024; zdania porównujące symulację z urządzeniami wskazane w wykazie B, sekcja 6 (wariancja próbkowania po korekcie, zgodność z E5 tylko dla 268 z 340 iteracji, MSE przed korektą na urządzeniach 0,007--0,17) zostawiono bez zmian zgodnie ze zleceniem; komentarz ŹRÓDŁO przy MSE migawek podaje już wartości z danych.
 }
 
-Wobec braku danych pierwotnych metodę odtworzono na symulatorze, na obwodach eksperymentów E3--E5, z szumem z zapisanych kalibracji (migawek) badanych urządzeń albo z rodziny parametrycznej o poziomie $s$ ($s=1$: mediany migawek), także z błędem koherentnym.
+Metodę odtworzono także na symulatorze, na obwodach eksperymentów E3--E5, z szumem z zapisanych kalibracji (migawek) badanych urządzeń albo z rodziny parametrycznej o poziomie $s$ ($s=1$: mediany migawek), także z błędem koherentnym.
 % ŹRÓDŁO: eksperymenty/pdu-qcosamp-symulator/OPIS.md, punkty 2 i 3 (obwody O1--O4 jako odpowiedniki E2--E5; migawki 11 urządzeń; rodzina parametryczna z poziomem s i błędem koherentnym); wyniki/a_parametry.json, pola mediany_migawek i poziomy.
-W $30$ replikach (seria kalibracyjna i $15$ testowych, $\nshots=8192$) wyznaczano iloraz MSE po korekcie do MSE przed nią z przedziałem ufności $95\%$ (dodatek~\ref{app:results:pdu3}).
-% ŹRÓDŁO: eksperymenty/pdu-qcosamp-symulator/wyniki/a_parametry.json, pola repliki (30), serie_na_replike (15), n_strzalow (8192); te same wartości w b_parametry.json i c_parametry.json; OPIS.md, punkt 4 (miara, przedział bootstrap, test).
+W $30$ replikach (seria kalibracyjna i $15$ testowych, $\nshots=8192$, na urządzeniach zwykle $1024$) wyznaczano iloraz MSE po korekcie do MSE przed nią z przedziałem ufności $95\%$ (dodatek~\ref{app:results:pdu3}).
+% ŹRÓDŁO: eksperymenty/pdu-qcosamp-symulator/wyniki/a_parametry.json, pola repliki (30), serie_na_replike (15), n_strzalow (8192); te same wartości w b_parametry.json i c_parametry.json; OPIS.md, punkt 4 (miara, przedział bootstrap, test). Zastrzeżenie o urządzeniach (PHD-TS-108): w danych 1024 powtórzenia (od maja 2022 r. 4000), więc składowa próbkowania w symulacji jest 8 razy mniejsza niż w eksperymentach z 2021 r.; na urządzeniach 9--10 serii na tablicę, nie 15 (wykaz A, A03, wykaz B, sekcja 6). Zdanie o braku danych pierwotnych zastąpiono słowami ,,także na symulatorze''.
 
 \begin{table}[tb]
 \centering
@@ -670,7 +688,69 @@ Po zmianie szumu korekta szkodzi dopiero, gdy cały szum spadnie poniżej około
 PDU jest lepsza dla funkcji, na której ją skalibrowano, i przy błędach koherentnych; dla funkcji przenoszonej przy szumie bez takich błędów regresja liniowa na tych samych danych kalibracyjnych dorównuje jej albo jest lepsza na $3$--$4$ z $7$ migawek.
 % ŹRÓDŁO: wyniki/c_wyniki.csv, zadanie O2b, migawki: metoda M4a: PDU gorsza na 3 (w.78, 98, 118), nierozstrzygnięte 1 (w.18), lepsza na 3 (w.38, 58, 138); metoda M4b: PDU gorsza na 4 (w.19, 79, 99, 119), lepsza na 3 (w.39, 59, 139); zadanie O1: 80 z 80 PDU lepsza; konfiguracje z błędem koherentnym: 32 z 32.
 Modele z migawek zaniżają błąd urządzeń i pomijają błędy koherentne, przesłuch i zmiany w czasie, więc wyniki nie opisują urządzeń.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, mse_przed, zadanie O1, wariant W, migawki: 0,0021 (w.188) do 0,027 (w.64) wobec 0,01--0,06 na urządzeniach (podrozdział 4.7.2); skład modelu: OPIS.md, punkt 3.
+% ŹRÓDŁO: wyniki/a_wyniki.csv, mse_przed, zadanie O1, wariant W, migawki: 0,0021 (w.188) do 0,027 (w.64) wobec MSE serii przed korektą na urządzeniach 0,0070--0,172 (2021 r., kwartyle 0,028--0,047; wykaz B, sekcja 6; wykaz A, A07), mediana 0,044 w 2022 r., 0,034--0,089 w E4, mediana 0,087 w E5; skład modelu: OPIS.md, punkt 3.
+
+\subsection{Transformata Fouriera i wzmacnianie amplitudy}\label{subsec:pdu:results:alg}
+\agentinfo{
+Napisane w zadaniu PHD-TS-105 (2026-11-29) z wyników eksperymentu X10, części A i C \agentref{eksperymenty/pdu-algorytmy/README.md} \agentref{eksperymenty/pdu-algorytmy/OPIS.md}, sprawdzonych niezależnie: \agentref{eksperymenty/_build/weryfikacja-x10/a/RAPORT.md} \agentref{eksperymenty/_build/weryfikacja-x10/c/RAPORT.md}; część B (widmo obrazu) jest poza tym podrozdziałem.
+Liczby pochodzą wyłącznie z plików wyniki/a_wyniki.csv, a_estymacja.csv, c_wyniki.csv i c_estymacja.csv (zaokrąglenia liczone z CSV, nie z README); zestaw z plikiem, wierszem, kolumną i wartością niezaokrągloną: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-x10.csv} (opis: rozdzial-4-x10.md obok, skrypt w katalogu rozdzial-4-x10-skrypty); szczegóły, tabele i ograniczenia: dodatek app:results:pdu4 \agentref{chapters/appendix_results_pdu4.tex}.
+Zasady z raportów weryfikacji: wyniki A1, A2 przy tej samej budowie obwodu i C1 wynikają z konstrukcji (szum stały i niezależny od argumentu); A2 podaje się w obu odczytaniach (kryterium 90 procent i strata); A5 i C3 to użycie tablicy jako modelu odpowiedzi w estymacji, nie korekta; C3 dla 2 kubitów zawsze z zależnością od rozliczenia kalibracji; sprawdzian C2 na wyszukiwaniu Grovera z M większym od 1 mierzy głównie niedopasowanie tła; progi opłacalności są przybliżone.
+Rozdział 2 nie definiuje kwantowej transformaty Fouriera, wzmacniania amplitudy ani algorytmu Grovera, dlatego obwody opisano tu po jednym zdaniu z cytowaniem (zgłoszone orkiestratorowi).
+Oznaczenia eksperymentu a nazwy w tekście: K2 to dodatkowy obrót po bramce CNOT, K3 obrót fazy obu kubitów po bramce CNOT (w tekście bez symboli, bo K1--K6 to kryteria z podrozdziału 2.3); MR to macierz odpowiedzi; estymator bp to model z tłem (A5) albo zanikiem (C3) i macierzą odczytu.
+Symbole F(n), G(n,k), N, alfa, theta i M są lokalne dla tego podrozdziału i dodatku (nie dodano ich do wykazu symboli).
+Nie wolno pisać, że koncepcja rozprawy z 2022 r. planowała eksperyment z transformatą Fouriera, ani że T1 jest zatwierdzona albo potwierdzona na urządzeniach.
+Objętość (twarda granica 18 stron rozdziału): podrozdział ma jeden akapit i tabelę o dziesięciu wierszach; tylko w dodatku są: wzór na rozkład idealny obwodu F(n) i uzasadnienie liczby węzłów, kryteria hipotez, progi opłacalności s* z liczbami (od około 0,12 dla n = 1 do około 0,010 dla n = 5), krotności zmniejszenia MSE, kontrole, porównanie z tłem, mitygacją odczytu i przybliżoną transformatą (PDU lepsza we wszystkich 144 porównaniach), przenoszenie na obwód z rejestrem indeksu (częściowo w 36 z 36), regresja liniowa w C2, wszystkie poziomy rozliczenia kalibracji w A5 i C3 oraz ograniczenia.
+}
+
+Symulację powtórzono dla dwóch rodzin obwodów spoza QCoSamp, z argumentem w kącie bramki: obwodu $F(n)$, $n=1,\dots,5$, z bramkami $\mathrm{H}$ i $\mathrm{P}(2^jx)$ na kubitach $j<n$, odwrotną kwantową transformatą Fouriera~\cite{cleve_quantum_1998} i pomiarem rejestru, dającego rozkład po $N=2^n$ wynikach, oraz obwodu $G(n,k)$, $n=2,3$, z $k$ iteracjami wzmacniania amplitudy~\cite{brassard_quantum_2002} stanu przygotowanego bramkami $R_y(2\alpha)$, o prawdopodobieństwie sukcesu $\sin^2((2k+1)\theta)$, $\sin\theta=\sin^n\alpha$, który dla $\alpha=\pi/4$ jest algorytmem Grovera z jednym zaznaczonym elementem~\cite{bib:grovers_alg}.
+% ŹRÓDŁO: eksperymenty/pdu-algorytmy/OPIS.md, punkty 3.1 i 4.1 (obwody i wyniki idealne, sprawdzone wektorem stanu: eksperymenty/_build/weryfikacja-x10/a/RAPORT.md, punkt 3, i c/RAPORT.md, punkt 3); n: wyniki/a_parametry.json i c_parametry.json, pole n_zakres; głębokości: c_parametry.json, pole glebokosci (k do 16 dla 2 kubitów i do 4 dla 3 kubitów).
+Szum i protokół są jak w podrozdziale~\ref{subsec:pdu:results:sim}, a tablica ma wiersz na węzeł i kolumnę na wynik (definicja~\ref{def:pdu:general}); szum nie zależy od kąta bramki, więc z interpolacją trygonometryczną wystarcza dokładnie $2N$ węzłów, dla $G(n,k)$ zaś $2n(2k+1)+2$.
+% ŹRÓDŁO: wyniki/a_parametry.json i c_parametry.json, pola repliki (30), serie_na_replike (15), n_strzalow (8192), poziomy (K2_rad: 0,05 i 0,1; K3_rad: 0,02 i 0,05); OPIS.md, punkty 3.2 i 4.2 (rachunek stopnia wielomianu trygonometrycznego); interpolacja dokładna do 6,4e-15 (a/RAPORT.md, punkt 2) i 2,8e-14 (c/RAPORT.md, punkt 3); liczby węzłów G: c_parametry.json, pole liczba_wezlow.
+\begin{table}[tb]
+\centering
+\caption[Symulacja metody PDU w obwodach z transformatą Fouriera i wzmacnianiem amplitudy]{Obwody $F(n)$ (A) i $G(n,k)$ (C), $12$ komórek realistycznych: zakres ilorazu MSE jak w tabeli~\ref{tab:pdu:sim} (A5, C3: tablicy do modelu porównawczego na $7$ migawkach przy kalibracji rozliczonej na $15$ serii) i wynik; szczegóły: dodatek~\ref{app:results:pdu4}.
+Opracowanie własne.}
+\label{tab:pdu:alg}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & \textbf{Korekta i warunki} & \textbf{Iloraz MSE} & \textbf{Wynik} \\
+\midrule
+A1 & własna tablica & 0,00052--0,24 & pomaga 60 z 60 \\
+A2 & ta sama; inna budowa & 0,00053--0,24; 0,0083--0,98 & przenosi się 60 z 60; 76 ze 120 \\
+A3 & stały budżet kalibracji & 0,0011--0,13 & pomaga 60 z 60 \\
+A4 & macierz odpowiedzi, $n=2$ & 0,22--1,52 & PDU gorsza 10 z 12 \\
+ & macierz odpowiedzi, $n=3,4,5$ & 0,020--1,26 & PDU lepsza 34 z 36 \\
+A5 & estymacja fazy, $n=5$ & 0,056--0,17 & tablica lepsza 7 z 7 \\
+C1 & własna tablica, $k\ge 1$ & 0,000066--0,037 & pomaga 192 ze 192 \\
+C2 & inna głębokość & 0,0050--19,4 & przenosi się 80 ze 192 \\
+ & wyszukiwanie Grovera, $M>1$ & 0,43--219 & szkodzi 58 z 96 \\
+C3 & estymacja amplitudy, $n=2$; $3$ & 0,39--1,40; 0,066--0,56 & tablice lepsze 5 z 7; 7 z 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli (katalog eksperymenty/pdu-algorytmy/wyniki; w.N: numer wiersza pliku, nagłówek to w.1; w nawiasach wartości niezaokrąglone; komórki realistyczne; zestaw: eksperymenty/weryfikacja-liczb/rozdzial-4-x10.csv, klucze m:*):
+% A1, hipoteza=A1 (60 wierszy): a_wyniki.csv: iloraz w.940 (0.000518522) i w.2 (0.244531).
+% A2, hipoteza=A2a (60): a_wyniki.csv: iloraz w.951 (0.000525245) i w.12 (0.235711).
+% A2, inna budowa: M/P2, Q1_wezly i Q2_wezly/P_zF, wezly/P_zQ1 i P_zQ2 (120): a_wyniki.csv: iloraz w.963 (0.00833588) i w.1078 (0.982381).
+% A3, hipoteza=A3 (60): a_wyniki.csv: iloraz w.900 (0.00107066) i w.6 (0.133427).
+% A4, A4_miedzy/MR, n=2 (12; kolumna pdu_do_metody): a_wyniki.csv: pdu_do_metody w.2684 (0.216502) i w.1029 (1.52167).
+% A4, A4_miedzy/MR, n=3..5 (36): a_wyniki.csv: pdu_do_metody w.974 (0.0196057) i w.1057 (1.25795).
+% A5, n=5, 15 serii, estymator bp, migawki (7): a_estymacja.csv: mse_c_do_mse_estymatora w.461 (0.0559017) i w.581 (0.170701).
+% C1, hipoteza=C1 (192): c_wyniki.csv: iloraz w.1086 (6.58285e-05) i w.1138 (0.0370748).
+% C2, rodzina G2 i G3 (192): c_wyniki.csv: iloraz w.1102 (0.00498971) i w.166 (19.4155).
+% C2, rodzina Grover2 i Grover3 (96): c_wyniki.csv: iloraz w.2763 (0.428997) i w.479 (218.7).
+% C3, n=2, 15 serii, bp, migawki (7): c_estymacja.csv: mse_c_do_mse_estymatora w.371 (0.386013) i w.251 (1.39526).
+% C3, n=3 (7): c_estymacja.csv: mse_c_do_mse_estymatora w.41 (0.0660853) i w.401 (0.564453).
+% ŹRÓDŁO (12 komórek realistycznych): kolumna realistyczna w a_wyniki.csv i c_wyniki.csv (siedem migawek oraz param_s1, param_s1_K2_0.05, param_s1_K2_0.1, param_s1_K3_0.02, param_s1_K3_0.05); werdykt pomaga w wierszach A1, A3 i C1 to pomaga wyraźnie (przedział ufności poniżej 0,5; OPIS.md, punkt 2.3).
+Szum jest też stały w czasie, więc A1, A2 dla tej samej budowy i C1 wynikają z konstrukcji i nie opisują urządzeń: po korekcie zostaje $1{,}9$--$2{,}1$ wariancji próbkowania ($n\ge2$), a przybliżony próg opłacalności maleje z rozmiarem rejestru i głębokością obwodu.
+% ŹRÓDŁO: wyniki/a_wyniki.csv, hipoteza A1, n >= 2, kolumna krotnosc_granicy: w.2650 (1.87017) i w.2197 (2.12005); progi s* (od około 0,12 dla n = 1 do około 0,010 dla n = 5; siatka s co około 3 razy, a/RAPORT.md, punkt 5) i C1 przy słabym szumie: dodatek, tabele tab:pdu:app:alg:a i tab:pdu:app:alg:c (klucze t:a1:prog:*, t:c1:s0.*).
+Według progu $90\%$ odzyskanej poprawy tablica przenosi się na obwody o innej budowie, lecz zostawia $3{,}66$--$236$ razy więcej błędu niż własna kalibracja, a przy progu $95\%$ przenosi się tylko w $54$ ze $120$ komórek, więc werdykt zależy od progu; sprawdzian C2 na wyszukiwaniu Grovera mierzy zaś głównie niedopasowanie tła ($M/N$ zamiast $1/N$).
+% ŹRÓDŁO: wyniki/a_wyniki.csv, hipoteza A2b, warianty P2, P_zF, P_zQ1, P_zQ2 (120 wierszy): klasa przenosi się 76; strata w.756 (3.66218) i w.1122 (236.381); odzysk >= 0,95: 54 (klucze m:a2b:*, t:a2b:odz95); tło: c/RAPORT.md, punkt 6 (rachunek weryfikatora na rozkładach dokładnych).
+Uproszczona macierz odpowiedzi całego obwodu, nieznająca argumentu, jest lepsza od PDU dla $n=2$ w $10$ z $12$ komórek, a dla $n=3$ gorsza w $10$ z $12$.
+% ŹRÓDŁO: wyniki/a_wyniki.csv, zadanie A4_miedzy, wariant MR, komórki realistyczne: n = 2: PDU gorsza 10 z 12; n = 3: PDU lepsza 10 z 12 (klucze m:a4:mr2:gorsza, m:a4:mr3:lepsza); wariant uproszczony: README.md, sekcja Ograniczenia (kalibracja na fazach z siatki).
+W A5 i C3 tablica jest modelem odpowiedzi w estymacji nieznanego argumentu, a nie korektą w sensie definicji~\ref{def:pdu:correction}: daje MSE estymaty fazy $6$--$18$ razy mniejsze niż model z tłem i odczytem ($n=5$), a amplitudy dla dwóch kubitów mniejsze na $5$ z $7$ migawek tylko przy kalibracji rozliczonej, jak ustalono przed obliczeniami, na co najmniej $15$ serii.
+% ŹRÓDŁO: wyniki/a_estymacja.csv, n = 5, 15 serii, estymator bp, migawki: 1 / mse_c_do_mse_estymatora w.581 (5.8582) i w.461 (17.8885); wyniki/c_estymacja.csv, n = 2, estymator bp, migawki, werdykt_c (c) lepszy: 5 przy 15 seriach i przy pominiętym koszcie, 4 przy 1 serii (klucze t:a5:krotnosc:*, m:c3:2:lepsza, e:C3:2:*); poziom 15 serii wybrany przed obliczeniami: c/RAPORT.md, punkt 4.3.
 
 \section{Dyskusja}\label{sec:pdu:discussion}
 \agentinfo{
@@ -684,7 +764,9 @@ Hipotezy o związku rozrzutu na urządzeniu Santiago z częstszymi kalibracjami 
 Dopisane w zadaniu PHD-TS-94 (2026-11-27, po decyzji autora, że dawny rozdział 9 o strukturze szumu nie jest osobnym rozdziałem): trzy zdania na końcu akapitu o założeniu Z4, odnoszące się do pracy raubitzek_quantum_noise omawianej w sekcji 3.5 (akapit par:lr:noise:generators); praca jest pracą powiązaną z udziałem autora, a nie wkładem rozprawy.
 Oceny własne w tych zdaniach (DO AKCEPTACJI AUTORA): warunek stabilności zaburzeń w schemacie z tej pracy jest odpowiednikiem założenia Z4; praca nie rozstrzyga o stałości błędu między kalibracjami; opis na poziomie generatorów jest uzupełnieniem, a nie uzasadnieniem metody PDU.
 Zdania nie korzystają z elementów macierzy, których dotyczy ustalenie B1 recenzji dawnego rozdziału 9 \agentref{eksperymenty/recenzje/rozdzial-9.md}.
-Zdanie, że rozdział opiera się na tekście, tabelach i rysunkach prac źródłowych, a nie na danych pierwotnych, zmienić, gdy autor dostarczy oryginalne dane eksperymentów PDU.
+Zdanie, że rozdział opiera się na tekście, tabelach i rysunkach prac źródłowych, zmieniono w PHD-TS-108 po dostarczeniu danych pierwotnych (2026-11-29).
+Zmiany w zadaniu PHD-TS-108 (brzmienia przed i po: \agentref{eksperymenty/_build/PHD-TS-108/zmiany.md}): odpowiedź o stabilności opiera się na 311 seriach do 21,8 h i 360 seriach z 2022 r.; reguła ponownej kalibracji jest nazwana ostrożną, bo dane jej nie dowodzą (tablica sprzed zmiany deklarowanych błędów działała prawie tak samo), zamiast zdania, że warunek jest konieczny; przenoszenia między funkcjami na urządzeniach nie badano; ograniczenia mówią o transpilacji od nowa w każdej serii i o przeliczeniu liczb z danych; nowe zadanie z pytaniami, których dane nie rozstrzygają.
+Hipoteza N2 weryfikatora B (niewpisana jako wniosek, tylko jako możliwość w nawiasie): mniejsza reszta po korekcie w 2022 r. (1,6 granicy próbkowania wobec 14 w 2021 r.) może wynikać z transpilacji raz na grupę; układu kubitów nie zapisywano, więc to przesłanka, nie dowód.
 Pominięto dla objętości: osobne zdanie o mitygacji błędu odczytu (jest w podrozdziale 2.3 i w tabeli tab:lr:qem:calibrated); użyteczność metody poza erą NISQ (wstęp artykułu ICCS nazywa ją problematyczną); obserwację z wniosków artykułu ICCS, że urządzenia o bardziej poziomej linii trendu nie miały większego przyrostu korelacji; to, że zbiór z artykułu nie jest podzbiorem zbioru z pracy magisterskiej (dla urządzenia Belem tabela artykułu podaje 1360 próbek, a praca magisterska 1248; por. tabele tab:pdu:corr i tab:pdu:app:iccs); rozbieżności szczegółów protokołu opisane w konspekcie sekcji 4.6; zastrzeżenie, że poprawy dla urządzenia Athens nie wykazano (jest w sekcji 4.7.3).
 Po recenzji (PHD-TS-91) uzgodniono dyskusję z poprawionymi sekcjami 4.4--4.7: odpowiedź o stabilności jest twierdząca w postaci słabszej (linie trendu nie pozwalają stwierdzić ani narastania błędu, ani jego stałości; korekta wyznaczona raz zwiększała zgodność wyników w badanych seriach), odpowiedź o przenoszeniu mówi, że korekta poprawia wyniki obwodów, na których ją wyznaczono, a przenoszenia między funkcjami źródła nie pozwalają potwierdzić; przy pierwszym wyróżniku podano zakres potwierdzenia (obwody jednej funkcji różniące się konfiguracją wejścia); usunięto słowa o poprawie przez wiele godzin i o braku wyraźnego trendu; dodano zdanie o nieudokumentowanej kontroli układu kubitów i transpilacji; trzy zdania podzielono.
 Skróty z zadań PHD-TS-91 i PHD-TS-97 (wykazy w plikach wskazanych w konspekcie rozdziału): w dyskusji nie powtarza się zdania o przedziałach ufności, wyliczenia rozbieżności źródeł, zdania o wycofanych urządzeniach, wniosku o składaniu poprawek z eksperymentu E5 ani odesłania do wykresu współczynników korelacji; trzy zdania o pracy o zaburzeniach generatorów ściśnięto bez zmiany treści.
@@ -693,6 +775,8 @@ Zdań o stabilności nie wolno wzmacniać na podstawie symulacji: daje ona przel
 Objętość (prywatna kompilacja bez notatek w zadaniu PHD-TS-103, 2026-11-28, po dopisaniu podrozdziału 4.7.5): treść zajmuje 17 stron, a siedemnasta jest prawie pełna (36 wierszy tekstu, zapas około 3 wierszy); w spisie treści rozdział ma 18 stron (rozdziały zaczynają się na stronie nieparzystej).
 Przed tym zadaniem treść zajmowała 16 stron i 6 wierszy na siedemnastej; decyzja autora z 2026-11-28: zostawić 17 stron i nie skracać rozdziału.
 Każde dalsze dopisanie więcej niż około 3 wierszy albo przywrócenie rysunku z dodatku przenosi tekst na osiemnastą stronę i wymaga cięcia o tej samej wielkości.
+Zmiany w zadaniu PHD-TS-105 (2026-11-29, wyniki X10 z podrozdziału 4.7.6; brzmienia: \agentref{eksperymenty/_build/PHD-TS-105/zmiany.md}): w akapicie o wyróżnikach zdanie o symulacji uzupełniono o macierz odpowiedzi dla dwukubitowego obwodu z transformatą Fouriera (wynik A4, odpowiednik H4); w akapicie o pytaniach badawczych zdanie o symulacji ma liczbę mnogą (Symulacje), bo wniosek o przenoszeniu tylko przy tej samej budowie obwodu powtarza się w X8 i X10; z braku miejsca nie dopisano osobnego zdania o zakresie, w którym tezę o redukcji błędów opartej na pomiarze sprawdzono na symulatorze (obejmuje teraz także dwa algorytmy spoza QCoSamp; do zdania odnoszącego wyniki do tezy z zadania poniżej).
+Objętość po PHD-TS-105: decyzja autora z 2026-11-29 dopuszcza 18,0 stron; rozdział kończy się na osiemnastej stronie z zapasem około jednego wiersza.
 }
 
 W kategoriach kryteriów K1--K6 (tabela~\ref{tab:tb03:cost}) PDU nie zużywa dodatkowych kubitów ani bramek, a płaci wykonaniami obwodów kalibracyjnych (K3), założeniem o powtarzalności błędu (K5) i wąskim zakresem stosowalności metody zorientowanej na problem (K6); korekcji nie zastępuje, bo usuwa jedynie powtarzalną część błędu wyniku.
@@ -700,34 +784,46 @@ Samo to położenie nie wyróżnia jednak PDU: korektę wyznaczaną na obwodach 
 Od metod tych odróżniają ją dwie cechy.
 Po pierwsze, korekta jest tablicą błędów indeksowaną znanym argumentem, a nie funkcją wartości zmierzonej, i wyznacza się ją raz dla rodziny obwodów w każdym okresie między kalibracjami urządzenia, a nie osobno dla każdego obwodu zadania; w danych z urządzeń rodzinę tę tworzą obwody jednej funkcji różniące się konfiguracją wejścia.
 Samo wyznaczanie korekty raz dla obwodów o stałej strukturze ma odpowiednik w preprincie z 2025~r.~\cite{shen_circuit_2025}, więc odrębne dla PDU pozostaje w tej cesze indeksowanie znanym argumentem (podrozdział~\ref{sec:lr:qem}).
-W symulacji z podrozdziału~\ref{subsec:pdu:results:sim} dało ono przewagę przy błędach koherentnych, a przy szumie bez nich regresja liniowa bywała dla funkcji przenoszonej równie dobra albo lepsza.
+W symulacji z podrozdziału~\ref{subsec:pdu:results:sim} dało ono przewagę przy błędach koherentnych, a przy szumie bez nich regresja liniowa bywała dla funkcji przenoszonej równie dobra albo lepsza, podobnie jak macierz odpowiedzi dla dwukubitowego obwodu z podrozdziału~\ref{subsec:pdu:results:alg}.
+% ŹRÓDŁO: wyniki X10, część A, hipoteza A4: eksperymenty/pdu-algorytmy/wyniki/a_wyniki.csv, zadanie A4_miedzy, wariant MR, n = 2: PDU gorsza w 10 z 12 komórek realistycznych (zestaw eksperymenty/weryfikacja-liczb/rozdzial-4-x10.csv, klucz m:a4:mr2:gorsza).
 Po drugie, zbadano stabilność błędu między kalibracjami urządzenia (eksperymenty E2 i E3), a w tekstach głównych tamtych prac takich badań nie znaleziono.
 Skalą demonstracji PDU nie wykracza natomiast poza prace pokrewne, a ceną pierwszej cechy jest wymóg znajomości argumentu (założenie~\ref{itm:pdu:Z7}): gdy argument nie jest znany, cecha ta nie ma zastosowania.
 
-Na pytanie o stabilność błędu (podrozdział~\ref{sec:pdu:scope}) wyniki dają w zakresie badanych urządzeń pięciokubitowych odpowiedź twierdzącą w postaci słabszej: linie trendu nie pozwalają stwierdzić ani narastania błędu, ani jego stałości (rysunek~\ref{fig:pdu:trends}), a korekta wyznaczona raz zwiększała w badanych seriach zgodność wyników z wartościami oczekiwanymi, w obu zbiorach danych (tabela~\ref{tab:pdu:corr}).
-Warunek~\eqref{eq:pdu:stability} sprawdzono bezpośrednio tylko w pojedynczych przykładach, do niespełna trzech godzin od kalibracji funkcji PDU (rysunek~\ref{fig:pdu:example}): zbiorczych wartości błędu średniokwadratowego po korekcie źródła nie podają, a współczynnik korelacji ocenia zgodność kształtu, nie wartości; dla urządzeń siedmiokubitowych dostępne są wyłącznie linie trendu.
-Odpowiedź na pytanie o przenoszenie korekty pozostaje warunkowa (podrozdział~\ref{subsec:pdu:results:two}): korekta poprawia wyniki obwodów, na których ją wyznaczono, a tego, czy przenosi się między funkcjami, czyli jak szeroką rodzinę obwodów obsługuje jedna kalibracja, źródła nie pozwalają potwierdzić.
-Symulacja potwierdza to przy tej samej budowie obwodu, a stałości błędu urządzeń nie rozstrzyga.
+Na pytanie o stabilność błędu (podrozdział~\ref{sec:pdu:scope}) wyniki dają w zakresie badanych urządzeń pięciokubitowych odpowiedź twierdzącą w postaci słabszej: linie trendu nie pozwalają stwierdzić ani narastania błędu, ani jego stałości (rysunek~\ref{fig:pdu:trends}), a korekta wyznaczona raz zmniejszała błąd w każdej z $311$ serii do $21{,}8$~godziny od wyznaczenia tablicy, bez wykrywalnego trendu (podrozdział~\ref{subsec:pdu:results:one}).
+Warunek~\eqref{eq:pdu:stability} sprawdzono w nich bezpośrednio: mediana MSE po korekcie to około $14$-krotność granicy próbkowania, a w $360$ seriach z 2022~r., z transpilacją raz na grupę, $1{,}6$-krotność.
+% ŹRÓDŁO: zbiór C2 (311 serii): mediana MSE po korekcie 0,00685, 14,0 razy 2/(4*1024) (b2_iccs.txt, sekcja 4); eksperyment z 2022 r. (wyniki_5_v2.csv, 360 serii, 49 grup): mediana MSE po 0,000726, MSE po / (2/(4N)) mediana 1,64, poprawa w 360 z 360 (b4_eksperyment5.txt); wykaz B, B-058 i wyniki N1, N2; wykaz A, sekcja 5, punkt 5 (na zbiorze epok: 13 i 1,5 granicy).
+Odpowiedź na pytanie o przenoszenie korekty pozostaje warunkowa (podrozdział~\ref{subsec:pdu:results:two}): korekta poprawia wyniki obwodów, na których ją wyznaczono, a przenoszenia między funkcjami, czyli tego, jak szeroką rodzinę obwodów obsługuje jedna kalibracja, na urządzeniach nie badano.
+Symulacje potwierdzają przenoszenie przy tej samej budowie obwodu, a stałości błędu urządzeń nie rozstrzygają.
+\agenttask{
+Pytania do autora z zadania PHD-TS-108 (weryfikacja rozdziału 4 na danych pierwotnych), których dane nie rozstrzygają:
+(1) Eksperyment E5: w 72 pierwszych iteracjach (13--14.02.2022) korekta pomagała, a w pozostałych 268 szkodziła; kod pierwszych iteracji się nie zachował (najwcześniejsza wersja experiment7.ipynb to bc4311c z 27.03.2022), a wyniki skorygowane są w nich obcięte do przedziału od 0 do 1. Jak liczono wtedy korektę i co zmieniono 14.02.2022?
+(2) Dwie wersje sumowania poprawek rejestrów w experiment7.ipynb (bc4311c: e1[a]+e2[b]; b588481: e1[a]+e2[b]-e1[0]-e2[0]); której używano w iteracjach z lutego, maja i czerwca 2022 r.? Tekst sekcji 4.6 podaje obie.
+(3) Czy deklarowana kalibracja urządzenia (pole last_update_date i zmiana zestawu deklarowanych błędów odczytu raz na dobę) odpowiada kalibracji fizycznej? Od tego zależy, czy dane z 4.7.3 (tablica sprzed zmiany deklarowanych błędów działała prawie tak samo) mówią coś o regule ponownej kalibracji.
+(4) Rysunek trendów (a) z artykułu ICCS: kodu nie ma, a rekonstrukcje z wyniki.csv nie odtwarzają opisu (4 malejące, 2 płaskie, 1 rosnąca); co jest na osi czasu (hipoteza weryfikatora: godziny od pierwszej serii dnia) i z których wierszy go narysowano? Czy rysunek ma zostać w rozprawie?
+(5) Rysunek fig:pdu:pearson w dodatku (plik figures/chp_pdu/pdu_corr_pearson.tex) ma dla urządzenia Lima i zbioru łącznego wartości z pracy magisterskiej (0,892 -> 0,997 i 0,761 -> 0,987), a tabela tab:pdu:corr wartości z danych; czy przerysować go z danych (zmiana pliku rysunku)?
+(6) Czy tabela tab:pdu:corr ma zostać przy zbiorze pracy magisterskiej w postaci zapisanej (z wadami zbioru artykułu, który zawiera), czy przejść na zbiór oczyszczony P2 (10 736 próbek, r 0,793 -> 0,983; dodatek app:results:pdu5)?
+}
 \agenttask{
 Po zatwierdzeniu przez autora tez i numeracji pytań badawczych (sekcja sec:introduction:theses) dopisać w tym akapicie i w podsumowaniu rozdziału numery pytań, na które rozdział odpowiada (roboczo PB1 i PB2, tak jak w sekcjach 4.1, 4.2, 4.6 i 4.7), oraz zdanie odnoszące wyniki do tezy o redukcji błędów opartej na pomiarze (roboczo T1); do tego czasu nie przytaczać brzmienia tezy.
 Uwaga orkiestratora do rozważenia przez autora (to nie jest decyzja): tezę T1 w brzmieniu ogólnym warto zawęzić do zakresu zbadanego w tym rozdziale.
+Uzupełnienie z zadania PHD-TS-105 (2026-11-29): zakres sprawdzenia na symulatorze obejmuje od tego zadania, poza obwodami QCoSamp (podrozdział 4.7.5), także obwód z odwrotną kwantową transformatą Fouriera i wzmacnianie amplitudy (podrozdział 4.7.6); zdanie o tezie powinno to uwzględnić i nie może mówić o potwierdzeniu na urządzeniach.
 }
 
 Przegląd literatury w podrozdziale~\ref{sec:lr:noise} nie potwierdza założenia~(\ref{itm:pdu:Z4}) w postaci mocnej, czyli stałości błędu do następnej kalibracji urządzenia; zgodny jest z postacią słabszą, w której korekta wyznaczona z pomiaru zachowuje ważność przez czas rzędu godzin.
 Wnioski te są pośrednie, bo przytoczone prace mierzą niemal wyłącznie parametry składowe, a nie błąd wyniku obwodu (tabela~\ref{tab:lr:noise:time}).
 Zmiany tych parametrów bywają skokowe~\cite{klimov_fluctuations_2018,burnett_decoherence_2019}, a linia trendu, dopasowana do pomiarów z wielu okresów kalibracji, opisuje średnią zależność błędu od czasu, więc zmian epizodycznych w pojedynczym okresie nie wykrywa.
 Czas od kalibracji jest ponadto wielkością deklarowaną przez dostawcę, a według innych prac częstość kalibracji procesorów IBM, także użytych w tym rozdziale, nie była stała i różniła się między urządzeniami~\cite{wilson_just-in-time_2020,etxezarreta_multiqubit_2023}, więc nie można przyjąć, że kalibracja była zawsze jednym zdarzeniem na dobę.
-Wyniki podrozdziału~\ref{sec:pdu:results} należy zatem czytać jako stwierdzenie, że w badanych seriach korekta pozostawała korzystna, a nie jako dowód stałości błędu w całym okresie między kalibracjami.
-Reguła ponownej kalibracji (podrozdział~\ref{sec:pdu:procedure}) wyznacza tym samym najwyżej górną granicę ważności funkcji PDU: warunek sprawdzany w algorytmie~\ref{alg:pdu:correction} jest konieczny, lecz niewystarczający.
-Nieaktualna funkcja PDU, niespełniająca warunku~\eqref{eq:pdu:criterion}, może błąd zwiększać, a rozpoznać to pozwala dopiero ponowny pomiar węzłów, którego w eksperymentach nie stosowano.
+Wyniki podrozdziału~\ref{sec:pdu:results} należy zatem czytać jako stwierdzenie, że w badanych seriach korekta pozostawała korzystna, a nie jako dowód stałości błędu między kalibracjami; reguła ponownej kalibracji (podrozdział~\ref{sec:pdu:procedure}) jest ostrożna, bo tablica sprzed zmiany deklarowanych błędów działała prawie tak samo, a zmian epizodycznych nie wykrywa.
+% ŹRÓDŁO: wykaz A, sekcja 4, punkt 1 (s06_z4.py: mediana ilorazu 0,233 przy tablicy z poprzedniej epoki deklarowanych błędów odczytu, 201 par, wobec 0,179 w obrębie epoki, 332 serie; w eksperymencie z 2022 r. deklarowana kalibracja między tablicą a serią: mediana 0,023 wobec 0,011, poprawa w każdej z 360 serii).
+Nieaktualną funkcję PDU, niespełniającą warunku~\eqref{eq:pdu:criterion}, rozpoznaje dopiero ponowny pomiar węzłów.
 Odpowiednikiem założenia~(\ref{itm:pdu:Z4}) jest warunek stabilności zaburzeń w schemacie diagnostycznym pracy o zaburzeniach generatorów bramek~\cite{raubitzek_quantum_noise} (podrozdział~\ref{par:lr:noise:generators}).
 Praca ta nie rozstrzyga o stałości błędu między kalibracjami: zaburzenia dopasowano w niej do średniej z przebiegów zbieranych przez kilka miesięcy, nie rozdzielając rozrzutu między przebiegami na próbkowanie, dryf i zmiany kalibracji.
 % ŹRÓDŁO: raubitzek_quantum_noise, wersja opublikowana (eksperymenty/_build/PHD-TS-38/work/pub/published.txt), sekcja VI.B, zastrzeżenie (2) (warunek stabilności), sekcja IV (dopasowanie do średniej z przebiegów) i sekcja VII (ponad pół roku zbierania danych); daty przebiegów w repozytorium danych pracy: od 2025-07-03 do 2025-10-15 (komentarz źródłowy w akapicie par:lr:noise:generators sekcji 3.5).
 Wobec metody PDU, która bramek nie modeluje (założenie~\ref{itm:pdu:Z2}), opis na poziomie generatorów jest zatem uzupełnieniem, a nie uzasadnieniem.
 
-Wyniki dotyczą obwodów metody QCoSamp z jednym kubitem odczytu na urządzeniach pięcio- i siedmiokubitowych, a funkcja PDU jest związana z rodziną obwodów, urządzeniem, układem kubitów i sposobem transpilacji (założenia~\ref{itm:pdu:Z2} i~\ref{itm:pdu:Z5}), więc nie przenoszą się wprost na inne obwody ani na większe urządzenia; kontroli układu kubitów i transpilacji między kalibracją a seriami korygowanymi źródła nie dokumentują.
-Wyniki z urządzeń są znane z tekstu, tabel i rysunków dwóch prac, nie z danych pierwotnych; część wartości odczytano z rysunków.
-Rozbieżności między źródłami (tabela~\ref{tab:pdu:app:discrepancies}) nie da się wyjaśnić bez danych pierwotnych, dlatego wnioski oparto na tym, w czym oba źródła są zgodne.
+Wyniki dotyczą obwodów metody QCoSamp z jednym kubitem odczytu na urządzeniach pięcio- i siedmiokubitowych, a funkcja PDU jest związana z rodziną obwodów, urządzeniem, układem kubitów i sposobem transpilacji (założenia~\ref{itm:pdu:Z2} i~\ref{itm:pdu:Z5}), więc nie przenoszą się wprost na inne obwody ani na większe urządzenia; układu kubitów nie ustalano (podrozdział~\ref{sec:pdu:methodology}).
+Wyniki z urządzeń przeliczono z danych pierwotnych; część liczb z prac źródłowych dotyczy innych serii albo zbiorów (tabela~\ref{tab:pdu:app:discrepancies}).
+% ŹRÓDŁO: wykaz A, pozycja A32 i wykaz B, B-060 (transpilacja); wykaz B, B-061 i B-062 (przeliczenie z danych; zestawienie różnic w tabeli tab:pdu:app:discrepancies).
 W eksperymencie E3 miary po korekcie oceniają powtarzalność błędu w tych samych węzłach, a nie wyznaczanie nieznanej wartości; interpolacji między węzłami na urządzeniach nie używano.
 Wyjaśnienia negatywnego wyniku eksperymentu E5 sprawdzono tylko w symulacji, a koszt pełnej kalibracji rośnie wykładniczo z łączną liczbą kubitów rejestrów argumentu (podrozdział~\ref{sec:pdu:procedure}), co ogranicza skalowalność korekty tablicowej.
 
@@ -742,11 +838,13 @@ Przejście do rozdziału 5 nie przesądza skuteczności PDU dla obrazów (sprawa
 Numery pytań badawczych i odniesienie do tezy dopisać po decyzji autora (zadanie w sekcji 4.8).
 Przy skracaniu (PHD-TS-97) usunięto z podsumowania powtórzenie zdania o liniach trendu (jest w sekcjach 4.7.2 i 4.8; wniosek, że dane nie rozstrzygają stałości błędu, pozostał).
 Zmiany w zadaniu PHD-TS-103 (2026-11-28): dopisano jedno zdanie o symulacji (korekta przenosi się przy tej samej budowie obwodu, lecz nie jest ogólnie lepsza od metod pokrewnych), a zdanie o tym, czego dane nie rozstrzygają, zaczyna się od słów Dane z urządzeń; zdanie o pierwszym wyróżniku zostało bez zmian (dotyczy danych z urządzeń, symulację opisuje zdanie dopisane).
+Zmiana w zadaniu PHD-TS-105 (2026-11-29): zdanie o symulacji obejmuje także obwody z transformatą Fouriera i wzmacnianiem amplitudy (podrozdział 4.7.6); wniosek o przenoszeniu i o braku ogólnej przewagi nad metodami pokrewnymi jest w obu symulacjach ten sam.
+Zmiany w zadaniu PHD-TS-108 (dane pierwotne): zdanie o urządzeniach mówi o zmniejszaniu błędu do około doby od wyznaczenia tablicy (311 serii do 21,8 h; sekcja 4.7.3), wynik E5 jest negatywny łącznie (72 pierwsze iteracje z korzyścią, sekcja 4.7.4), a przenoszenia między funkcjami dane z urządzeń nie badają (tablica zawsze z obwodów korygowanej funkcji); liczb w podsumowaniu nadal nie ma.
 }
 
 W rozdziale przedstawiono metodę PDU, rozwijaną w ramach tej rozprawy: jej definicje, osiem założeń, procedurę kalibracji i korekty wraz z kosztem oraz ilościowy zapis założenia stabilności.
 Metoda jest własną realizacją zasady korekty wyniku kalibrowanej na obwodach o znanym wyniku, a jej wyróżnikami, na których opiera się wkład rozprawy, są korekta indeksowana znanym argumentem, wyznaczana raz dla rodziny obwodów, oraz zbadanie stabilności błędu między kalibracjami urządzenia; pierwszy dane potwierdzają dla obwodów jednej funkcji różniących się wejściem.
-Na badanych urządzeniach pięciokubitowych korekta wyznaczona raz zwiększała w badanych seriach zgodność wyników funkcji jednej zmiennej z wartościami oczekiwanymi w obu zbiorach danych; dla funkcji dwóch zmiennych korekta złożona z poprawek obu rejestrów wyników nie poprawiła.
-W symulacji korekta przenosi się przy tej samej budowie obwodu, lecz nie jest ogólnie lepsza od metod pokrewnych.
-Dane z urządzeń nie rozstrzygają stałości błędu w całym okresie między kalibracjami ani przenoszenia korekty między funkcjami, a metoda wymaga argumentu znanego w chwili korekty.
+Na badanych urządzeniach pięciokubitowych korekta wyznaczona raz zmniejszała błąd wyników funkcji jednej zmiennej w badanych seriach, do około doby od wyznaczenia tablicy; dla funkcji dwóch zmiennych korekta złożona z poprawek obu rejestrów wyników łącznie nie poprawiła.
+W symulacji, także obwodów z transformatą Fouriera i wzmacnianiem amplitudy, korekta przenosi się przy tej samej budowie obwodu, lecz nie jest ogólnie lepsza od metod pokrewnych.
+Dane z urządzeń nie rozstrzygają stałości błędu w całym okresie między kalibracjami, przenoszenia korekty między funkcjami nie badają, a metoda wymaga argumentu znanego w chwili korekty.
 Ten ostatni wymóg jest punktem wyjścia rozdziału~\ref{chapter:pdu_images}, który bada zastosowanie metody do kodowania i rekonstrukcji obrazów.

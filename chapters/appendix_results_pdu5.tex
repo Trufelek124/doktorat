@@ -1,0 +1,124 @@
+% !TeX root = ./../main.tex
+
+\section{Dane pierwotne eksperymentów z rozdziału~\ref{chapter:pdu}}\label{app:results:pdu5}
+\agentinfo{
+Sekcja utworzona w zadaniu PHD-TS-108 (2026-11-29): zbiory danych pierwotnych eksperymentów PDU z lat 2021--2022, reguły ich czyszczenia i wyniki szczegółowe, do których odsyła rozdział 4 (podrozdziały 4.6, 4.7.3 i 4.7.4).
+Dane: repozytorium \agentref{previous_experiments/quantumErrorCorrection} (HEAD b588481, 14.06.2022; tylko do odczytu, nic z niego nie uruchamiano); liczby przeliczyli dwaj niezależni weryfikatorzy: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane-a.md} (identyfikatory A01--A87, skrypty w rozdzial-4-dane-skrypty/a) i \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane-b.md} (identyfikatory B-*, skrypty w rozdzial-4-dane-skrypty/b, wyniki w plikach wyniki/*.tsv); uzgodnienie: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md}.
+Wiersze tabel wygenerowano skryptem \agentref{eksperymenty/_build/PHD-TS-108/skrypty/gen_tabele.py} z plików TSV weryfikatora B (plik wynikowy tabele.txt obok skryptu).
+Nazwy w tekście a w danych: przebieg = grupa serii (dzień, urządzenie, program) z jedną tablicą w zbiorze C2 (w skryptach B: grupa); epoka = okres jednego zestawu deklarowanych błędów odczytu (skrypt A s06_z4.py); eksperyment z 2022 r. = plik wyniki_5_v2.csv i notatnik experiment_rework.ipynb (w skryptach B nazywany eksperymentem 5, co nie jest eksperymentem E5 rozprawy).
+Wiersz input dla tego pliku dopisuje orkiestrator w pliku chapters/appendix_results.tex po wierszu z appendix_results_pdu4.tex.
+Etykiety: app:results:pdu5, tab:pdu:app:time, tab:pdu:app:e4, tab:pdu:app:e5.
+}
+
+Sekcja opisuje zachowane dane eksperymentów z rozdziału~\ref{chapter:pdu}, reguły ich czyszczenia i wyniki szczegółowe, które w rozdziale podano w skrócie.
+Wszystkie liczby przeliczono z danych pierwotnych; różnice między nimi a pracami~\cite{werner_experiment_driven_2022,werner_magisterka_2022} zestawia tabela~\ref{tab:pdu:app:discrepancies}.
+
+\paragraph{Zbiory danych.}
+Wyniki z lat 2021--2022 zapisano w czterech plikach.
+Pierwszy obejmuje okres 23.05.2021--20.01.2022 i ma $13\,085$ wierszy, każdy z wynikiem jednego węzła, wartością oczekiwaną, czasem zapisu, deklarowanym czasem od kalibracji urządzenia i deklarowanymi błędami odczytu; są w nim serie obwodu referencyjnego i składnika $\coscomp_{2,0}$ (eksperymenty E2 i E3) oraz, w $480$ wierszach o innym układzie kolumn, szereg z eksperymentu E4.
+% ŹRÓDŁO: wyniki.csv: 12 605 wierszy 21-polowych i 480 wierszy 20-polowych (E4, bez kolumny q3; etykieta programu 1/2(1+cosphi) jest w nich myląca); daty w dwóch formatach, przecinek dziesiętny w kolumnach errorq*; wykaz A, sekcja 2 (skrypt wspolne.py), wykaz B, sekcja 2.8.
+Drugi zawiera eksperyment E3 z 2022~r. ($360$ serii w $49$ grupach, 6.03--14.06.2022; tablica i do $10$ serii tych samych obwodów, transpilowanych raz na grupę), trzeci eksperyment E5 ($340$ iteracji po $64$ obwody, $48$ kalibracji, 13.02--12.06.2022), a czwarty zbiór z pracy~\cite{werner_experiment_driven_2022} ($6006$ wierszy); macierze gęstości z eksperymentu E1 są w $71$ osobnych plikach.
+% ŹRÓDŁO: wyniki_5_v2.csv (5760 wierszy, 360 serii, grupy: 33 po 10 serii, 12 po 1, pozostałe 2--6; wykaz B, sekcja 2.5, skrypt b4_eksperyment5.py); wyniki_seven.csv (21 760 wierszy; B, sekcja 2.7); wyniki_corrected_summary.csv (B, sekcja 2.2); katalog dm/ (72 pliki, w tym duplikat; A, A15).
+Każdy obwód wykonano $1024$ razy, a od maja 2022~r. i w tomografii $4000$ razy.
+% ŹRÓDŁO: wyniki.csv: result0 + result1 = 1024 we wszystkich wierszach; wyniki_5_v2.csv: 318 serii po 1024 (III--IV 2022), 42 po 4000 (VI 2022); wyniki_seven.csv: 225 iteracji po 1024 (II 2022), 115 po 4000 (V--VI 2022); quantum_tomography_1q.py, w. 93 (shots 4000); wykaz A, A03, wykaz B, sekcje 2.5 i 2.7.
+Serią nazywa się ciąg kolejnych węzłów $0,\dots,15$ (w E4: $0,\dots,7$) tego samego urządzenia i programu; od 2.12.2021~r. wszystkie obwody serii wysyłano w jednym zadaniu.
+W eksperymentach z 2021~r. i w eksperymencie E5 obwody transpilowano od nowa w każdej serii, a układu kubitów nie ustalano ani nie zapisywano.
+% ŹRÓDŁO: wykaz A, sekcja 2 (821 serii pełnych, 75 niepełnych; 296 serii z jedną chwilą zapisu) i pozycja A32; wykaz B, B-060; experiment7.ipynb, komórka 36.
+
+\paragraph{Zbiór z pracy~\cite{werner_experiment_driven_2022} i jego oczyszczenie.}
+Zbiór ten powstał po zebraniu danych: dla wybranych dni tablicą była pierwsza seria dnia, a korygowano wszystkie dalsze serie tego dnia.
+W porównaniu z plikiem wyników $762$ jego wiersze mają inną etykietę urządzenia, $842$ to powtórzenia ($49$ serii zapisanych więcej niż raz), w czterech blokach serie kilku urządzeń skorygowano tablicą jednego z nich, a $134$ wiersze pochodzą z niepełnych serii, stąd liczności niepodzielne przez $16$.
+% ŹRÓDŁO: b2_iccs.txt, sekcje 2 i 5 (dopasowanie każdego wiersza do wyniki.csv, 0 niedopasowanych; np. blok ,,Belem 14.12.2021'', 448 wierszy = Bogota 160 + Belem 160 + Quito 128 z tablicą Bogota 10:04:42; blok Belem z 10.01.2022 zapisany dwa razy); wykaz B, sekcja 2.2 i B-040, B-068; wykaz A, A40.
+Zbiór z pracy~\cite{werner_magisterka_2022} zawiera te wiersze oraz część eksperymentu E3 z 2022~r., więc dziedziczy te wady.
+Oczyszczenie sprawdzono dwiema regułami: C1 zostawia wiersze zapisane, z etykietą z pliku wyników, korygowane tablicą tego samego urządzenia i dnia, każdy raz i bez serii tablicy ($4940$ próbek); C2 odtwarza zbiór z pliku wyników, przyjmując dla każdego dnia, urządzenia i funkcji zbioru za tablicę pierwszą pełną serię dnia, a za korygowane następne pełne serie ($4976$ próbek, $311$ serii z $34$ przebiegów).
+Wyniki obu reguł podaje tabela~\ref{tab:pdu:app:iccs}: współczynnik Pearsona rośnie po korekcie z $0{,}87$ do $0{,}97$, jak w zbiorze zapisanym, a w zbiorze C2 żadna seria nie pogorszyła się.
+% ŹRÓDŁO: b2_iccs.txt, sekcje 3 i 4 (C1: r 0,8741 -> 0,9724; C2: r 0,8722 -> 0,9718, mediana ilorazu MSE 0,184, pogorszenie w 0 seriach).
+Analogiczny zbiór dla pracy~\cite{werner_magisterka_2022}, czyli C2 z całym plikiem z 2022~r. ($10\,736$ próbek), daje $r$ z $0{,}793$ do $0{,}983$, $\tau$ z $0{,}628$ do $0{,}885$ i $r_{\mathrm{S}}$ z $0{,}788$ do $0{,}974$, wobec $0{,}798$--$0{,}979$, $0{,}633$--$0{,}873$ i $0{,}792$--$0{,}970$ w zbiorze zapisanym (tabela~\ref{tab:pdu:corr}).
+% ŹRÓDŁO: b1_tab_corr.tsv, klucze P2:lacznie:* (r 0,793279 -> 0,983153, tau 0,627688 -> 0,885296, r_S 0,787867 -> 0,974318) i msc:lacznie10086:*; wykaz B, sekcja 3.1 (wariant P2, decyzja o wariancie należy do autora).
+
+\paragraph{Korekta w funkcji czasu od wyznaczenia tablicy.}
+Tabela~\ref{tab:pdu:app:time} podaje iloraz błędu średniokwadratowego serii po korekcie do błędu przed nią w zbiorze C2, w przedziałach czasu od wyznaczenia tablicy, z $95$-procentowymi przedziałami ufności mediany: rozkładowym, ze statystyk pozycyjnych, i bootstrapowym, losującym całe przebiegi.
+Korelacja rang ilorazu z czasem wynosi $-0{,}065$ ($p=0{,}25$), a nachylenie logarytmu ilorazu w obrębie przebiegów odpowiada czynnikowi $1{,}12$ na $10$~godzin ($95\%$ PU $0{,}93$--$1{,}38$).
+% ŹRÓDŁO: b5_czas.tsv: C2:spearman_rho -0,0655, C2:spearman_p 0,250, C2:czynnik_10h 1,1247, C2:czynnik_10h_PU 0,930; 1,383 (bootstrap przebiegów, efekty stałe przebiegów); wykaz B, sekcja 2.6.
+W $158$ z $311$ serii deklarowana aktualizacja parametrów urządzenia nastąpiła po wyznaczeniu tablicy; w $12$ przebiegach z seriami obu rodzajów iloraz po aktualizacji był większy w $7$ (czynnik $1{,}09$, test znaków $p=0{,}77$), a różnica bez podziału na przebiegi ($0{,}15$ wobec $0{,}21$) wynika z ich składu.
+% ŹRÓDŁO: b5_czas.tsv: C2:serie_po_aktualizacji 158, C2:mediana_po_aktualizacji 0,153, C2:mediana_bez_aktualizacji 0,206, C2:MW_p 9e-9, C2:grupy_z_oboma 12, C2:grupy_po_aktualizacji_gorzej 7, C2:czynnik_po_aktualizacji_w_grupach 1,090, C2:test_znakow_p 0,774.
+Grupowanie według okresów jednego zestawu deklarowanych błędów odczytu, zmienianego raz na dobę, daje medianę $0{,}18$ dla tablicy z tego samego okresu ($332$ serie do $16$~godzin, w tym $0{,}13$ dla $18$ serii po $12$~godzinach) i $0{,}23$ dla tablicy z ostatniej serii okresu poprzedniego zastosowanej do pierwszej serii następnego ($201$ par, także przy odstępie ponad $72$~godzin); w tym grupowaniu iloraz przekroczył $1$ w dwóch seriach z każdej z tych grup.
+% ŹRÓDŁO: wykaz A, s06_z4_wynik.txt, część 2: n = 332, R mediana 0,179, R > 1: 2, maks. czas w epoce 16,0 h, 12--24 h: n = 18, mediana 0,130; tablica z poprzedniej epoki: n = 201, mediana 0,233, R > 1: 2, odstęp ponad 72 h: n = 60, mediana 0,235; część 1: jeden zestaw błędów w 226 z 234 par (urządzenie, dzień).
+W eksperymencie z 2022~r. mediana ilorazu wynosi $0{,}019$ ($360$ serii do $10$~godzin od pierwszej serii grupy, poprawa w każdej), $0{,}023$ przy deklarowanej kalibracji urządzenia między tablicą a serią i $0{,}011$ bez niej.
+% ŹRÓDŁO: b4_eksperyment5.txt (mediana ilorazu 0,0194, 360 z 360 serii z poprawą); s06_z4_wynik.txt, część 3 (z deklarowaną kalibracją n = 265, mediana 0,0231; bez n = 95, 0,0113); b5_czas.txt (czas od pierwszej serii grupy do 10,0 h; tablica nie ma znacznika czasu, kolumna time_since_error nie mierzy czasu od tablicy, wykaz B, sekcja 2.5).
+Po $12$~godzinach dane obejmują tylko trzy przebiegi (Athens i Manila 24.06.2021~r., Santiago 16.09.2021~r.), deklarowana aktualizacja parametrów zmienia się często (mediana $54$~min przed serią) i nie musi oznaczać kalibracji fizycznej, a mediana dla tego przedziału zależy od grupowania ($0{,}28$ albo $0{,}13$).
+% ŹRÓDŁO: b5_czas.tsv, C2:grupy_po_12h; b5_czas.txt (czas od deklarowanej aktualizacji: mediana 54 min); wykaz A, s06 (0,130) i wykaz B (0,275).
+W $43$ z $360$ serii z 2022~r. widoczność prążków była mniejsza od $0{,}2$, a mimo to po korekcie $r$ bliskie $1$ (urządzenie Belem 12.06.2022~r.: $r$ wyniku $0{,}07$--$0{,}14$, po korekcie $0{,}999$): przy obwodach kalibracyjnych równych korygowanym kształt odtwarza tablica, a nie pomiar.
+% ŹRÓDŁO: b4_eksperyment5.txt (serie z v < 0,2: 43, z v < 0,1: 22; Belem 12.06.2022: 10 serii, v 0,051--0,076, MSE 0,129 -> 0,00018); wykaz B, sekcja 2.5 i wynik N3.
+
+\begin{table}[htbp]
+\centering
+\caption[Korekta funkcją PDU w funkcji czasu od wyznaczenia tablicy]{Iloraz błędu średniokwadratowego serii po korekcie do błędu przed korektą w funkcji czasu od wyznaczenia tablicy: zbiór C2 ($311$ serii, $34$ przebiegi, $7$ urządzeń pięciokubitowych, 2021~r.); czas od wyznaczenia tablicy, liczba serii, przebiegów (Przeb.) i~urządzeń (Urz.), mediana ilorazu z~$95$-procentowymi przedziałami ufności: rozkładowym (PU rozkł.) i~bootstrapowym po przebiegach (PU przeb.) oraz mediana MSE po korekcie; w żadnej serii iloraz nie przekroczył $1$ (największy: $0{,}64$).
+Opracowanie własne na podstawie danych z~eksperymentów.}
+\label{tab:pdu:app:time}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrcccc@{}}
+\toprule
+\textbf{Czas} & \textbf{Serie} & \textbf{Przeb.} & \textbf{Urz.} & \textbf{Mediana} & \textbf{PU rozkł.} & \textbf{PU przeb.} & \textbf{MSE po} \\
+\midrule
+0--1 h & 117 & 34 & 7 & 0,190 & [0,172; 0,207] & [0,167; 0,215] & 0,0074 \\
+1--3 h & 107 & 27 & 7 & 0,187 & [0,153; 0,206] & [0,133; 0,213] & 0,0066 \\
+3--6 h & 43 & 17 & 6 & 0,160 & [0,146; 0,196] & [0,143; 0,196] & 0,0064 \\
+6--12 h & 37 & 9 & 4 & 0,165 & [0,150; 0,183] & [0,135; 0,225] & 0,0064 \\
+12--21,8 h & 7 & 3 & 3 & 0,275 & [0,220; 0,537] & [0,245; 0,430] & 0,0063 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/b/wyniki/b5_czas.tsv, klucze C2:<przedział>:serie, grupy, urzadzenia, mediana, PU_rozkl, PU_boot_grup, MSE_po_mediana; C2:czas_max_h 21,75; C2:iloraz_gt_1 0; C2:iloraz_max 0,641; czas = pierwszy wiersz serii minus ostatni wiersz serii tablicy (zegar zapisu w wyniki.csv); kolumna MSE po: mediana MSE po korekcie w przedziale; wykaz B, sekcja 2.6 i wynik N1; urządzenia 3--6 h bez Athens, 6--12 h Athens, Bogota, Manila, Santiago, 12--21,8 h Athens, Manila, Santiago.
+
+\paragraph{Szereg dwuskładnikowy (eksperyment E4).}
+Eksperyment E4 wykonano na pięciu urządzeniach w dniach 18 i 19 stycznia 2022~r.: $60$ serii po $8$ węzłów; tablicą była pierwsza seria przebiegu tego samego obwodu, indeksowana konfiguracją wejścia (tabela~\ref{tab:pdu:app:e4}).
+Na wszystkich urządzeniach wynik nieskorygowany jest słabo albo ujemnie skorelowany z wartościami oczekiwanymi, a po korekcie $r$ przekracza $0{,}96$, co jest miarą powtarzalności błędu tego samego obwodu, a nie przenoszenia korekty.
+% ŹRÓDŁO: wyniki.csv, 480 wierszy 20-polowych; wartości oczekiwane w pliku równe (1+cos a)/4 + (1+cos 2a)/4; tablica: retrieve_research_data.py, w. 482--487; wykaz B, sekcja 2.8 (skrypt b6_e4.py); wariant trzech przebiegów dla Belem (5 + 10 + 10 serii): r -0,379 -> 0,967, bez zmiany wniosku.
+
+\begin{table}[htbp]
+\centering
+\caption[Korekta szeregu dwuskładnikowego na pięciu urządzeniach]{Korekta szeregu dwuskładnikowego $\tfrac{1}{2}(\coscomp_{1,0}+\coscomp_{2,0})$ (eksperyment E4): liczba serii po tablicy, liczba próbek $N$, współczynnik Pearsona $r$ przed korektą i po korekcie, zakres błędu średniokwadratowego serii przed korektą i po korekcie oraz mediana ich ilorazu.
+Opracowanie własne na podstawie danych z~eksperymentów.}
+\label{tab:pdu:app:e4}
+\footnotesize
+\begin{tabular}{@{}lrrrrccc@{}}
+\toprule
+\textbf{Urządzenie} & \textbf{Serie} & $N$ & $r$ \textbf{przed} & $r$ \textbf{po} & \textbf{MSE przed} & \textbf{MSE po} & \textbf{Iloraz} \\
+\midrule
+Belem & 24 & 192 & $-0{,}374$ & 0,968 & 0,054--0,089 & 0,0015--0,0089 & 0,051 \\
+Bogota & 9 & 72 & $-0{,}026$ & 0,990 & 0,057--0,071 & 0,0008--0,0039 & 0,020 \\
+Lima & 9 & 72 & $-0{,}391$ & 0,982 & 0,065--0,086 & 0,0010--0,0038 & 0,036 \\
+Manila & 4 & 32 & $-0{,}168$ & 0,984 & 0,063--0,068 & 0,0023--0,0040 & 0,049 \\
+Quito & 9 & 72 & 0,586 & 0,973 & 0,034--0,063 & 0,0010--0,0053 & 0,086 \\
+łącznie & 55 & 440 & $-0{,}105$ & 0,974 & 0,034--0,089 & 0,0008--0,0089 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: b6_e4.tsv, klucze <urządzenie>:serie_kor, N, r_przed, r_po, MSE_przed_min, MSE_przed_max, MSE_po_min, MSE_po_max, iloraz_mediana oraz lacznie:N, r_przed, r_po; łącznie także tau -0,059 -> 0,848 i r_S -0,078 -> 0,950 (b6_e4.txt); wykaz B, sekcja 2.8, wynik N4.
+
+\paragraph{Funkcja dwóch zmiennych (eksperyment E5).}
+Dane eksperymentu E5 łączą trzy wersje kodu korekty, które dają przeciwne wyniki (tabela~\ref{tab:pdu:app:e5}).
+W $72$ pierwszych iteracjach wyniki skorygowane obcięto do przedziału $[0,1]$, a korekta zmniejszyła błąd średniokwadratowy w każdej z nich; kod tych iteracji się nie zachował, a samo obcięcie zastosowane do późniejszych iteracji tej różnicy nie tłumaczy ($r=0{,}373$ po korekcie).
+W iteracjach zgodnych z zachowanym kodem poprawką jest suma błędów obu rejestrów, w wersji z czerwca 2022~r. pomniejszona o ich błędy w węźle $-\pi$; obie postacie są addytywne, więc dane nie wskazują, której użyto.
+% ŹRÓDŁO: b7_e5.txt (fazy kodu: obciete 72, inna_kolumna 58, polowa 210; obcięcie zastosowane do 268 późniejszych iteracji: r 0,5071 -> 0,3731); experiment7.ipynb, komórka 30 w wersjach bc4311c i b588481; wykaz B, sekcja 2.7 i wynik N5; wykaz A, A39.
+
+\begin{table}[htbp]
+\centering
+\caption[Wynik eksperymentu E5 według wersji kodu korekty]{Wynik eksperymentu E5 (funkcja dwóch zmiennych, urządzenia siedmiokubitowe) według wersji kodu korekty: liczba iteracji po $64$ obwody, współczynnik Pearsona $r$ przed korektą i po korekcie, mediana błędu średniokwadratowego iteracji i liczba iteracji, w których korekta go zmniejszyła.
+Opracowanie własne na podstawie danych z~eksperymentów.}
+\label{tab:pdu:app:e5}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}rcccr@{}}
+\toprule
+\textbf{Iteracje} & \textbf{Liczba} & $r$ \textbf{przed} & $r$ \textbf{po} & \textbf{MSE przed / po} & \textbf{Spadek MSE} \\
+\midrule
+13--14.02.2022, wynik obcięty do $[0,1]$, kod niezachowany & 72 & 0,513 & 0,752 & 0,101 / 0,050 & 72 \\
+14.02.2022, inny zapis kolumny pomocniczej & 58 & 0,540 & 0,391 & 0,080 / 0,117 & 5 \\
+14.02--12.06.2022, zgodne z zachowanym kodem & 210 & 0,499 & 0,320 & 0,078 / 0,120 & 9 \\
+łącznie & 340 & 0,507 & 0,418 & 0,087 / 0,104 & 86 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: b7_e5.txt, wiersze tylko_obciete (N = 4608, r 0,5128 -> 0,7521, MSE 0,1009 -> 0,0502, 72 z 72), faza_inna_kolumna (N = 3712, r 0,5397 -> 0,3911, MSE 0,0796 -> 0,1165, 5 z 58), faza_polowa (N = 13 440, r 0,4987 -> 0,3200, MSE 0,0781 -> 0,1204, 9 z 210) i lacznie (N = 21 760, r 0,5069 -> 0,4181, MSE 0,0870 -> 0,1042, 86 z 340, Wilcoxon par p = 3,6e-12); daty faz: b7_e5.txt, lista ,,fazy na urządzeniach i daty'' (faza polowa: od 14.02.2022, jedna iteracja Perth, do 12.06.2022); wykaz B, sekcja 2.7.

@@ -29,22 +29,25 @@ ROZBIEŻNOŚĆ: podpis w pracy magisterskiej podaje dla urządzenia Santiago wę
 Po recenzji rozdziału 4 (zadanie PHD-TS-91, 2026-11-27): dodano tabelę tab:pdu:app:discrepancies z rozbieżnościami źródeł (wcześniej opisanymi tylko w konspektach), zdania o definicji próbki i o przedziałach ufności liczonych dla serii (przeniesione z sekcji 4.6 i 4.7 dla objętości rozdziału) oraz uwagi w podpisie tabeli tab:pdu:app:iccs (przyrost 0,099 w tekście artykułu, pochodzenie kolumn z wykresu niewłączonego do artykułu, suma 6006).
 Wiersz tabeli o macierzy gęstości przywołuje wersję roboczą artykułu, czyli tekst wykomentowany w jego źródle (Lima, 7/8 pi); DO DECYZJI AUTORA, czy taki wiersz może zostać w wersji do oddania.
 Sekcja dodatku zajmowała przed poprawkami 2 strony; po dodaniu tabeli i trzech zdań zajmuje więcej (liczba w pliku \agentref{eksperymenty/recenzje/rozdzial-4-poprawki.md}).
+Stan po zadaniu PHD-TS-108 (2026-11-29, dane pierwotne \agentref{previous_experiments/quantumErrorCorrection}; wykazy \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane-a.md} i \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane-b.md}): tabele tab:pdu:app:pvalues i tab:pdu:app:iccs przeliczono z danych (zbiór pracy magisterskiej i zbiór artykułu w postaci zapisanej, oczyszczone warianty C1 i C2 w tab:pdu:app:iccs); tabela tab:pdu:app:discrepancies ma kolumnę z wartością z danych, przyjętą w rozprawie; podpisy rysunków podają urządzenie, węzeł i dobór punktów według danych.
+Uwagi dotyczące wykresu pearson.png i tabeli artykułu (DO WIADOMOŚCI AUTORA): r przed korektą i przyrosty z tego wykresu odpowiadają wersji zbioru zapisanej w pliku (Belem 1248 próbek), a liczności i współczynniki po korekcie w tabeli artykułu (Belem 1360, Quito 154) wersji, w której 112 próbek urządzenia Quito z 14.12.2021 r. oznaczono jako Belem (wykaz B, sekcja 2.2); tau po korekcie dla Santiago w artykule (0,91) nie odtwarza się (dane 0,894).
 }
 
 Dodatek uzupełnia rozdział~\ref{chapter:pdu} o pięć elementów.
 Tabela~\ref{tab:pdu:app:pvalues} podaje p-wartości testów istotności współczynników korelacji z tabeli~\ref{tab:pdu:corr} dla funkcji jednej zmiennej; testy te dotyczą hipotezy o braku korelacji z wartościami oczekiwanymi, a nie poprawy po korekcie.
-Źródła nie definiują próbki, a przyjęta w podrozdziale~\ref{sec:pdu:methodology} definicja (wynik dla jednego węzła w jednej serii) nie tłumaczy liczności pięciu z siedmiu urządzeń, które nie są wielokrotnościami $16$.
+Przyjęta w podrozdziale~\ref{sec:pdu:methodology} definicja próbki (wynik dla jednego węzła w jednej serii) jest zgodna z kodem analizy, a liczności pięciu z siedmiu urządzeń, niebędące wielokrotnościami $16$, wynikają z niepełnych serii z 2021~r. (dodatek~\ref{app:results:pdu5}).
+% ŹRÓDŁO: PearsonWilcoxonTest.ipynb; 134 wiersze zbioru artykułu z niepełnych serii (Athens 4, Lima 14, Manila 67, Quito 26, Santiago 23); wykaz A, A40, wykaz B, B-068.
 Przedziały ufności z tabeli~\ref{tab:pdu:corr} zakładają niezależność próbek i rozkład normalny obu zmiennych, są więc przybliżone i optymistyczne: próbki z jednej serii dzielą stan urządzenia, a wartości oczekiwane tworzą stałą siatkę.
 Gdy za niezależną jednostkę przyjąć serię, czyli w miejsce liczby próbek $N$ wstawić $N/16$ w eksperymencie E3 i $N/64$ w eksperymencie E5, przedziały przed korektą i po korekcie pozostają w eksperymencie E3 rozłączne dla wszystkich urządzeń poza Athens, a w eksperymencie E5 zachodzą na siebie dla każdego urządzenia i dla zbioru łącznego ($[0{,}42;\,0{,}58]$ i $[0{,}33;\,0{,}50]$).
-% ŹRÓDŁO: obliczenie własne z wartości r i N z tabeli tab:pdu:corr: tanh(artanh(r) +/- 1,96/sqrt(n-3)) dla n = N/16 (E3, część całkowita) i n = N/64 (E5); E5 łącznie: n = 340, r = 0,507: [0,423; 0,582]; r = 0,418: [0,326; 0,502]; skrypt eksperymenty/recenzje/_robocze/PHD-TS-62/analiza_wrazliwosci.py, wynik powtórzony w PHD-TS-91 (plik powt_analiza_wrazliwosci.txt); liczności 100, 1470, 1667, 1162 i 679 nie dzielą się przez 16.
-Tabela~\ref{tab:pdu:app:iccs} zawiera wyniki dla mniejszego zbioru danych, opisanego w pracy~\cite{werner_experiment_driven_2022}, a tabela~\ref{tab:pdu:app:discrepancies} zestawia rozbieżności między źródłami, na których opiera się rozdział.
+% ŹRÓDŁO: wartości z danych, eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/b/wyniki/b1_tab_corr.tsv, klucze msc:*:PU_serie_przed, PU_serie_po, PU_serie_rozlaczne (E3, n = część całkowita N/16) i E5:*:PU_serie_* (n = N/64); E5 łącznie: n = 340: [0,423; 0,582] i [0,326; 0,502]; wykaz B, sekcja 2.1 (wniosek potwierdzony także po zmianie wiersza Lima).
+Tabela~\ref{tab:pdu:app:iccs} zawiera wyniki dla mniejszego zbioru danych, opisanego w pracy~\cite{werner_experiment_driven_2022}, w postaci zapisanej i po oczyszczeniu, a tabela~\ref{tab:pdu:app:discrepancies} zestawia różnice między danymi a pracami źródłowymi.
 Rysunek~\ref{fig:pdu:app:density} przedstawia macierz gęstości kubitu odczytu omawianą w podrozdziale~\ref{subsec:pdu:results:devices}, a rysunek~\ref{fig:pdu:app:scatter} rozrzut pojedynczych pomiarów błędu, do którego odnosi się podrozdział~\ref{subsec:pdu:results:stability}.
 
 \begin{table}[htbp]
 \centering
 \caption[P-wartości współczynników korelacji dla funkcji jednej zmiennej]{P-wartości testów istotności współczynników korelacji z tabeli~\ref{tab:pdu:corr} dla funkcji jednej zmiennej (eksperyment E3), przed korektą i po korekcie funkcją PDU.
-Zapis $0$ oznacza wartość podaną w źródle jako $0{,}0$, czyli mniejszą od najmniejszej dodatniej liczby reprezentowalnej w arytmetyce zmiennoprzecinkowej.
-Dane z~pracy~\cite{werner_magisterka_2022}.}
+Zapis $0$ oznacza wartość mniejszą od najmniejszej dodatniej liczby reprezentowalnej w arytmetyce zmiennoprzecinkowej.
+Opracowanie własne na podstawie danych zbioru z~pracy~\cite{werner_magisterka_2022}.}
 \label{tab:pdu:app:pvalues}
 \footnotesize
 \begin{tabular}{@{}lrcccccc@{}}
@@ -53,74 +56,97 @@ Dane z~pracy~\cite{werner_magisterka_2022}.}
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
 \textbf{Urządzenie} & $N$ & przed & po & przed & po & przed & po \\
 \midrule
-Athens & 100 & $3{,}45\cdot10^{-69}$ & $1{,}26\cdot10^{-72}$ & $2{,}0\cdot10^{-35}$ & $1{,}56\cdot10^{-37}$ & $2{,}1\cdot10^{-64}$ & $2{,}6\cdot10^{-73}$ \\
-Belem & 1248 & $0$ & $0$ & $1{,}9\cdot10^{-235}$ & $0$ & $7{,}8\cdot10^{-316}$ & $0$ \\
+Athens & 100 & $3{,}45\cdot10^{-69}$ & $1{,}27\cdot10^{-72}$ & $2{,}05\cdot10^{-35}$ & $1{,}57\cdot10^{-37}$ & $2{,}12\cdot10^{-64}$ & $2{,}57\cdot10^{-73}$ \\
+Belem & 1248 & $0$ & $0$ & $1{,}91\cdot10^{-235}$ & $0$ & $0$ & $0$ \\
 Bogota & 3760 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
 Lima & 1470 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
 Manila & 1667 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
-Quito & 1162 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
-Santiago & 679 & $1{,}58\cdot10^{-215}$ & $0$ & $1{,}8\cdot10^{-163}$ & $3{,}2\cdot10^{-255}$ & $1{,}5\cdot10^{-199}$ & $0$ \\
+Quito & 1162 & $0$ & $0$ & $7{,}54\cdot10^{-270}$ & $0$ & $0$ & $0$ \\
+Santiago & 679 & $1{,}59\cdot10^{-215}$ & $0$ & $5{,}49\cdot10^{-165}$ & $1{,}01\cdot10^{-245}$ & $5{,}55\cdot10^{-206}$ & $0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+% ŹRÓDŁO tabeli (PHD-TS-108): b1_tab_corr.tsv, klucze msc:<urządzenie>:p_r_przed, p_r_po, p_tau_przed, p_tau_po, p_rs_przed, p_rs_po (scipy.stats: pearsonr, kendalltau, spearmanr); wiersze z gen_tabele.py. Praca magisterska (03.tex) podawała m.in. Quito tau przed 0 (wartość dla 1338 próbek; B-P176), Belem r_S przed 7,8e-316, Santiago tau 1,8e-163 i 3,2e-255, r_S przed 1,5e-199 (wykładniki nieodtwarzalne, B-P182--B-P184; przyczyny nie ustalono).
 
 \begin{table}[htbp]
 \centering
-\caption[Współczynniki korelacji dla zbioru danych z artykułu ICCS 2022]{Współczynniki korelacji wyników z wartościami oczekiwanymi dla zbioru danych opisanego w pracy~\cite{werner_experiment_driven_2022}: współczynnik Pearsona $r$ przed korektą, jego przyrost i wartość po korekcie funkcją PDU oraz współczynniki po korekcie podane w tabeli artykułu ($r$, $\tau$ Kendalla, $r_{\mathrm{S}}$ Spearmana); $N$ oznacza liczbę próbek.
-Wszystkie p-wartości podane w artykule wynoszą $2{,}2\cdot10^{-16}$.
-Wartości przed korektą i przyrosty pochodzą z wykresu dołączonego do materiałów artykułu, lecz niewłączonego do jego tekstu; tekst artykułu podaje dla urządzenia Santiago przyrost $0{,}099$, a dla urządzenia Belem wartość po korekcie z wykresu ($0{,}9661$) zaokrągla się inaczej niż w tabeli artykułu.
-Łączna liczność jest sumą liczności z tabeli artykułu i w jego tekście nie pada.}
+\caption[Współczynniki korelacji dla zbioru danych z artykułu ICCS 2022]{Współczynniki korelacji wyników z wartościami oczekiwanymi dla zbioru danych opisanego w pracy~\cite{werner_experiment_driven_2022}, przeliczone z danych: Pearsona $r$, Kendalla $\tau$ i Spearmana $r_{\mathrm{S}}$ przed korektą i po korekcie funkcją PDU; $N$ oznacza liczbę próbek.
+Część górna: zbiór w postaci zapisanej, z etykietami urządzeń z pliku; dolne wiersze: zbiór po oczyszczeniu regułami C1 i C2 (dodatek~\ref{app:results:pdu5}).
+Tabela artykułu podaje dla urządzeń Belem i Quito liczności $1360$ i $154$ oraz $\tau=0{,}91$ po korekcie dla Santiago, a jego tekst przyrost $r$ dla Santiago $0{,}099$ (tabela~\ref{tab:pdu:app:discrepancies}).
+Opracowanie własne na podstawie danych z~eksperymentów.}
 \label{tab:pdu:app:iccs}
 \footnotesize
 \begin{tabular}{@{}lrcccccc@{}}
 \toprule
- & & \multicolumn{3}{c}{$r$ (wykres źródłowy)} & \multicolumn{3}{c}{po korekcie (tabela artykułu)} \\
-\cmidrule(lr){3-5}\cmidrule(l){6-8}
-\textbf{Urządzenie} & $N$ & przed & przyrost & po & $r$ & $\tau$ & $r_{\mathrm{S}}$ \\
+ & & \multicolumn{2}{c}{$r$} & \multicolumn{2}{c}{$\tau$} & \multicolumn{2}{c}{$r_{\mathrm{S}}$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Urządzenie} & $N$ & przed & po & przed & po & przed & po \\
 \midrule
-Athens & 100 & 0,9787 & 0,0032 & 0,9819 & 0,98 & 0,91 & 0,98 \\
-Belem & 1360 & 0,8364 & 0,1297 & 0,9661 & 0,96 & 0,85 & 0,96 \\
-Bogota & 1856 & 0,8866 & 0,0846 & 0,9712 & 0,97 & 0,85 & 0,96 \\
-Lima & 990 & 0,8983 & 0,0728 & 0,9711 & 0,97 & 0,84 & 0,96 \\
-Manila & 1027 & 0,8203 & 0,1438 & 0,9641 & 0,96 & 0,84 & 0,95 \\
-Quito & 154 & 0,9538 & 0,0298 & 0,9836 & 0,98 & 0,89 & 0,97 \\
-Santiago & 519 & 0,9785 & 0,0099 & 0,9884 & 0,99 & 0,91 & 0,98 \\
-łącznie & 6006 & 0,8760 & 0,0947 & 0,9707 & -- & -- & -- \\
+Athens & 100 & 0,979 & 0,982 & 0,886 & 0,913 & 0,973 & 0,982 \\
+Belem & 1248 & 0,836 & 0,966 & 0,653 & 0,843 & 0,828 & 0,956 \\
+Bogota & 1856 & 0,887 & 0,971 & 0,728 & 0,855 & 0,888 & 0,962 \\
+Lima & 990 & 0,898 & 0,971 & 0,741 & 0,845 & 0,897 & 0,957 \\
+Manila & 1027 & 0,821 & 0,964 & 0,662 & 0,842 & 0,818 & 0,956 \\
+Quito & 266 & 0,954 & 0,984 & 0,788 & 0,895 & 0,930 & 0,977 \\
+Santiago & 519 & 0,979 & 0,988 & 0,878 & 0,894 & 0,972 & 0,980 \\
+łącznie & 6006 & 0,876 & 0,971 & 0,712 & 0,854 & 0,871 & 0,962 \\
+\midrule
+łącznie, C1 & 4940 & 0,874 & 0,972 & 0,713 & 0,859 & 0,871 & 0,963 \\
+łącznie, C2 & 4976 & 0,872 & 0,972 & 0,709 & 0,857 & 0,868 & 0,962 \\
 \bottomrule
 \end{tabular}
 \end{table}
+% ŹRÓDŁO tabeli (PHD-TS-108): wyniki_corrected_summary.csv (6006 wierszy), eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/b/wyniki/b2_iccs.tsv, klucze zapis:<urządzenie>:*, C1:lacznie:*, C2:lacznie:*; wiersze z gen_tabele.py; zapisany zbiór zgadza się z tekstem artykułu (r 0,876 -> 0,9707) i z wykresem pearson.png z katalogu artykułu (np. Belem 0,8364 -> 0,9661, Santiago 0,9785 -> 0,9884, przyrost 0,0099); tabela artykułu (tab:coefficients: Belem 1360, Quito 154, tau i r_S po korekcie Belem 0,85 i 0,96, Quito 0,89 i 0,97) odpowiada wersji etykiet z blokiem Quito z 14.12.2021 r. (112 wierszy) oznaczonym jako Belem (b2_iccs.tsv, art:ibmq_belem:*, art:ibmq_quito:*; wykaz B, sekcja 2.2, B-I193, B-I221); tau Santiago 0,91 w artykule wobec 0,894 w danych (B-I233). Poprzednia wersja tej tabeli (PHD-TS-91) podawała r przed i przyrosty z wykresu pearson.png oraz r, tau, r_S po korekcie z tabeli artykułu z dokładnością do 0,01.
 
-\begin{table}[htbp]
-\centering
-\caption[Rozbieżności między źródłami rozdziału o metodzie PDU]{Rozbieżności między źródłami rozdziału~\ref{chapter:pdu}: pracą~\cite{werner_experiment_driven_2022} (artykuł) i pracą~\cite{werner_magisterka_2022} (praca magisterska) oraz wersja przyjęta w rozprawie.
-Kreska oznacza, że źródło danej wielkości nie podaje; odczyty z rysunków mają dokładność podaną w podrozdziale~\ref{sec:pdu:results}.
-Opracowanie własne.}
-\label{tab:pdu:app:discrepancies}
-\footnotesize
+\clearpage % PHD-TS-108: tabele B.2 i B.3 przed długą tabelą rozbieżności (longtable nie jest obiektem ruchomym)
+{\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\caption[Różnice między pracami źródłowymi a danymi eksperymentów z metodą PDU]{Różnice między pracami źródłowymi rozdziału~\ref{chapter:pdu}, czyli pracą~\cite{werner_experiment_driven_2022} (artykuł) i pracą~\cite{werner_magisterka_2022} (praca magisterska), a danymi pierwotnymi eksperymentów; ostatnia kolumna podaje wartość z danych, przyjętą w rozprawie.
+Kreska oznacza, że praca danej wielkości nie podaje.
+Opracowanie własne.}\label{tab:pdu:app:discrepancies}\\
 \toprule
-\textbf{Wielkość} & \textbf{Artykuł} & \textbf{Praca magisterska} & \textbf{W rozprawie} \\
+\textbf{Wielkość} & \textbf{Artykuł} & \textbf{Praca magisterska} & \textbf{Dane (w rozprawie)} \\
 \midrule
-udział błędów w paśmie $\pm20\%$ wokół średniej, Santiago & ponad $56\%$ poza pasmem & $56\%$ w paśmie & obie wersje i odczyt z rysunku~\ref{fig:pdu:app:scatter} \\
-okres zbierania danych w eksperymencie E2 & 05.2021--01.2022 & 02.2021--05.2022 & jak w pracy magisterskiej \\
-urządzenia & sześć dostępnych, wyniki dla siedmiu; mowa o komputerach sześciokubitowych & siedem pięciokubitowych i cztery siedmiokubitowe & jak w pracy magisterskiej \\
-dziedzina funkcji referencyjnej & $[-1,1]$ w definicji, $[-\pi,\pi]$ w protokole & od $-\pi$ do $\tfrac{7}{8}\pi$ & $[-\pi,\pi)$ \\
-liczba powtórzeń obwodu & $8192$ & -- & $8192$ \\
-liczba serii po kalibracji w eksperymencie E3 & -- & $15$ w tekście, $10$ w pseudokodzie & $15$ \\
-znak poprawki & błąd: wartość zmierzona minus oczekiwana; wynik: suma rozkładu i funkcji PDU & poprawkę raz się odejmuje, raz dodaje (pseudokod: wartość oczekiwana minus zmierzona) & błąd odejmuje się od wyniku (definicja~\ref{def:pdu:correction}) \\
-obwody, na których wyznaczano poprawkę dla $\coscomp_{2,0}$ & obwody funkcji referencyjnej & obwody korygowanej funkcji & nierozstrzygnięte (podrozdział~\ref{subsec:pdu:results:two}) \\
-zmiana MSE wzdłuż linii trendu & nie przekracza $0{,}02$; odczyt z rysunku: do $0{,}022$ & nie większa niż $0{,}02$ & obie informacje \\
-linie trendu: oś czasu, kierunek dla Quito, poziom MSE dla Bogoty (odczyt) & czas od kalibracji; malejący; $0{,}04$--$0{,}05$ & godzina doby; rosnący; około $0{,}11$ & oba rysunki (rysunek~\ref{fig:pdu:trends}) \\
-zbiór danych eksperymentu E3: liczność i $r$ przed korektą & $6006$; $0{,}876$ & $10\,086$; $0{,}761$ & oba zbiory; dla Belem $1360$ i $1248$ próbek przy tych samych $r$ \\
-przyrost $r$ dla Santiago (zbiór z artykułu) & $0{,}099$ w tekście, $0{,}0099$ na wykresie & -- & $0{,}0099$ \\
-wykresy MSE i $\sigma_e$ serii (rysunek~\ref{fig:pdu:example}) & podpis: szereg dwuskładnikowy, Lima & funkcja jednej zmiennej, Belem & Belem \\
-liczba obwodów pełnej kalibracji dwóch rejestrów & -- & $2^{nm}$ & $2^{m+m'}$ \\
-macierz gęstości (rysunek~\ref{fig:pdu:app:density}) & w tekście opublikowanym brak; w wersji roboczej: Lima, $\tfrac{7}{8}\pi$ & Quito, $\pi$; $243$ obwody tomografii pięciu kubitów, macierz jednokubitowa & bez wskazania urządzenia i węzła \\
+\endfirsthead
+\multicolumn{4}{@{}l}{\emph{Tabela~\ref{tab:pdu:app:discrepancies} (cd.)}} \\
+\toprule
+\textbf{Wielkość} & \textbf{Artykuł} & \textbf{Praca magisterska} & \textbf{Dane (w rozprawie)} \\
+\midrule
+\endhead
 \bottomrule
-\end{tabular}
-\end{table}
-% ŹRÓDŁO tabeli: ICCS main.tex: sekcja Results (56%; okres 05.2021--01.2022; siedem urządzeń; próg 0.02; 0.876; przyrost 0.099), akapit Experimental protocol (sześć urządzeń; 6 qubits computers; zakres od -pi do pi), definicja funkcji referencyjnej (przedział od -1 do 1), przypis (8.192 repetitions), streszczenie i sekcja Materials and methods (znak), tabela tab:coefficients (liczności, suma 6006 to obliczenie własne), podpis rysunku fig:man-sdt (Lima, szereg dwuskładnikowy), wykomentowany podpis rysunku fig:density_matrix (Lima, 7/8 pi; tekst nieopublikowany); plik imgs/pearson.png (0.0099).
+\endfoot
+liczba powtórzeń obwodu & $8192$ & -- & $1024$; od 05.2022 i w tomografii $4000$ \\
+okres pomiarów obwodu referencyjnego (E2) & 05.2021--01.2022 & 02.2021--05.2022 & 23.05.2021--20.01.2022 \\
+serie obwodu referencyjnego na dobę & -- & $15$ & od $1$ do $50$ (mediana $1$) \\
+odstępy między seriami & -- & od kilku minut do ponad godziny & od $0{,}4$~min do $13{,}7$~h (mediana $14$~min) \\
+urządzenia & sześć dostępnych, wyniki dla siedmiu; mowa o komputerach sześciokubitowych & siedem pięciokubitowych i cztery siedmiokubitowe & jak w pracy magisterskiej \\
+dziedzina funkcji referencyjnej & $[-1,1]$ w definicji, $[-\pi,\pi]$ w protokole & od $-\pi$ do $\tfrac{7}{8}\pi$ & węzły $-\pi+D\pi/8$, czyli $[-\pi,\pi)$ \\
+serie po kalibracji w eksperymencie E3 & -- & $15$ w tekście, $10$ w pseudokodzie & $9$ w programie z 2021~r. (zbiór artykułu: wszystkie dalsze serie dnia), $10$ w 2022~r. \\
+znak poprawki & błąd: wartość zmierzona minus oczekiwana; wynik: suma rozkładu i funkcji PDU & poprawkę raz się odejmuje, raz dodaje (pseudokod: wartość oczekiwana minus zmierzona) & błąd odejmuje się od wyniku (definicja~\ref{def:pdu:correction}); wszystkie wersje kodu są z tym równoważne \\
+obwody, na których wyznaczano poprawkę dla $\coscomp_{2,0}$ & obwody funkcji referencyjnej & obwody korygowanej funkcji & obwody korygowanej funkcji ($409$ z $409$ wierszy zbioru artykułu) \\
+macierz gęstości (rysunek~\ref{fig:pdu:app:density}) & w tekście opublikowanym brak; w wersji roboczej: Lima, $\tfrac{7}{8}\pi$ & Quito, $\pi$; $243$ obwody tomografii pięciu kubitów & Lima, $\tfrac{7}{8}\pi$, 13.01.2022; tomografia jednego kubitu, $3$ obwody \\
+macierze z pozostałych urządzeń & -- & ten sam charakter & długość wektora Blocha od $0{,}67$ (Quito) do $0{,}22$ (Bogota) \\
+udział błędów w paśmie $\pm20\%$ wokół średniej, Santiago & ponad $56\%$ poza pasmem & $56\%$ w paśmie & $43{,}9\%$ w paśmie, $56{,}1\%$ poza nim ($82$ pomiary) \\
+zmiana MSE wzdłuż linii trendu & nie przekracza $0{,}02$; odczyt z rysunku: do $0{,}022$ & nie większa niż $0{,}02$ & rysunek (a): kodu brak; rysunek (b): do $0{,}017$ \\
+linie trendu: oś czasu, obwody, kierunek dla Quito, poziom MSE dla Bogoty (odczyt) & czas od kalibracji; obwód referencyjny; malejący; $0{,}04$--$0{,}05$ & godzina doby; sekcja o stabilności błędu; rosnący; około $0{,}11$ & rysunek (b): pora doby; E3 z 2022~r. i E5; nachylenie dla Quito nieistotne; $0{,}105$--$0{,}109$ \\
+zbiór pracy magisterskiej ($10\,086$ próbek): $r$, $\tau$, $r_{\mathrm{S}}$ przed i po korekcie & -- & $0{,}761\to0{,}987$; $0{,}580\to0{,}900$; $0{,}741\to0{,}979$ & $0{,}798\to0{,}979$; $0{,}633\to0{,}873$; $0{,}792\to0{,}970$ \\
+Lima w zbiorze pracy magisterskiej: $r$ przed i po korekcie & -- & $0{,}892\to0{,}997$ & $0{,}896\to0{,}979$ \\
+Quito w zbiorze pracy magisterskiej ($1162$ próbki): $\tau$ i $r_{\mathrm{S}}$ & -- & $0{,}737\to0{,}915$; $0{,}895\to0{,}986$ & $0{,}722\to0{,}912$; $0{,}886\to0{,}985$ \\
+zbiór artykułu: $N$ i $r$ przed korektą & $6006$; $0{,}876$ & -- & $6006$; $0{,}876$ (po oczyszczeniu $4976$; $0{,}872$) \\
+zbiór artykułu: liczności Belem i Quito & $1360$ i $154$ & $1248$ (Belem) & $1248$ i $266$ (etykiety z pliku wyników) \\
+przyrost $r$ dla Santiago (zbiór artykułu) & $0{,}099$ w tekście, $0{,}0099$ na wykresie & -- & $0{,}0099$ \\
+$\tau$ po korekcie, Santiago (zbiór artykułu) & $0{,}91$ & -- & $0{,}894$ \\
+seria z Quito (rysunek~\ref{fig:pdu:example}): MSE i $\sigma_e$ przed i po korekcie & $0{,}0190\to0{,}0016$; $0{,}1333\to0{,}0401$ & -- & $0{,}046\to0{,}00046$; $0{,}208\to0{,}021$ (liczby artykułu: seria $\coscomp_{1,0}$, Quito, 14.12.2021) \\
+seria z Quito: czas od kalibracji & -- & $20$~h & $18{,}8$~h od deklarowanej kalibracji, $15$~min od tablicy \\
+wykresy MSE i $\sigma_e$ serii (rysunek~\ref{fig:pdu:example}) & podpis: szereg dwuskładnikowy, Lima & funkcja jednej zmiennej, Belem; oś: czas od kalibracji funkcji PDU & Belem, 14.12.2021; oś: czas od uruchomienia programu \\
+szereg dwuskładnikowy (E4): urządzenia i data słupków & -- & Lima; 19.06.2022 (nazwy plików) & pięć urządzeń, 18--19.01.2022; słupki: Lima, 19.01.2022 \\
+funkcja dwóch zmiennych (E5) & -- & $\tfrac{1}{2}(1+\cos(x+y))$ & $\tfrac{1}{2}(1-\cos(x+y))$, faza $x+y+\pi$ \\
+liczba obwodów pełnej kalibracji dwóch rejestrów & -- & $2^{nm}$ & $2^{m+m'}$ (obliczenie) \\
+\end{longtable}
+}
+% ŹRÓDŁO kolumny ,,Dane'' (PHD-TS-108; previous_experiments/quantumErrorCorrection): wykaz A (eksperymenty/weryfikacja-liczb/rozdzial-4-dane-a.csv): liczba powtórzeń A03, A65; okres A20, A63; serie na dobę A18; odstępy A30; urządzenia A64; dziedzina A02; serie E3 A21, A66 i wykaz B, B-070; znak A67; tablica cos 2x A34, A68 i B-071; macierz gęstości A41--A45, A71; pasmo Santiago A48, A62; trendy A55, A56, A61, A69, A70 (Bogota w (b): końce linii 0,1090 i 0,1047); wykaz B (rozdzial-4-dane-b.csv): zbiór pracy magisterskiej B-T079--B-T088, B-024, B-025; Lima B-T035--B-T040; Quito B-T063--B-T066; zbiór artykułu B-040, B-072, B-I193, B-I221, B-I233 i b2_iccs.txt (C2: 4976 próbek, r 0,8722); seria z Quito B-003--B-008; wykresy Belem B-002, B-014; E4 B-034, B-039; E5 A37. Hipotezy o przyczynach różnic (przestawione cyfry, inne wersje etykiet, inny zbiór w notatniku) są w wykazach weryfikatorów, nie w tabeli.
+% ŹRÓDŁO kolumn ,,Artykuł'' i ,,Praca magisterska'': ICCS main.tex: sekcja Results (56%; okres 05.2021--01.2022; siedem urządzeń; próg 0.02; 0.876; przyrost 0.099), akapit Experimental protocol (sześć urządzeń; 6 qubits computers; zakres od -pi do pi), definicja funkcji referencyjnej (przedział od -1 do 1), przypis (8.192 repetitions), streszczenie i sekcja Materials and methods (znak), tabela tab:coefficients (liczności, suma 6006 to obliczenie własne), podpis rysunku fig:man-sdt (Lima, szereg dwuskładnikowy), wykomentowany podpis rysunku fig:density_matrix (Lima, 7/8 pi; tekst nieopublikowany); plik imgs/pearson.png (0.0099).
 % ŹRÓDŁO tabeli (c.d.): magisterka 02.tex, sekcja PDU (odjąć) i lista urządzeń; 03.tex: sekcja ,,Macierze sąsiedztwa'' (Quito, pi, 243 układy), sekcja ,,Stabilizacja błędów w czasie'' (56%; okres 02.2021--05.2022; 0.02), sekcja ,,Korekcja funkcji jednej zmiennej'' (15 serii w tekście, 10 w listingu lst:experiment_1; dodawano wartość; Belem 14.12.2021; 10 086; 0.761; tabela tab:pearson_coefficients), sekcja ,,Dalsze prace'' (2 do potęgi n razy m).
 % Pominięte w tabeli dla objętości (PHD-TS-91), opisane w konspektach rozdziału 4: praca magisterska podaje w tekście najmniejszy przyrost r dla urządzenia Manila (0.0895), a z jej tabeli wynika Athens (0.003) i 0.121 dla urządzenia Manila; zakres argumentów w eksperymencie E5 podano do 7/8 pi przy skoku 1/4 pi (w rozprawie: osiem węzłów na rejestr, od -pi do 3/4 pi).
 % ŹRÓDŁO tabeli (c.d.): odczyty z rysunków: zmiana do 0,022 i poziom MSE urządzenia Bogota 0,049--0,036 z pliku pdu_trend_iccs.jpg (skrypt eksperymenty/recenzje/_robocze/PHD-TS-62/odczyt_trendow.py, powtórzony w PHD-TS-91); poziom około 0,105--0,11 z pliku pdu_trend_msc.png (odczyt wzrokowy, PHD-TS-91).
@@ -128,10 +154,11 @@ macierz gęstości (rysunek~\ref{fig:pdu:app:density}) & w tekście opublikowany
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.62\textwidth]{figures/chp_pdu/pdu_density_matrix.png}
-\caption[Macierz gęstości kubitu odczytu po wykonaniu obwodu referencyjnego]{Macierz gęstości kubitu odczytu odtworzona metodą tomografii stanu po wykonaniu obwodu referencyjnego na pięciokubitowym urządzeniu IBM Quantum (eksperyment E1): część rzeczywista (po lewej) i urojona (po prawej).
+\caption[Macierz gęstości kubitu odczytu po wykonaniu obwodu referencyjnego]{Macierz gęstości kubitu odczytu odtworzona metodą tomografii stanu po wykonaniu obwodu referencyjnego na urządzeniu Lima w~węźle $x_D=\tfrac{7}{8}\pi$, 13.01.2022~r. (eksperyment E1; tomografia jednego kubitu, $3$ obwody po $4000$ powtórzeń): część rzeczywista (po lewej) i urojona (po prawej).
 Rysunek własny autora, przeniesiony z~pracy~\cite{werner_magisterka_2022}.}
 \label{fig:pdu:app:density}
 \end{figure}
+% ŹRÓDŁO podpisu (PHD-TS-108): dm/densitymatrix_01_13_2022_09_38_16_ibmq_lima_1_1_1_1.csv (rho00 0,276, rho11 0,724, rho01 0,054 - 0,125i; plik rysunku identyczny co do MD5 z plikiem repozytorium); quantum_tomography_1q.py (3 obwody, shots 4000); wykaz A, pozycje A71 i A72. Praca magisterska (03.tex) opisuje rysunek jako Quito, pi.
 
 \begin{figure}[htbp]
 \centering
@@ -139,15 +166,24 @@ Rysunek własny autora, przeniesiony z~pracy~\cite{werner_magisterka_2022}.}
 \includegraphics[width=0.45\textwidth]{figures/chp_pdu/pdu_scatter_manila.png} &
 \includegraphics[width=0.45\textwidth]{figures/chp_pdu/pdu_scatter_santiago.png}
 \end{tabular}
-\caption[Błąd wyniku obwodu referencyjnego w funkcji czasu od kalibracji urządzenia]{Bezwzględna wartość błędu wyniku obwodu referencyjnego w~jednym węźle siatki w~funkcji czasu od deklarowanej kalibracji urządzenia (w~minutach): urządzenie Manila, $x_D=-\pi$ (po lewej) i urządzenie Santiago, $x_D=\tfrac{3}{4}\pi$ (po prawej).
+\caption[Błąd wyniku obwodu referencyjnego w funkcji czasu od kalibracji urządzenia]{Bezwzględna wartość błędu wyniku obwodu referencyjnego w~jednym węźle siatki w~funkcji czasu od deklarowanej kalibracji urządzenia (w~minutach): urządzenie Manila, $x_D=-\pi$, $102$ pomiary z~maja--listopada 2021~r. (po lewej) i urządzenie Santiago, $x_D=\tfrac{3}{4}\pi$, $82$ pomiary z~maja--września 2021~r. (po prawej); pominięto, jak w~kodzie autora, wartość najmniejszą i największą oraz serie wysyłane od grudnia 2021~r. jednym zadaniem.
 Rysunki własne autora, przeniesione z~pracy~\cite{werner_magisterka_2022}.}
 \label{fig:pdu:app:scatter}
 \end{figure}
+% ŹRÓDŁO podpisu (PHD-TS-108): wyniki.csv, program 1/2(1+cosphi), wiersze wybrane po etykiecie kąta jak w error_statistics_helper.py (funkcja retrieve_error_dataframe_for_backend_for_angle: usunięcie wartości równych minimum i maksimum): Manila -pi 102 z 104 wierszy (27.05--4.11.2021), Santiago 3/4 pi 82 z 84 (23.05--24.09.2021); oś x = last_calibrated [min], oś y = |0percent - expected_value|; serie równoległe od 2.12.2021 r. mają stałą etykietę kąta i kod ich nie wybiera; wykaz A, pozycje A12, A47, A73; zakresy dat: eksperymenty/_build/PHD-TS-108/skrypty/manila.py; pliki rysunków identyczne (MD5) z plikami repozytorium.
 
 \clearpage
 \input{chapters/appendix_results_pdu2.tex}  % rozdział 4: rysunki przeniesione przy skracaniu (PHD-TS-97)
 \clearpage
 \input{chapters/appendix_results_pdu3.tex}  % rozdział 4: symulacja PDU z szumem, eksperyment X8 (PHD-TS-103)
+\clearpage
+\input{chapters/appendix_results_pdu4.tex}  % rozdział 4: transformata Fouriera i wzmacnianie amplitudy, eksperyment X10, części A i C (PHD-TS-105)
+\clearpage
+\input{chapters/appendix_results_pdu5.tex}  % rozdział 4: zbiory danych pierwotnych, czas od wyznaczenia tablicy, eksperyment E4 (PHD-TS-108)
+\clearpage
+\input{chapters/appendix_results_pdui_src.tex}  % rozdział 5: protokoły i rozbieżności źródeł (PHD-TS-44)
+\clearpage
+\input{chapters/appendix_results_pdui.tex}  % rozdział 5: odtworzenie na symulatorze, eksperymenty X2a, X7, X9 i X10 część B (PHD-TS-106)
 \clearpage
 \input{chapters/appendix_results_le.tex}    % rozdział 7: tabele i szczegóły protokołu (PHD-TS-98)
 \clearpage
