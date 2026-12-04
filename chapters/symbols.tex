@@ -16,7 +16,7 @@ Symbol użyty w tekście musi mieć wiersz w tym wykazie.
 \midrule
 \endhead
 BCE & binarna entropia krzyżowa (ang. \emph{Binary Cross-Entropy}) \\
-CDR & regresja na danych z obwodów Clifforda, metoda mitygacji błędów (ang. \emph{Clifford Data Regression}) \\
+CDR & regresja na danych z obwodów Clifforda, metoda kalibrowana na obwodach o znanym wyniku (ang. \emph{Clifford Data Regression}) \\
 CNN & splotowa sieć neuronowa (ang. \emph{Convolutional Neural Network}) \\
 CPTP & odwzorowanie całkowicie dodatnie i zachowujące ślad (ang. \emph{completely positive trace-preserving}) \\
 DD & dynamiczne odsprzęganie (ang. \emph{Dynamical Decoupling}) \\
@@ -91,9 +91,11 @@ $\prob(\ket{x})$ & prawdopodobieństwo zmierzenia stanu bazowego $\ket{x}$ \\
 $\nshots$ & liczba pomiarów (powtórzeń obwodu) \\
 $\tilde{\prob}(\ket{x})$ & częstość względna stanu bazowego $\ket{x}$ w $\nshots$ pomiarach (estymator $\prob(\ket{x})$) \\
 $\prob_{\mathrm{id}}$, $\probnoisy$ & rozkład idealny i rozkład, z którego losuje urządzenie obarczone szumem \\
-$\distshrink$, $v$ & współczynnik skurczenia rozkładu wyników ($\distshrink=1-\depolparam$ dla depolaryzacji całego rejestru) i widoczność interferencji \\
+$\distshrink$, $v$ & współczynnik skurczenia rozkładu wyników ($\distshrink=1-\depolparam$ dla depolaryzacji całego rejestru) i widzialność interferencji \\
+$s$ (rozdz.~\ref{chapter:pdu}) & w podrozdziale~\ref{subsec:pdu:results:sim} i dodatkach~\ref{app:results:pdu3}--\ref{app:results:pdu4}: poziom szumu rodziny parametrycznej w symulacji, czyli krotność median parametrów migawek kalibracyjnych ($s=1$: mediany); w tabelach rozdziału~\ref{chapter:pdu_images} tę krotność zapisuje się jako ,,param.~$\times k$'' \\
 $\ket{0_L}$, $\ket{1_L}$ & stany bazowe kubitu logicznego w kodzie korekcyjnym \\
-$[[n,k,d]]$ & parametry kodu kwantowego (liczba kubitów fizycznych, liczba kubitów logicznych, dystans kodu) \\
+$\ncyc$ & w podrozdziale~\ref{sec:pdu:compare} i dodatku~\ref{app:results:x11}: liczba cykli pomiaru syndromu, przez które kubit czeka na odczyt \\
+$[[n,k,d]]$ & parametry kodu kwantowego (liczba kubitów fizycznych, liczba kubitów logicznych, odległość kodu) \\
 $p$, $\pth$ & prawdopodobieństwo błędu operacji fizycznej i jego wartość progowa \\
 $\coscomp_{n,r}(x)$ & składnik cosinusowy metody QCoSamp o częstotliwości $n$ i fazie $r$: $\coscomp_{n,r}(x)=\frac{1}{2}(1+\cos(nx+r))$ \\
 $\cosseries(x)$ & szereg wieloskładnikowy (kombinacja wypukła składników cosinusowych) \\
@@ -110,16 +112,20 @@ $\bar{\pdu}(x)$, $\delta_t(x)$, $\xi_t(x)$, $t_0$ & składowa systematyczna bł�
 $H, W$ & wysokość i szerokość obrazu w pikselach \\
 $\img$ & obraz jako macierz intensywności pikseli \\
 $p_j$, $\tilde{p}_j$ & intensywność $j$-tego piksela obrazu zwektoryzowanego, $p_j\in[0,1]$, oraz intensywność odtworzona z pomiarów \\
-$M$ & liczba stanów bazowych rejestru pozycji w reprezentacji obrazu ($M=WH$ dla $W$, $H$ będących potęgami dwójki) \\
+$M$ & liczba stanów bazowych rejestru pozycji w reprezentacji obrazu ($M=WH$ dla $W$, $H$ będących potęgami dwójki); w podrozdziale~\ref{subsec:pdu:results:alg} liczba elementów zaznaczonych w wyszukiwaniu Grovera \\
+$N$ & liczba porównywanych intensywności w miarach jakości obrazu ($N=WH$ dla obrazu monochromatycznego, $3WH$ dla RGB); w rozdziale~\ref{chapter:pdu} także liczebność próby (tabela~\ref{tab:pdu:corr}) i liczba wyników rejestru ($N=2^n$, podrozdział~\ref{subsec:pdu:results:alg}) \\
 $\lpiqe(\img)$ & operator kodowania LPIQE \\
 $\reconst(\img)$ & operator rekonstrukcji obrazu \\
-$\Theta(\img)$ & operator kodowania LPIQE sterowany kubitem pomocniczym, część operatora $\reconst(\img)$ \\
+$\Theta(\img)$ & operator kodowania LPIQE kontrolowany kubitem pomocniczym, część operatora $\reconst(\img)$ \\
 $\img^{(v)}$, $v_k$, $g$ & w korekcie obrazów (rozdział~\ref{chapter:pdu_images}): obraz jednorodny o intensywności $v$ wszystkich pikseli, węzły kalibracji ($k=0,\dots,K-1$) i parametr ziarnistości z prac źródłowych \\
 $\pdu_j(v)$, $\pdu_{j,k}$, $\mathcal{V}^{(j)}$ & funkcja PDU $j$-tego piksela (funkcję PDU obrazu tworzy rodzina tych funkcji), błąd wyznaczony piksela w węźle $v_k$ i zbiór błędów wyznaczonych piksela \\
 $\hat{p}_j$, $x_j$, $\hat{p}^{\mathrm{o}}_j$, $\hat{p}^{\mathrm{z}}_j$ & intensywność $j$-tego piksela po korekcie funkcją PDU, argument korekty oraz intensywność skorygowana w wariancie z argumentem oczekiwanym ($x_j=p_j$) i z argumentem zmierzonym \\
+$\phasescale$ & w rozdziale~\ref{chapter:pdu_images}: skala fazy kodowania obrazu (faza piksela $\phasescale p_j$, $\phasescale\in\{1,\pi\}$) \\
+$\jpegq$ & jakość kodeka JPEG oraz jakość równoważna, czyli największa jakość, przy której MSE kodeka nie jest mniejszy od MSE porównywanego obrazu (rozdział~\ref{chapter:pdu_images}) \\
+$\respeta$ & miara hipotezy B0 w podrozdziale~\ref{subsec:pdui:results:spectrum}: iloraz odległości TVD rozkładu zmierzonego od rozkładu przewidzianego modelem odpowiedzi i od rozkładu idealnego \\
 $\sigma_e$ & odchylenie standardowe błędu: pikseli obrazu odtworzonego, a w rozdziale~\ref{chapter:pdu} wartości funkcji w węzłach siatki \\
-$L$, $U_\ell$ & w uczonym kodowaniu obrazów: liczba bloków obwodu i operator bloku $\ell$; obwód na $n+1$ kubitach ma $4nL$ kątów \\
-$u_j$, $\tilde{u}_j$ & w uczonym kodowaniu obrazów: wartość $j$-tej intensywności odczytana z rozkładu wyników przed splotem końcowym, $u_j=2^n\,\prob(\ket{1}_a\ket{j})$, i jej oszacowanie z $\nshots$ pomiarów \\
+$L$, $U_\ell$ & w kodowaniu obrazów opartym na sieci neuronowej: liczba bloków obwodu i operator bloku $\ell$; obwód na $n+1$ kubitach ma $4nL$ kątów \\
+$u_j$, $\tilde{u}_j$ & w kodowaniu obrazów opartym na sieci neuronowej: wartość $j$-tej intensywności odczytana z rozkładu wyników przed splotem końcowym, $u_j=2^n\,\prob(\ket{1}_a\ket{j})$, i jej oszacowanie z $\nshots$ pomiarów \\
 $\hfid$, $d_{\mathrm{H}}$ & wierność Hellingera dwóch rozkładów wyników pomiaru i odległość Hellingera, $d_{\mathrm{H}}=\sqrt{1-\sqrt{\hfid}}$ \\
 $c_{\mathrm{kal}}$ & współczynnik skali modelu szumu zbudowanego z danych kalibracyjnych ($c_{\mathrm{kal}}=1$: błędy jak w kalibracji) \\
 $r$ & współczynnik korelacji liniowej Pearsona \\
@@ -143,8 +149,8 @@ $\netG$, $\netD$ & generator i dyskryminator sieci GAN \\
 $\mathbf{z}$ & wektor losowy na wejściu generatora \\
 $V_{\mathrm{c}}$, $\lambda_{\mathrm{L1}}$ & funkcja wartości warunkowej sieci GAN oraz waga składnika L1 w funkcji celu modelu pix2pix \\
 $\boldsymbol{\theta}$, $\Theta_{\mathbf{w}}$ & wektor kątów bramek obwodu o stałej strukturze i sieć klasyczna, która je wyznacza, $\boldsymbol{\theta}=\Theta_{\mathbf{w}}(\mathbf{x})$ \\
-$\blochvec_j$, $\varphi_j$, $\bar{\varphi}_j$, $r_{j,xy}$ & w klasyfikatorze z odczytem fazowym: wektor Blocha stanu zredukowanego $j$-tego kubitu, jego azymut, azymut obcięty do przedziału $(-\frac{\pi}{2},\frac{\pi}{2})$ i długość rzutu wektora na płaszczyznę $xy$; liczbę bloków obwodu klasyfikatora oznacza $L$, jak w uczonym kodowaniu obrazów \\
-$\blochvec_j'$, $\hat{\blochvec}_j$, $\phaseerr_j^{\mathrm{o}}$, $\phaseerr_j^{\mathrm{z}}$, $\phaseerr_j^{\mathrm{b}}$, $\nnodes$, $\mathbf{B}_j$, $\mathbf{b}_j$ & w korekcie odczytu klasyfikatora: zmierzony i skorygowany wektor Blocha $j$-tego kubitu (azymuty $\varphi_j'$ i $\hat{\varphi}_j$), funkcja błędu fazy kubitu wyznaczona względem fazy oczekiwanej i względem fazy zmierzonej, jej odpowiednik dla kąta biegunowego, liczba jej węzłów oraz macierz i wektor regresji wektora odniesienia na wektor zmierzony \\
+$\blochvec_j$, $\varphi_j$, $\bar{\varphi}_j$, $r_{j,xy}$ & w klasyfikatorze z odczytem fazowym: wektor Blocha stanu zredukowanego $j$-tego kubitu, jego azymut, azymut obcięty do przedziału $(-\frac{\pi}{2},\frac{\pi}{2})$ i długość rzutu wektora na płaszczyznę $xy$; liczbę bloków obwodu klasyfikatora oznacza $L$, jak w kodowaniu obrazów opartym na sieci neuronowej \\
+$\blochvec_j'$, $\hat{\blochvec}_j$, $\phaseerr_j^{\mathrm{o}}$, $\phaseerr_j^{\mathrm{z}}$, $\phaseerr_j^{\mathrm{b}}$, $\nnodes$, $\mathbf{B}_j$, $\mathbf{b}_j$ & w korekcie odczytu klasyfikatora: zmierzony i skorygowany wektor Blocha $j$-tego kubitu (azymuty $\varphi_j'$ i $\hat{\varphi}_j$), funkcja błędu fazy kubitu wyznaczona względem fazy oczekiwanej i względem fazy zmierzonej, jej odpowiednik dla kąta biegunowego, liczba jej węzłów (liczbę węzłów kalibracji w rozdziałach~\ref{chapter:pdu} i~\ref{chapter:pdu_images} oznacza $K$) oraz macierz i wektor regresji wektora odniesienia na wektor zmierzony \\
 $T_g$, $T'_g$ & działanie elementu $g$ grupy na przestrzeni wejść i na przestrzeni cech \\
 $\mathbf{h}_i$, $g_i$, $c_{i,a}$, $B_a$ & w warstwie działania grupy Liego: blok cech, macierz z grupy działająca na blok, uczone współrzędne w algebrze Liego i macierze bazy algebry \\
 \bottomrule

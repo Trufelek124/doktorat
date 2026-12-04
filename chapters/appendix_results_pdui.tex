@@ -10,6 +10,7 @@ Oznaczenia eksperymentów a nazwy w tekście: wariant Z = pdu__poziom (X2a), pdu
 Wiersz input dla tego pliku dopisuje orkiestrator w pliku chapters/appendix_results.tex (po sekcji app:results:pdu4).
 Etykiety: app:results:pdui, tab:pdui:app:x2a8, tab:pdui:app:x2a16, tab:pdui:app:compression, tab:pdui:app:spectrum.
 Poprawki po recenzji \agentref{eksperymenty/recenzje/rozdzial-5-sekcje-5.5.5-5.7.md} wprowadziło zadanie PHD-TS-107 (2026-11-29; wykaz: \agentref{eksperymenty/_build/PHD-TS-107/b/zmiany.md}); akapit Odtworzenie korekty zawiera teraz zmienność kierunku zmiany r w pięciu losowaniach i wpływ 16 serii kalibracyjnych, do których odsyłają podrozdział 5.5.5 i dyskusja 5.6.
+Zadanie PHD-TS-114 (2026-11-30, audyt spójności, ustalenia I1 i D9): skala fazy to makro phasescale (dawniej s), miara hipotezy B0 makro respeta (dawniej eta), równoważna jakość JPEG makro jpegq (dawniej Q); zmiany wprowadzono w szablonie i, tymi samymi zamianami, w pliku złożonym w rozprawie, bez ponownego uruchamiania skryptu (liczby bez zmian).
 }
 
 Sekcja uzupełnia podrozdziały~\ref{subsec:pdui:results:variants}--\ref{subsec:pdui:results:spectrum} o wyniki dla każdego poziomu szumu i każdej komórki, kryteria hipotez i ograniczenia.
@@ -132,14 +133,14 @@ Tabela~\ref{tab:pdui:app:compression} zestawia wyniki obu eksperymentów dla ka�
 
 \begin{table}[!tb]
 \centering
-\caption[Korekta obrazów a kompresja JPEG: komórki realistyczne]{Komórki realistyczne: MSE obrazu bez korekty (po rzutowaniu na $[0,1]$) i po PDU w wariancie Z z jednego losowania pomiarów wraz z ilorazem do MSE kodeka JPEG o jakości $50$ oraz MSE i równoważna jakość JPEG (MSE/$Q$) z pięciu losowań dla PDU w wariancie Z i korekty ważonej (k.\,w.) przy skali fazy $1$ i $\pi$ oraz dla korekty ważonej na czterech fragmentach $8\times8$ przy skali $\pi$.
+\caption[Korekta obrazów a kompresja JPEG: komórki realistyczne]{Komórki realistyczne: MSE obrazu bez korekty (po rzutowaniu na $[0,1]$) i po PDU w wariancie Z z jednego losowania pomiarów wraz z ilorazem do MSE kodeka JPEG o jakości $50$ oraz MSE i równoważna jakość JPEG (MSE/$\jpegq$) z pięciu losowań dla PDU w wariancie Z i korekty ważonej (k.\,w.) przy skali fazy $1$ i $\pi$ oraz dla korekty ważonej na czterech fragmentach $8\times8$ przy skali $\pi$.
 Opracowanie własne.}
 \label{tab:pdui:app:compression}
 \scriptsize
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lllccccccccc@{}}
 \toprule
- & & & \multicolumn{3}{c}{\textbf{Jedno losowanie}} & \multicolumn{5}{c}{\textbf{Pięć losowań:} MSE/$Q$} \\
+ & & & \multicolumn{3}{c}{\textbf{Jedno losowanie}} & \multicolumn{5}{c}{\textbf{Pięć losowań:} MSE/$\jpegq$} \\
 \cmidrule(lr){4-6}\cmidrule(l){7-11}
  & $\nshots$ & \textbf{Szum} & bez & Z & /JPEG 50 & Z, $1$ & k.\,w., $1$ & Z, $\pi$ & k.\,w., $\pi$ & fragm. \\
 \midrule
@@ -175,34 +176,34 @@ W 11 z $16$ komórek większość zysku korekty ważonej daje rozkład a priori,
 % ŹRÓDŁO: part_a.csv, bayes_g i bayes_u wobec pdu, iloraz (pdu - bayes_u) / (pdu - bayes_g) (klucze x9:zysk:*; listy komórek: rozdzial-5.csv); ustalenie D7 recenzji.
 Trzy serie kalibracyjne zamiast jednej dają zysk co najmniej $5\%$ w 14 z $16$ komórek (mediana 8,6\%, H3: potwierdzona), a doliczanie niepewności kalibracji w 4 (mediana 3,1\%, obalona).
 % ŹRÓDŁO: hypotheses.json, H3.czynniki (klucze x9:H3:*); etykieta obalona po poprawce z weryfikacji (weryfikacja-x9/RAPORT.md, ustalenie I1).
-Skala fazy $\pi$ jest dla korekty ważonej lepsza w 13 z $16$ komórek i istotnie gorsza w 2 (H4: obalona), fragmenty $8\times8$ są lepsze od jednego obwodu $16\times16$ we wszystkich 6 komórkach, z krotnością 1,1--5,1 (H6: potwierdzona), a przy kalibracji niedopasowanej siłą szumu emulowane pozycje wzorcowe spełniają próg odzysku w 8 z 12 wierszy rozstrzygających (H5: częściowo potwierdzona).
+Skala fazy $\pi$ jest dla korekty ważonej lepsza w 13 z $16$ komórek i istotnie gorsza w 2 (H4: obalona), fragmenty $8\times8$ są lepsze od jednego obwodu $16\times16$ we wszystkich 6 komórkach, z krotnością 1,1--5,1 (H6: potwierdzona), a przy kalibracji niedopasowanej natężeniem szumu emulowane pozycje wzorcowe spełniają próg odzysku w 8 z 12 wierszy rozstrzygających (H5: częściowo potwierdzona).
 % ŹRÓDŁO: hypotheses.json, H4, H5 (grupa sila_ogolna) i H6 (klucze x9:H4:*, x9:H5:*, x9:H6:*); reguły werdyktów mieszanych H1 i H5 są tylko w kodzie (weryfikacja-x9/RAPORT.md, ustalenie D2).
 Obszar $95$-procentowy podawany przez korektę ważoną obejmuje przy skali $1$ tylko 76--94\% wartości prawdziwych, więc nie jest wiarygodną miarą błędu.
 % ŹRÓDŁO: part_a.csv, bayes_g, trafnosc_95 (klucz x9:traf1).
 
 \paragraph{Widmo obrazu.}
-Obwód ma $74$ bramek CX przed transpilacją, a po niej 129 bramek dwukubitowych dla migawki ibm\_fez i 135 dla Nairobi; przy $s=1$ składowa stała obejmuje średnio 0,87 widma idealnego, a przy $s=\pi$ 0,23.
+Obwód ma $74$ bramek CX przed transpilacją, a po niej 129 bramek dwukubitowych dla migawki ibm\_fez i 135 dla Nairobi; przy $\phasescale=1$ składowa stała obejmuje średnio 0,87 widma idealnego, a przy $\phasescale=\pi$ 0,23.
 % ŹRÓDŁO: b_parametry.json, cx_logiczne; b_obwody.json, two_qubit_gates; b_b0.csv, udzial_skladowej_stalej (klucze b:cx, b:cz:*, b:dc:*).
-Miara $\eta$ hipotezy B0 jest ilorazem odległości całkowitej zmienności, czyli połowy sumy modułów różnic prawdopodobieństw, między rozkładem zmierzonym a przewidzianym $\mathbf{A}\mathbf{P}$ i między rozkładem zmierzonym a idealnym $\mathbf{P}$, liczonych z rozkładów dokładnych; $\eta=0$ oznacza, że model kanału klasycznego opisuje cały błąd, a $\eta=1$, że nie przewiduje wyniku lepiej niż widmo idealne.
+Miara $\respeta$ hipotezy B0 jest ilorazem odległości całkowitej zmienności, czyli połowy sumy modułów różnic prawdopodobieństw, między rozkładem zmierzonym a przewidzianym $\mathbf{A}\mathbf{P}$ i między rozkładem zmierzonym a idealnym $\mathbf{P}$, liczonych z rozkładów dokładnych; $\eta=0$ oznacza, że model kanału klasycznego opisuje cały błąd, a $\eta=1$, że nie przewiduje wyniku lepiej niż widmo idealne.
 % ŹRÓDŁO: eksperymenty/pdu-algorytmy/OPIS.md, punkt 5.3.
-Model ten jest przybliżeniem, bo macierz odpowiedzi opisuje tylko moce czystych częstotliwości, a szum po zakodowaniu obrazu splata także ich amplitudy, szum w trakcie kodowania zaś zależy od samego obrazu; w badanych modelach górny kwartyl $\eta$ po obrazach wynosi 0,0078--0,026 przy $s=1$ i 0,032--0,10 przy $s=\pi$.
+Model ten jest przybliżeniem, bo macierz odpowiedzi opisuje tylko moce czystych częstotliwości, a szum po zakodowaniu obrazu splata także ich amplitudy, szum w trakcie kodowania zaś zależy od samego obrazu; w badanych modelach górny kwartyl $\respeta$ po obrazach wynosi 0,0078--0,026 przy $\phasescale=1$ i 0,032--0,10 przy $\phasescale=\pi$.
 % ŹRÓDŁO: OPIS.md, punkt 5.3 (dwa mechanizmy); b_b0.csv, eta_q75 (klucze b:eta75:*); dla pojedynczych obrazów eta do 0,15 przy s = pi (weryfikacja-x10/b/RAPORT.md, punkt B0).
 Korekta działa także przy złej macierzy odpowiedzi: właściwa częstotliwość wzorca ma prawdopodobieństwo 6,4--63\%, a uwarunkowanie macierzy wynosi 1,9--160, przy czym najgorsze wartości dotyczą migawki Nairobi.
 % ŹRÓDŁO: b_b0.csv, wlasciwy_wynik_wzorca i uwarunkowanie, s=1 (klucze b:wl, b:cond).
-W granicy nieskończonej liczby pomiarów korekta zostawia 0,012--0,20\% MSE widma przy $s=1$ i 0,89--5,8\% przy $s=\pi$; macierz o losowo przestawionych kolumnach zwiększa błąd 1,94--18,6 razy, samo usunięcie tła jednostajnego zostawia 6,1--77\% błędu, a wariant znający widmo prawdziwe, poza werdyktami, 0,0037--1,5\%.
+W granicy nieskończonej liczby pomiarów korekta zostawia 0,012--0,20\% MSE widma przy $\phasescale=1$ i 0,89--5,8\% przy $\phasescale=\pi$; macierz o losowo przestawionych kolumnach zwiększa błąd 1,94--18,6 razy, samo usunięcie tła jednostajnego zostawia 6,1--77\% błędu, a wariant znający widmo prawdziwe, poza werdyktami, 0,0037--1,5\%.
 % ŹRÓDŁO: b_b0.csv, iloraz_graniczny_nnls; b_wyniki.csv, hipotezy kontrola i gorna_granica, komórki realistyczne obu skal (klucze b:gran:*, s:k:*).
-Granica ta stanowi przy $8192$ pomiarach 3,3--16\% ($s=1$) i 15--46\% ($s=\pi$) MSE po korekcie, więc resztę błędu wyznacza tam głównie szum próbkowania, a przy $100\,000$ pomiarach 24--68\% i 46--91\%: ponad połowę przy $s=\pi$ w 4 z $5$ komórek, a przy $s=1$ tylko w 1, dla migawki ibm\_fez z bezczynnością (w pozostałych 24--37\%).
+Granica ta stanowi przy $8192$ pomiarach 3,3--16\% ($\phasescale=1$) i 15--46\% ($\phasescale=\pi$) MSE po korekcie, więc resztę błędu wyznacza tam głównie szum próbkowania, a przy $100\,000$ pomiarach 24--68\% i 46--91\%: ponad połowę przy $\phasescale=\pi$ w 4 z $5$ komórek, a przy $\phasescale=1$ tylko w 1, dla migawki ibm\_fez z bezczynnością (w pozostałych 24--37\%).
 % ŹRÓDŁO: b_b0.csv, granica_nnls_mse, podzielone przez mse_wariantu (b_wyniki.csv, B1, nieujemność), klucze s:udzial:* i s:udzial:*:n50; uogólnienie z README X10 i z weryfikacja-x10/b/RAPORT.md, punkt 5 (przy większej liczbie pomiarów resztę wyznacza sama metoda) usunięte jako fałszywe dla s = 1 (ustalenie B1 recenzji rozdzial-5-sekcje-5.5.5-5.7.md).
-Bez szumu urządzenia iloraz MSE widma drogi przez transformatę do MSE drogi przez piksele wynosi przy $8192$ i $100\,000$ pomiarów 0,091; 0,25 dla $s=1$ i 0,067; 0,039 dla $s=\pi$, przy czym PDU w drodze przez piksele zwiększa wtedy błąd widma 6,07 i 1,91 raza przy $s=1$; przewagę drogi przez transformatę można więc rozbić na część bez szumu i część od szumu albo na część bez korekty i zysk z korekty w każdej drodze, a obie rachuby prowadzą przy $s=1$ do różnych wniosków o udziale korekty; przy $s=\pi$ droga przez transformatę wygrywa zarówno bez szumu urządzenia, jak i bez korekty w obu drogach (iloraz 0,041--0,31), więc oba rozbicia przypisują część przewagi samemu sposobowi pomiaru.
+Bez szumu urządzenia iloraz MSE widma drogi przez transformatę do MSE drogi przez piksele wynosi przy $8192$ i $100\,000$ pomiarów 0,091; 0,25 dla $\phasescale=1$ i 0,067; 0,039 dla $\phasescale=\pi$, przy czym PDU w drodze przez piksele zwiększa wtedy błąd widma 6,07 i 1,91 raza przy $\phasescale=1$; przewagę drogi przez transformatę można więc rozbić na część bez szumu i część od szumu albo na część bez korekty i zysk z korekty w każdej drodze, a obie rachuby prowadzą przy $\phasescale=1$ do różnych wniosków o udziale korekty; przy $\phasescale=\pi$ droga przez transformatę wygrywa zarówno bez szumu urządzenia, jak i bez korekty w obu drogach (iloraz 0,041--0,31), więc oba rozbicia przypisują część przewagi samemu sposobowi pomiaru.
 % ŹRÓDŁO: b_wyniki.csv, kontrola_brak_szumu: nnls / droga2_pdu i droga2_pdu / droga2_surowa (klucze s:B3:ideal:*, s:d2:ideal:*); B3_informacyjne, surowe / droga2_surowa, s=pi (klucz s:B3:surowe:pi); weryfikacja-x10/b/RAPORT.md, punkt 5 (rozbicie przewagi); ustalenie D16 recenzji rozdzial-5-sekcje-5.5.5-5.7.md.
 Kryteria zapisano przed obliczeniami: B1 i B2 są potwierdzone, gdy wariant pomaga we wszystkich komórkach, a obalone, gdy w co najmniej połowie szkodzi albo jest nierozstrzygnięty, B3 obalana jest tylko komórkami, w których szkodzi, a werdykt pojedynczej komórki wynika z $95$-procentowego przedziału ufności średniej geometrycznej ilorazu po $30$ powtórzeniach.
 % ŹRÓDŁO: OPIS.md, punkty 2.3 i 5.4; weryfikacja-x10/b/RAPORT.md, punkt 4 (kryteria w kodzie zgodne z opisem, niezmienione po zapisie).
-Tabela~\ref{tab:pdui:app:spectrum} podaje ilorazy dla każdej komórki i obu postaci korekty; komórka B3 przy $s=1$, modelu o trzykrotnych medianach i $8192$ pomiarach ma przedział [1,003; 1,31] i przy innym losowaniu mogłaby wypaść jako nierozstrzygnięta.
+Tabela~\ref{tab:pdui:app:spectrum} podaje ilorazy dla każdej komórki i obu postaci korekty; komórka B3 przy $\phasescale=1$, modelu o trzykrotnych medianach i $8192$ pomiarach ma przedział [1,003; 1,31] i przy innym losowaniu mogłaby wypaść jako nierozstrzygnięta.
 % ŹRÓDŁO: b_wyniki.csv, w.212 (klucz s:B3:x3:ci); weryfikacja-x10/b/RAPORT.md, punkt 2.
 
 \begin{table}[!tb]
 \centering
-\caption[Widmo obrazu fazowego: komórki realistyczne]{Widmo mocy obrazu fazowego w komórkach realistycznych: mediana $\eta$ po obrazach i iloraz MSE widma dla hipotez B1 (po korekcie do przed), B2 (do widma średniego zbioru uczącego) i B3 (droga 1 do drogi 2), w postaci z nieujemnością (nnls) i z odwróceniem macierzy (odwr); $^{\uparrow}$wariant szkodzi, $^{\circ}$wynik nierozstrzygnięty, pozostałe pomagają.
+\caption[Widmo obrazu fazowego: komórki realistyczne]{Widmo mocy obrazu fazowego w komórkach realistycznych: mediana $\respeta$ po obrazach i iloraz MSE widma dla hipotez B1 (po korekcie do przed), B2 (do widma średniego zbioru uczącego) i B3 (droga 1 do drogi 2), w postaci bez wartości ujemnych (nnls) i z odwróceniem macierzy (odwr); $^{\uparrow}$wariant szkodzi, $^{\circ}$wynik nierozstrzygnięty, pozostałe pomagają.
 Opracowanie własne.}
 \label{tab:pdui:app:spectrum}
 \footnotesize
@@ -211,7 +212,7 @@ Opracowanie własne.}
 \toprule
  & & & & \multicolumn{2}{c}{\textbf{B1}} & \multicolumn{2}{c}{\textbf{B2}} & \multicolumn{2}{c}{\textbf{B3}} \\
 \cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
-$s$ & \textbf{Szum} & $\nshots$ & $\eta$ & nnls & odwr & nnls & odwr & nnls & odwr \\
+$\phasescale$ & \textbf{Szum} & $\nshots$ & $\respeta$ & nnls & odwr & nnls & odwr & nnls & odwr \\
 \midrule
 $1$ & param.\ $\times1$ & 8192 & 0,013 & 0,0033 & 0,0097 & 1,04$^{\circ}$ & 3,06$^{\uparrow}$ & 0,33 & 0,98$^{\circ}$ \\
  &  & 100\,000 &  & 0,00043 & 0,00076 & 0,13 & 0,24 & 0,039 & 0,069 \\

@@ -1,0 +1,219 @@
+% !TeX root = ./../main.tex
+% PLIK GENEROWANY: składa go skrypt eksperymenty/weryfikacja-liczb/rozdzial-4-x11-skrypty/liczby.py z szablonu appendix_results_x11.szablon.tex
+% w tym samym katalogu (zadanie PHD-TS-123, agent n). Nie poprawiać ręcznie: zmiany wprowadzać w szablonie albo w skrypcie i złożyć plik ponownie.
+
+\section{Korekcja, mitygacja i~redukcja na jednym zadaniu (do podrozdziału~\ref{sec:pdu:compare})}\label{app:results:x11}
+\agentinfo{
+Sekcja utworzona w zadaniu PHD-TS-123 (agent n, 2026-12-02): układ i wyniki szczegółowe eksperymentu X11 (korekcja, mitygacja i redukcja błędów na jednym zadaniu, symulacja), do których odsyła sekcja 4.8 (sec:pdu:compare). Uzgodniona z ostateczną wersją sekcji 4.8 po recenzji \agentref{eksperymenty/recenzje/rozdzial-4-sekcja-4.8.md} (ustalenia B1, B2, I2, I3, I6, I7, D6, D8 dotyczą też dodatku; wykaz: eksperymenty/_build/PHD-TS-123/n/zmiany.md, część Po uzgodnieniu z sekcją).
+Źródła liczb (tylko odczyt): pliki CSV i JSON w katalogu wyniki eksperymentu \agentref{eksperymenty/korekcja-mitygacja-redukcja/OPIS.md} (opis metody: OPIS.md i README.md tamże); liczb z README.md nie przepisywano. Zastrzeżenia: raport niezależnej weryfikacji \agentref{eksperymenty/_build/weryfikacja-x11/RAPORT.md} i zasady pisania o X11 w \agentref{eksperymenty/_indeks/WYNIKI.md}.
+Zestaw liczb z plikiem, wierszem, filtrem, kolumną i wartością niezaokrągloną: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-x11.csv} (opis, kontrole i rozbieżności z README: rozdzial-4-x11.md obok).
+Plik składa skrypt \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-x11-skrypty/liczby.py} z szablonu appendix_results_x11.szablon.tex w tym samym katalogu; argument skryptu to katalog wyjściowy (domyślnie rozprawa/chapters). Skrypt sprawdza też zdania szablonu, które wyliczają komórki albo mówią wszystkie i żaden.
+Zasady pisania o X11 (wiążące także tu): wnioski tylko w zbadanym zakresie (symulacja, model szumu Pauliego, parametry migawek urządzeń pięciokubitowych użyte dla 17 i 49 kubitów, dekoder z dokładnymi wagami, odległość 3, a odległość 5 tylko w rodzinie parametrycznej, zadanie z jednym obrotem, w którym kod powtórzeniowy wystarcza z konstrukcji); kod powtórzeniowy to klasyczny kod na błędy fazy; wykrywanie z odrzucaniem wykonań nie jest korekcją ani, przy obecnym brzmieniu def:tb03:qem, mitygacją (w porównaniu ujęto je w mitygacji); R-N to użycie tablicy typu PDU jako modelu odpowiedzi, nie korekta PDU; nie pisać ogólnie, że korekcja i redukcja się uzupełniają; przecięcie krzywych dla odległości 3 i 5, nie próg kodu; budżet równy co do liczby wykonań, nie czasu; ZNE z korektą odczytu łączy mitygację z redukcją i nie jest nieobciążona (obciążenie przeważa w 11 z 30 par P4).
+Oznaczenia: hipotezy P1--P5 to H1--H5 opisu eksperymentu (H1--H4 są w rozdziale 4 zajęte przez X8); kody wariantów jak w plikach eksperymentu; miary kosztu słowami, bez K1--K4 z podrozdziału subsec:tb:qec:cost, bo K1 oznacza w eksperymencie przesunięcie fazy. Symbole jak w sekcji 4.8: s mnożnik natężenia szumu, ncyc (N z indeksem c) liczba cykli pomiaru syndromu (w plikach eksperymentu r), Ns liczba wykonań na wynik, vartheta przesunięcie fazy.
+Ilorazy w tabelach okien i komórek realistycznych pochodzą z oczekiwanego MSE (jak tabela w sekcji 4.8), a werdykty i ich ilorazy z replik. Wiersz R-L-rzut nie istnieje w c_tabela_rozprawy.csv; skrypt liczy go z c_oczekiwany.csv i c_progi.csv metodą sprawdzoną na wierszach tej tabeli (zgodny z wierszem tabeli tab:pdu:compare). Czasy dekodowania podano jako pomiar jednorazowy, niesprawdzony niezależnie (recenzja 4.8, D6).
+Pominięto dla objętości (są w zestawie liczb rozdzial-4-x11.csv): okna przy 1024 wykonaniach i w normalizacjach dodatkowych (poza minimum KS3 przy jednym cyklu), okna KS5-W, KS3+R-N, R-L i R-Z, komórki realistyczne dla KS3-W, KS3+R-N, R-L i R-Z, mediany komórek dla liczby cykli różnej od 2, zasoby KS5-W i KS3+R-N, błąd logiczny przy s = 0,01 i 0,05 oraz przy s = 0,1 dla 2 i 8 cykli i przy s = 1 dla jednego cyklu, wyraz wolny regresji błędu, odsetki przyjętych wykonań, iloraz MSE wykrywania do korekcji, przedział s*_g KS3 z losowania zliczeń, progi KS5, liczby wykonań w normalizacji po kubitach, scenariusze zmiany szumu po kalibracji (O3) i przesunięcia fazy (O4), narzut PEC, ilorazy R-N i R-L dla faz z całego okręgu (rachunek weryfikatora), szczegóły kontroli.
+Do decyzji autora (jak w sekcji 4.8): wykrywanie z odrzucaniem wykonań koduje stan w kubicie logicznym, więc nie mieści się w def:tb03:qem w obecnym brzmieniu; w porównaniu ujęto je w mitygacji, a tabela zasobów nazywa jego rodzinę wykrywaniem.
+Etykiety: app:results:x11, tab:pdu:x11:app:zasoby (zawiera też legendę wariantów i rodzin), tab:pdu:x11:app:hipotezy, tab:pdu:x11:app:progi, tab:pdu:x11:app:komorki, tab:pdu:x11:app:kody.
+}
+
+Sekcja uzupełnia podrozdział~\ref{sec:pdu:compare}; wszystkie liczby są wynikami symulacji.
+
+\paragraph{Zadanie, warianty i~model szumu.}
+Cykl pomiaru syndromu KS3 trwa $12{,}5~\mu\mathrm{s}$ przy medianach parametrów migawek (od $7{,}9$ do $14{,}8~\mu\mathrm{s}$ na poszczególnych migawkach), więc przy $\ncyc=8$ kubit czeka około $100~\mu\mathrm{s}$, a~dla $\ncyc=0$ obwód realizuje funkcję referencyjną~\eqref{eq:pdu:reffun}.
+Fazy testowe $x_j=(j+\tfrac12)\pi/16$, $j=0,\dots,15$, leżą w~przedziale $(0,\pi)$, a~tablicę wyznacza się w~węzłach $0$, $\pi/2$, $\pi$ i~$3\pi/2$.
+W~wariantach z~kodem stan z~wpisaną fazą koduje się bez odrzucania wykonań (KP pomiarem pierwszego cyklu, KS w~narożu siatki), kod wykonuje $\max(\ncyc,1)$ cykli, a~wynik logiczny wyznacza dekoder oparty na skojarzeniu doskonałym o~minimalnej wadze z~dokładnymi wagami.
+Oznaczenia (rodziny i~zasoby: tabela~\ref{tab:pdu:x11:app:zasoby}): B brak działań, MO korekta błędu odczytu macierzą $2\times2$, ZNE oczekiwanie wydłużone $1$, $3$ i~$5$ razy z~ekstrapolacją liniową (-lin), Richardsona (-rich) albo wykładniczą (-wykl), ZNE+MO to samo po korekcie odczytu, R-Z korekta PDU ze znanym argumentem tablicą $a+b\cos x+c\sin x$ z~czterech węzłów, R-N ta tablica jako model odpowiedzi przy nieznanym argumencie (nie korekta PDU), R-L regresja liniowa (R-L-rzut: z~rzutowaniem wyniku na $[0,1]$), KP kod powtórzeniowy na błędy fazy, KS3 i~KS5 obrócony kod powierzchniowy o~odległości $3$ i~$5$, a~+R-N redukcja wyniku logicznego tablicą R-N.
+Dopisek -W oznacza wykrywanie z~odrzucaniem wykonań, w~których zmienił się którykolwiek detektor cykli oczekiwania: stan koduje się jak w~korekcji, lecz wykrytych błędów się nie odwraca; w~porównaniu ujęto je w~mitygacji, choć koduje stan w~kubicie logicznym, czego definicja~\ref{def:tb03:qem} w~obecnym brzmieniu nie obejmuje.
+% ŹRÓDŁO: OPIS.md, punkty 2.1, 3.1--3.5 (dekoder: PyMatching, obwody z kodem: symulator stabilizatorowy Stim; wersje w wyniki/b_parametry.json, pole wersje, klucze n:ver:*); wyniki/a_parametry.json, pola zestawy.*.t_cykl, ustawienia.r (w tekście ncyc), fazy_testowe, wezly_kalibracji (klucze n:tcykl, n:tcykl:min, n:tcykl:max, n:t8); rodziny: wyniki/c_parametry.json, pole rodziny (KP-W, KS3-W, KS5-W w mitygacji); recenzja 4.8, B2.
+Model Pauliego obejmuje depolaryzację bramek, relaksację w~czasie bezczynności i~asymetryczny błąd odczytu każdego pomiaru, także pomiaru syndromu, a~błąd resetu przyjęto równy $\prob(1\mid0)$, bo migawki go nie podają; założenie to obciąża tylko warianty z~kodem.
+Natężenie $s=1$ to mediany siedmiu migawek urządzeń pięciokubitowych z~lat 2021--2024: $\Tone=78~\mu\mathrm{s}$, $\Ttwo=94~\mu\mathrm{s}$, błąd bramki dwukubitowej $0{,}014$, $\prob(1\mid0)=0{,}0118$ i~$\prob(0\mid1)=0{,}0404$; mnożnik $s$ (18 wartości od $0$ do $5$) skaluje prawdopodobieństwa błędów oraz odwrotności $\Tone$ i~$\Ttwo$, a~czasów operacji nie zmienia.
+\glslink{realistic-cell}{Komórki realistyczne} to migawki przy $s=1$ i~mediany przy $s=1$ z~bramką $R_z(x+\cohangle)$ zamiast $R_z(x)$, $\cohangle\in\{0;\ 0{,}05;\ 0{,}15\}$~rad.
+Wynik B ma postać $a+b\cos x$, a~amplitudą prążków nazywa się $2b$; gdy spada ona poniżej 0,05, wynik B prawie nie zależy od fazy (B prawie nie niesie informacji), a~iloraz do B nie mówi o~opłacalności.
+W~zestawie median zachodzi to tylko przy $\ncyc=8$ i~$s=3$ oraz $5$ (amplituda 0,034 i~0,003), a~wśród komórek realistycznych na migawce Quito przy $\ncyc=8$ (0,021).
+% ŹRÓDŁO: OPIS.md, punkt 4; wyniki/a_parametry.json, pola zestawy.mediany (t1, t2, p10, p01, p_reset = p10 we wszystkich zestawach), mediany_surowe.mediany_laczne.e2_raportowany, ustawienia.s, theta_k1; wyniki/c_parametry.json, komorki_realistyczne, prog_amplitudy_B_w_mapie (klucze n:t1, n:t2, n:e2, n:p10, n:p01, n:s:n, n:ampprog); amplitudy: c_werdykty.json, H3.opisowo_amplituda_B, c_mapa.csv, B_prawie_bez_informacji (tylko r = 8, s = 3 i 5; klucz mapa:bezinf), a_odpowiedzi.csv, FakeQuitoV2|s=1|pauli, r 8, skala 1 (2b); lata migawek i założenie o resecie: weryfikacja-x11/RAPORT.md, Zastrzeżenia do tekstu rozprawy; recenzja 4.8, D8.
+
+\begin{table}[!htb]
+\centering
+\caption[Warianty i~wymagane zasoby]{Warianty, ich rodziny (definicje~\ref{def:tb03:qec}--\ref{def:tb03:reduction}; kor.: korekcja, mit.: mitygacja, red.: redukcja, wykr.: wykrywanie, w~porównaniu ujęte w~mitygacji, odn.: odniesienie) i~wymagane zasoby: kubity, bramki CX na cykl (CX/cykl; kod wykonuje $\max(\ncyc,1)$ cykli), obwody kalibracyjne i~na wynik, wykonania na $\nshots$ wyników przy kalibracji użytej w~$15$ seriach i~w~jednej ($s=1$, $\ncyc=2$; koszt wyników, nie budżet porównania, równy dla wszystkich) oraz czas jednego wykonania obwodu (dla ZNE średnia trzech skal).
+$^{a}$Wykrywanie: odwrotność odsetka przyjętych wykonań.
+Opracowanie własne.}
+\label{tab:pdu:x11:app:zasoby}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+& & & & \multicolumn{2}{c}{\textbf{Obwody}} & \multicolumn{2}{c}{\textbf{Wykonania}} & \multicolumn{3}{c}{\textbf{Czas [$\mu\mathrm{s}$], $\ncyc$}} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-11}
+\textbf{Wariant} & \textbf{Rodzina} & \textbf{Kubity} & \textbf{CX/cykl} & \textbf{kalibr.} & \textbf{na wynik} & \textbf{15 serii} & \textbf{1 seria} & $0$ & $2$ & $8$ \\
+\midrule
+B & brak & 1 & 0 & 0 & 1 & 1 & 1 & 5,42 & 30,5 & 106 \\
+MO & red. & 1 & 0 & 2 & 1 & 1,07 & 2 & 5,42 & 30,5 & 106 \\
+ZNE & mit. & 1 & 0 & 0 & 3 & 1 & 1 & 5,42 & 80,7 & 306 \\
+ZNE+MO & mit.\ i~red. & 1 & 0 & 2 & 3 & 1,07 & 2 & 5,42 & 80,7 & 306 \\
+R-Z & odn. & 1 & 0 & 4 & 1 & 1,07 & 2 & 5,42 & 30,5 & 106 \\
+R-N, R-L(-rzut) & red. & 1 & 0 & 4 & 1 & 1,07 & 2 & 5,42 & 30,5 & 106 \\
+\addlinespace[2pt]
+KP & kor. & 5 & 4 & 0 & 1 & 1 & 1 & 17,9 & 30,5 & 106 \\
+KP-W$^{a}$ & wykr. & 5 & 4 & 0 & 1 & 1,48 & 1,48 & 17,9 & 30,5 & 106 \\
+KS3 & kor. & 17 & 24 & 0 & 1 & 1 & 1 & 17,9 & 30,5 & 106 \\
+KS3-W$^{a}$ & wykr. & 17 & 24 & 0 & 1 & 2,93 & 2,93 & 17,9 & 30,5 & 106 \\
+KS5 & kor. & 49 & 80 & 0 & 1 & 1 & 1 & 17,9 & 30,5 & 106 \\
+\addlinespace[2pt]
+KP+R-N & kor.\ i~red. & 5 & 4 & 4 & 1 & 1,07 & 2 & 17,9 & 30,5 & 106 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: wyniki/c_koszty.csv, n 8192, kolumny kubity, cx_na_wykonanie (r = 1, czyli na cykl), obwody_kalibracyjne, obwody_na_wynik, wykonania_na_N_uzytecznych_wynikow_S15 i _S1 (r = 2), czas_wykonania_us (r = 0, 2, 8); zgodne z b_koszty.csv; klucze c:<wariant>:* w eksperymenty/weryfikacja-liczb/rozdzial-4-x11.csv.
+% ŹRÓDŁO wiersza R-N, R-L, R-L-rzut: c_koszty.csv nie ma wiersza R-L-rzut; R-L-rzut używa tych samych obwodów kalibracyjnych co R-L (OPIS.md, punkt 3.4), jak w tabeli tab:pdu:compare.
+
+\paragraph{Budżet, normalizacje i~analiza statystyczna.}
+Każdy wariant ma na replikę $16\cdot16\cdot\nshots$ wykonań (kalibracja i~15 serii po $16$ faz): B i~kody $\lfloor16\nshots/15\rfloor=8738$ na wynik, ZNE $\lfloor16\nshots/45\rfloor=2912$ i~ZNE+MO $\lfloor\nshots/3\rfloor=2730$ na skalę, a~warianty z~kalibracją $\nshots$ na wynik i~$16\nshots$ na kalibrację; odrzucone wykonania wlicza się do budżetu.
+Opisowo liczono dwie normalizacje dodatkowe.
+W~porównaniu parami kod o~$q$ kubitach przy $\nshots$ wykonaniach zestawia się z~B przy $q\nshots$ wykonaniach, czyli B dostaje tyle wykonań, ile kod iloczynów wykonań i~kubitów.
+W~normalizacji po kubitach koszt liczy się jako iloczyn liczby kubitów i~wykonań na procesorze 49-kubitowym, co zakłada równoległe wykonanie $49$ kopii wariantu jednokubitowego i~daje mu 49 razy więcej wykonań niż KS5 ($401\,408$ wobec $8192$ na wynik przy $\nshots=8192$; KP $80\,282$, KS3 $23\,612$); założenie to nie jest neutralne: przy nim redukcja ma najmniejszy oczekiwany MSE w~84 z~85 punktów siatki z~$s>0$.
+% ŹRÓDŁO: wyniki/a_parametry.json, pole budzet.8192 (klucze bud:8192:*), ustawienia.serie; wyniki/c_parametry.json, pola normalizacja_parami, q_ref_druga_normalizacja, n_wyk_druga_normalizacja (klucze bud:kub:*); wyniki/c_mapa.csv, normalizacja kubity, n 8192, s > 0, ogółem: wariant (MO, R-L, R-L-rzut; w pozostałym punkcie B; klucze mapa:kub:*); OPIS.md, punkty 3.3 i 5; recenzja 4.8, I3.
+Oczekiwany MSE liczono wzorem, a~dla ZNE, R-N i~wykrywania metodą Monte Carlo z~$10^{5}$ powtórzeń; $s^*_{\mathrm{d}}$ i~$s^*_{\mathrm{g}}$ to przecięcia krzywej oczekiwanego ilorazu MSE do B z~wartością $1$ na lewo i~na prawo od minimum krzywej, a~$<0{,}003$ i~$>5$ oznaczają brak przecięcia w~siatce.
+Werdykty pochodzą z~30 replik (średnia geometryczna ilorazu, $95$-procentowy przedział bootstrap): \emph{pomaga wyraźnie}, gdy przedział leży poniżej $0{,}5$, \emph{pomaga słabo}, gdy poniżej $1$, \emph{szkodzi}, gdy powyżej $1$.
+% ŹRÓDŁO: OPIS.md, punkt 5 (oczekiwany MSE, progi s*, statystyka i werdykty porównań); wyniki/a_parametry.json, ustawienia (m, repliki).
+
+\paragraph{Hipotezy.}
+Tabela~\ref{tab:pdu:x11:app:hipotezy} podaje brzmienia hipotez P1--P5 (w~opisie eksperymentu H1--H5), kryteria przyjęte przed obliczeniami i~wyniki.
+Najmniejszy iloraz w~P1 (1,04; Quito, $\ncyc=8$) leży tam, gdzie B prawie nie niesie informacji (w~pozostałych 39 parach 1,33--4,45).
+Okno KS3 przy $\ncyc=1$ jest płytkie (najmniejszy oczekiwany iloraz 0,975), znika w~obu normalizacjach dodatkowych (najmniejszy iloraz 1,42 i~1,25) i~wynika głównie z~usunięcia przesunięcia wyniku wywołanego asymetrią błędu odczytu, które usunęłaby też MO bez kodu.
+% ŹRÓDŁO: wyniki/c_werdykty.json: H1.iloraz_KS3_do_B_repliki, glebokosc_okna_min_ilorazu, opisowo_KS3_parami; wyniki/c_progi.csv, normalizacja kubity, KS3, r 1 (iloraz_min); pochodzenie okna: rachunek niezależnego przeliczenia, weryfikacja-x11/RAPORT.md, Zdania mocniejsze niż dane, punkt 3 (nie plik wynikowy).
+Para przeciw P3 ma progi między $s=3$ a~$s=5$, gdzie B przy $\ncyc=8$ prawie nie niesie informacji.
+W~P4 mitygacja (ZNE) jest połączona z~redukcją (MO), a~ZNE+MO-wykl nie jest nieobciążona: obciążenie stanowi ponad połowę jej MSE w~11 z~30 par, w~tym we wszystkich trzech parach komórki z~przesunięciem fazy o~$0{,}15$~rad, bo ZNE przesunięcia nie usuwa, a~ekstrapolacja wykładnicza przechodzi na liniową w~13, 28 i~68\% wyników przy $\ncyc=1$, $2$ i~$4$; w~MSE R-N udział obciążenia wynosi 0,0032--0,12.
+Mitygację reprezentuje tu tylko ZNE; probabilistycznego znoszenia błędów nie liczono.
+P5 dotyczy tylko kodu powtórzeniowego przy $\ncyc\ge1$: KS3+R-N ma większy oczekiwany MSE niż sama R-N we wszystkich 50 sprawdzonych parach (komórka, $\ncyc$ od $0$ do $8$; 1,19--153 razy), a~KP+R-N przy $\ncyc=0$ we wszystkich 10 komórkach (1,03--2,50 razy).
+% ŹRÓDŁO: wyniki/c_werdykty.json: H3.porownania, H3.opisowo_amplituda_B; wyniki/a_repliki.csv, realistyczna, n 8192, r 1, 2, 4, ZNE+MO-wykl i R-N wobec B, rozklad_obc2 / rozklad_mse (klucze h4:obc:n, h4:obc:rn; recenzja 4.8, B1); wyniki/a_werdykty.json, H4.odsetek_liniowej_ZNE+MO-wykl; OPIS.md, punkt 3.3 (PEC pominięty); wyniki/c_oczekiwany.csv, normalizacja wykonania, n 8192, kolumna mse, warianty KS3+R-N, KP+R-N i R-N w 10 komórkach realistycznych (klucze h5:ks3, h5:ks3:n, h5:kp0, h5:kp0:n; recenzja 4.8, I6).
+
+\begin{table}[!htb]
+\centering
+\caption[Hipotezy P1--P5 porównania korekcji, mitygacji i~redukcji]{Hipotezy P1--P5 (w~opisie eksperymentu H1--H5), kryteria przyjęte przed obliczeniami i~wyniki przy $\nshots=8192$; para to komórka realistyczna i~liczba cykli $\ncyc$ (w~P3: kod i~$\ncyc$), a~progi $s^*_{\mathrm{g}}$ (zestaw median) podano dla $\ncyc=1$, $2$, $4$, $8$.
+Opracowanie własne.}
+\label{tab:pdu:x11:app:hipotezy}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{5.1cm}@{}}
+\toprule
+& \textbf{Brzmienie} & \textbf{Potwierdzenie; obalenie} & \textbf{Wynik} \\
+\midrule
+P1 (H1) & Przy natężeniu szumu urządzeń ($s=1$) KS3 zwiększa błąd zadania względem B, ale przy słabszym szumie ma okno opłacalności: $s^*_{\mathrm{g}}<1$ dla każdego $\ncyc\ge1$. & ,,szkodzi'' w~40 z~40 par ($\ncyc\ge1$) i~okno dla każdego $\ncyc$; ,,pomaga'' w~którejś parze albo brak okna & \textbf{potwierdzona}: ,,szkodzi'' w~40 z~40 (iloraz 1,04--4,45); $s^*_{\mathrm{g}}$: 0,059; 0,174; 0,228; 0,253 \\
+P2 (H2) & Kod powtórzeniowy, który w~tym zadaniu chroni wszystko, co wpływa na wynik, ma wyższy próg górny niż KS3: $s^*_{\mathrm{g}}$ KP $>$ $s^*_{\mathrm{g}}$ KS3 dla każdego $\ncyc\ge1$. & wyższy dla każdego $\ncyc\ge1$; niższy dla któregoś $\ncyc$ & \textbf{potwierdzona}: $s^*_{\mathrm{g}}$ KP: $>$5; 4,85; $>$5; $>$5 \\
+P3 (H3) & Przy równym budżecie wykonań wykrywanie z~odrzucaniem (W) ma wyższy próg górny niż korekcja tym samym kodem (K), osobno dla KP i~KS3. & W~$>$~K w~co najmniej $5$ z~6 par ($\ncyc=2$, $4$, $8$) i~w~żadnej W~$<$~K; W~$<$~K w~co najmniej $3$ & \textbf{nierozstrzygnięta}: W~$>$~K w~4, W~$<$~K w~1 (KP, $\ncyc=8$: 4,32 wobec $>$5), 1 bez rozstrzygnięcia (KP, $\ncyc=4$: obie $>$5) \\
+P4 (H4) & ZNE z~ekstrapolacją wykładniczą i~korektą odczytu (ZNE+MO-wykl) zmniejsza błąd przy $s=1$, ale mniej niż R-N. & (i)~pomaga w~30 z~30 par ($\ncyc=1$, $2$, $4$) i~(ii)~R-N lepsza w~co najmniej $24$; (i) nie albo (ii) odwrotnie w~co najmniej $15$ & \textbf{potwierdzona}: (i)~30 z~30 (25 wyraźnie), iloraz 0,036--0,93; (ii)~30 z~30, iloraz R-N do ZNE+MO-wykl 0,0055--0,22 \\
+P5 (H5) & Przy długim oczekiwaniu KP+R-N daje mniejszy błąd niż każdy z~wariantów KP i~R-N osobno. & przedział ilorazu do lepszego z~nich poniżej $1$ w~co najmniej $16$ z~20 par ($\ncyc=4$, $8$); nie poniżej $1$ w~co najmniej $10$ & \textbf{potwierdzona}: 20 z~20; lepsza jest zawsze R-N, iloraz 0,16--0,56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: brzmienia: OPIS.md, punkt 6; wyniki/c_werdykty.json, pola H1.werdykt, H1.pary, H1.szkodzi, H1.s_gorny, H1.kryterium, H2.s_gorny_KP, H2.kryterium, H3.porownania, H3.W_wiekszy, H3.W_mniejszy, H3.rowne_albo_nierozstrzygniete, H3.kryterium, H5.pary, H5.przedzial_ponizej_1, H5.kryterium; wyniki/a_werdykty.json, H4; ilorazy: wyniki/c_repliki.csv (rodzina_holma H1, H5) i wyniki/a_repliki.csv (rodzina_holma H4), kolumna iloraz.
+
+\paragraph{Okna opłacalności i~komórki realistyczne.}
+Tabele~\ref{tab:pdu:x11:app:progi} i~\ref{tab:pdu:x11:app:komorki} podają okna opłacalności w~zestawie median i~ilorazy w~$10$ komórkach realistycznych według liczby cykli.
+Przy $\ncyc=0$ kody powierzchniowe nie mają okna, a~kod powtórzeniowy opłaca się do $s=0{,}635$; w~komórkach realistycznych oba kody zwiększają wtedy MSE, bo wykonują cykl, którego B nie ma.
+W~komórkach realistycznych KS3 zwiększa MSE przy każdym $\ncyc$, a~w~żadnym z~340 punktów siatki z~$s\ge0{,}003$ (obie normalizacje i~obie liczby wykonań) kod powierzchniowy nie ma najmniejszego oczekiwanego MSE.
+Największe ilorazy MO, R-L-rzut i~ZNE+MO-wykl przy $\ncyc=0$ (powyżej $1$) i~R-L-rzut przy $\ncyc=2$ pochodzą z~komórki z~przesunięciem fazy o~$0{,}15$~rad, którego te korekty nie usuwają, a~największe ilorazy MO, ZNE+MO-wykl, R-N, R-L-rzut, KP, KP-W i~KP+R-N przy $\ncyc=8$ z~migawki Quito ($\Ttwo=27~\mu\mathrm{s}$).
+% ŹRÓDŁO: wyniki/c_progi.csv, normalizacja wykonania (klucze p:8192:*); wyniki/c_mapa.csv, kolumny ogółem: wariant i ogółem: remis, s > 0 (klucze mapa:n, mapa:ks = 0); wyniki/c_oczekiwany.csv, kolumna iloraz_do_B (klucze k:*:r*, k:*:r*:med, k:*:r*:max:kom; zdania sprawdzane w skrypcie liczby.py); T2 Quito: wyniki/a_parametry.json, zestawy.FakeQuitoV2.t2.
+
+\begin{table}[!htb]
+\centering
+\caption[Okna opłacalności według liczby cykli]{Okna opłacalności $s^*_{\mathrm{d}}\ldots s^*_{\mathrm{g}}$ (zakres $s$, w~którym oczekiwany MSE wariantu jest mniejszy niż B) według liczby cykli $\ncyc$; zestaw median, $\nshots=8192$, normalizacja po wykonaniach; brak: krzywa ilorazu nie spada poniżej $1$.
+$^{a}$Przy $\ncyc\le1$ nie ma detektorów cykli i~KP-W daje to samo co KP.
+Opracowanie własne.}
+\label{tab:pdu:x11:app:progi}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Wariant} & $\ncyc=0$ & $\ncyc=1$ & $\ncyc=2$ & $\ncyc=4$ & $\ncyc=8$ \\
+\midrule
+KP & $<$0,003\,\ldots\,0,635 & $<$0,003\,\ldots\,$>$5 & $<$0,003\,\ldots\,4,85 & $<$0,003\,\ldots\,$>$5 & $<$0,003\,\ldots\,$>$5 \\
+KS3 & brak & $<$0,003\,\ldots\,0,059 & $<$0,003\,\ldots\,0,174 & $<$0,003\,\ldots\,0,228 & $<$0,003\,\ldots\,0,253 \\
+KS5 & brak & $<$0,003\,\ldots\,0,059 & $<$0,003\,\ldots\,0,216 & $<$0,003\,\ldots\,0,285 & $<$0,003\,\ldots\,0,320 \\
+\addlinespace[2pt]
+KP-W$^{a}$ & $<$0,003\,\ldots\,0,635 & $<$0,003\,\ldots\,$>$5 & $<$0,003\,\ldots\,$>$5 & $<$0,003\,\ldots\,$>$5 & $<$0,003\,\ldots\,4,32 \\
+KS3-W & brak & 0,010\,\ldots\,0,064 & $<$0,003\,\ldots\,0,943 & $<$0,003\,\ldots\,1,75 & $<$0,003\,\ldots\,1,18 \\
+\addlinespace[2pt]
+ZNE+MO-wykl & 0,318\,\ldots\,$>$5 & 0,116\,\ldots\,$>$5 & 0,069\,\ldots\,$>$5 & 0,038\,\ldots\,$>$5 & 0,020\,\ldots\,$>$5 \\
+KP+R-N & 0,081\,\ldots\,$>$5 & 0,028\,\ldots\,$>$5 & 0,015\,\ldots\,$>$5 & 0,0084\,\ldots\,$>$5 & 0,0039\,\ldots\,4,43 \\
+\addlinespace[2pt]
+MO & 0,041\,\ldots\,$>$5 & 0,021\,\ldots\,$>$5 & 0,015\,\ldots\,$>$5 & 0,011\,\ldots\,$>$5 & 0,0075\,\ldots\,$>$5 \\
+R-N & 0,082\,\ldots\,$>$5 & 0,030\,\ldots\,$>$5 & 0,017\,\ldots\,$>$5 & 0,0094\,\ldots\,$>$5 & 0,0040\,\ldots\,4,38 \\
+R-L-rzut & 0,059\,\ldots\,$>$5 & 0,021\,\ldots\,$>$5 & 0,012\,\ldots\,$>$5 & 0,0052\,\ldots\,$>$5 & 0,0032\,\ldots\,4,46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: wyniki/c_progi.csv, normalizacja wykonania, n 8192, kolumny okno, dolny, dolny_cenzura, gorny, gorny_cenzura (dla wariantów bez kodu zgodne z a_progi.csv); klucze p:8192:<wariant>:r<r> w eksperymenty/weryfikacja-liczb/rozdzial-4-x11.csv.
+
+\begin{table}[!htb]
+\centering
+\caption[Ilorazy MSE w~komórkach realistycznych według liczby cykli]{Zakres ilorazu oczekiwanego MSE wariantu do MSE B w~$10$ komórkach realistycznych ($s=1$, $\nshots=8192$) według liczby cykli $\ncyc$; mediany przy $\ncyc=2$ podaje tabela w~podrozdziale~\ref{sec:pdu:compare}.
+Opracowanie własne.}
+\label{tab:pdu:x11:app:komorki}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Wariant} & $\ncyc=0$ & $\ncyc=1$ & $\ncyc=2$ & $\ncyc=4$ & $\ncyc=8$ \\
+\midrule
+MO & 0,015--1,46 & 0,41--0,87 & 0,63--0,89 & 0,81--0,96 & 0,92--0,99 \\
+R-N & 0,015--0,15 & 0,0037--0,020 & 0,0038--0,0099 & 0,0038--0,017 & 0,0038--0,43 \\
+R-L-rzut & 0,013--1,45 & 0,0035--0,55 & 0,0035--0,26 & 0,0035--0,11 & 0,0035--0,39 \\
+\addlinespace[2pt]
+ZNE+MO-wykl & 0,057--1,49 & 0,037--0,59 & 0,038--0,76 & 0,046--0,93 & 0,42--0,99 \\
+\addlinespace[2pt]
+KP & 1,15--8,51 & 0,10--0,63 & 0,14--0,72 & 0,17--0,84 & 0,22--0,94 \\
+KS3 & 7,99--57,2 & 1,92--4,45 & 1,99--4,44 & 1,33--3,66 & 1,04--2,76 \\
+\addlinespace[2pt]
+KP-W & 1,15--8,51 & 0,10--0,63 & 0,019--0,29 & 0,0071--0,22 & 0,0043--0,33 \\
+\addlinespace[2pt]
+KP+R-N & 0,017--0,15 & 0,0026--0,017 & 0,0020--0,0073 & 0,0015--0,0077 & 0,0011--0,11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: wyniki/c_oczekiwany.csv, normalizacja wykonania, n 8192, kolumna iloraz_do_B, 10 komórek realistycznych (komórka median bez przesunięcia fazy dla wariantów z kodem: wiersze siatki, zestaw mediany, s 1.0); przy r = 2 zgodne z c_tabela_rozprawy.csv; klucze k:<wariant>:r<r> i k:<wariant>:r<r>:med w eksperymenty/weryfikacja-liczb/rozdzial-4-x11.csv.
+
+\paragraph{Czas i~kody korekcyjne.}
+Przy $\ncyc\ge1$ kod trwa tyle co B, przy $\ncyc=0$ 3,3 raza dłużej, a~średni obwód ZNE przy $\ncyc=2$ 2,6 raza dłużej.
+Czas dekodowania zmierzono jednorazowo na komputerze autora ($s=1$, $\ncyc=2$: 0,062~$\mu\mathrm{s}$ na wykonanie KP i~0,23~$\mu\mathrm{s}$ KS3), bez sprawdzenia wymagań dekodowania w~czasie rzeczywistym, a~czasu obliczeń redukcji nie mierzono.
+Przy $s=1$ KP ma mniejszy błąd logiczny niż B w~28 z~28 porównań na migawkach przy $\ncyc\ge1$ i~większy w~7 z~7 przy $\ncyc=0$, a~KS3 większy w~28 z~28; tabela~\ref{tab:pdu:x11:app:kody} podaje wartości dla zestawu median.
+Błąd zakodowania (wstrzyknięcia) stanu kodu powierzchniowego jest taki sam dla odległości $3$ i~$5$ i~pochodzi głównie z~pierwszego pomiaru stabilizatora w~narożu, a~nie z~samego obrotu.
+Krzywe prawdopodobieństwa błędu logicznego w~jednym cyklu pomiaru syndromu dla odległości $3$ i~$5$ przecinają się przy $s\approx0{,}46$ (regresja po liczbie cykli z~części porównawczej; estymator dwupunktowy z~$\ncyc=4$ i~$8$ daje $0{,}45$), między punktami siatki $0{,}3$ i~$0{,}5$; to przecięcie dwóch krzywych, a~nie próg w~sensie twierdzenia progowego (podrozdział~\ref{subsec:tb:qec:codes}).
+% ŹRÓDŁO: wyniki/c_koszty.csv, czas_wykonania_us (klucze c:czas:kod_do_B, c:czas:zne_do_B:r2), czas_dekodowania_us_s1 (= c_tabela_rozprawy.csv, K4_czas_dekodowania_us_s1_r2; klucze t:KP:dek, t:KS3:dek; pomiar jednorazowy, niesprawdzony niezależnie; recenzja 4.8, D6); wyniki/b_odpowiedzi.csv i a_odpowiedzi.csv, rodzaj migawka, s = 1 (klucze b:mig:*); pochodzenie błędu zakodowania: weryfikacja-x11/RAPORT.md, część B i Zastrzeżenia; przecięcie: c_werdykty.json, O6.prog_kodu_eps_cykl_KS5_do_KS3.gorny (b:przec) i b_odpowiedzi.csv, KS3 i KS5, zestaw mediany, s = 0,3 i 0,5, r = 4 i 8 (b:przecB, ilorazy 0,758 i 1,080 jak w weryfikacja-x11/b/RAPORT.md).
+
+\begin{table}[!htb]
+\centering
+\caption[Błąd logiczny, błąd zakodowania i~błąd w~jednym cyklu]{Kody korekcyjne w~zestawie median: błąd logiczny wyniku $\tfrac12-b$, błąd zakodowania (wstrzyknięcia) stanu z~modelu błędów i~prawdopodobieństwo błędu logicznego w~jednym cyklu pomiaru syndromu.
+$^{b}$Z~czterech punktów zamiast pięciu.
+Opracowanie własne.}
+\label{tab:pdu:x11:app:kody}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \textbf{B} & \textbf{KP} & \textbf{KS3} & \textbf{KS5} \\
+\midrule
+$s=0{,}1$, $\ncyc=1$ & 0,0093 & 0,0016 & 0,010 & 0,010 \\
+$s=1$, $\ncyc=0$ & 0,027 & 0,042 & 0,17 & 0,21 \\
+$s=1$, $\ncyc=2$ & 0,14 & 0,078 & 0,26 & 0,32 \\
+$s=1$, $\ncyc=8$ & 0,34 & 0,21 & 0,47 & 0,49 \\
+\midrule
+błąd zakodowania, $s=0{,}1$ & -- & 0,0014 & 0,0094 & 0,0094 \\
+błąd zakodowania, $s=1$ & -- & 0,014 & 0,087 & 0,087 \\
+w~jednym cyklu, $s=0{,}1$ & 0,0067 & 0,00046 & 0,0028 & 0,00090 \\
+w~jednym cyklu, $s=1$ & 0,063 & 0,032 & 0,14 & 0,18$^{b}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: błąd logiczny: wyniki/b_odpowiedzi.csv (rodzaj siatka, zestaw mediany, kolumna p_L) i dla B wyniki/a_odpowiedzi.csv (baza mediany|s=...|pauli, skala 1, 1/2 - b); błąd zakodowania, wyraz wolny i błąd w jednym cyklu: wyniki/c_o5.csv (kolumny eps_zakodowania_z_modelu_bledow_r1, eps0_wyraz_wolny_regresji, eps_cykl, punkty), zgodne z c_werdykty.json, H2; klucze b:pl:*, b:eps*, b:cyk:* w eksperymenty/weryfikacja-liczb/rozdzial-4-x11.csv.
+
+\paragraph{Kontrole.}
+Przybliżenie Pauliego zmienia oczekiwany MSE wariantów bez kodu względem pełnej relaksacji o~czynnik 0,996--1,011, bez szumu żaden detektor kodów się nie zapalił (60 przypadków), dekoder zgadza się z~pełną tablicą w~co najmniej 99,991\% wykonań, nachylenia logarytmu błędu w~jednym cyklu względem $\log s$ (1,86--1,97, 1,88--1,89, 2,73--2,76) odpowiadają jakościowo wartościom $2$, $2$ i~$3$ dla KP, KS3 i~KS5, a~ilorazy z~replik, z~których pochodzą werdykty, różnią się od oczekiwanych o~czynnik 0,85--1,09.
+% ŹRÓDŁO: wyniki/a_kontrole.csv (Pauli a pełna relaksacja, repliki a oczekiwany), wyniki/b_kontrole.csv (Stim bez szumu, dekoder a tablica, nachylenie), wyniki/c_kontrole.csv; ilorazy z replik: a_repliki.csv i c_repliki.csv wobec c_oczekiwany.csv (klucz k:rep_do_ocz); klucze kon:*.
+
+\paragraph{Zastrzeżenia i~czego nie sprawdzono.}
+Wnioski dotyczą zakresu podanego w~podrozdziale~\ref{sec:pdu:compare}, a~model Pauliego nie zawiera niepauliowskiej części relaksacji, innych błędów koherentnych, przesłuchu, wycieku ani zmian w~czasie; kod powtórzeniowy jest klasycznym kodem na błędy fazy, a~wykrywanie odrzucaniem wykonań, a~nie korekcją.
+R-N usuwa przesunięcie wpisywanej fazy tylko dla faz z~$(0,\pi)$, bo wybiera gałąź odwrócenia z~$[0,\pi]$ (dla faz z~całego okręgu jest według rachunku kontrolnego gorsza od R-L), a~ZNE skaluje tylko oczekiwanie.
+Linie rysunku w~podrozdziale~\ref{sec:pdu:compare}, najlepsze warianty rodzin wybrane po obliczeniach, faworyzują rodziny liczniejsze, a~linię redukcji tworzy R-L-rzut ($15$ i~$16$ z~$17$ punktów przy $\ncyc=2$ i~$8$), nie R-N.
+Pliki wynikowe przeliczono niezależnie z~zapisanych danych, a~model błędów kodów odtworzono osobnym kodem w~18 konfiguracjach; skryptów eksperymentu nie uruchamiano ponownie, a~pozostałe konfiguracje kodów, kod o~odległości $5$ przy kątach spoza grupy Clifforda, mediany z~migawek i~czasy dekodowania nie zostały sprawdzone niezależnie.
+% ŹRÓDŁO: weryfikacja-x11/RAPORT.md (Werdykt, część B: 18 konfiguracji; Zastrzeżenia do tekstu rozprawy; Zdania mocniejsze niż dane, punkty 1 i 5, w punkcie 1 ilorazy R-N i R-L dla faz z całego okręgu: klucze w:rn_okrag, w:rl_okrag; Czego nie zweryfikowano: 322 z 340 konfiguracji tylko ze zliczeń); brzmienie zdania o weryfikacji: recenzja 4.8, I7; WYNIKI.md, część X11; OPIS.md, punkty 2.5, 3.3 i 4; wyniki/c_rysunek.csv, kolumna wariant (klucze f:sklad:*).

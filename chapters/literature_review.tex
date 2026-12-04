@@ -26,6 +26,8 @@ brak informacji w publikacji oznaczać jako ,,nie podano'';
 brak wyników wyszukiwania nie dowodzi istnienia luki badawczej.
 }
 
+Rozdział omawia stan badań nad ograniczaniem błędów w~obliczeniach kwantowych.
+
 \section{Cel i zakres przeglądu}\label{sec:lr:scope}
 \agentinfo{
 Sekcja napisana w zadaniu PHD-TS-56 (2026-11-27), po sekcji 3.8: zakres tematyczny i czasowy, kryteria doboru prac, przebieg wywodu.
@@ -39,7 +41,7 @@ Zdanie o sprawdzaniu pozycji nie mówi już, że każdą sprawdzono w źródle, 
 
 Rozdział ustala, w~jakim stopniu istniejące metody korekcji, mitygacji i~redukcji błędów pozwalają prowadzić kwantowe przetwarzanie i~klasyfikację obrazów na urządzeniach ery NISQ, oraz wskazuje zagadnienia, które podejmuje rozprawa.
 Definicje zawiera rozdział~\ref{chapter:theoretical_background}; tutaj analizuje się prace: warunki eksperymentów, skalę, miary, wyniki, koszt i~ograniczenia.
-Punktem wyjścia była literatura cytowana w~pracach autora i~w~pracach współautorskich~\cite{werner_experiment_driven_2022,werner_data_loss_2023,werner_error_reduction_2025,werner_deep_learning_manuscript,raubitzek_quantum_noise,raubitzek_lie_group_manuscript}, uzupełniona o~pozycje dostępne do listopada 2026~r., sprawdzone w~sposób opisany w~podrozdziale~\ref{sec:lr:gap}; większość cytowanych prac pochodzi z~lat 2017--2026, a~preprinty są nazywane preprintami.
+Punktem wyjścia była literatura cytowana w~pracach autora i~w~pracach współautorskich~\cite{werner_experiment_driven_2022,werner_data_loss_2023,werner_error_reduction_2025,werner_deep_learning_manuscript,raubitzek_quantum_noise,raubitzek_lie_group_manuscript}, uzupełniona o~pozycje dostępne do listopada 2026~r., sprawdzone w~sposób opisany w~podrozdziale~\ref{sec:lr:gap}; większość cytowanych prac pochodzi z~lat 2017--2026, a~preprinty nazywa się preprintami.
 Ciężar przeglądu leży na błędach: ich korekcji, mitygacji, redukcji i~charakteryzacji, a~reprezentacje obrazów i~klasyfikację omówiono w~zakresie potrzebnym rozdziałom~\ref{chapter:pdu_images}--\ref{chapter:classification}.
 Wywód prowadzi od metod ogólnych i~zmienności szumu (podrozdziały~\ref{sec:lr:qec}--\ref{sec:lr:noise}) do obrazów i~klasyfikacji (\ref{sec:lr:qimg} i~\ref{sec:lr:classification}), a~podrozdział~\ref{sec:lr:gap} zbiera wnioski i~wskazuje cztery zagadnienia podejmowane w~rozprawie.
 
@@ -64,6 +66,7 @@ Lukę tworzą cztery elementy w węższym brzmieniu: (a) korekta wyniku kalibrow
 Element o strukturze szumu usunięto z listy luk: dotyczy prac współautorskich, które nie są wkładem rozprawy; od 2026-11-27 (zadanie PHD-TS-94) są one omawiane w sekcjach 3.5 (akapit par:lr:noise:generators) i 3.7 (akapit par:lr:cls:lie), a nie w osobnym rozdziale, i nie wchodzą do syntezy ani do tabeli tab:lr:gap.
 PDU jest metodą rozwijaną w ramach tego doktoratu i ma być przedstawiona jako ważny wkład rozprawy; jej wyróżnikami względem metod pokrewnych są korekta indeksowana znanym argumentem, wyznaczana raz dla rodziny obwodów, oraz zbadanie stabilności błędu między kalibracjami urządzenia.
 Nie zwalnia to z rzetelnego zestawienia z metodami pokrewnymi (sekcja 3.3, tabela tab:lr:qem:calibrated) ani z zakazu pisania, że takich metod nie ma.
+Decyzja autora z 2026-12-03 (wariant W1, zadanie PHD-TS-133): formuła pierwszego wyróżnika zostaje; dane z urządzeń potwierdzają go tylko dla jednej pary funkcji (podrozdziały 4.9 i 4.10), dlatego odsyłacz w zdaniu Taką postać ma metoda PDU mówi zakres zbadany eksperymentalnie (było: potwierdzony).
 Klasyfikacja nie ma własnej tezy: zostaje pytaniem badawczym z odpowiedzią warunkową z rozdziału 8.
 
 Uzgodnienia redakcyjne.
@@ -71,6 +74,7 @@ Elementy są sformułowane jako to, co rozprawa bada, a nie jako obietnica popra
 Nie pisać, że prac danego rodzaju nie ma, tylko że nie znaleziono ich w opisanym zakresie.
 Tabela tab:lr:gap nie powiela tabeli kosztu tab:tb03:cost ani tabeli tab:lr:qem:calibrated; sekcja do nich odsyła.
 W zadaniu PHD-TS-96 usunięto z tabeli tab:lr:gap kolumnę z numerami rozdziałów (te same rozdziały wymienia wyliczenie pod tabelą); poza tym sekcji nie skracano.
+W zadaniu PHD-TS-124 (2026-12-02; recenzja eksperymenty/recenzje/rozdzial-8-calosc-b.md, I9) w elemencie (d) wynik z urządzenia opisano tak jak rozdział 8 (poprawy nie wykazano, zamiast odpowiedzi negatywnej) i dopisano klasyfikację obrazów cyfr odtworzonych z pomiarów na symulatorze (podrozdział 8.4.4); akapit nie mógł się wydłużyć o wiersz, bo rozdział 3 ma zapas jednego wiersza.
 Etykiety: itm:lr:gap:a do itm:lr:gap:d (cztery zagadnienia), tab:lr:gap.
 Liczby w sekcji: dane o pracy werner_data_loss_2023 sprawdzono w źródle artykułu, o pracy mastriani_analysis_2021 w pełnym tekście jej preprintu arXiv:2008.01081, a o pracy kordasz_image_encoding_2025 w streszczeniu z OpenAlex (komentarze ŹRÓDŁO); pozostałe zdania odsyłają do sekcji 3.2--3.7 i nie podają nowych liczb.
 
@@ -80,13 +84,14 @@ Liczba zapytań do wyszukiwarki internetowej policzona z notatek: 10, 5, 13, co 
 
 Stan po recenzji (zadanie PHD-TS-90, 2026-11-27; tabela statusów ustaleń: \agentref{eksperymenty/recenzje/rozdzial-3-poprawki.md}).
 Element (a): dodano wpisy shen_circuit_2025 (preprint; jedna macierz kalibracyjna dla wszystkich nastaw parametrów obwodu o stałej strukturze; opisany w sekcji 3.3 i w elemencie a) oraz conlon_approaching_2023 (stała poprawka estymaty kąta kalibrowana na znanych kątach w metrologii kwantowej; cytowana w elemencie a przy zdaniu o zakresie wyszukiwania).
-Preprint shen_circuit_2025 oznacza, że samo wyznaczanie korekty raz dla rodziny obwodów ma odpowiednik w literaturze; element (a) i sekcja 3.3 mówią to wprost, a brzmienie pierwszego wyróżnika jest pytaniem do autora (znacznik w sekcji 3.3).
+Preprint shen_circuit_2025 oznacza, że samo wyznaczanie korekty raz dla rodziny obwodów ma odpowiednik w literaturze; element (a) i sekcja 3.3 mówią to wprost, a brzmienie pierwszego wyróżnika autor rozstrzygnął 2026-12-03 (wariant W1: formuła łączna zostaje; zadanie PHD-TS-133).
 Zdania o rodzinie obwodów i o przenoszeniu korekty odsyłają do dyskusji rozdziału 4 (sec:pdu:discussion) i są sformułowane tak, żeby pozostały prawdziwe niezależnie od odpowiedzi autora na pytania rozdziału 4 (czy korektę przenoszono między funkcjami).
 Pozostałe pozycje rezerwy notatki sekcji 3.3 (Rahman 2022, Döbler 2024, Harris 2026, Bultrini 2020) nie są cytowane.
 Element (b): praca mastriani_analysis_2021 (wersja opublikowana preprintu arXiv:2008.01081; wpis dodany 2026-11-27, treść sprawdzona w preprincie \agentref{eksperymenty/przeglad-literatury/_robocze/PHD-TS-56/txt/iyengar_2008.01081v1.txt}) wykonuje FRQI i MCQI na pięciokubitowym procesorze IBM dla jednego obrazu 2x2.
 Element (b): praca współautorska kordasz_image_encoding_2025 zawiera według streszczenia (OpenAlex) zestawienie FRQI i LPIQE na siedmiu urządzeniach dla 585 obrazów, więc element przeformułowano: takie zestawienie zawierają dwie prace z udziałem autora rozprawy, a poza nimi go nie znaleziono.
 Pełnego tekstu tej pracy nie ma, a rola autora jest pytaniem do autora (znacznik w sekcji 3.6); pracy Masum i in. (GLSVLSI 2025, NEQR i FRQI w warunkach szumu) i pracy martinez-guerrero_quantum_2026 znane są tylko streszczenia.
 Element (c): preprint jadhav_image_2026 zestawia wynik z urządzenia z symulacją bez szumu (tabela 2), więc zdanie o nierozdzieleniu wkładów usunięto; od potoku z rozdziału 6 różni go brak korekty kalibrowanej na zadaniu i brak informacji o uczeniu sieci na obrazach z urządzenia.
+Zadanie PHD-TS-114 (2026-11-30, audyt spójności, ustalenie I4, oraz uwaga z pisania rozdziału 6): element (a) wymienia rozdział 5 obok 7 i 8 jako badanie korekty bez znanego argumentu (wariant Z); element (c) opisuje potok rozdziału 6 tak jak rozdział 6: symulator z szumem, celem uczenia jest obraz oryginalny (dawne zdanie o modelu uczonym względem wyniku innej korekty usunięto, bo rozdział 6 nie używa obrazu po PDU jako celu); wyników rozdziału 6 nie zapowiadano.
 Element (d): z rezerwy notatki sekcji 3.7 zacytowano w elemencie (d), jako przykład oceny symulacyjnej, pracę li_ensemble-learning_2024 (czytana w wersji arXiv; ekstrapolacja do zerowego szumu wobec zespołów płytkich klasyfikatorów przy depolaryzacji bramek CNOT); pozostałe (preprint Njiki i in. arXiv:2604.17515; Ji i in. 2024, DOI 10.3390/app14041392; Kim i Cho 2026, DOI 10.1007/s40042-026-01581-0) są znane tylko ze streszczeń albo metadanych i nie są cytowane.
 }
 \agenttask{
@@ -94,33 +99,33 @@ Do decyzji autora (PHD-TS-56, uaktualnione po recenzji w zadaniu PHD-TS-90).
 (1) Czy pełne listy zapytań i serwisów z sześciu notatek mają trafić do dodatku (dziś tekst podaje tylko zwarty opis zakresu wyszukiwania).
 (2) Element (b) opiera się w części o pracy kordasz_image_encoding_2025 wyłącznie na jej streszczeniu: po dostarczeniu tekstu tej pracy i ustaleniu roli autora rozprawy (pytania w sekcji 3.6) uzgodnić z nim element (b) i wiersz tabeli tab:lr:gap oraz rozstrzygnąć, czy rozdział 5 ma tę pracę omawiać, czy tylko przywołać.
 (3) Czy akapit o zakresie wyszukiwania ma wymieniać rozprawę M. Kordasza jako część puli wyjściowej (w notatkach jest wymieniona, niczego z niej nie przejęto bez sprawdzenia; w bazie nie ma jej wpisu).
-(4) Brzmienie zdania o PDU jako ważnym wkładzie rozprawy w elemencie (a), w tym brzmienie pierwszego wyróżnika wobec preprintu shen_circuit_2025 (pytanie w sekcji 3.3), oraz to, czy po zatwierdzeniu tez we wprowadzeniu dopisać przy elementach numery tez i pytań badawczych.
+(4) Brzmienie zdania o PDU jako ważnym wkładzie rozprawy w elemencie (a) (brzmienie pierwszego wyróżnika rozstrzygnięte 2026-12-03: wariant W1, formuła łączna zostaje, zadanie PHD-TS-133) oraz to, czy po zatwierdzeniu tez we wprowadzeniu dopisać przy elementach numery tez i pytań badawczych.
 (5) Tytuły sekcji 3.1 i 3.8 oraz początek tytułu sekcji 3.7 brzmią tak samo jak w rozprawie M. Kordasza (recenzja, ustalenie D14; poza tytułami nie ma wspólnych zdań): czy je zostawić?
 }
 \agenttaskDONE{
 Punkt (2) pierwotnej listy z zadania PHD-TS-56 (wpis dla preprintu arXiv:2008.01081): wykonany 2026-11-27, tabela tab:lr:gap cytuje wersję opublikowaną mastriani_analysis_2021 (treść sprawdzono w preprincie, wersji opublikowanej nie czytano).
 }
 
-Na urządzeniach nadprzewodzących liczących około stu kubitów pełna korekcja zajmuje, według stanu z~2026~r., cały rejestr (podrozdział~\ref{sec:lr:qec}), więc zadaniom, które same go potrzebują, pozostają mitygacja i~redukcja błędów.
+Na urządzeniach nadprzewodzących o~połączeniach między sąsiadami i~około stu kubitach pełna korekcja zajmuje, według stanu z~2026~r., cały rejestr (podrozdział~\ref{sec:lr:qec}), więc zadaniom, które same go potrzebują, pozostają mitygacja i~redukcja błędów.
 Korekta wyniku kalibrowana na obwodach o~znanym wyniku nie zmienia obwodu zadania (podrozdział~\ref{sec:lr:qem}), modele uczone rozszerzają ją kosztem danych uczących (\ref{sec:lr:ml}), a~każda taka korekta ma ograniczony, rzadko badany czas ważności (\ref{sec:lr:noise}).
-Jakość odczytu z~urządzeń podano, w~pracach czytanych w~pełnym tekście, tylko dla małych obrazów (podrozdział~\ref{sec:lr:qimg}), a~wpływ mitygacji na dokładność klasyfikacji jest mieszany (\ref{sec:lr:classification}).
-Tabela~\ref{tab:lr:gap} zestawia cztery zagadnienia, które rozprawa podejmuje (koszt metod: tabela~\ref{tab:tb03:cost}; metody najbliższe PDU: tabela~\ref{tab:lr:qem:calibrated}); zwrot \emph{nie znaleziono} odnosi się do wyszukiwania opisanego na końcu podrozdziału.
+Jakość odczytu z~urządzeń podano, w~pracach czytanych w~pełnym tekście, tylko dla małych obrazów (podrozdział~\ref{sec:lr:qimg}), a~wpływ mitygacji i~redukcji błędów na dokładność klasyfikacji jest niejednoznaczny (\ref{sec:lr:classification}).
+Tabela~\ref{tab:lr:gap} zestawia cztery zagadnienia, które rozprawa podejmuje (koszt metod: tabela~\ref{tab:tb03:cost}; metody pokrewne PDU: tabela~\ref{tab:lr:qem:calibrated}); zwrot \emph{nie znaleziono} odnosi się do wyszukiwania opisanego na końcu podrozdziału.
 
 \begin{table}[tb]
 \centering
-\caption[Zagadnienia podejmowane w~rozprawie a~najbliższe im prace]{Zagadnienia podejmowane w~rozprawie a~najbliższe im prace; uwagi w~trzeciej kolumnie odpowiadają kolejno pracom z~drugiej. Opracowanie własne.}
+\caption[Zagadnienia podejmowane w~rozprawie a~prace pokrewne]{Zagadnienia podejmowane w~rozprawie a~prace pokrewne; uwagi w~trzeciej kolumnie odpowiadają kolejno pracom z~drugiej. Opracowanie własne.}
 \label{tab:lr:gap}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \newcommand{\lrc}[1]{\raggedright\hspace{0pt}#1}
 \begin{tabular}{@{}p{2.35cm}p{5.9cm}p{7.2cm}@{}}
 \toprule
-\lrc{\textbf{Zagadnienie}} & \lrc{\textbf{Najbliższe prace}} & \lrc{\textbf{Czego w~nich nie znaleziono}} \tabularnewline
+\lrc{\textbf{Zagadnienie}} & \lrc{\textbf{Prace pokrewne}} & \lrc{\textbf{Czego w~nich nie znaleziono}} \tabularnewline
 \midrule
-\lrc{(\ref{itm:lr:gap:a}) korekta kalibrowana z~pomiaru} & \lrc{GEM, CDR, obwód szacujący szum, REM~\cite{jattana_general_2020,czarnik_error_2021,urbanek_mitigating_2021,lolur_reference-state_2023}; uczona mitygacja odczytu~\cite{kim_quantum_2022}; kalibracja adaptacyjna~\cite{balewski_quantum-parallel_2024}; wspólna macierz dla nastaw obwodu (preprint~\cite{shen_circuit_2025})} & \lrc{tablicy błędu indeksowanej znanym argumentem i~badania stabilności; korekty całego wyniku (sam odczyt, jeden test po czasie); korekty odejmowanej dla znanego argumentu (progi przypisują symbol wartości zmierzonej) i~badania stabilności; zależności korekty od argumentu i~badania stabilności} \tabularnewline\addlinespace[2pt]
+\lrc{(\ref{itm:lr:gap:a}) korekta kalibrowana z~pomiaru} & \lrc{GEM, CDR, obwód szacujący szum, REM~\cite{jattana_general_2020,czarnik_error_2021,urbanek_mitigating_2021,lolur_reference-state_2023}; korekta odczytu oparta na uczeniu~\cite{kim_quantum_2022}; kalibracja adaptacyjna~\cite{balewski_quantum-parallel_2024}; wspólna macierz dla nastaw obwodu (preprint~\cite{shen_circuit_2025})} & \lrc{tablicy błędu indeksowanej znanym argumentem i~badania stabilności; korekty całego wyniku (sam odczyt, jeden test po upływie czasu); korekty odejmowanej dla znanego argumentu (progi przypisują symbol wartości zmierzonej) i~badania stabilności; zależności korekty od argumentu i~badania stabilności} \tabularnewline\addlinespace[2pt]
 \lrc{(\ref{itm:lr:gap:b}) porównanie reprezentacji obrazów} & \lrc{sześć kodowań w~symulacji~\cite{martinez-guerrero_quantum_2026}; FRQI na procesorach IBM~\cite{geng_improved_2023}; FRQI i~wielokanałowa MCQI~\cite{mastriani_analysis_2021}; FRQI i~LPIQE na siedmiu urządzeniach (z~udziałem autora;~\cite{kordasz_image_encoding_2025})} & \lrc{pomiaru na urządzeniu więcej niż jednego kodowania (według streszczenia); drugiej reprezentacji; zbioru obrazów i~miar utraty danych (jeden obraz $2\times2$); rozmiaru obrazów i~wyników (tylko streszczenie)} \tabularnewline\addlinespace[2pt]
-\lrc{(\ref{itm:lr:gap:c}) model obraz--obraz po korekcie} & \lrc{model dla obrazów przetworzonych kwantowo~\cite{zhou_quantum_2024}; nadrozdzielczość (preprint~\cite{jadhav_image_2026}); tomografia, odszumianie rozkładów~\cite{ahmed_quantum_2021,lin_quantum_2025}} & \lrc{modelu obraz--obraz i~danych z~urządzenia; korekty kalibrowanej na zadaniu i~uczenia na obrazach z~urządzenia; obrazu jako korygowanej wielkości} \tabularnewline\addlinespace[2pt]
-\lrc{(\ref{itm:lr:gap:d}) korekta a~klasyfikacja} & \lrc{normalizacja wyników pomiaru~\cite{wang_quantumnat_2022}; mitygacja błędu odczytu~\cite{peters_machine_2021,singh_benchmarking_2026}; odporność decyzji na szum~\cite{larose_robust_2020}} & \lrc{zależności błędu od wartości wyniku; korekty całego wyniku i~rozdzielenia składowych szumu; korekty wyniku i~skończonej liczby pomiarów} \tabularnewline
+\lrc{(\ref{itm:lr:gap:c}) translacja obrazu na obraz po korekcie} & \lrc{model dla obrazów przetworzonych kwantowo~\cite{zhou_quantum_2024}; nadrozdzielczość (preprint~\cite{jadhav_image_2026}); tomografia, odszumianie rozkładów~\cite{ahmed_quantum_2021,lin_quantum_2025}} & \lrc{modelu translacji obrazu na obraz i~danych z~urządzenia; korekty kalibrowanej na zadaniu i~uczenia na obrazach z~urządzenia; obrazu jako korygowanej wielkości} \tabularnewline\addlinespace[2pt]
+\lrc{(\ref{itm:lr:gap:d}) korekta a~klasyfikacja} & \lrc{normalizacja wyników pomiaru~\cite{wang_quantumnat_2022}; korekta błędu odczytu~\cite{peters_machine_2021,singh_benchmarking_2026}; odporność decyzji na szum~\cite{larose_robust_2020}} & \lrc{zależności błędu od wartości wyniku; korekty całego wyniku i~rozdzielenia składowych szumu; korekty wyniku i~skończonej liczby pomiarów} \tabularnewline
 \bottomrule
 \end{tabular}
 \end{table}
@@ -130,11 +135,12 @@ Tabela~\ref{tab:lr:gap} zestawia cztery zagadnienia, które rozprawa podejmuje (
 \begin{enumerate}
 \renewcommand{\theenumi}{\alph{enumi}}
 \renewcommand{\labelenumi}{(\theenumi)}
-\item\label{itm:lr:gap:a} \emph{Korekta wyniku kalibrowana z~pomiaru, zorientowana na problem.}
+\item\label{itm:lr:gap:a} \emph{Korekta wyniku kalibrowana z~pomiaru, ukierunkowana na zadanie.}
 Zasada jest znana, więc brak narzutu w~obwodzie nie jest luką.
 Nie znaleziono natomiast korekty w~postaci tablicy błędu indeksowanej znanym argumentem, wyznaczanej raz dla rodziny obwodów w~obliczeniach opartych na próbkowaniu (samo wyznaczanie raz dla rodziny obwodów ma odpowiednik w~preprincie~\cite{shen_circuit_2025}), ani pomiaru zmian błędu wyniku, jako funkcji argumentu, między kalibracjami urządzenia.
-Taką postać ma metoda PDU, rozwijana w~tej rozprawie jako jej ważny wkład (rozdział~\ref{chapter:pdu}; zakres rodziny obwodów potwierdzony eksperymentalnie: podrozdział~\ref{sec:pdu:discussion}).
-Stabilność błędu, której literatura w~postaci mocnej nie potwierdza (podrozdział~\ref{sec:lr:noise}), jest w~niej przedmiotem pomiaru, a~przenoszenie korekty na odczyt, w~którym argumentu nie da się stablicować albo nie jest on znany przy korekcie, badają rozdziały~\ref{chapter:learned_encoding} i~\ref{chapter:classification}, z~wynikiem negatywnym albo warunkowym.
+Taką postać ma metoda PDU, rozwijana w~tej rozprawie jako jej ważny wkład (rozdział~\ref{chapter:pdu}; zakres rodziny obwodów zbadany eksperymentalnie: podrozdział~\ref{sec:pdu:discussion}).
+% PHD-TS-133 (decyzja autora z 2026-12-03, wariant W1): było: zakres rodziny obwodów potwierdzony eksperymentalnie: podrozdział; powód jak w sekcji 3.3.
+Stabilność błędu, której literatura w~postaci mocnej nie potwierdza (podrozdział~\ref{sec:lr:noise}), jest w~niej przedmiotem pomiaru, a~przenoszenie korekty na odczyt, w~którym argumentu nie da się stablicować albo nie jest on znany przy korekcie, badają rozdziały~\ref{chapter:pdu_images}, \ref{chapter:learned_encoding} i~\ref{chapter:classification}, z~wynikiem negatywnym albo warunkowym.
 Wyszukiwanie nie objęło systematycznie metrologii kwantowej ani estymacji fazy, gdzie stałą poprawkę estymaty kąta kalibrowano na znanych kątach~\cite{conlon_approaching_2023}.
 % ŹRÓDŁO: conlon_approaching_2023, część ,,Error Mitigation for Quantum Metrology'' (,,a calibration process based on known angles'') i Methods M4 (regresja danych Clifforda z modelem o stałej poprawce; 30 znanych kątów; ,,the model is recalibrated after every 40 predictions of the unknown angle''), arXiv:2205.15358v2; metadane wersji opublikowanej: Crossref, DOI 10.1038/s41567-022-01875-7 (odczyt 2026-11-27).
 \item\label{itm:lr:gap:b} \emph{Porównanie reprezentacji obrazów na rzeczywistych urządzeniach.}
@@ -143,14 +149,14 @@ FRQI i~LPIQE zestawiają na urządzeniach, na wielu obrazach i~z~miarami utraty 
 % ŹRÓDŁO: werner_data_loss_2023, artykuły/PROCS_KES2023_LATEX_Template/k23-558.tex, sekcja Experimental protocol (8 x 8 images, 7-qubit devices; na urządzeniu tylko FRQI i LPIQE, NEQR nie udało się uruchomić; statystyki mse i stdev) oraz sekcja o obrazach 8x8 na rzeczywistych urządzeniach (IBM Nairobi, Oslo, Perth, Lagos); odczyt 2026-11-27.
 % ŹRÓDŁO: kordasz_image_encoding_2025, streszczenie (OpenAlex, DOI 10.1109/codit66093.2025.11321343, odczyt 2026-11-27; kolejność autorów: Crossref): siedem komputerów kwantowych i jeden symulator, trzy rodziny procesorów (pułapki jonowe, IBM Falcon i Eagle), 585 obrazów, FRQI i LPIQE, miary MSE i współczynnik korelacji Pearsona; rozmiaru obrazów streszczenie nie podaje, pełnego tekstu nie czytano.
 Poza nimi takiego zestawienia w~przeszukanym zakresie nie znaleziono; część prac znano tylko ze streszczeń.
-\item\label{itm:lr:gap:c} \emph{Model obraz--obraz po korekcie kalibracyjnej.}
-W~preprincie z~2026~r. klasyczny model obraz--obraz poprawia obraz odtworzony z~wyników procesora~\cite{jadhav_image_2026}, lecz nie poprzedza go korekta kalibrowana na zadaniu i~nie podano, by uczono go na obrazach z~urządzenia.
+\item\label{itm:lr:gap:c} \emph{Model translacji obrazu na obraz po korekcie kalibracyjnej.}
+W~preprincie z~2026~r. taki klasyczny model poprawia obraz odtworzony z~wyników procesora~\cite{jadhav_image_2026}, lecz nie poprzedza go korekta kalibrowana na zadaniu i~nie podano, by uczono go na obrazach z~urządzenia.
 Poza preprintem autora~\cite{werner_deep_learning_manuscript} nie znaleziono pracy, w~której taki model następuje po korekcie kalibrowanej na zadaniu i~jest uczony na obrazach z~urządzenia.
-Rozdział~\ref{chapter:dl_error_reduction} bada taki potok z~zastrzeżeniem, że model uczony względem wyniku innej korekty może ją najwyżej odtworzyć, a~skuteczność korekty PDU dla obrazów jest przedmiotem badania (rozdział~\ref{chapter:pdu_images}), nie założeniem.
+Rozdział~\ref{chapter:dl_error_reduction} bada taki potok na zaszumionym symulatorze, z~obrazem oryginalnym jako celem uczenia, a~skuteczność korekty PDU dla obrazów jest sprawdzana (rozdział~\ref{chapter:pdu_images}), a~nie zakładana.
 Taki etap mógł zostać opisany pod inną nazwą w~pracach o~kodowaniu obrazów, których nie przeszukano systematycznie.
 \item\label{itm:lr:gap:d} \emph{Korekta oparta na kalibracji a~klasyfikacja.}
-Wpływ mitygacji na klasyfikację na urządzeniach oceniano (podrozdział~\ref{sec:lr:classification}); nie znaleziono takiej oceny dla korekty kalibrowanej na zależności błędu od wartości wyniku, w~tym osobno dla składowych szumu.
-Rozdział~\ref{chapter:classification} bada to na klasyfikatorze z~odczytem fazowym, na zapisanych pomiarach z~urządzenia i~w~symulacji; odpowiedź jest warunkowa, a~dla urządzenia negatywna, więc klasyfikacja jest pytaniem badawczym bez własnej tezy.
+Wpływ mitygacji i~redukcji błędów na klasyfikację na urządzeniach oceniano (podrozdział~\ref{sec:lr:classification}); nie znaleziono takiej oceny dla korekty kalibrowanej na zależności błędu od wartości wyniku, w~tym osobno dla składowych szumu.
+Rozdział~\ref{chapter:classification} bada to na klasyfikatorze z~odczytem fazowym i~na obrazach cyfr odtworzonych z~pomiarów na symulatorze; odpowiedź jest warunkowa, a~na urządzeniu poprawy nie wykazano, więc klasyfikacja jest pytaniem badawczym bez własnej tezy.
 Niepewność jest tu największa: symulacyjnych ocen mitygacji (na przykład~\cite{li_ensemble-learning_2024}), w~większości znanych tylko ze streszczeń, nie zestawiono.
 % ŹRÓDŁO: li_ensemble-learning_2024, streszczenie, rozdz. II D (symulacja; kanał depolaryzujący na bramkach CNOT, ZNE przez powielanie bramek) i tekst przy rys. 5 (cyfry 8x8, klasy 1, 3, 5, 7; klasyfikator o 12 warstwach z ZNE wobec zespołów klasyfikatorów o 2 i 3 warstwach), arXiv:2301.12707v2; metadane wersji opublikowanej: Crossref, DOI 10.1103/PhysRevResearch.6.013027 (odczyt 2026-11-27).
 \end{enumerate}

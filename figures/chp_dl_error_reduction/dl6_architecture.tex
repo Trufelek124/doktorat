@@ -1,0 +1,56 @@
+% !TeX root = ./../../main.tex
+% Architektura sieci P-MAŁA dla obrazów 16x16 (rysunek fig:dl:arch, podrozdział 6.3): (a) generator U-Net, (b) dyskryminator PatchGAN.
+% Rysunek własny, narysowany w TikZ na potrzeby rozprawy; nie jest kopią rysunków z manuskryptu (tamte przedstawiają sieć 256x256).
+% Treść według kodu eksperymentu: eksperymenty/pix2pix-po-pdu/pix2pix_po_pdu/modele.py (klasy UNet, PatchSmall) i config.py (CHANNELS[16] = 64, 128, 256, 256; DISC_CHANNELS = 64, 128).
+% Wymaga bibliotek TikZ: arrows.meta, calc, positioning (wczytane w config/my-settings.tex).
+% Stan (PHD-TS-46, 2026-11-30): rysunek gotowy, lecz niewłączony do rozdziału 6 z powodu budżetu stron (około 0,4 strony); decyzja przy pisaniu 6.5--6.7.
+% Proponowany podpis (środowisko figure w podrozdziale 6.3, etykieta fig:dl:arch):
+% \caption[Architektura sieci P-MAŁA]{Sieć P-MAŁA dla obrazów $16\times16$: (a)~generator U-Net, (b)~dyskryminator PatchGAN; w blokach rozmiar mapy cech i liczba kanałów.
+% Bloki szare: splot $4\times4$ (w generatorze z krokiem $2$, w dyskryminatorze z krokiem $1$) i LeakyReLU, z normalizacją wsadową w E2, E3 i drugim splocie dyskryminatora; bloki białe: splot transponowany $4\times4$ z krokiem $2$, normalizacja wsadowa, ReLU i dropout (D1, D2); linie przerywane: sklejenie kanałów.
+% Dla obrazów $8\times8$ generator ma bloki kodujące $4\times4\times64$, $2\times2\times128$ i $1\times1\times256$ oraz dwa dekodujące, a dyskryminator zwraca mapę $5\times5$.
+% Opracowanie własne.}
+\begin{tikzpicture}[
+  nohyph/.style={execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}},
+  blk/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, nohyph, minimum height=9mm, text width=22mm, inner sep=2pt},
+  enc/.style={blk, fill=black!10},
+  dec/.style={blk, fill=white},
+  io/.style={blk, draw=black!60, densely dotted},
+  arr/.style={-{Stealth[length=2mm]}, semithick},
+  skip/.style={-{Stealth[length=2mm]}, semithick, dashed},
+  lab/.style={font=\footnotesize\itshape, inner sep=1pt},
+]
+% --- (a) generator: wiersz kodujący ---
+\node[io] (in) {wejście $\mathbf{x}$\\$16\times16\times1$};
+\node[enc, right=4mm of in] (e1) {E1\\$8\times8\times64$};
+\node[enc, right=4mm of e1] (e2) {E2\\$4\times4\times128$};
+\node[enc, right=4mm of e2] (e3) {E3\\$2\times2\times256$};
+\node[enc, right=4mm of e3] (e4) {E4\\$1\times1\times256$};
+% --- (a) generator: wiersz dekodujący ---
+\node[io, below=9mm of in] (out) {wyjście $\netG(\mathbf{x})$\\$16\times16\times1$, $\tanh$};
+\node[dec, below=9mm of e1] (d3) {D3\\$8\times8\times64$};
+\node[dec, below=9mm of e2] (d2) {D2\\$4\times4\times128$};
+\node[dec, below=9mm of e3] (d1) {D1\\$2\times2\times256$};
+\node[lab, anchor=east] at ($(in.west)+(-1mm,0)$) {(a)};
+% przepływ
+\draw[arr] (in) -- (e1);
+\draw[arr] (e1) -- (e2);
+\draw[arr] (e2) -- (e3);
+\draw[arr] (e3) -- (e4);
+\draw[arr] (e4.south) |- (d1.east);
+\draw[arr] (d1) -- (d2);
+\draw[arr] (d2) -- (d3);
+\draw[arr] (d3) -- (out);
+% połączenia skrótowe (sklejenie kanałów)
+\draw[skip] (e3) -- (d1);
+\draw[skip] (e2) -- (d2);
+\draw[skip] (e1) -- (d3);
+% --- (b) dyskryminator ---
+\node[io, below=8mm of out] (dxy) {para $(\mathbf{x},\mathbf{y})$\\$16\times16\times2$};
+\node[enc, right=4mm of dxy] (c1) {$15\times15\times64$};
+\node[enc, right=4mm of c1] (c2) {$14\times14\times128$};
+\node[io, right=4mm of c2] (c3) {logity $d_{uv}$\\$13\times13\times1$};
+\node[lab, anchor=east] at ($(dxy.west)+(-1mm,0)$) {(b)};
+\draw[arr] (dxy) -- (c1);
+\draw[arr] (c1) -- (c2);
+\draw[arr] (c2) -- (c3);
+\end{tikzpicture}

@@ -3,72 +3,368 @@
 \chapter{Uczenie głębokie jako narzędzie redukcji błędów}\label{chapter:dl_error_reduction}
 
 \agentinfo{
-Rozdział opisuje użycie generatywnej sieci przeciwstawnej pix2pix do redukcji błędu w obrazach kodowanych metodą LPIQE, samodzielnie oraz w połączeniu z PDU.
-Praca nie została opublikowana w czasopiśmie; istnieje jako preprint z 2023 r. (Preprints.org) i tak należy ją cytować.
-Docelowa objętość rozdziału: około 10 stron.
-Źródła:
-manuskrypt w szablonie czasopisma Quantum (wersja po korekcie językowej, traktować jako nadrzędną) \agentref{bib:werner_deep_learning_manuscript} \agentref{artykuły/Quantum_journal_GAN__Copy_/article.tex},
-ten sam manuskrypt w szablonie MDPI \agentref{artykuły/Energies_article/template.tex},
-rysunki \agentref{artykuły/Quantum_journal_GAN__Copy_/imgs}.
-Podstawy sieci GAN i pix2pix są w zapleczu teoretycznym \agentref{chapters/theoretical_background_06_ML.tex}.
+Rozdział opisuje użycie warunkowej sieci GAN pix2pix do redukcji błędu w obrazach kodowanych metodą LPIQE, po korekcie PDU albo bez niej.
+Sekcje 6.1--6.4 napisano w zadaniu PHD-TS-46 (2026-11-30), sekcje 6.5--6.7 w zadaniu PHD-TS-47 (2026-12-02) z wyników eksperymentu X2b (zweryfikowanego niezależnie 2026-12-02); pełne tabele są w dodatku app:results:dl (plik appendix_results_dl.tex, pisany równolegle w PHD-TS-47 przez innego agenta).
+Objętość (pomiar bez notatek 2026-12-02 po poprawkach z recenzji w PHD-TS-122, eksperymenty/_build/PHD-TS-122/g/OBJETOSC.md): rozdział 6 ma 10 stron z treścią (strony 77--86, ostatnia strona wypełniona tak samo jak przed poprawkami, zapas najwyżej jednego wiersza; budżet 10 stron jest granicą twardą, więc każde dopisanie wymaga cięcia); rozdział 7 zaczyna się na stronie 87. Poprawki z recenzji zrównoważono skrótami (wykaz w eksperymenty/_build/PHD-TS-122/g/zmiany.md).
+Źródła metody: manuskrypt w szablonie czasopisma Quantum (wersja nadrzędna) \agentref{bib:werner_deep_learning_manuscript} \agentref{artykuły/Quantum_journal_GAN__Copy_/article.tex}, ten sam tekst w szablonie MDPI \agentref{artykuły/Energies_article/template.tex}; praca istnieje jako preprint z 2023 r. (Preprints.org): nazywać ją manuskryptem albo preprintem, nigdy publikacją.
+Źródło oceny: eksperyment X2b \agentref{eksperymenty/pix2pix-po-pdu/OPIS.md} (opis z decyzjami D1--D12 i implementacja ze zmianami Z1--Z4 zaakceptowane przez autora 2026-11-29), kod \agentref{eksperymenty/pix2pix-po-pdu/pix2pix_po_pdu/modele.py} \agentref{eksperymenty/pix2pix-po-pdu/pix2pix_po_pdu/uczenie.py} \agentref{eksperymenty/pix2pix-po-pdu/pix2pix_po_pdu/config.py}.
+Rama (zlecenie orkiestratora PHD-TS-46): metodę opisano za manuskryptem, a ocenę oparto wyłącznie na X2b; tekst nie przytacza wyników liczbowych manuskryptu (MSE, korelacji, liczb obrazów jako dowodu skuteczności) i nie podaje w druku powodów tej decyzji.
+DO DECYZJI AUTORA (nie wpisywać do tekstu drukowanego bez decyzji autora i ewentualnie współautorów): powody wynikają z przeglądu oryginalnego repozytorium \agentref{eksperymenty/przeglad-previous-experiments/LPIQE-and-PDU.md} (punkty P5, P6 i propozycja 2) i z ustaleń w CLAUDE.md (akapit o LPIQE-and-PDU): zbiory 631 i 61 wyników z manuskryptu to wielokrotne pomiary 3 obrazów 16x16 (630 trójek w repozytorium) i 4 obrazów 8x8, więc zbiór uczący i testowy dzieliły te same oryginały; wejścia odtworzone pochodziły z obwodu, którego rozkład wyników nie zależy od obrazu; wejścia po PDU pochodziły z korekty w wariancie O, która wstawia oryginał; kodu i danych pix2pix nie zachowano. Jak to przedstawić w rozprawie, rozstrzyga autor.
+Wkład: według deklaracji w manuskrypcie koncepcja K. Werner i K. Wereszczyński, metodyka i badania K. Werner i R. Potempa (do PHD-TS-125 w 6.1, w pierwszej rundzie PHD-TS-125 w notce otwierającej).
+PYTANIE DO AUTORA (PHD-TS-125, runda 2): notka podaje tylko, że autor rozprawy jest pierwszym autorem preprintu; recenzja pilotażu (eksperymenty/recenzje/rozdzial-6-pilotaz-kompozycji.md, D7) wykazała, że dawne zdanie przytaczało deklarację wybiórczo. Pełna deklaracja (article.tex, w. 666–667, ta sama w Energies_article/template.tex, w. 603–604): koncepcja K. Werner i K. Wereszczyński; metodyka R. Potempa i K. Werner; walidacja K. Wereszczyński; analiza, badania, pierwsza wersja tekstu i wizualizacje R. Potempa i K. Werner; redakcja K. Werner; nadzór K. Wereszczyński i K. Cyran; administracja i finansowanie K. Cyran (finansowanie także K. Wereszczyński). Czy i w jakiej postaci podać podział wkładu, decyduje autor. Eksperyment X2b wykonano na potrzeby rozprawy.
+Rysunków z manuskryptu przedstawiających obrazy \agentref{artykuły/Quantum_journal_GAN__Copy_/imgs} nie przenosić.
+Schemat sieci P-MAŁA (generator i dyskryminator, TikZ) jest gotowy w pliku \agentref{figures/chp_dl_error_reduction/dl6_architecture.tex}, lecz nie jest włączony: zajmuje około 0,4 strony, a po napisaniu 6.5--6.7 (z tabelami tab:dl:verdicts, tab:dl:main i rysunkiem fig:dl:noise) i poprawkach z PHD-TS-122 rozdział ma zapas najwyżej jednego wiersza. Włączenie (w 6.3, etykieta fig:dl:arch, podpis w komentarzu pliku rysunku) wymaga decyzji autora i cięcia około 0,4 strony, np. rysunku fig:dl:noise.
+NOWA KOMPOZYCJA (PHD-TS-125, 2026-12-02; pilotaż przyjęty przez autora tego samego dnia i przeniesiony do rozprawy; wykaz eksperymenty/_build/PHD-TS-125/p/zmiany.md): notka otwierająca o źródle i wkładzie (wkład przeniesiony z dawnego 6.1), 6.1 według szkieletu (problem, pomysł, PB4, układ), na początku 6.5 akapit o tym, co działa i w jakim zakresie, hipotezy obalone po jednym zdaniu z wnioskiem praktycznym (szczegóły w dodatku app:results:dl), wniosek w podpisie rysunku fig:dl:noise, w 6.6 odwołanie do 3.4, ograniczenia w jednym akapicie i perspektywy, 6.7 od wyników pozytywnych ze zdaniem przejścia do rozdziału 7. Pomiary bez notatek w eksperymenty/_build/PHD-TS-125/p/pomiar1.txt--pomiar3.txt (rozdział 6 na stronach 77--86, rozdział 7 od strony 87); drugiego rysunku z wynikiem pozytywnym nie dodano, bo wymagałby około 10 wierszy (opis w zmiany.md). Runda 2 (po recenzji eksperymenty/recenzje/rozdzial-6-pilotaz-kompozycji.md): notka z wynikiem i bez wyliczania wkładu, akapit co działa z liczbą werdyktów i punktem odniesienia przy każdym wyniku, przy H4 zestawienie z H2, ostrożniejsze przeramowania (I4), podpis rysunku z wyjątkiem, zastrzeżenia przy liczbach (I6), po dwa zdania na hipotezę i akapity według tematu (I7); pomiary p/pomiar_r2_1.txt--pomiar_r2_3.txt.
 }
+
+Metodę rozdziału, sieć pix2pix poprawiającą obraz po korekcie PDU, opisano w~preprincie~\cite{werner_deep_learning_manuscript}, którego pierwszym autorem jest autor rozprawy.
+% ŹRÓDŁO: artykuły/Quantum_journal_GAN__Copy_/article.tex, w. 41–51 (czterech autorów, pierwszy: K. Werner); podział wkładu (sekcja Author Contributions, w. 666–667) do decyzji autora, zob. agentinfo rozdziału.
+Nowa w~rozprawie jest ocena metody: wnioski rozdziału opierają się wyłącznie na eksperymencie wykonanym na potrzeby rozprawy na zaszumionym symulatorze, z~wariantami kontrolnymi, które pokazują, ile z~wyniku sieci da się osiągnąć bez pomiaru.
+W~symulacji sieć zmniejsza MSE obrazu po korekcie PDU we wszystkich komórkach realistycznych, lecz od obrazu średniego zbioru uczącego, czyli od wyniku osiągalnego bez pomiaru, jest lepsza w~$8$ z~$10$ komórek obrazów $8\times8$ i~tylko w~$1$ z~$6$ komórek $16\times16$.
+% ŹRÓDŁO: hypotheses.csv, H1 (korzystna w 16 z 16) i H2, porownanie n_pdu~r_sr (8x8: korzystna 8 z 10; 16x16: 1 z 6); zestaw eksperymenty/weryfikacja-liczb/rozdzial-6.csv, klucze h:H1:*, h:H2:r_sr:*.
+Szczegóły podaje podrozdział~\ref{sec:dl:results}, a~wnioski praktyczne podrozdział~\ref{sec:dl:discussion}.
 
 \section{Cel i zakres rozdziału}\label{sec:dl:scope}
 \agentinfo{
-Pytanie badawcze rozdziału: PB4.
-Odniesienie do roboczej tezy T3.
+Układ według szkieletu z PHD-TS-125: problem, pomysł, pytanie PB4 w dotychczasowym brzmieniu z zakresem, układ rozdziału.
+Numeracja pytań badawczych jest robocza (lista w agentinfo sekcji sec:introduction:theses); PB4 podano w tekście z brzmieniem, w jednym zdaniu (lista description jak w rozdziale 4 zajmowała o dwa wiersze więcej).
+Tezy zatwierdził autor 2026-12-04 (PHD-TS-135): robocza T3 to w druku teza 2 (brzmienie w podrozdziale 1.2, nie zmieniać bez decyzji autora); rozdział odsyła do niej jednym zdaniem w podsumowaniu, a człon po członie rozlicza ją podrozdział 9.2.
+Wyniki X2b są w 6.5: sieć zmniejsza MSE względem PDU, ale korzysta z pomiaru (lepsza od obrazu średniego) tylko w 8 z 10 komórek 8x8 i 1 z 6 komórek 16x16; nie pisać ogólnie, że sieć odtwarza albo poprawia obrazy.
 }
 
-\section{Redukcja błędu jako translacja obraz--obraz}\label{sec:dl:concept}
+Rozdział~\ref{chapter:pdu_images} pokazał, że korekta PDU bez znajomości oryginału (wariant~Z z~definicji~\ref{def:pdui:correction}) zmniejsza MSE obrazów odtworzonych z~reprezentacji LPIQE głównie przez usunięcie błędu systematycznego, a~błąd pozostały po niej jest w~komórkach realistycznych symulacji od $7{,}8$ do $188$ razy większy niż błąd kodeka JPEG o~jakości $50$ (podrozdział~\ref{subsec:pdui:results:compression}).
+% ŹRÓDŁO: rozdział 5, podrozdziały 5.5.5 i 5.5.6 (pdu_images_sim.tex; klucze x7:il50 w eksperymenty/weryfikacja-liczb/rozdzial-5.csv).
+Pomysł polega na tym, by błąd ten dalej zmniejszał klasyczny model translacji obrazu na obraz, uwzględniający cały obraz, a~nie pojedynczy piksel: warunkowa generatywna sieć przeciwstawna (podrozdział~\ref{subsec:tb:ml:gan}) w~odmianie pix2pix~\cite{isola_image_2017}, uczona na parach złożonych z~obrazu po korekcie i~oryginału.
+Rozdział odpowiada na pytanie badawcze PB4: czy klasyczna sieć generatywna może usunąć błąd pozostały po PDU i~jakim kosztem?
+Zakres obejmuje obrazy $8\times8$ i~$16\times16$ z~podrozdziału~\ref{subsec:pdui:results:variants}, przy skali fazy $1$, bez obrazów z~rzeczywistego urządzenia i~bez zmian kodowania z~podrozdziału~\ref{subsec:pdui:results:compression}.
+Podrozdziały~\ref{sec:dl:concept}--\ref{sec:dl:protocol} opisują zadanie, sieć i~protokół z~dwunastoma hipotezami.
+
+\section{Redukcja błędu jako translacja obrazu na obraz}\label{sec:dl:concept}
 \agentinfo{
-Sformułowanie zadania: wejściem jest obraz zrekonstruowany z pomiarów (surowy albo po PDU), wyjściem obraz zbliżony do oryginału.
-Uzasadnienie: zniekształcenie jest systematyczne i zależne od urządzenia, więc może być wyuczone.
-Miejsce sieci w potoku: po rekonstrukcji i po PDU, w całości po stronie klasycznej.
+Symbol S (wskaźnik zysku z pomiaru, eq:dl:gain) i oznaczenia wariantów (N-PDU, R-SR itd., jak w tabelach X2b) są lokalne dla rozdziału 6; nie dodano ich do wykazu symboli.
+Liczby 0,074 i 0,048 oraz 13 z 16 komórek: eksperyment X9 (pliki w komentarzu źródłowym), zweryfikowany niezależnie \agentref{eksperymenty/_build/weryfikacja-x9/RAPORT.md}; przeliczone w PHD-TS-46 z plików CSV.
 }
+
+Niech $\mathbf{p}\in[0,1]^M$ oznacza wektor intensywności obrazu $\img$ o~boku $R$ i~$M=R^2$ pikselach, $\tilde{\mathbf{p}}\in[0,\pi]^M$ obraz odtworzony pierwszym wariantem wzoru~\eqref{eq:tb:qimg:lpiqe-pixel}, a~$\hat{\mathbf{p}}\in[0,1]^M$ obraz po korekcie PDU w~wariancie~Z.
+Redukcja błędu jest wtedy zadaniem uczenia nadzorowanego (podrozdział~\ref{subsec:tb:ml:supervised}): z~par złożonych z~obrazu z~pomiaru i~oryginału uczy się odwzorowania $f_{\mathbf{w}}\colon\mathbb{R}^M\to[0,1]^M$ o~wagach $\mathbf{w}$, takiego że $f_{\mathbf{w}}(\mathbf{x})\approx\mathbf{p}$, gdzie wejściem jest $\mathbf{x}=\hat{\mathbf{p}}$ albo, by sprawdzić, czy korekta przed siecią jest potrzebna, $\mathbf{x}=\tilde{\mathbf{p}}$.
+Model działa na obrazie odtworzonym z~pomiaru, po etapie~(5) albo~(6) potoku z~rysunku~\ref{fig:pdui:pipeline}, wyłącznie po stronie klasycznej i~bez zmiany obwodu, jest więc redukcją błędów w~sensie definicji~\ref{def:tb03:reduction}, z~modelem wyznaczonym ze zbioru uczącego: tu $1259$ obrazów $8\times8$ i~$1400$ obrazów $16\times16$, każdy zmierzony raz, czyli około $210$ i~$233$ razy więcej obwodów niż kalibracja PDU na $K=6$ obrazach jednorodnych.
+% ŹRÓDŁO: eksperymenty/lpiqe-pdu-pix2pix/results/dataset_8x8_shots8192.npz i dataset_16x16_shots8192.npz, długości idx_train (1259 i 1400; odczyt w PHD-TS-46, skrypt eksperymenty/_build/PHD-TS-46/podzial.py); K = 6 węzłów (rozdział 5, podrozdział 5.5.5; config.py X2b, GRANULARITY = 5); 1259/6 = 209,8 i 1400/6 = 233,3 (eksperymenty/pix2pix-po-pdu/OPIS.md, miara M8).
+
+Przy stałym szumie wartość oczekiwana obrazu odtworzonego zależy od całego oryginału, a~PDU odwraca tylko jej część wyznaczoną na obrazach jednorodnych, piksel po pikselu; resztę tej zależności, którą pomija założenie~(\ref{itm:pdu:Z8}) w~postaci z~akapitu~\ref{par:pdui:assumptions}, i~część szumu próbkowania (akapit~\ref{par:pdui:procedure}) może usunąć model widzący cały obraz.
+
+Model uczony na cyfrach może jednak zmniejszać błąd samą wiedzą o~rozkładzie obrazów, bez udziału pomiaru, i~zwracać obraz wiarygodny wizualnie, lecz z~pomiarem niezgodny; to zagrożenie uwzględnia protokół z~podrozdziału~\ref{sec:dl:protocol}.
+Przy stracie średniokwadratowej najlepszym przewidywaniem oryginału jest warunkowa wartość oczekiwana $\mathbb{E}[\mathbf{p}\mid\mathbf{x}]$, a~gdy wejście nie niesie informacji o~obrazie, obraz średni, którego MSE jest średnią wariancją pikseli~\cite{goodfellow2016deep}.
+Tu MSE obrazu średniego zbioru uczącego wynosi na obrazach testowych $0{,}074$ dla $8\times8$ i~$0{,}048$ dla $16\times16$ i~jest mniejszy od MSE obrazu po korekcie PDU w~$13$ z~$16$ komórek realistycznych, we wszystkich pięciu losowaniach pomiarów, więc sieć lepsza od PDU nie musi korzystać z~pomiaru.
+% ŹRÓDŁO: eksperymenty/pdu-adaptacje/results/baselines.csv, punkt_odniesienia = srednia_pozycji (8x8: 0.0738478, 16x16: 0.0477; n = 269 i 300); part_a.csv, rola = realistyczna, variant = pdu: mse_min_powtorzen powyżej tej wartości w 13 z 16 komórek, mse_max_powtorzen poniżej w pozostałych 3 (8x8, 100000 pomiarów: param_x1, fez, fez_idle); przeliczenie w PHD-TS-46; zgodne z OPIS.md X2b, sekcja 2.
+Udział pomiaru wyraża wskaźnik zysku
+\begin{equation}\label{eq:dl:gain}
+S=1-\frac{\overline{\mathrm{MSE}}(f_{\mathbf{w}})}{\overline{\mathrm{MSE}}(\bar{\mathbf{p}})},
+\qquad
+\bar{\mathbf{p}}=\frac{1}{|\trainset|}\sum_{(\mathbf{x},\mathbf{p})\in\trainset}\mathbf{p},
+\end{equation}
+gdzie $\overline{\mathrm{MSE}}(\cdot)$ jest średnim po obrazach testowych błędem średniokwadratowym~\eqref{eq:tb:qimg:errors} wyniku względem oryginału.
+Przy $S\le0$ cały zysk modelu względem PDU jest osiągalny bez pomiaru, a~wartość dodatnia wskazuje, że model korzysta z~wejścia, lecz nie, w~jaki sposób: sieć może rozpoznać klasę cyfry i~zwrócić jej typowy kształt, dlatego protokół zawiera też klasy wyłączone z~uczenia i~obrazy spoza rozkładu zbioru.
 
 \section{Architektura sieci}\label{sec:dl:architecture}
 \agentinfo{
-Generator U-Net (liczba parametrów, bloki kodujące i dekodujące, połączenia skrótowe), dyskryminator PatchGAN, funkcja straty z wagami 1 i 100, optymalizator Adam z parametrami.
-Skalowanie obrazów do 256x256 i z powrotem; omówić konsekwencje.
-Schematy architektury wykonać na nowo w TikZ zamiast przenosić rastrowe rysunki z manuskryptu.
+Architektura i parametry uczenia według kodu X2b \agentref{eksperymenty/pix2pix-po-pdu/pix2pix_po_pdu/modele.py} \agentref{eksperymenty/pix2pix-po-pdu/pix2pix_po_pdu/uczenie.py}; dane manuskryptu z \agentref{artykuły/Quantum_journal_GAN__Copy_/article.tex}, w. 268--310.
+Liczby parametrów sieci X2b policzono w PHD-TS-46 ręcznie z definicji warstw w modele.py (zgodne z przybliżeniami z OPIS.md, sekcja 6.1, i z liczbami P-MS z OPIS.md, Z6); kontrola K8 zapisze je w meta.json przebiegów i w raporcie X2b: przy pisaniu 6.5 porównać.
+Różnice wobec manuskryptu podano w tabeli tab:dl:arch, a nie w tekście; w manuskrypcie liczba warstw generatora (15) i dyskryminatora (6) nie zgadza się ze standardową siecią pix2pix 256x256 (16 i 5), a liczba parametrów dyskryminatora jest o około 4,2 mln większa: bez kodu nie da się ustalić przyczyny.
+Wzór eq:dl:loss napisano według notatki \agentref{eksperymenty/recenzje/STYL-rownan-promotor-pomocniczy.md}: symbole przed wzorem, komentarz i różnica wobec eq:tb:ml:pix2pix po nim. Strata oznaczona symbolem symloss z indeksem górnym w nawiasie, bo makro ma już indeks dolny.
 }
+
+Model pix2pix składa się z~generatora $\netG$ o~architekturze U-Net~\cite{ronneberger_u-net_2015} i~dyskryminatora $\netD$ typu PatchGAN, oceniającego osobno fragmenty obrazu~\cite{isola_image_2017}; preprint~\cite{werner_deep_learning_manuscript} używa sieci dla obrazów $256\times256$ o~liczbie warstw i~parametrów innej niż w~sieci standardowej, a~główną siecią rozdziału jest sieć P-MAŁA, zbudowana według tych samych zasad i~działająca w~rozdzielczości obrazu (tabela~\ref{tab:dl:arch}).
+Jej generator ma $\log_2R$ bloków kodujących, czyli splotów $4\times4$ z~krokiem $2$ i~LeakyReLU o~nachyleniu $0{,}2$, które zmniejszają mapę cech do rozmiaru $1\times1$, i~tyle samo splotów transponowanych z~ReLU, a~w~ostatnim z~$\tanh$; wyjście bloku dekodującego skleja się z~wyjściem bloku kodującego tego samego rozmiaru (połączenia skrótowe, podrozdział~\ref{subsec:tb:ml:cnn}), a~normalizację wsadową mają bloki kodujące poza pierwszym i~ostatnim oraz dekodujące poza ostatnim.
+Dyskryminator otrzymuje wejście generatora i~obraz jako dwa kanały i~ma trzy sploty $4\times4$ z~krokiem $1$, więc każdy element mapy wyjściowej o~boku $P=R-3$ ocenia fragment $10\times10$ pikseli (swoje pole recepcyjne): dla obrazu $8\times8$ prawie cały obraz, dla $16\times16$ około $0{,}6$ jego boku.
+% ŹRÓDŁO: modele.py, UNet (normalizacja dla 0 < i < d - 1), Up, init_weights, PatchSmall (trzy sploty 4x4, krok 1, dopełnienie 1: pole widzenia 1 + 3 + 3 + 3 = 10, wyjście R - 3; dla 8x8 element mapy o indeksie o obejmuje wiersze o-3...o+6, więc skrajne elementy 7 z 8 wierszy: „prawie cały obraz”, recenzja PHD-TS-64 a, D9) i Patch70 (pole 70x70); config.py, CHANNELS, DISC_CHANNELS, DROPOUT; 70/32 = 2,19 i 70/16 = 4,38; OPIS.md X2b, zmiany Z3 i Z5.
+
+Niech $\mathcal{B}$ oznacza wsad par $(\mathbf{x},\mathbf{y})$ w~skali sieci, $d_{uv}(\mathbf{x},\mathbf{y})\in\mathbb{R}$ logit dyskryminatora w~pozycji $(u,v)$ mapy, czyli jego wyjście przed funkcją sigmoidalną $\sigma(t)=1/(1+e^{-t})$, która zamienia je na prawdopodobieństwo, że para zawiera oryginał.
+Dyskryminator minimalizuje binarną entropię krzyżową z~etykietą $1$ dla par z~oryginałem i~$0$ dla par z~wynikiem generatora, a~generator sumę straty przeciwstawnej i~straty L1 z~wagą $\lambda_{\mathrm{L1}}=100$:
+\begin{equation}\label{eq:dl:loss}
+\begin{aligned}
+\symloss^{(\netD)}&=-\frac{1}{2|\mathcal{B}|P^{2}}\sum_{(\mathbf{x},\mathbf{y})\in\mathcal{B}}\sum_{u,v=1}^{P}\Bigl[\ln\sigma\bigl(d_{uv}(\mathbf{x},\mathbf{y})\bigr)+\ln\Bigl(1-\sigma\bigl(d_{uv}(\mathbf{x},\netG(\mathbf{x}))\bigr)\Bigr)\Bigr],\\
+\symloss^{(\netG)}&=-\frac{1}{|\mathcal{B}|P^{2}}\sum_{(\mathbf{x},\mathbf{y})\in\mathcal{B}}\sum_{u,v=1}^{P}\ln\sigma\bigl(d_{uv}(\mathbf{x},\netG(\mathbf{x}))\bigr)
++\frac{\lambda_{\mathrm{L1}}}{|\mathcal{B}|M}\sum_{(\mathbf{x},\mathbf{y})\in\mathcal{B}}\sum_{j=0}^{M-1}\bigl|\netG(\mathbf{x})_j-y_j\bigr|.
+\end{aligned}
+\end{equation}
+% ŹRÓDŁO: uczenie.py, train_small: loss_d = 0,5 (BCE(d_real, 1) + BCE(d_fake, 0)), loss_gan = BCE(d_fake, 1), l1 = |fake - y| (średnie), krok generatora: loss_gan + 100 l1 (BCEWithLogitsLoss, uśrednianie po mapie i wsadzie); config.py, L1_WEIGHT = 100.
+Wagi $1$ i~$100$ są takie jak w~preprincie, a~składnik przeciwstawny generatora ma postać $-\ln\sigma(d_{uv})$ zamiast $\ln(1-\sigma(d_{uv}))$ z~funkcji celu~\eqref{eq:tb:ml:pix2pix}, co daje większy gradient, gdy dyskryminator łatwo odrzuca obrazy wygenerowane~\cite{goodfellow2014generative}.
+Dropout wyłącza się przy ocenie, więc wynik jest deterministyczny, inaczej niż w~pracy~\cite{isola_image_2017}.
+Wejścia i~oryginał przekształca się liniowo na przedział $[-1,1]$, obraz odtworzony bez obcięcia (wzorem $2\tilde{p}_j/\pi-1$), a~wynik generatora z~powrotem na intensywność.
+Sieć P-MS powiększa obraz do $256\times256$ przez powielenie pikseli i~zmniejsza wynik uśrednieniem bloków (preprint nie podaje metod skalowania), co nie dodaje informacji, a~daje $13$--$38$ razy więcej parametrów generatora.
+% ŹRÓDŁO: dane.py, to_net_input i to_net_target; modele.py, upscale i downscale (kontrola K9, OPIS.md X2b, Z12); 54 407 809 / 4 067 969 = 13,4 i 54 407 809 / 1 445 505 = 37,6.
+
+\begin{table}[tb]
+\centering
+\caption[Sieć pix2pix w~preprincie i~w~eksperymencie rozprawy]{Sieć pix2pix w~preprincie~\cite{werner_deep_learning_manuscript} i~w~eksperymencie rozprawy (n.p.~-- nie podano; parametry sieci P-MS i~P-MAŁA: uczone; punkt kontrolny: najmniejsze MSE walidacyjne; P-MAŁA: koniec po $100$ epokach bez jego poprawy).
+Opracowanie własne.}
+\label{tab:dl:arch}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{41mm}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{35mm}@{}}
+\toprule
+\textbf{Cecha} & \textbf{Preprint} & \textbf{P-MS} & \textbf{P-MAŁA} \\
+\midrule
+bloki kodujące (kanały) & 7 i~wąskie gardło & 8 (64--512) & 3 albo 4 (64--256) \\
+wąskie gardło $1\times1$ & ReLU & LeakyReLU & LeakyReLU \\
+dropout $0{,}5$ & 3 bloki dekodujące & 3 bloki dekodujące & 2 bloki dekodujące \\
+parametry generatora & $54\,429\,315$ & $54\,407\,809$ & $1\,445\,505$; $4\,067\,969$ \\
+dyskryminator & 6 warstw, sigmoida & 5 warstw, pole recepcyjne $70\times70$ & 3 warstwy, pole recepcyjne $10\times10$ \\
+parametry dyskrymin. & $6\,968\,257$ & $2\,764\,545$ & $135\,489$ \\
+Adam: $\eta$; $\beta_1$; $\beta_2$ & $2\cdot10^{-4}$; $0{,}5$; n.p. & $2\cdot10^{-4}$; $0{,}5$; $0{,}999$ & $2\cdot10^{-4}$; $0{,}5$; $0{,}999$ \\
+wsad & n.p. & 1 & 32 \\
+długość uczenia & 250 albo 1000 epok & $157\,750$ albo $61\,000$ kroków & do 300 epok \\
+punkt kontrolny & n.p. & co 2000 kroków & co epokę \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli tab:dl:arch, kolumna Preprint: artykuły/Quantum_journal_GAN__Copy_/article.tex, w. 268--272 (TensorFlow i Keras, 256x256, 54 429 315 parametrów, 15 warstw splotowych, LeakyReLU w 7 pierwszych blokach kodujących, osobno wąskie gardło (stąd „7 i wąskie gardło”; recenzja PHD-TS-64 a, D7), ReLU w wąskim gardle i blokach dekodujących, dropout 0,5 w trzech pierwszych blokach dekodujących, dyskryminator: 6 warstw splotowych, 6 968 257 parametrów, sigmoida), w. 298 (krok 2, jądro 4x4, alfa 0,2), w. 300 (Adam, 2e-4, beta1 = 0,5), w. 310 (wagi 1 i 100), w. 330 (250 i 1000 epok); wsad, punkt kontrolny i tryb oceny: brak w tekście.
+% Kolumny P-MS i P-MAŁA: eksperymenty/pix2pix-po-pdu/pix2pix_po_pdu/config.py (EPOCHS = 300, PATIENCE = 100 od zmiany Z16 w OPIS.md: 201 z 274 przebiegów P-MAŁA zakończyła reguła, 73 doszły do 300 epok, pola zatrzymanie_wczesne i epoki_wykonane w results/runs/**/meta.json, skrypt eksperymenty/_build/PHD-TS-122/g/liczby_g.py, punkt 3; BATCH = 32, LR = 2e-4, BETAS = (0.5, 0.999), DROPOUT = 0.5, CHANNELS, DISC_CHANNELS, MS_ITERS: 631 x 250 = 157 750 i 61 x 1000 = 61 000, MS_CHECK_EVERY = 2000), modele.py (UNet; small_generator: dropout w 2 blokach; ms_generator: kanały 64-128-256-512-512-512-512-512, dropout w 3 blokach; PatchSmall; Patch70), uczenie.py (val_mse co epokę, zapis stanu o najmniejszym MSE walidacyjnym; P-MS ocenia z normalizacją ze statystyk obrazu, _ms_eval_mode).
+% Liczby parametrów policzone w PHD-TS-46 z definicji warstw (uczone; w nawiasie z dwiema statystykami normalizacji na kanał, konwencja Keras): P-MAŁA 8x8: 1 445 505 (1 446 145); 16x16: 4 067 969 (4 069 633); dyskryminator P-MAŁA: 135 489 (135 745); P-MS generator 1 kanał: 54 407 809 (54 417 665), dyskryminator 2 kanały: 2 764 545 (2 766 337); dwie ostatnie zgodne z OPIS.md X2b, Z6.
 
 \section{Protokół eksperymentalny}\label{sec:dl:protocol}
 \agentinfo{
-Cztery eksperymenty:
-E1: obrazy 16x16 z symulatora, odniesieniem obrazy po PDU;
-E2: obrazy 8x8 z rzeczywistego urządzenia, odniesieniem obrazy po PDU;
-E3: obrazy 16x16 z symulatora po PDU, odniesieniem obrazy oryginalne;
-E4: obrazy 8x8 z rzeczywistego urządzenia po PDU, odniesieniem obrazy oryginalne.
-Zbiory: 631 obrazów (symulator) i 61 obrazów (urządzenie IBMQ Nairobi); liczba epok 250 i 1000.
-Opisać podział na zbiór uczący i testowy oraz kroki odtworzenia eksperymentu.
-W manuskrypcie tytuły podrozdziałów wyników i lista eksperymentów nie są w pełni spójne; uzgodnić numerację z danymi przed opisem.
+Protokół opisuje zaakceptowaną implementację X2b \agentref{eksperymenty/pix2pix-po-pdu/OPIS.md} (sekcje 4--11 i 17), a nie eksperymenty E1--E4 manuskryptu; dawny konspekt tej sekcji (E1--E4 na 631 i 61 obrazach, 250 i 1000 epok) jest nieaktualny.
+Hipotezy H1--H8 mają numerację z OPIS.md X2b (lokalną dla rozdziału 6; rozdziały 4 i 5 używają własnych).
+Niespójność manuskryptu opisana w tekście: lista eksperymentów (article.tex, w. 261--264) podaje dla E1 i E2 obraz po PDU jako odniesienie, a kroki (w. 329) oryginał; tytuł podrozdziału wyników E1 (w. 344) mówi o oryginale, tytuł E2 (w. 416) o obrazie po PDU, więc niespójne są także same tytuły. X2b przyjmuje oryginał (OPIS.md, sekcja 6.2).
+Odpowiednikiem symulatora wektora stanu z manuskryptu jest komórka 16x16 fez przy 100 000 pomiarów, a nie poziom bez szumu, bo na nim obraz odtworzony w X2a jest prawie dokładny (OPIS.md, sekcja 6.2); uzasadnienia nie podano w druku, bo prowadzi do ustaleń DO DECYZJI AUTORA z agentinfo rozdziału.
+Zdanie o K-STAŁE uzgodniono w PHD-TS-47 z wynikiem kontroli (zlecenie, reguła 3): opisuje założenie, a wynik (obraz jednolity, kontrola niespełniona) podaje 6.5.1.
+Pominięte w druku dla objętości (są w OPIS.md X2b; w 6.5 albo w dodatku podać, jeśli potrzebne do odczytu wyników): siatka parametru regresji (13 wartości od 1e-4 do 1e4) i szerokości filtru (0,3--2 piksela), szczegóły obrazów spoza rozkładu (sekcja 4 i Z11), liczby obrazów w części C (631 i 700 uczących, 134 i 150 testowych cyfr 5--9; sprawdzone w PHD-TS-46 w plikach X2a), wsad 1 i punkt kontrolny co 2000 kroków P-MS (są w tabeli tab:dl:arch), kontrole K1--K12, oczekiwania zapisane przed obliczeniami (sekcja 12), uzasadnienia hipotez H3b (B-P ma więcej informacji niż sieć) i H6 (tania kalibracja PDU a drogie uczenie sieci). Miarę M7 nazywa i opisuje zdanie w 6.5.3 (PHD-TS-122); od PHD-TS-125 zdanie w akapicie o ograniczeniach w 6.6.
+PHD-TS-125 (pilotaż): z akapitu Uczenie usunięto wyliczenie komórek E1--E4 sieci P-MS (rozmiar, migawka, liczba pomiarów, wejście), bo w całości podaje je tabela tab:dl:app:pms w dodatku; reguły werdyktów i statystyka bez zmian.
+Poprawki z recenzji PHD-TS-64 (zadanie PHD-TS-122, 2026-12-02): 6.4 podaje regułę kończenia uczenia (zmiana Z16), wprowadza nazwę komórek kontekstowych (dwie z nich, 16x16 o natężeniu 3, mają szum silniejszy niż realistyczne), poprawkę Holma w obrębie każdego porównania i nie zapowiada już r obrazu ani odchylenia standardowego błędu (wyniki ich nie podają); równoważną jakość JPEG podaje 6.6. Wykaz: eksperymenty/_build/PHD-TS-122/g/zmiany.md.
 }
+
+\paragraph{Dane.}
+Danymi są zbiory z~podrozdziału~\ref{subsec:pdui:results:variants}, podzielone warstwowo według klas na rozłączne co do obrazów zbiory uczący, walidacyjny i~testowy ($1259$, $269$ i~$269$ obrazów $8\times8$ oraz $1400$, $300$ i~$300$ obrazów $16\times16$); obrazy uczące i~walidacyjne zmierzono raz.
+% ŹRÓDŁO: eksperymenty/lpiqe-pdu-pix2pix/results/dataset_8x8_shots8192.npz i dataset_16x16_shots8192.npz, długości originals_u8, idx_train, idx_val, idx_test i rozłączność indeksów (odczyt w PHD-TS-46, skrypt eksperymenty/_build/PHD-TS-46/podzial.py); OPIS.md X2b, sekcja 4 i decyzja D9.
+Wagi wyznacza się na zbiorze uczącym, punkt kontrolny i~parametry metod klasycznych wybiera na walidacyjnym, a~wyniki podaje na testowym; kod wyklucza wariant~O korekty, a~o~hipotezach rozstrzyga $16$ komórek realistycznych ($14$ komórek kontekstowych nie ma szumu urządzenia albo ma szum modelu o~innym natężeniu).
+% ŹRÓDŁO: config.py X2b, REALISTIC_LEVELS i CONTEXT_LEVELS (8x8: ideal, param_x0.1, param_x0.3; 16x16: także param_x3, czyli w 2 z 14 komórek kontekstowych szum silniejszy niż w realistycznych 16x16), SHOTS = (8192, 100000); dane.py, check_kind (klucze oracle zablokowane); OPIS.md, sekcja 5; obrazy testowe: pięć losowań (config.py, REPEATS = 5).
+
+\paragraph{Warianty i~hipotezy.}
+Sieć P-MAŁA uczy się na obrazie po korekcie (N-PDU), na obrazie odtworzonym (N-RAW), na obrazie po korekcie bez dyskryminatora, z~samą stratą L1 (G-L1), oraz z~wejściem stałym (K-STAŁE), w~którym bez informacji o~obrazie miała zwracać obraz bliski medianie pikseli~\cite{goodfellow2016deep} (wynik tej kontroli podaje podrozdział~\ref{subsec:dl:results:measurement}).
+Punktami odniesienia są też obraz odtworzony (RAW), obraz po korekcie (PDU), obraz średni $\bar{\mathbf{p}}$ (R-SR), regresja grzbietowa pikseli oryginału względem pikseli wejścia (L-PDU, L-RAW), filtr Gaussa (F-PDU) i~odmiany korekty ważonej niepewnością z~podrozdziału~\ref{subsec:pdui:results:compression}, z~których B-GK0 korzysta, jak sieć, tylko z~częstości stanów $\ket{j0}$, a~B-G i~B-P także z~$\ket{j1}$ (B-P ponadto z~rozkładu jasności dla każdego położenia).
+% ŹRÓDŁO: OPIS.md X2b, sekcje 6.3 i 6.4 oraz zmiana Z9; config.py, RIDGE_LAMBDAS, GAUSS_SIGMAS, X9_VARIANTS; uczenie.py, VARIANTS.
+Hipotezy H1--H5 mówią, że N-PDU ma w~komórkach realistycznych mniejszy MSE niż: PDU (H1), jednocześnie R-SR i~K-STAŁE (H2, czy sieć korzysta z~pomiaru), L-PDU (H3a, czy potrzebny jest model nieliniowy), B-P (H3b), N-RAW (H4, czy pomaga korekta przed siecią) oraz G-L1 (H5, czy potrzebna jest strata przeciwstawna).
+Hipotezy H6--H8 dotyczą uogólniania: N-PDU uczona przy jednym poziomie szumu i~użyta przy innym, z~korektą PDU skalibrowaną na nowym, ma być lepsza od PDU (H6a) i~od N-RAW (H6b) w~$68$ parach poziomów i~liczb pomiarów, uczona na cyfrach 0--4 i~oceniana na cyfrach 5--9 lepsza od PDU i~od obrazu średniego cyfr 0--4 (H7), a~na obrazach spoza rozkładu, po $300$ na rozmiar i~rodzaj, lepsza od PDU dla pikseli losowych (H8a), figur geometrycznych (H8b) i~cyfr z~innego zbioru (H8c).
+% ŹRÓDŁO: OPIS.md X2b, sekcje 3, 4 i 7, zmiany Z10 i Z11; 68 par: 8x8 5 x 4 x 2 = 40, 16x16 3 x 2 x 2 = 12, zmiana liczby pomiarów 16 (OPIS.md, sekcja 6.5); config.py, OOD_PER_TYPE = 300.
+
+\paragraph{Uczenie.}
+Sieć P-MAŁA uczy się z~parametrami z~tabeli~\ref{tab:dl:arch} przy trzech ziarnach generatora liczb losowych w~komórkach realistycznych (N-PDU i~N-RAW także przy jednym w~kontekstowych), deterministycznie, w~bibliotece PyTorch (tabela~\ref{tab:app:env:software}); uczenie kończy się po $300$ epokach albo, według reguły przyjętej w~trakcie obliczeń, po $100$ epokach bez poprawy MSE walidacyjnego.
+% ŹRÓDŁO: results/runs/**/meta.json (274 przebiegi P-MAŁA): n_pdu i n_raw po 3 ziarna w 16 komórkach realistycznych i po 1 w 14 kontekstowych, g_l1 i warianty części C tylko w realistycznych, k_stale 3 ziarna na rozmiar (recenzja PHD-TS-64 a, D2); reguła: config.py, PATIENCE = 100, OPIS.md X2b, zmiana Z16 (przyjęta 2026-12-01); zatrzymanie_wczesne = true w 201 z 274 przebiegów (eksperymenty/_build/PHD-TS-122/g/liczby_g.py, punkt 3).
+Sieć P-MS uczy się z~jednym ziarnem w~czterech komórkach odpowiadających eksperymentom E1--E4 preprintu (tabela~\ref{tab:dl:app:pms}), z~liczbą kroków równą iloczynowi liczby obrazów i~epok z~preprintu, a~jej wyniki podaje się opisowo.
+% ŹRÓDŁO: config.py X2b, SEEDS = (0, 1, 2), MS_CELLS (E1: 16, fez, 100000, raw; E2: 8, nairobi_idle, 8192, raw; E3: 16, fez, 100000, pdu; E4: 8, nairobi_idle, 8192, pdu), MS_ITERS; uczenie.py, grid_small (jedno ziarno w komórkach kontekstowych) i _setup_cpu (torch.use_deterministic_algorithms); manuskrypt: article.tex, w. 321 (statevector_simulator dla E1 i E3, IBMQ Nairobi dla E2 i E4).
+Obrazem docelowym jest zawsze oryginał, także w~odpowiednikach E1 i~E2, dla których lista eksperymentów preprintu podaje obraz po korekcie.
+
+\paragraph{Miary i~statystyka.}
+Dla każdego obrazu testowego wyznacza się MSE (wyniki RAW, L-PDU, L-RAW i~F-PDU obcięte do $[0,1]$) oraz korelację odchyleń od obrazu średniego, $r\bigl(f_{\mathbf{w}}(\mathbf{x})-\bar{\mathbf{p}},\,\mathbf{p}-\bar{\mathbf{p}}\bigr)$ (podrozdział~\ref{subsec:tb:qimg:metrics}), niezawyżaną przez samo podobieństwo wyniku do typowego obrazu, a~ze średnich wskaźnik~\eqref{eq:dl:gain}, równoważną jakość JPEG i~koszt (parametry, czasy, liczbę obwodów danych uczących).
+% ŹRÓDŁO: OPIS.md X2b, sekcja 8 (miary M1--M8) i zmiana Z15; współczynnika r obrazu i odchylenia standardowego błędu (M2, M4) wyniki rozdziału nie podają (są w metrics.csv, kolumny r i err_std), więc ich nie zapowiada się (recenzja PHD-TS-64 a, D4; b, I1); równoważna jakość JPEG (M6, kolumna jakosc_jpeg) jest w 6.6.
+MSE sieci uśrednia się po trzech ziarnach i~pięciu losowaniach pomiarów obrazów testowych i~kalibracji PDU (jak w~podrozdziale~\ref{subsec:pdui:results:compression}), a~porównania wykonuje się dwustronnym testem Wilcoxona dla par obrazów z~poprawką Holma w~obrębie każdego porównania (H2 i~H7 mają po dwa), przy $\alpha=0{,}05$, z~ilorazem średnich MSE i~jego $95\%$ przedziałem ufności bootstrap (akapit~\ref{par:tb:ml:stats}).
+Komórka jest korzystna dla hipotezy, gdy p-wartość po poprawce jest mniejsza od $\alpha$, przedział ilorazu leży poniżej $1$, a~iloraz jest mniejszy od $1$ dla każdego ziarna i~co najmniej czterech z~pięciu losowań, a~niekorzystna przy warunkach odwrotnych; hipoteza jest potwierdzona przy co najmniej $75\%$ korzystnych komórek realistycznych (w~H6a i~H6b par poziomów i~liczb pomiarów) i~najwyżej $5\%$ niekorzystnych, obalona przy najwyżej $25\%$ korzystnych albo co najmniej $25\%$ niekorzystnych, a~poza tym częściowo potwierdzona.
+Losowania pomiarów obrazów uczących i~doboru zbiorów nie powtarzano.
+% ŹRÓDŁO: OPIS.md X2b, sekcje 10 i 11 (decyzje D5 i D12); config.py, REPEATS = 5, BOOTSTRAP_RESAMPLES = 10000, ALPHA = 0.05, MIN_REPS_SAME_SIGN = 4, CONFIRM_FAV = 0.75, CONFIRM_MAX_UNFAV = 0.05, REJECT_MAX_FAV = 0.25, REJECT_MIN_UNFAV = 0.25.
 
 \section{Wyniki}\label{sec:dl:results}
-
-\subsection{Obrazy z symulatora}\label{subsec:dl:results:sim}
-\agentinfo{Eksperymenty E1 i E3.}
-
-\subsection{Obrazy z rzeczywistego urządzenia}\label{subsec:dl:results:real}
 \agentinfo{
-Eksperymenty E2 i E4.
-Wynik kluczowy do zweryfikowania w danych: MSE rzędu 0,00014 i odchylenie standardowe błędu 0,00993 dla E4.
+Napisano w zadaniu PHD-TS-47 (2026-12-02) z wyników eksperymentu X2b, zweryfikowanego niezależnie \agentref{eksperymenty/_build/weryfikacja-x2b/RAPORT.md}; liczby wyłącznie z plików results/metrics.csv, hypotheses.csv, koszt.csv, m7_przypisania_klas.json i kontrole.json \agentref{eksperymenty/pix2pix-po-pdu/results/metrics.csv}, wyciągnięte skryptem \agentref{eksperymenty/_build/PHD-TS-47/m/liczby_m.py} (wydruk m/liczby_m.txt, tabela: liczba w tekście, plik i klucz w m/zmiany.md); nie z README eksperymentu.
+Kompozycja od PHD-TS-125 (pilotaż przyjęty przez autora 2026-12-02, wykaz eksperymenty/_build/PHD-TS-125/p/zmiany.md; runda 2 po recenzji eksperymenty/recenzje/rozdzial-6-pilotaz-kompozycji.md, ustalenia I1--I7 i D1--D10): na początku liczby werdyktów, potem wyniki korzystne, każdy z punktem odniesienia i zastrzeżeniem przy liczbie (PDU gorsza od obrazu średniego w 13 z 16 komórek, największe krotności H1 dla 16x16, H6b tylko 8x8 niekorzystne, H8c z odniesieniem do obrazu średniego dla 16x16; część D zweryfikowana niezależnie 2026-12-04, PHD-TS-138, zestawienie eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md), potem zakres; w 6.5.1--6.5.3 każda hipoteza obalona ma zdanie z werdyktem i liczbami komórek oraz zdanie z wnioskiem; akapity według tematu. Szczegóły w dodatku app:results:dl: wyjątki w pojedynczych komórkach, mechanizm kontroli K-STAŁE, korelacja odchyleń PDU i K-STAŁE, analiza cyfr znanych 0--4, odsetki M7 regresji, czasy uczenia i wnioskowania, czasy G-L1 i N-PDU w parach przebiegów, ilorazy P-MS w E2--E4. Zestawienia krzyżowe (H7 a H2, H4 a H2, H6b a obraz średni) są kontrolami w kopii skryptu dodatku. Liczby pomocnicze: p/liczby_p.py (wydruk p/liczby_p.out).
+Natężenie szumu to krotność median migawki ibm_fez (poziomy param_x0.1, param_x0.3, param_x1, param_x3); 0 oznacza poziom ideal (bez szumu urządzenia).
+Pominięto dla objętości (są w dodatku app:results:dl albo tylko w plikach X2b): F-PDU, B-GK0, B-G, L-RAW, odchylenie standardowe błędu i r obrazu (tylko metrics.csv; 6.4 ich nie zapowiada), p-wartości i przedziały dla każdej komórki, krzywe uczenia, przykłady obrazów, zdanie o poziomie bez szumu (8x8, 100 000 pomiarów: N-PDU 0,0010 wobec PDU 0,00067; w dodatku) i zastrzeżenie o brzegu siatki parametru regresji (w dodatku).
+Wyjaśnienia wyniku H4 (sieć sama usuwa obciążenie, PDU obcina wynik do [0, 1] i dokłada szum kalibracji; oczekiwanie z OPIS.md X2b, sekcja 12) nie podano; nie sprawdzano go.
+Rozbieżność do wiadomości: zakres M7 dla samej PDU 20--61% (zlecenie PHD-TS-47, raport weryfikacji) dotyczy tylko 8192 pomiarów; we wszystkich 16 komórkach jest 3--65% (m7_przypisania_klas.json, pole pdu) i tak podano w tekście.
 }
 
-\subsection{Porównanie: wynik surowy, PDU, sieć, PDU z siecią}\label{subsec:dl:results:comparison}
-\agentinfo{Tabela zbiorcza miar dla wszystkich wariantów.}
+Wyniki dotyczą symulacji przy szumie stałym w~czasie, obrazów cyfr $8\times8$ i~$16\times16$ i~skali fazy $1$; natężenie szumu modelu z~podrozdziału~\ref{subsec:pdui:results:variants} to krotność median migawki ibm\_fez.
+% ŹRÓDŁO: config.py X2b, REALISTIC_LEVELS i CONTEXT_LEVELS; OPIS.md X2b, sekcja 5.
+Z~dwunastu hipotez trzy potwierdzono, dwie częściowo, a~siedem obalono (tabela~\ref{tab:dl:verdicts}, wyniki dla komórek w~dodatku~\ref{app:results:dl}).
+% ŹRÓDŁO: hypotheses.json, werdykty: potwierdzone H1, H6a, H8c; częściowo potwierdzone H3b, H6b; obalone H2, H3a, H4, H5, H7, H8a, H8b.
+
+Dla obrazów $8\times8$ sieć N-PDU jest w~$8$ z~$10$ komórek lepsza od obrazu średniego zbioru uczącego (iloraz $0{,}09$--$0{,}85$), czyli korzysta z~informacji z~pomiaru, a~nie tylko z~wiedzy o~zbiorze obrazów.
+Korelacja odchyleń jej wyniku od obrazu średniego sięga tam $0{,}82$ przy $8192$ i~$0{,}95$ przy $100\,000$ pomiarów; dla samego tego rozmiaru progi z~podrozdziału~\ref{sec:dl:protocol} dałyby potwierdzenie częściowe, lecz hipoteza H2 jako całość jest obalona.
+% ŹRÓDŁO: hypotheses.csv, H2, porownanie n_pdu~r_sr, 8x8: korzystna 8 (iloraz 0,088–0,846), niekorzystna 1 (param_x3, 8192), nierozstrzygnięta 1 (nairobi_idle, 8192); progi z OPIS.md X2b, sekcja 11 (80% korzystnych i 10% niekorzystnych: częściowo; weryfikacja-x2b/RAPORT.md, zdanie 1); metrics.csv, czesc a, rola realistyczna, n_pdu, r_dev, 8x8: maks. 0,819 (8192) i 0,955 (100000).
+Od obrazu po korekcie PDU sieć ma mniejszy MSE we wszystkich $16$ komórkach realistycznych, od $2{,}5$ do $7{,}4$ razy (H1, tabela~\ref{tab:dl:main}).
+Największe krotności, $5{,}2$--$7{,}4$, przypadają jednak na obrazy $16\times16$, dla których sama PDU ma MSE od $4{,}1$ do $8{,}0$ razy większy niż obraz średni; ogółem PDU jest od niego gorsza w~$13$ z~$16$ komórek.
+% ŹRÓDŁO: hypotheses.csv, H1: korzystna w 16 z 16, iloraz 0,1344–0,3935 (MSE mniejszy 2,54–7,44 razy), dla 16x16 0,1344–0,1929 (5,18–7,44 razy), dla 8x8 2,54–5,07 razy; metrics.csv, czesc a, rola realistyczna: mse(pdu)/mse(r_sr) dla 16x16 4,12–7,95, mse(pdu) > mse(r_sr) w 13 z 16 komórek (8x8: 7, 16x16: 6); klucze h1:krot16, a:pdu_rsr16, a:pdu_gt_rsr (kopia zestawu p/rozdzial-6.csv; kontrola w skrypcie); p/liczby_p.out, punkt 8.
+Przewagę nad PDU sieć zachowuje po przeniesieniu na inny poziom szumu albo inną liczbę pomiarów, z~korektą PDU skalibrowaną na nowo, w~$65$ z~$68$ par (iloraz $0{,}13$--$0{,}91$; H6a), lecz od obrazu średniego jest lepsza tylko w~$36$ z~nich.
+Korekta PDU przed siecią zmniejsza wtedy jej błąd w~$58$ z~$68$ par (H6b potwierdzona częściowo); wszystkie $8$ par niekorzystnych dotyczą obrazów $8\times8$, w~tym $6$ ze zmianą liczby pomiarów.
+% ŹRÓDŁO: hypotheses.csv, H6a: korzystna 65 (iloraz 0,134–0,908), niekorzystna 1 (8x8, param_x3 → fez, 100000: 1,351; w dodatku), nierozstrzygnięte 2; H6b: korzystna 58, niekorzystna 8 (wszystkie 8x8; 6 z 10 par ze zmianą liczby pomiarów: param_x1, fez, fez_idle w obu kierunkach), nierozstrzygnięte 2 (klucze b:H6a:*, b:H6b:*, h6b:niek:n, b:H6b:niek:pom).
+Od korekty ważonej B-P, która nie wymaga obwodów uczących, sieć jest lepsza w~$15$ z~$16$ komórek (iloraz $0{,}48$--$0{,}96$; H3b potwierdzona częściowo).
+Dla cyfr z~innego zbioru niż uczący jest lepsza od PDU we wszystkich $16$ komórkach (iloraz $0{,}33$--$0{,}77$; H8c), lecz dla $16\times16$ jej MSE jest bliski MSE obrazu średniego.
+% ŹRÓDŁO: hypotheses.csv, H3b: korzystna 15, iloraz 0,477–0,959, niekorzystna 1 (8x8_shots100000__param_x3: 1,031, p_holm 0,0402; w dodatku); B-P bez obwodów: pdu-adaptacje/pdu_adaptacje/priors.py, funkcja build (recenzja PHD-TS-64 b, I2); H8c: korzystna 16 (iloraz 0,328–0,773); metrics.csv, czesc d, typ_ood cyfry2, rozmiar 16x16: mse(n_pdu)/mse(r_sr) 0,94–1,00 w pięciu komórkach i 0,72 w komórce fez przy 100000 pomiarów (opisowo, bez testu; klucze d:H8c:rsr16 i d:H8c:rsr16:fez; liczby w dodatku); część D zweryfikowana niezależnie 2026-12-04 (PHD-TS-138): eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md.
+
+Zakres tych wyników wyznaczają natężenie szumu i~rozmiar obrazu: udział pomiaru maleje ze wzrostem natężenia, od $S=0{,}84$--$0{,}99$ bez szumu urządzenia do $0{,}04$ i~$0{,}67$ dla obrazów $16\times16$ przy natężeniu $0{,}3$ (przy $8192$ i~$100\,000$ pomiarów; rysunek~\ref{fig:dl:noise}).
+% ŹRÓDŁO: metrics.csv, czesc a, wariant n_pdu, kolumna S: ideal 0,902 i 0,986 (8x8), 0,836 i 0,968 (16x16); param_x0.3, 16x16: 0,042 i 0,673 (komórki kontekstowe, jedno ziarno). Wartości dla 8x8 przy natężeniu 0,3 (0,77 i 0,95) i korelacja odchyleń są w dodatku: tabela tab:dl:app:mse, klucze a:S:*, a:rdev:wiekszy, a:rdev16:8192, a:rdev:kst16.
+Dla obrazów $16\times16$ ani sieć, ani korekta B-P nie mają, poza komórką z~migawką ibm\_fez przy $100\,000$ pomiarów ($S=0{,}24$), mniejszego średniego MSE niż obraz średni.
+% ŹRÓDŁO: metrics.csv, czesc a, 16x16, rola realistyczna: mse(b_p) i mse(n_pdu) nie mniejsze od mse(r_sr) = 0,0477 w 5 z 6 komórek (porównanie średnich, bez testu), wyjątek fez przy 100000: b_p 0,0429, n_pdu 0,0362, S = 0,241; metrics.csv, czesc b, n_pdu: mse mniejszy od mse(r_sr) z części a w 35 z 50 par 8x8 i w 1 z 18 par 16x16 (porównanie średnich, bez testu; w dodatku, klucze b:rsr:*).
+
+\begin{table}[tb]
+\centering
+\caption[Werdykty hipotez eksperymentu z~siecią pix2pix]{Werdykty hipotez: liczby komórek realistycznych (w~H6a i~H6b par komórek) korzystnych, niekorzystnych i~nierozstrzygniętych (k/n/nr) i~zakres ilorazu średnich MSE sieci do odniesienia; w~H2 i~H7 rozstrzyga obraz średni (porównania z~K-STAŁE i~z~PDU są korzystne wszędzie).
+Opracowanie własne.}
+\label{tab:dl:verdicts}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{62mm}cccl@{}}
+\toprule
+\textbf{Hip.} & \textbf{Sieć N-PDU ma mniejszy MSE niż} & $8\times8$ & $16\times16$ & \textbf{Iloraz} & \textbf{Werdykt} \\
+\midrule
+H1 & PDU & 10/0/0 & 6/0/0 & 0,13--0,39 & potwierdzona \\
+H2 & obraz średni R-SR i~K-STAŁE & 8/1/1 & 1/4/1 & 0,09--1,07 & obalona \\
+H3a & regresja L-PDU & 5/4/1 & 0/6/0 & 0,72--1,11 & obalona \\
+H3b & korekta ważona B-P & 9/1/0 & 6/0/0 & 0,48--1,03 & częściowo potwierdzona \\
+H4 & sieć N-RAW & 2/8/0 & 5/1/0 & 0,92--1,68 & obalona \\
+H5 & generator G-L1 & 0/5/5 & 1/2/3 & 0,98--1,06 & obalona \\
+H6a & PDU, sieć przeniesiona na inne warunki & 47/1/2 & 18/0/0 & 0,13--1,35 & potwierdzona \\
+H6b & N-RAW, obie sieci przeniesione & 41/8/1 & 17/0/1 & 0,04--1,62 & częściowo potwierdzona \\
+H7 & PDU i~obraz średni 0--4 (ocena na 5--9) & 7/2/1 & 1/5/0 & 0,13--1,09 & obalona \\
+H8a & PDU, losowe piksele & 1/8/1 & 4/2/0 & 0,75--8,66 & obalona \\
+H8b & PDU, figury geometryczne & 1/8/1 & 1/2/3 & 0,78--10,2 & obalona \\
+H8c & PDU, cyfry z~innego zbioru & 10/0/0 & 6/0/0 & 0,33--0,77 & potwierdzona \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli tab:dl:verdicts: hypotheses.csv, liczności kategoria_jednostki według rozmiaru i zakres kolumny iloraz dla porównań: H1, H6a, H8a–H8c n_pdu~pdu; H2 n_pdu~r_sr; H3a n_pdu~l_pdu; H3b n_pdu~b_p; H4, H6b n_pdu~n_raw; H5 n_pdu~g_l1; H7 n_pdu_c04~r_sr04 (porównanie n_pdu_c04~pdu: 16 z 16 korzystnych, iloraz 0,134–0,568; n_pdu~k_stale: 16 z 16, 0,046–0,696); skrypt eksperymenty/_build/PHD-TS-47/m/liczby_m.py, punkt 10.
+
+\subsection{Udział pomiaru w~wyniku sieci}\label{subsec:dl:results:measurement}
+
+Hipoteza H2 jest obalona: sieć jest lepsza od obrazu średniego w~$9$ komórkach, gorsza w~$5$ ($31\%$, ponad próg $25\%$), w~tym w~$4$ z~$6$ komórek $16\times16$, a~w~$2$ różnica jest nierozstrzygnięta.
+Dla obrazów $16\times16$ wskaźnik $S$ nie jest dodatni w~$5$ z~$6$ komórek, więc cały zysk sieci względem PDU jest tam osiągalny bez pomiaru.
+% ŹRÓDŁO: hypotheses.csv, H2, n_pdu~r_sr: korzystna 9 (8x8: 8, 16x16: 1), niekorzystna 5 (8x8_shots8192__param_x3; 16x16 przy 8192: param_x1, fez, fez_idle i przy 100000: param_x1; iloraz 1,041–1,074, w dodatku), nierozstrzygnięta 2 (8x8_shots8192__nairobi_idle 0,980; 16x16_shots100000__fez_idle 1,002); 5 z 16 = 31%; progi z OPIS.md X2b, sekcja 11; metrics.csv, czesc a, 16x16, n_pdu, kolumna S: −0,069, −0,052, −0,074 (8192: param_x1, fez, fez_idle), −0,053 i −0,0024 (100000: param_x1, fez_idle), 0,241 (100000: fez); klucze a:S:16x16:*; p/liczby_p.out, punkt 3.
+Kontrola K-STAŁE nie spełniła założenia z~podrozdziału~\ref{sec:dl:protocol}: z~powodu budowy sieci (dodatek~\ref{app:results:dl}) zwraca obraz jednolity, o~tej samej jasności we wszystkich pikselach i~gorszy od obrazu średniego (tabela~\ref{tab:dl:main}), więc o~udziale pomiaru nie rozstrzyga.
+% ŹRÓDŁO: kontrole.json, raport, K5: spelniona = false, mse_do_mediany 0,0996 (8x8) i 0,0250–0,0251 (16x16) przy progach 0,0074 i 0,0048, czyli 1,35 i 0,52–0,53 MSE obrazu średniego (w dodatku, klucze k5:*); mechanizm: eksperymenty/_build/weryfikacja-x2b/RAPORT.md („Zastrzeżenia do sposobu liczenia”) i b/RAPORT.md, punkt 5; metrics.csv, czesc a, k_stale: mse 0,1417 (8x8) i 0,0735 (16x16), r_sr 0,0738 i 0,0477; hypotheses.csv, H2, n_pdu~k_stale: korzystna w 16 z 16, iloraz 0,046–0,696 (w dodatku, tabela tab:dl:app:hyp1).
+
+\begin{table}[tb]
+\centering
+\caption[MSE sieci pix2pix i~punktów odniesienia]{Zakres średniego MSE po komórkach realistycznych (pięć poziomów szumu dla $8\times8$, trzy dla $16\times16$) oraz wskaźnik~\eqref{eq:dl:gain} i~korelacja odchyleń od obrazu średniego dla sieci N-PDU (średnie po trzech ziarnach i~pięciu losowaniach pomiarów obrazów testowych).
+Opracowanie własne.}
+\label{tab:dl:main}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$8\times8$} & \multicolumn{2}{c}{$16\times16$} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Wariant} & $\nshots=8192$ & $100\,000$ & $8192$ & $100\,000$ \\
+\midrule
+PDU & 0,083--0,30 & 0,026--0,18 & 0,33--0,38 & 0,20--0,33 \\
+obraz średni R-SR & 0,074 & 0,074 & 0,048 & 0,048 \\
+obraz jednolity K-STAŁE & 0,14 & 0,14 & 0,074 & 0,074 \\
+regresja L-PDU & 0,030--0,073 & 0,0084--0,056 & 0,047--0,048 & 0,035--0,047 \\
+korekta ważona B-P & 0,031--0,080 & 0,0081--0,061 & 0,054--0,056 & 0,043--0,054 \\
+sieć N-RAW & 0,017--0,078 & 0,0039--0,060 & 0,052 & 0,034--0,054 \\
+sieć N-PDU & 0,026--0,077 & 0,0065--0,062 & 0,050--0,051 & 0,036--0,050 \\
+\midrule
+$S$ dla N-PDU & $-0{,}04$--0,64 & 0,15--0,91 & $-0{,}07$\,--\,$-0{,}05$ & $-0{,}05$--0,24 \\
+$r$ odchyleń dla N-PDU & 0,04--0,82 & 0,45--0,95 & 0,03--0,06 & 0,06--0,49 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli tab:dl:main: metrics.csv, czesc a, rola realistyczna, min i max po poziomach (8x8: param_x1, param_x3, fez, fez_idle, nairobi_idle; 16x16: param_x1, fez, fez_idle) kolumny mse dla wariantów pdu, r_sr, k_stale, l_pdu, b_p, n_raw, n_pdu oraz kolumn S i r_dev dla n_pdu; MSE do dwóch cyfr znaczących, S i r do dwóch miejsc po przecinku; skrypt eksperymenty/_build/PHD-TS-47/m/liczby_m.py, punkt 10.
+
+\begin{figure}[tb]
+\centering
+\input{figures/chp_dl_error_reduction/dl6_noise.tex}
+\caption[MSE korekty PDU i~sieci N-PDU w~funkcji natężenia szumu]{Średni MSE obrazu po korekcie PDU i~sieci N-PDU w~funkcji natężenia szumu (krotności median migawki ibm\_fez, oś nieliniowa; $0$: bez szumu urządzenia) przy $\nshots=8192$ i~$100\,000$ pomiarów oraz MSE obrazu średniego R-SR; (a)~obrazy $8\times8$, (b)~$16\times16$.
+W~modelu parametrycznym sieć jest średnio lepsza od obrazu średniego, czyli korzysta z~pomiaru, dla obrazów $8\times8$ do natężenia $1$ (przy $100\,000$ pomiarów także przy $3$), a~dla $16\times16$ tylko do natężenia $0{,}3$; przy silniejszym szumie jej przewaga nad PDU jest tam osiągalna bez pomiaru (wyjątek spoza rysunku: komórka $16\times16$ z~migawką ibm\_fez przy $100\,000$ pomiarów, $S=0{,}24$).
+Komórki realistyczne (trzy ziarna sieci): natężenie $1$, a~dla $8\times8$ także $3$; pozostałe punkty to komórki kontekstowe (jedno ziarno).
+Opracowanie własne.}
+\label{fig:dl:noise}
+\end{figure}
+% ŹRÓDŁO wniosku w podpisie (PHD-TS-125, runda 2 po recenzji, I5): metrics.csv, czesc a, param_x*, ideal, n_pdu i r_sr (kolumny mse i S): 8x8 przy 8192 S > 0 do param_x1 (0,43), przy param_x3 −0,041; 8x8 przy 100000 S > 0 także przy param_x3 (0,154); 16x16 S > 0 do param_x0.3 (0,042 i 0,673; komórki kontekstowe, jedno ziarno), przy param_x1 i param_x3 S < 0 (−0,069, −0,053, −0,071, −0,065); wyjątek: 16x16_shots100000__fez, S = 0,2406, H2 korzystna (0,759); weryfikacja-x2b/RAPORT.md, zdanie 2 z listy zdań mocniejszych niż dane; dane rysunku jak w komentarzu pliku dl6_noise.tex.
+
+\subsection{Sieć a~metody klasyczne i~odmiany sieci}\label{subsec:dl:results:comparison}
+
+Hipoteza H3a jest obalona ($5$ komórek korzystnych, $10$ niekorzystnych, $1$ nierozstrzygnięta): regresja grzbietowa L-PDU, model liniowy uczony na tych samych danych co sieć, jest od niej lepsza o~$3$--$11\%$ we wszystkich sześciu komórkach $16\times16$ i~w~czterech $8\times8$.
+Dla obrazów $16\times16$ przy $8192$ pomiarach regresja daje przy tym prawie obraz średni.
+Sieć wygrywa, o~$4{,}5$--$28\%$, tylko w~pięciu komórkach $8\times8$ o~słabszym szumie, w~których ma też największy wskaźnik $S$ ($0{,}56$--$0{,}91$); poza nimi większa pojemność sieci nie zmniejsza błędu względem modelu liniowego.
+% ŹRÓDŁO: hypotheses.csv, H3a: niekorzystna 10 (8x8: 4, 16x16: 6; iloraz 1,031–1,111), korzystna 5 (8x8: fez i fez_idle przy 8192; param_x1, fez i fez_idle przy 100000; iloraz 0,723–0,955, przewaga 4,5–27,7%), nierozstrzygnięta 1 (8x8_shots100000__nairobi_idle, 1,015); metrics.csv, czesc a: mse(l_pdu) dla 16x16 przy 8192 0,0471–0,0477 wobec mse(r_sr) 0,0477 (także tabela tab:dl:main; brzeg siatki parametru w dodatku); mse(pdu) w 5 komórkach korzystnych 0,026–0,095, w pozostałych komórkach 8x8 0,109–0,305 („słabszy szum”); n_pdu, kolumna S w tych 5 komórkach 0,5605–0,9119, w pozostałych 11 komórkach realistycznych najwyżej 0,428 (klucze a:S:*; p/liczby_p.out, punkty 2 i 8).
+
+Hipoteza H4 jest obalona ($7$ komórek korzystnych, $9$ niekorzystnych): sieć N-RAW, ucząca się na obrazie odtworzonym bez korekty, jest lepsza od N-PDU w~$8$ z~$10$ komórek $8\times8$ (iloraz N-PDU do N-RAW $1{,}04$--$1{,}68$) i~w~komórce $16\times16$ z~migawką ibm\_fez przy $100\,000$ pomiarów.
+Korekta PDU przed siecią pomaga tylko w~$7$ komórkach, w~których sieć nie jest lepsza od obrazu średniego (H2), a~we wszystkich $9$, w~których z~pomiaru korzysta, lepszy wynik daje sieć ucząca się na obrazie bez korekty.
+% ŹRÓDŁO: hypotheses.csv, H4, 8x8: niekorzystna 8 (iloraz 1,042–1,675), korzystna 2 (param_x3 i nairobi_idle przy 8192: 0,980 i 0,950); 16x16: korzystna 5 (0,915–0,978), niekorzystna 1 (fez, 100000: 1,065); razem 7, 9 i 0. Zestawienie z H2 (recenzja pilotażu, I3; przeliczone w p/liczby_p.out, punkt 8, i kontrola w kopii skryptu dodatku, klucze c4:*): komórki korzystne dla H2 (n_pdu~r_sr, 9) i dla H4 (7) są rozłączne i razem dają 16; w 7 komórkach korzystnych dla H4 kategoria H2 jest niekorzystna (5) albo nierozstrzygnięta (2), a mse(n_raw) nie jest mniejszy od mse(r_sr) w żadnej z nich.
+
+Hipoteza H5 jest obalona ($1$ komórka korzystna, $7$ niekorzystnych, $8$ nierozstrzygniętych): generator uczony samą stratą L1, bez dyskryminatora (G-L1), ma mniejszy MSE niż pełna sieć w~$7$ komórkach, a~większy tylko w~jednej ($16\times16$, ibm\_fez, $8192$ pomiary; iloraz N-PDU do G-L1 $0{,}98$).
+Poza tą komórką strata przeciwstawna nie zmniejsza więc błędu, a~generator bez niej uczy się około dwa razy krócej.
+% ŹRÓDŁO: hypotheses.csv, H5: niekorzystna 7 (iloraz 1,016–1,061), korzystna 1 (16x16_shots8192__fez: 0,980), nierozstrzygnięta 8; czasy: results/runs/**/meta.json, pole sekundy, pary g_l1 i n_pdu w tych samych komórkach i ziarnach: średnio 12,52 wobec 26,58 min (8x8, 30 par) i 46,0 wobec 103,14 min (16x16, 18 par), ilorazy 2,12 i 2,24 (w dodatku, klucze k:gl1:*).
+
+\subsection{Uogólnianie poza warunki uczenia}\label{subsec:dl:results:generalization}
+
+Sieć przeniesiona na inne warunki, choć lepsza od PDU (H6a), jest gorsza od sieci uczonej przy szumie, przy którym się ją stosuje: dla obrazów $8\times8$ ma MSE od $1{,}02$ do $5{,}4$ razy większy.
+% ŹRÓDŁO: metrics.csv, czesc b, n_pdu, iloraz mse do mse(czesc a, n_pdu, komórka docelowa): 8x8 1,024–5,399, mediana 1,373 (opisowo, bez testu; w dodatku, klucze b:wB8*).
+
+Hipoteza H7 jest obalona ($8$ komórek korzystnych, $7$ niekorzystnych, $1$ nierozstrzygnięta): sieć uczona tylko na cyfrach 0--4 ma na cyfrach 5--9 mniejszy MSE niż PDU we wszystkich $16$ komórkach, lecz od obrazu średniego cyfr 0--4 jest gorsza w~$7$.
+Są to te same komórki, w~których sieć uczona na wszystkich cyfrach nie jest lepsza od obrazu średniego (H2), więc sama przewaga nad PDU na klasach spoza uczenia nie świadczy o~korzystaniu z~pomiaru.
+Klasy nieznane zwiększają przy tym iloraz MSE sieci do MSE tego obrazu we wszystkich $10$ komórkach $8\times8$.
+% ŹRÓDŁO: hypotheses.csv, H7: n_pdu_c04~pdu korzystna 16 z 16 (iloraz 0,134–0,568); n_pdu_c04~r_sr04 korzystna 8 (8x8: 7; 16x16_shots100000__fez), niekorzystna 7 (8x8 przy 8192: param_x3, nairobi_idle; 16x16 przy 8192: param_x1, fez, fez_idle; przy 100000: param_x1, fez_idle), nierozstrzygnięta 1 (8x8_shots100000__param_x3; iloraz 0,125–1,087); te same 7 komórek są w H2 (n_pdu~r_sr) niekorzystne (5) albo nierozstrzygnięte (2); iloraz H7 (cyfry 5–9) większy niż H7_znane (cyfry 0–4) w 10 z 10 komórek 8x8 i 3 z 6 komórek 16x16 (w dodatku, klucze c:sr:n, c:gorzej8, c:gorzej16; kontrola w skrypcie; p/liczby_p.out, punkt 6).
+Hipotezy H8a i~H8b są obalone: dla losowych pikseli sieć jest lepsza od PDU w~$5$ komórkach, gorsza w~$10$ i~nierozstrzygnięta w~$1$, a~dla figur geometrycznych odpowiednio w~$2$, $10$ i~$4$, przy MSE dla obrazów $8\times8$ i~$100\,000$ pomiarów do $8{,}7$ i~$10{,}2$ razy większym niż PDU.
+Sieć uczona na cyfrach nie nadaje się więc do takich obrazów: w~każdej z~$5$ komórek, w~których wygrywa z~PDU dla losowych pikseli, jeszcze mniejszy MSE ma obraz jednolity (w~czterech komórkach $16\times16$ o~$1{,}7$--$3{,}8\%$).
+% ŹRÓDŁO: hypotheses.csv, H8a: 5, 10 i 1; H8b: 2, 10 i 4; 8x8, 100000: iloraz 1,357–8,664 (H8a) i 1,393–10,152 (H8b) (klucz d:8:1:il); metrics.csv, czesc d, typ_ood piksele: mse(k_stale) < mse(n_pdu) w 5 z 5 komórek korzystnych H8a (klucz d:H8a:kst; kontrola w skrypcie); skala różnicy: 1 - mse(k_stale)/mse(n_pdu) = 1,7–3,8% w czterech komórkach 16x16 i 31% w komórce 8x8 (klucze d:H8a:kst:o16 i d:H8a:kst:o8); część D zweryfikowana niezależnie 2026-12-04 (PHD-TS-138): eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md (przy nowych losowaniach pomiarów kolejność w jednej komórce 16x16 odwróciła się w jednym z trzech zestawów; zdanie o tym w dodatku).
+
+\subsection{Koszt i~sieć w~rozmiarze z~preprintu}\label{subsec:dl:results:cost}
+
+Kosztem sieci są przede wszystkim dane uczące: $210$ i~$233$ razy więcej obwodów niż sześć obwodów kalibracji PDU, przy tej samej liczbie pomiarów na obwód i~przy szumie, przy którym sieć będzie używana; tych samych danych wymaga regresja L-PDU.
+% ŹRÓDŁO: koszt.csv, P-MAŁA, n_pdu: obwody_uczace 1259 i 1400, obwody_walidacyjne 269 i 300, obwody_kalibracji_pdu 6, krotnosc_kalibracji_uczace 209,83 i 233,33, krotnosc_kalibracji_z_walidacja 254,67 i 283,33; ta sama liczba pomiarów na obwód (dopowiedzenie z wersji przed pilotażem, PHD-TS-47; recenzja pilotażu D10): komórkę wyznacza poziom szumu i liczba pomiarów, a obrazy uczące i kalibracja PDU danej komórki są mierzone przy tej samej liczbie pomiarów (OPIS.md X2b, sekcje 4–6, w. 70 i 74; M8, w. 176); czasy (24,5 i 85 min, 0,38 i 1,04 ms; PHD-TS-125: przeniesione z tekstu głównego) w tabeli tab:dl:app:cost.
+Sieć P-MS, z~generatorem o~$54{,}4$~mln parametrów, ma przy jednym ziarnie mniejszy MSE niż sieć P-MAŁA z~tym samym wejściem tylko w~odpowiedniku E1 (wejście bez korekty, $16\times16$, ibm\_fez, $100\,000$ pomiarów; iloraz $0{,}91$).
+W~E2--E4 ma MSE większy, w~E2 i~E4 także od obrazu średniego (tabela~\ref{tab:dl:app:pms}).
+% ŹRÓDŁO: koszt.csv, P-MS: parametry_generatora_uczone 54 407 809 (także tabela tab:dl:arch), sekundy_uczenia_srednia 5726,2–14 843,6 (95,4–247,4 min; w dodatku), ms_wnioskowania_na_obraz 32,82 i 33,76 (w dodatku); metrics.csv, czesc e, mse: p_ms_raw 16x16 fez 100000 0,0309 do n_raw (czesc a) 0,0340 = 0,908; E2 0,0867 / 0,0762 = 1,138; E3 0,0378 / 0,0362 = 1,043 (w losowaniach 0,98–1,13, eksperymenty/_build/weryfikacja-x2b/b/RAPORT.md, punkt 7); E4 0,0927 / 0,0724 = 1,280; E2 i E4 gorsze od r_sr 8x8 0,0738 (w dodatku, tabela tab:dl:app:pms).
 
 \section{Dyskusja}\label{sec:dl:discussion}
 \agentinfo{
-Odpowiedź na PB4.
-Zagrożenia trafności, które trzeba omówić wprost:
-bardzo mały zbiór z rzeczywistego urządzenia (61 obrazów) i ryzyko przeuczenia;
-ryzyko, że sieć odtwarza rozkład danych uczących zamiast usuwać szum (obraz wiarygodny wizualnie, lecz niezgodny z pomiarem);
-zależność wytrenowanej sieci od urządzenia i od kalibracji;
-koszt treningu sieci o ponad 54 milionach parametrów dla obrazów 8x8 i 16x16;
-skalowanie na większe obrazy.
-Jeśli dane na to pozwalają, rozważyć eksperymenty uzupełniające: walidację krzyżową, test na obrazach spoza rozkładu, prostsze modele odniesienia (do decyzji autora).
+Napisano w PHD-TS-47 (2026-12-02): odpowiedź na PB4 w brzmieniu, na jakie pozwalają dane X2b, zagrożenia trafności (konspekt z PHD-TS-46 i raport weryfikacji \agentref{eksperymenty/_build/weryfikacja-x2b/RAPORT.md}), jedna ocena oznaczona słowem ocena (do potwierdzenia przez autora).
+Poprawki z recenzji PHD-TS-64 (zadanie PHD-TS-122, 2026-12-02; wykaz eksperymenty/_build/PHD-TS-122/g/zmiany.md, brzmienia było i jest do przedstawienia autorowi): pierwsze zdanie odpowiedzi na PB4 podaje liczby werdyktów zamiast oceny (dawniej: w większej części negatywna); dopisano zdanie o równoważnej jakości JPEG; zdanie-ocena opiera się na ilorazach średnich MSE (regresja najwyżej o 38 procent gorsza, obraz średni nie gorszy w 5 z 6 komórek 16x16) zamiast słowa podobny; w zagrożeniach dopisano wspólne wejścia testowe z X9 i inną normalizację przy ocenie sieci P-MS, usunięto pierwsze zdanie powtarzające 6.2.
+PHD-TS-125 (pilotaż przyjęty przez autora 2026-12-02): zdania odpowiedzi na PB4, zdanie o JPEG i zdanie-ocena bez zmian brzmienia; dawne zdanie-wyliczenie wyników (regresja, B-P, strata przeciwstawna, korekta przed siecią, obrazy spoza rozkładu) zastąpił akapit z odwołaniem do podrozdziału 3.4 (sec:lr:ml); zastrzeżenie o mierze M7 przeniesiono z 6.5.3 do akapitu o ograniczeniach; dopisano zdanie o najlepszym zakresie sieci i akapit Perspektywy (dwa eksperymenty na symulatorze, do decyzji autora). Runda 2 po recenzji pilotażu: usunięto zdanie o koszcie powtarzające 6.5.4 (D6), uogólnienie o pojemności modelu podano jako obserwację z liczbą komórek (I4), porównanie z regresją w zdaniu o najlepszym zakresie podano tak jak w zdaniu-ocenie (D3: regresja o 22--38 procent gorsza), perspektywa 1 z punktem odniesienia przy skali 1 i z wejściem po PDU albo po korekcie ważonej (D4).
+Liczby jak w 6.5 (źródła w komentarzach tam) oraz nowe liczby z plików X2b i X7 (iloraz do JPEG 50, jakość równoważna, najlepsze epoki 256--298 z meta.json przebiegów; skrypt eksperymenty/_build/PHD-TS-122/g/liczby_g.py); z raportu weryfikacji pochodzą tylko 53 przebiegi i 92 epoki.
+Rozstrzygnięte w PHD-TS-122: regułę zatrzymania wczesnego (zmiana Z16) podaje protokół 6.4 i podpis tabeli tab:dl:arch.
+Nie przytaczać liczb z preprintu (teza 2 jest zatwierdzona od 2026-12-04, odsyła do niej podsumowanie rozdziału); kontroli z wymieszanymi wejściami (alternatywa decyzji D4 w OPIS.md X2b) nie wykonano.
 }
 
+Odpowiedź na pytanie PB4 w~zakresie zbadanym na symulatorze dają wyniki dwunastu hipotez o~sieci: trzy potwierdzono, dwie potwierdzono częściowo, a~siedem obalono.
+% ŹRÓDŁO: hypotheses.json, werdykty: potwierdzone H1, H6a, H8c; częściowo potwierdzone H3b, H6b; obalone H2, H3a, H4, H5, H7, H8a, H8b (tabela tab:dl:verdicts).
+Sieć pix2pix zmniejsza MSE obrazu po korekcie PDU we wszystkich komórkach realistycznych, $2{,}5$--$7{,}4$ razy, lecz wynik lepszy od obrazu średniego zbioru uczącego, czyli korzystający z~informacji z~pomiaru, daje dla obrazów $8\times8$ w~$8$ z~$10$ komórek, a~dla $16\times16$ w~$1$ z~$6$.
+Błąd sieci jest przy tym we wszystkich tych komórkach od $1{,}8$ do $26$ razy większy niż błąd kodeka JPEG o~jakości $50$, a~równoważna jakość $\jpegq$ (podrozdział~\ref{subsec:pdui:results:compression}) wynosi najwyżej $33$, w~$11$ z~$16$ komórek mniej niż $1$.
+% ŹRÓDŁO: metrics.csv, czesc a, rola realistyczna, n_pdu: kolumna jakosc_jpeg (M6 jak w X7, 0 oznacza gorzej niż JPEG o jakości 1; miary.py X2b, equivalent_quality) równa 0 w 11 z 16 komórek (wszystkie 16x16; 8x8 przy 8192: param_x1, param_x3, nairobi_idle; przy 100000: param_x3, nairobi_idle), maks. 33 (8x8_shots100000__fez); iloraz mse do mse JPEG q = 50 z eksperymenty/kompresja-t2/results/jpeg_curve.csv (subset test, n = 269 i 300): 1,788–21,135 (8x8) i 18,078–25,559 (16x16); eksperymenty/_build/PHD-TS-122/g/liczby_g.py, punkt 1 (recenzja PHD-TS-64 b, I1).
+Najlepsze wyniki sieć daje dla obrazów $8\times8$ przy $100\,000$ pomiarów i~słabszym szumie (obie migawki ibm\_fez i~natężenie $1$): ma tam MSE od $3{,}7$ do $5{,}1$ razy mniejszy niż PDU i~od $6{,}8$ do $11{,}4$ razy mniejszy niż obraz średni.
+Regresja ma tam MSE o~$22$--$38\%$ większy, a~równoważna jakość JPEG sieci wynosi $22$--$33$.
+% ŹRÓDŁO (PHD-TS-125): hypotheses.csv, komórki 8x8_shots100000__param_x1, __fez, __fez_idle: H1 iloraz 0,274, 0,250, 0,197 (MSE mniejszy 3,65–5,07 razy), H2 n_pdu~r_sr 0,148, 0,088, 0,102 (6,78–11,36 razy), H3a 0,821, 0,777, 0,723, czyli mse(l_pdu)/mse(n_pdu) 1,218, 1,287, 1,384 (22–38%; recenzja pilotażu D3); metrics.csv, czesc a, n_pdu, jakosc_jpeg 22, 33, 30 (S 0,85–0,91); p/liczby_p.out, punkty 7 i 8; zestaw rozdzial-6.csv, klucze h:H1:pdu:8x8:100000:<poziom>:il, h:H2:r_sr:8x8:100000:<poziom>:il, h:H3a:l_pdu:8x8:100000:<poziom>:il dla poziomów param_x1, fez, fez_idle (jakosc_jpeg nie ma w zestawie: metrics.csv, kolumna jakosc_jpeg, jak w zdaniu wyżej).
+
+Podrozdział~\ref{sec:lr:ml} ujmuje PDU jako model uczony o~bardzo małej pojemności i~wskazuje, że działanie modeli korygujących wynik rzadko bada się poza urządzeniem i~chwilą, w~których je uczono.
+Rozdział dodaje do tego dla obrazów dwie obserwacje: model liniowy uczony na tych samych danych co sieć jest od niej nie gorszy w~$11$ z~$16$ komórek, a~sieć ma przewagę tylko w~$5$ komórkach $8\times8$ o~słabszym szumie.
+Sieć przeniesiona na inny poziom szumu albo inną liczbę pomiarów, co w~symulacji odpowiada zmianie warunków na urządzeniu, jest lepsza od obrazu średniego tylko w~$36$ z~$68$ par.
+% ŹRÓDŁO: literature_review_04_ML.tex (PDU jako model o bardzo małej pojemności, przyporządkowanie własne; sprawdzenie poza urządzeniem i chwilą uczenia rzadkie); hypotheses.csv H3a: niekorzystna 10 i nierozstrzygnięta 1 (11 z 16 nie gorszy model liniowy), korzystna 5; H6a: korzystna 65; metrics.csv, czesc a, kolumna S w komórkach korzystnych H3a; metrics.csv, czesc b: 35 + 1 = 36 par.
+
+Oceną, a~nie wynikiem eksperymentu, jest to, że przy kodowaniu LPIQE ze skalą fazy $1$ sieć nie uzasadnia swojego kosztu jako etap po PDU: regresja liniowa na tych samych danych jest od niej gorsza najwyżej o~$38\%$, a~dla obrazów $16\times16$ w~$5$ z~$6$ komórek nie gorszy jest obraz średni, niewymagający pomiarów.
+% ŹRÓDŁO: metrics.csv, czesc a, rola realistyczna, iloraz średnich mse(l_pdu)/mse(n_pdu) 0,900–1,384 (maks. 8x8_shots100000__fez_idle); mse(r_sr)/mse(n_pdu) dla 16x16: 0,931–0,998 w 5 komórkach i 1,317 w fez przy 100000 (porównanie średnich, bez testu); eksperymenty/_build/PHD-TS-122/g/liczby_g.py, punkt 5 (recenzja PHD-TS-64 b, I2).
+
+\paragraph{Ograniczenia i~zagrożenia trafności.}
+Kontroli z~wejściami przestawionymi losowo między obrazami, rozważanej w~opisie eksperymentu, nie wykonano, a~K-STAŁE okazała się obrazem jednolitym, więc jedynym miarodajnym punktem odniesienia bez pomiaru jest obraz średni.
+Miara M7, odsetek wyników dla cyfr 5--9 przypisanych do klas 0--4 przez regresję logistyczną nauczoną na oryginałach, wynosi dla sieci uczonej na cyfrach 0--4 od $5$ do $98\%$, w~każdej komórce nie mniej niż dla samej PDU.
+Dla PDU wynosi jednak $3$--$65\%$, wobec $1{,}5\%$ ($8\times8$) i~$4{,}7\%$ ($16\times16$) dla oryginałów, więc nie mierzy wyłącznie zastępowania obrazu typowym kształtem znanej cyfry.
+Odsetków M7 dla sieci nie zweryfikowano niezależnie.
+% ŹRÓDŁO: m7_przypisania_klas.json: n_pdu_c04 0,0537–0,9751 (średnia z trzech ziaren), n_pdu_c04 >= pdu w 16 z 16 komórek (klucze m7:n04, m7:n04:gepdu); pdu 0,0313–0,6520 (przy 8192: 0,2000–0,6147); l_pdu04 0,0597–1,0000, l_pdu04 > n_pdu_c04 w 9 z 16 (w dodatku, klucze m7:*); oryginaly 0,0149 (8x8) i 0,0467 (16x16); brak weryfikacji: eksperymenty/_build/weryfikacja-x2b/RAPORT.md, „Czego nie zweryfikowano”.
+P-wartości i~przedziały ufności obejmują tylko zmienność obrazów testowych, a~nie trzech ziaren uczenia, jednego losowania pomiarów obrazów uczących ani jednego podziału na zbiory; wejścia testowe są te same co w~eksperymencie z~podrozdziału~\ref{subsec:pdui:results:compression}, więc wyniki obu nie są niezależne; poprawki Holma nie stosowano między hipotezami, a~$68$ par w~H6 nie jest niezależnych, bo każda sieć występuje w~kilku parach.
+Werdykt H3b zależy od jednej komórki granicznej, a~wynik negatywny dotyczy jednej architektury i~jednego zestawu hiperparametrów, ustalonych z~góry, bez strojenia.
+Regułę kończenia uczenia z~podrozdziału~\ref{sec:dl:protocol} sprawdzono tylko na $53$ przebiegach (najdłuższa przerwa przed poprawą: $92$ epoki), a~sieć N-RAW dla $8\times8$ przy $100\,000$ pomiarów w~komórkach z~obiema migawkami ibm\_fez i~z~natężeniem $1$ (w~$8$ z~$9$ przebiegów najlepsze epoki $256$--$298$) prawdopodobnie nie skończyła się uczyć, co kierunku wyniku H4 nie zmienia.
+% ŹRÓDŁO: eksperymenty/_build/weryfikacja-x2b/RAPORT.md, „Zastrzeżenia do sposobu liczenia” (Z16, H3b, statystyka); OPIS.md X2b, zmiana Z16; najlepsze epoki: results/runs/8x8/<poziom>/shots100000/n_raw/ziarno<k>/meta.json, pole najlepsza_epoka: fez 298, 296, 284; fez_idle 282, 282, 256; param_x1 293, 296, 96; param_x3 53, 18, 15; nairobi_idle 71, 88, 111 (eksperymenty/_build/PHD-TS-122/g/liczby_g.py, punkt 2; zakres 282–298 z raportu zbiorczego weryfikacji był nieścisły, recenzja PHD-TS-64 b, I3); wejścia testowe: losowanie 0 z X2a, losowania 1–4 generatorem X9, zgodne z X9 (eksperymenty/_build/weryfikacja-x2b/b/RAPORT.md, „Zastrzeżenia do rozprawy”, punkt 7; OPIS.md X2b, kontrole K1 i K2).
+Zakres wyniku ograniczają symulator z~szumem stałym w~czasie, bez dryfu, błędów koherentnych i~przesłuchu, cyfry z~dużym udziałem pikseli zerowych, w~każdym rozmiarze z~innego zbioru, skala fazy $1$ (zmian kodowania z~podrozdziału~\ref{subsec:pdui:results:compression} nie łączono z~siecią), przewaga informacji korekty B-P nad siecią, jedno ziarno sieci P-MS i~jej ocena z~normalizacją wsadową ze statystyk ocenianego obrazu (w~P-MAŁA: ze statystyk z~uczenia); czasów uczenia i~wnioskowania nie weryfikowano niezależnie.
+% ŹRÓDŁO: OPIS.md X2b, zmiana Z7 i uczenie.py, _ms_eval_mode (P-MS uczona z wsadem 1 normalizuje przy ocenie statystykami ocenianego obrazu); eksperymenty/_build/weryfikacja-x2b/b/RAPORT.md, część E (recenzja PHD-TS-64 a, D10; b, I4); zbiory: 8x8 cyfry (klucz alpaydin_optical_1998), 16x16 MNIST (rozdział 5, podrozdział 5.5.5; recenzja b, D12).
+
+\paragraph{Perspektywy.}
+Pierwszy z~dwóch dalszych eksperymentów na symulatorze, które wskazują dane, łączy sieć i~regresję ze zmianami kodowania z~podrozdziału~\ref{subsec:pdui:results:compression}, przy których korekta ważona ma dla obrazów $16\times16$ MSE $1{,}7$--$6{,}7$ razy większy niż kodek JPEG o~jakości $50$ (przy skali $1$: $34$--$44$ razy).
+Skoro udział pomiaru w~wyniku sieci maleje ze wzrostem błędu wejścia (rysunek~\ref{fig:dl:noise}), eksperyment rozstrzygnąłby, czy przy takim kodowaniu, z~wejściem po PDU albo po korekcie ważonej, wskaźnik $S$ staje się dodatni także dla obrazów $16\times16$ przy natężeniu $1$.
+Drugi wynika z~H6b: w~$23$ z~$58$ par korzystnych od obrazu średniego jest lepsza tylko sieć z~korektą PDU przed sobą, a~kalibrację PDU można powtarzać przy każdej zmianie szumu.
+Warto więc sprawdzić przy szumie zmieniającym się w~czasie, czy sieć i~regresja uczone raz, z~PDU kalibrowaną na bieżąco, zachowują przewagę nad obrazem średnim.
+% ŹRÓDŁO: rozdział 5, tabela tab:pdui:compression, wiersze korekta ważona, skala pi, fragmenty: 16x16 1,7–6,7 (eksperymenty/weryfikacja-liczb/rozdzial-5.csv, klucze c:fbgpi:16:il:min i :max) i korekta ważona, skala 1: 16x16 34–44 (klucze c:bg1:16:il:min i :max); 23 z 58 par: metrics.csv, czesc b, mse(n_pdu) < mse(r_sr, czesc a, komórka B) <= mse(n_raw) w parach korzystnych H6b (22 pary 8x8, 1 para 16x16; porównanie średnich, bez testu; klucz b:H6b:tylko, kontrola w kopii skryptu; p/liczby_p.out, punkt 8); propozycje do decyzji autora (CLAUDE.md: eksperymenty tylko po akceptacji autora, etap 1 to opis).
+
 \section{Podsumowanie}\label{sec:dl:summary}
+\agentinfo{
+Napisano w PHD-TS-47 (2026-12-02); najwyżej 0,4 strony, tylko to, co rozdział ustalił, bez zapowiedzi wyników, których nie ma. Liczby jak w 6.5.
+PHD-TS-125: kolejność od wyników pozytywnych do negatywnych, na końcu zdanie przejścia do rozdziału 7; runda 2: dawne pierwsze zdanie (Rozdział ocenił na zaszumionym symulatorze sieć pix2pix ...) wchłonęło zdanie drugie (Na zaszumionym symulatorze sieć pix2pix ma ...) dla objętości; zdanie o obrazach 8x8 bez dwuznacznego zdania względnego (recenzja pilotażu, D2); zdanie przejścia skrócone.
+}
+
+Na zaszumionym symulatorze sieć pix2pix ma mniejszy MSE niż PDU we wszystkich $16$ komórkach realistycznych, w~$65$ z~$68$ par po zmianie poziomu szumu albo liczby pomiarów (niż obraz średni tylko w~$36$) i~dla cyfr z~innego zbioru, a~dla obrazów $8\times8$ jest w~$8$ z~$10$ komórek lepsza od obrazu średniego zbioru uczącego, czyli korzysta z~pomiaru.
+Dla obrazów $16\times16$ jest od niego lepsza tylko w~$1$ z~$6$ komórek, więc hipoteza, że sieć korzysta z~pomiaru, jest jako całość obalona.
+Regresja liniowa na tych samych danych jest od sieci lepsza w~$10$ z~$16$ komórek, strata przeciwstawna zmniejsza błąd tylko w~jednej z~$16$ komórek, dla losowych pikseli i~figur geometrycznych sieć jest w~$10$ z~$16$ komórek gorsza od samej PDU, a~dane uczące wymagają $210$--$233$ razy więcej obwodów niż kalibracja PDU.
+Wyniki dotyczą obrazów cyfr, skali fazy $1$ i~szumu stałego w~czasie.
+% ŹRÓDŁO: jak w podrozdziałach 6.5.1–6.5.4 (hypotheses.csv H1, H2, H3a, H5, H6a, H8a, H8b, H8c; koszt.csv); 36 z 68 par: metrics.csv, czesc b, n_pdu, mniejszy od mse(r_sr) z części a w 35 z 50 par 8x8 i 1 z 18 par 16x16 (porównanie średnich, bez testu; eksperymenty/_build/PHD-TS-122/g/liczby_g.py, punkt 8; recenzja PHD-TS-64 b, D3, D4, D5).
+Są one materiałem dowodowym dla tezy~2 (podrozdział~\ref{sec:introduction:theses}).
+% PHD-TS-136 (2026-12-04): zdanie odsyłające do tezy 2 (zatwierdzonej przez autora 2026-12-04, PHD-TS-135), wzorem zdania o pierwszej tezie w sec:pdu:scope; podsumowanie podaje porównania sieci z obrazem średnim (H2), a zestawienie z siecią N-RAW (H4) jest w 6.5.2. Dłuższe brzmienia (z odpowiedzią na PB4 albo z dopowiedzeniem o granicach połączenia korekty PDU z siecią, także po pierwszym akapicie dyskusji) dawały 11. stronę rozdziału; to mieści się w ostatnim wierszu akapitu (skład próbny eksperymenty/_build/PHD-TS-136/w/szybko.py 6).
+Rozdział~\ref{chapter:learned_encoding} przenosi sieć neuronową z~etapu po pomiarze do kodowania obrazu i~bada je także na procesorze ibm\_fez.

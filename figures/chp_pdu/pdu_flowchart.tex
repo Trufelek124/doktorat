@@ -1,7 +1,7 @@
 % !TeX root = ./../../main.tex
 % Schemat blokowy procedury kalibracji i korekty metodą PDU (rysunek fig:pdu:flowchart).
 % Rysunek własny, narysowany na nowo w TikZ na potrzeby rozprawy.
-% Treść odpowiada algorytmom alg:pdu:calibration i alg:pdu:correction z chapters/pdu.tex.
+% Treść odpowiada algorytmom alg:pdu:calibration i alg:pdu:correction (od PHD-TS-123 w chapters/appendix_results_pdu2.tex).
 % Wymaga bibliotek TikZ: arrows.meta, calc, positioning (wczytane w config/my-settings.tex).
 \begin{tikzpicture}[
   node distance=5mm and 10mm,
@@ -40,9 +40,9 @@
 % --- nazwy faz ---
 \node[lab, anchor=south] at ($(phys.north)+(0,1.5mm)$) {faza kalibracji};
 \node[lab, anchor=south] at ($(comp.north)+(0,1.5mm)$) {faza korekty};
-% --- legenda ---
-\node[qbox, text width=6mm, minimum height=4mm, anchor=north west] (lq) at ($(phys.south west)+(0,-57mm)$) {};
-\node[font=\footnotesize, anchor=west] at (lq.east) {urządzenie kwantowe};
-\node[cbox, text width=6mm, minimum height=4mm, anchor=west] (lc) at ($(lq.east)+(36mm,0)$) {};
-\node[font=\footnotesize, anchor=west] at (lc.east) {komputer klasyczny};
+% --- legenda: usunięta w zadaniu PHD-TS-123 (podpis rysunku objaśnia odcienie bloków); dawny kod:
+% \node[qbox, text width=6mm, minimum height=4mm, anchor=north west] (lq) at ($(phys.south west)+(0,-57mm)$) {};
+% \node[font=\footnotesize, anchor=west] at (lq.east) {urządzenie kwantowe};
+% \node[cbox, text width=6mm, minimum height=4mm, anchor=west] (lc) at ($(lq.east)+(36mm,0)$) {};
+% \node[font=\footnotesize, anchor=west] at (lc.east) {komputer klasyczny};
 \end{tikzpicture}

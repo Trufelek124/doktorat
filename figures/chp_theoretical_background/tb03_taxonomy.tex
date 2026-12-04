@@ -16,10 +16,10 @@
   \draw[->] (meas) -- (post);
   \draw[->] (post) -- (res);
   % pasy: zakres ingerencji metod (szerokość pasa = etapy, które metoda zmienia)
-  \node[band, text width=6.6cm] (qec) at (1.85,-1.05)
-    {\textbf{korekcja (QEC):} nadmiarowe kubity,\\pomiar syndromu, operacje naprawcze};
-  \node[band, text width=10.3cm] (qem) at (3.7,-2.0)
-    {\textbf{mitygacja (QEM):} warianty obwodu lub obwody kalibracyjne,\\dodatkowe wykonania, obróbka zebranych statystyk};
-  \node[band, text width=6.6cm] (red) at (9.25,-2.95)
-    {\textbf{redukcja:} korekta wyniku modelem\\z~kalibracji; obwód zadania bez zmian};
+  \node[band, text width=6.6cm, minimum height=1.45cm, anchor=north] (qec) at (1.85,-0.65)
+    {\textbf{korekcja (QEC):} w~trakcie obliczeń;\\nadmiarowe kubity, pomiar syndromu,\\operacje naprawcze};
+  \node[band, text width=6.6cm, minimum height=1.45cm, anchor=north] (red) at (9.25,-0.65)
+    {\textbf{redukcja:} wyłącznie po pomiarze;\\korekta wyniku modelem z~kalibracji\\lub danych; obwód zadania bez zmian};
+  \node[band, text width=10.3cm, anchor=north] (qem) at (3.7,-2.25)
+    {\textbf{mitygacja:} przed pomiarem zmienia obwód albo sposób jego\\wykonania; wyniki tych wykonań może potem obrabiać klasycznie};
 \end{tikzpicture}

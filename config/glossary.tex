@@ -40,7 +40,8 @@
   name={mitygacja błędów kwantowych},
   sort={mitygacja bledow kwantowych},
   description={
-    Grupa metod zmniejszających wywołane szumem obciążenie wartości oczekiwanych lub rozkładów wyników przez klasyczną obróbkę wyników wielu wykonań obwodu, jego zmodyfikowanych wariantów lub obwodów kalibracyjnych, bez kodowania informacji w kubitach logicznych (ang. \emph{quantum error mitigation}, QEM).
+    W niniejszej pracy: grupa metod ingerujących przed pomiarem, które zmniejszają wpływ szumu na wynik, zmieniając obwód zadania lub sposób jego wykonania albo wykonując jego zmienione warianty, bez kodowania informacji w kubitach logicznych; wyniki tak zmienionych wykonań można potem obrabiać klasycznie.
+    W literaturze tą nazwą (ang. \emph{quantum error mitigation}, QEM) obejmuje się także metody nazywane w pracy redukcją błędów.
   }
 }
 
@@ -48,7 +49,16 @@
   name={redukcja błędów kwantowych},
   sort={redukcja bledow kwantowych},
   description={
-    W niniejszej pracy: grupa metod korygujących wynik obliczeń kwantowych wyłącznie po stronie klasycznej, modelem korekty wyznaczonym eksperymentalnie dla danego zadania i urządzenia, bez dodatkowych kubitów i bramek w obwodzie zadania; dodatkowe wykonania obwodu służą tylko kalibracji modelu.
+    W niniejszej pracy: grupa metod działających wyłącznie po pomiarze, w których obwód zadania wykonuje się bez zmian, bez dodatkowych kubitów i bramek, a wynik pomiaru koryguje się po stronie klasycznej modelem korekty wyznaczonym z pomiarów kalibracyjnych albo z danych uczących; dodatkowe wykonania służą tylko kalibracji modelu.
+    W literaturze metody te zalicza się do mitygacji błędów.
+  }
+}
+
+\newglossaryentry{result-correction}{
+  name={korekta wyniku},
+  sort={korekta wyniku},
+  description={
+    Krok poprawiania wyniku obliczenia kwantowego po pomiarze, po stronie klasycznej, na przykład odjęcie funkcji PDU od wyniku zmierzonego; termin odróżniony od korekcji błędów, zastrzeżonej w pracy dla QEC.
   }
 }
 
@@ -138,6 +148,24 @@
   sort={wspolczynnik skurczenia rozkladu},
   description={
     Liczba $s\in[0,1]$, przez którą szum niekoherentny mnoży odchylenia rozkładu wyników od rozkładu jednostajnego; dla kanału depolaryzującego działającego na cały rejestr $s=1-\lambda$.
+  }
+}
+
+\newglossaryentry{calibration-snapshot}{
+  name={migawka kalibracyjna},
+  plural={migawki kalibracyjne},
+  sort={migawka kalibracyjna},
+  description={
+    Zapis parametrów kalibracyjnych urządzenia kwantowego z jednej chwili (między innymi czasów relaksacji i koherencji oraz błędów bramek i odczytu), z którego symulator buduje model szumu tego urządzenia; nie opisuje urządzenia w innej chwili.
+  }
+}
+
+\newglossaryentry{realistic-cell}{
+  name={komórka realistyczna},
+  plural={komórki realistyczne},
+  sort={komorka realistyczna},
+  description={
+    W eksperymentach symulacyjnych: komórka siatki warunków (model szumu, liczba pomiarów, w rozdziale 5 także rozmiar obrazu), w której szum odpowiada badanym urządzeniom, na przykład pochodzi z migawki kalibracyjnej; na tych komórkach opierają się wnioski o urządzeniach, a pozostałe opisują zależność wyniku od natężenia szumu. Zbiór komórek realistycznych określa osobno każdy rozdział, w którym termin występuje.
   }
 }
 
@@ -303,10 +331,10 @@
 }
 
 \newglossaryentry{learned-encoding}{
-  name={kodowanie uczone},
-  sort={kodowanie uczone},
+  name={kodowanie oparte na sieci neuronowej},
+  sort={kodowanie oparte na sieci neuronowej},
   description={
-    Kwantowa reprezentacja obrazu, w której stanu nie zadaje wzór, lecz sieć klasyczna nauczona na zbiorze obrazów: sieć wyznacza kąty bramek obwodu o stałej strukturze, a intensywności pikseli odczytuje się z prawdopodobieństw stanów bazowych; kodowanie jest przybliżone także bez szumu.
+    Kwantowa reprezentacja obrazu, której stan zadaje nie wzór, lecz sieć klasyczna nauczona na zbiorze obrazów: sieć wyznacza kąty bramek obwodu o stałej strukturze, a intensywności pikseli odczytuje się z prawdopodobieństw stanów bazowych; kodowanie jest przybliżone także bez szumu.
   }
 }
 

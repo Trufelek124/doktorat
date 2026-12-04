@@ -7,7 +7,7 @@ Notatka źródłowa (tabele prac, zestawienie założeń PDU z literaturą, zakr
 Uzgodnienia: definicji metod charakteryzacji nie powtarzać (podrozdział 2.2); wnioski dla PDU przedstawiać jako pośrednie, bo prace mierzą parametry składowe, a nie systematyczny błąd wyniku obwodu; dowody przeciw stałości błędu do następnej kalibracji podawać bez łagodzenia.
 Ilorazy i zmiany procentowe dla pracy yeter-aydeniz_measuring_2023 są obliczeniami własnymi z tabel C2 i C3 wersji arXiv 2201.02899.
 Sekcja jest tłem rozdziałów 4 (założenia Z1--Z5 i Z8; rozdział 4 odwołuje się do tej sekcji, do tabeli tab:lr:noise:time i do akapitu par:lr:noise:generators), 7 i 8 (rozbieżność symulatora i sprzętu).
-Akapit par:lr:noise:generators: decyzją autora z 2026-11-27 dawny rozdział 9 o strukturze szumu nie jest osobnym rozdziałem, a omówienie pracy raubitzek_quantum_noise jest tutaj (plik archiwalny: \agentref{chapters/noise_structure.tex}; recenzja: \agentref{eksperymenty/recenzje/rozdzial-9.md}); to praca powiązana z udziałem autora rozprawy, a nie wkład rozprawy (udział autora: sekcja sec:introduction:publications).
+Akapit par:lr:noise:generators: decyzją autora z 2026-11-27 dawny rozdział 9 o strukturze szumu nie jest osobnym rozdziałem, a omówienie pracy raubitzek_quantum_noise jest tutaj (plik archiwalny: \agentref{chapters/noise_structure.tex}; recenzja: \agentref{eksperymenty/recenzje/rozdzial-9.md}); to praca powiązana z udziałem autora rozprawy, a nie wkład rozprawy (udział autora podaje jedno zdanie tego akapitu, decyzja autora z 2026-11-28; wykazu publikacji we wprowadzeniu nie ma).
 Źródła akapitu: wersja opublikowana (APS Open Science 1, 000109, 2026; tekst w \agentref{eksperymenty/_build/PHD-TS-38/work/pub/published.txt}) i wersja zgłoszeniowa \agentref{artykuły/quantum_noise_elsevier_submission/main.tex}; pierwszeństwo ma wersja opublikowana; daty przebiegów pochodzą z wykazu plików repozytorium danych pracy, nie z pracy.
 Ustalenie B1 recenzji (konwencja zapisu macierzy z urządzenia; niepotwierdzone przez autora i współautorów): akapit nie podaje zliczeń elementów zgodnych, wartości wskaźnika zgodności ani obliczeń własnych na elementach spoza przekątnej bloku unitalnego, nie rozstrzyga, która część macierzy jest wierszem afinicznym, a która wektorem przesunięcia, i referuje wyniki z przypisaniem autorom; w tekście drukowanym nie pisać, że opublikowana praca zawiera błąd.
 Akapit nie proponuje nowych eksperymentów i nie nazywa błędu stabilną cechą urządzenia.
@@ -18,9 +18,13 @@ Z tabeli tab:lr:noise:time usunięto w zadaniu PHD-TS-96 wiersze prac klimov_flu
 \agenttask{
 Do decyzji autora (PHD-TS-34).
 (1) Akapit o znaczeniu dla założeń PDU zawiera oceny własne: literatura nie potwierdza założenia Z4 w postaci mocnej, linia trendu może nie wykryć zmian epizodycznych, reguła jednej kalibracji PDU na dobę zakłada kalibrację urządzenia jako jedno znane zdarzenie. Czy te oceny mają zostać w przeglądzie, czy przejść do dyskusji ograniczeń w rozdziale 4 (sekcja 4.8), a tutaj zostać tylko zestawienie prac.
-(2) Czy w rozdziale 4 opatrzyć zastrzeżeniem zdanie o jednej kalibracji urządzenia na dobę (akapit Warunek ponownej kalibracji): według etxezarreta_multiqubit_2023 urządzenia santiago i bogota kalibrowano kilka razy na dobę, a według wilson_just-in-time_2020 bywały okresy 28--49 godzin bez kalibracji; obserwacja z pracy wilson_just-in-time_2020 pochodzi z okresu wcześniejszego niż eksperymenty PDU, a praca etxezarreta_multiqubit_2023 nie podaje roku pomiarów (dotyczy tych samych procesorów), więc nie wolno pisać, że to inne okresy. Zastrzeżenie do reguły dopisano w podrozdziale 4.8 (zadanie PHD-TS-57, 2026-11-27); do decyzji autora zostaje złagodzenie samych zdań w podrozdziale 4.5.
-(3) Rozstrzygnięty danymi pierwotnymi w zadaniu PHD-TS-109, patrz znacznik niżej.
 (4) Czy dodać pozycje rezerwowe z notatki (Schlor 2019, Dahlhauser i Humble 2021, Chen 2023), dziś niecytowane.
+Punkty (2) i (3) zamknięto w zadaniu PHD-TS-114 (znacznik niżej).
+}
+\agenttaskDONE{
+Punkt (2) z PHD-TS-34: czy w rozdziale 4 opatrzyć zastrzeżeniem zdanie o jednej kalibracji urządzenia na dobę (według etxezarreta_multiqubit_2023 urządzenia santiago i bogota kalibrowano kilka razy na dobę, a według wilson_just-in-time_2020 bywały okresy 28--49 godzin bez kalibracji; nie wolno pisać, że to inne okresy).
+Wykonane w zadaniach PHD-TS-57, PHD-TS-91 i PHD-TS-108: zastrzeżenie jest w podrozdziale 4.8, a zdania w podrozdziale 4.5 złagodzono (reguła jest przyjmowana w eksperymentach, a dane jej nie dowodzą); zamknięte w PHD-TS-114 według zestawienia \agentref{eksperymenty/_indeks/PYTANIA-uporzadkowane.md}, pozycja E1.
+Punkt (3) z PHD-TS-34 był już rozstrzygnięty w PHD-TS-109 (znacznik niżej), więc usunięto go z listy otwartych pytań (pozycja E2 tego zestawienia).
 }
 \agenttaskDONE{
 Punkt (3) z PHD-TS-34, rozstrzygnięty danymi pierwotnymi w zadaniu PHD-TS-109 (2026-11-29; \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md}, pozycja 7, i \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane-a.md}, punkt 2 i pozycje A47--A49).
@@ -35,7 +39,7 @@ Każda korekta wyznaczona z~wcześniejszego pomiaru, od macierzy odczytu po funk
 
 Jak pokazano w~pracy~\cite{Merkel2013}, tomografia procesu przypisuje operacji także błędy przygotowania stanu i~pomiaru; tomografia zbioru bramek jest od tej wady wolna~\cite{BlumeKohout2017,bib:quantum_gate_tomography}, zakłada jednak szum stały w~czasie zbierania danych, które może trwać kilka godzin~\cite{hashim_practical_2025}.
 % ŹRÓDŁO: hashim_practical_2025, część o ograniczeniach eksperymentalnych (dwukubitowa tomografia zbioru bramek na platformach atomowych), arXiv:2408.12064v2; numeracji sekcji w wersji PRX Quantum nie sprawdzano.
-Test z~losowymi sekwencjami bramek skaluje się lepiej, lecz zwraca jedną liczbę, która nie rozróżnia błędów koherentnych i~niekoherentnych~\cite{Magesan2011,ProctorWhat2017,Wallman2015,Hashim2023}, a~modele uczone w~większej skali opisują szum uśredniony do kanału Pauliego~\cite{harper_efficient_2020,van_den_berg_probabilistic_2023}.
+Test z~losowymi sekwencjami bramek skaluje się lepiej, lecz daje jedną liczbę, która nie rozróżnia błędów koherentnych i~niekoherentnych~\cite{Magesan2011,ProctorWhat2017,Wallman2015,Hashim2023}, a~modele uczone w~większej skali opisują szum uśredniony do kanału Pauliego~\cite{harper_efficient_2020,van_den_berg_probabilistic_2023}.
 % ŹRÓDŁO: Hashim2023, streszczenie wersji opublikowanej (Crossref, DOI 10.1038/s41534-023-00764-y); harper_efficient_2020, streszczenie, arXiv:1907.13022; van_den_berg_probabilistic_2023, wstęp, arXiv:2201.09866.
 Poza zasięgiem modeli lokalnych i~markowowskich pozostają przesłuch~\cite{sarovar_detecting_2020,mundada2019crosstalk}, wyciek~\cite{Wood2015} i~pamięć otoczenia~\cite{white_demonstration_2020}, czego skutkiem jest rozbieżność między przewidywaniem z~danych kalibracyjnych a~wynikiem obwodu.
 Na dwunastu procesorach programy o~regularnej strukturze zawodziły przy rozmiarze nawet o~rząd wielkości mniejszym niż programy losowe~\cite{proctor_measuring_2022}.
@@ -46,13 +50,13 @@ Niewierność bramek CNOT wyznaczona metodą \emph{cycle benchmarking}, czyli dl
 Pomiary zestawia według skali czasu tabela~\ref{tab:lr:noise:time}.
 W~kubitach nadprzewodzących czas relaksacji $\Tone$ zmienia się wskutek niestabilności defektów materiałowych sprzężonych z~kubitem, przez skokowe przełączenia, a~nie powolny trend~\cite{klimov_fluctuations_2018,burnett_decoherence_2019,carroll_dynamics_2022}.
 % ŹRÓDŁO: burnett_decoherence_2019, streszczenie i część ,,T1 decay-profiles'', arXiv:1901.04417 (ar5iv); klimov_fluctuations_2018, tekst przy rys. 2, wersja arXiv (PDF).
-Dla rozprawy najważniejsze są pomiary wewnątrz okna kalibracji na pięciu pięciokubitowych procesorach IBM używanych także w~rozdziale~\ref{chapter:pdu}: współczynnik zmienności $\Tone$ poszczególnych kubitów wynosił od około $5\%$ do $47\%$, a~fluktuacje nie były istotnie skorelowane między kubitami~\cite{etxezarreta_multiqubit_2023}.
+Dla rozprawy najważniejsze są pomiary między kalibracjami na pięciu pięciokubitowych procesorach IBM używanych także w~rozdziale~\ref{chapter:pdu}: współczynnik zmienności $\Tone$ poszczególnych kubitów wynosił od około $5\%$ do $47\%$, a~fluktuacje nie były istotnie skorelowane między kubitami~\cite{etxezarreta_multiqubit_2023}.
 % ŹRÓDŁO: etxezarreta_multiqubit_2023, tabele II i III, sekcja III-A, dodatek C, arXiv:2207.06838 (ar5iv).
-Zmieniają się także błędy bramek, odczyt, dokładność obwodów i, w~skali miesięcy, rozkłady parametrów szumu (tabela~\ref{tab:lr:noise:time}), a~dryf obserwowano również w~pułapce jonowej~\cite{proctor_detecting_2020}.
+Zmieniają się także błędy bramek i~odczytu, dokładność obwodów, czyli odsetek wyników poprawnych, i, w~skali miesięcy, rozkłady parametrów szumu (tabela~\ref{tab:lr:noise:time}), a~dryf obserwowano również w~pułapce jonowej~\cite{proctor_detecting_2020}.
 
 \begin{table}[tb]
 \centering
-\caption[Pomiary zmienności szumu w~czasie]{Pomiary zmienności szumu w~czasie według skali; poza dokładnością obwodów są to parametry składowe, a~nie błąd wyniku obwodu. Opracowanie własne.}
+\caption[Pomiary zmienności szumu w~czasie]{Pomiary zmienności szumu w~czasie według skali; poza dokładnością obwodów (odsetkiem wyników poprawnych) są to parametry składowe, a~nie błąd wyniku obwodu. Opracowanie własne.}
 \label{tab:lr:noise:time}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -63,7 +67,7 @@ Zmieniają się także błędy bramek, odczyt, dokładność obwodów i, w~skali
 \midrule
 \lrc{minuty} & \lrc{\cite{hirasaki_detection_2023}} & \lrc{ibm\_kawasaki (27 kubitów): wynik pomiaru kubitu, seria 1000~s} & \lrc{skoki częstości błędów trwające po kilka minut} \tabularnewline
 \lrc{godziny} & \lrc{\cite{burnett_decoherence_2019}} & \lrc{dwa transmony w~laboratorium: $\Tone$, serie 65 i~128~h} & \lrc{zmiany ponad dwukrotne; przełączenia co 2--12,5~h} \tabularnewline
-\lrc{godziny} & \lrc{\cite{etxezarreta_multiqubit_2023}} & \lrc{pięć 5-kubitowych procesorów IBM: $\Tone$ co 2--4~min w~oknie kalibracji, serie 4--27~h} & \lrc{współczynnik zmienności 5--47\%} \tabularnewline
+\lrc{godziny} & \lrc{\cite{etxezarreta_multiqubit_2023}} & \lrc{pięć 5-kubitowych procesorów IBM: $\Tone$ co 2--4~min między kalibracjami, serie 4--27~h} & \lrc{współczynnik zmienności 5--47\%} \tabularnewline
 \lrc{godziny} & \lrc{\cite{kim_error_2025}} & \lrc{sześć transmonów: $\Tone$ (60~h) i~parametry uczonego modelu szumu (ok. 50~h)} & \lrc{$\Tone$ zmienne średnio o~ponad 300\%; skokowa zmiana parametrów modelu} \tabularnewline
 \lrc{doba, dni} & \lrc{\cite{yeter-aydeniz_measuring_2023}} & \lrc{ibmq\_boeblingen: niewierność CNOT trzech par rano, wieczorem (po kalibracji bramek) i~po pięciu dniach} & \lrc{od $-13\%$ do $+30\%$ w~ciągu doby; wzrost 1,3--1,7 raza w~pięć dni (obliczenia własne)} \tabularnewline
 \lrc{doba} & \lrc{\cite{wilson_just-in-time_2020}} & \lrc{procesory IBM: odczyt co godzinę; dokładność obwodów przy danych kalibracyjnych sprzed 28--49~h} & \lrc{odczyt niestabilny między kalibracjami; dokładność zmienna o~29--37\%} \tabularnewline
@@ -75,12 +79,12 @@ Zmieniają się także błędy bramek, odczyt, dokładność obwodów i, w~skali
 
 Metody oparte na kalibracji reagują na tę zmienność ponawianiem kalibracji co okres kalibracji urządzenia albo co kilka godzin~\cite{maciejewski_mitigation_2020,van_den_berg_probabilistic_2023} (podrozdział~\ref{sec:lr:qem}); skokowe zmiany parametrów uczonego modelu szumu prowadziły według pracy~\cite{kim_error_2025} z~2025~r. do błędnych oszacowań po mitygacji.
 % ŹRÓDŁO: jak w podrozdziale 3.3 (maciejewski_mitigation_2020, Remark 4, arXiv:1907.08518; van_den_berg_probabilistic_2023, materiał uzupełniający, część ,,Coherence'', arXiv:2201.09866); kim_error_2025, streszczenie i sekcja III, arXiv:2407.02467v3.
-Sama częstość kalibracji procesorów IBM nie była stała: prace z~lat 2019--2023 podają dwie kalibracje na dobę~\cite{murali_noise-adaptive_2019}, okres 28--49~godzin bez kalibracji~\cite{wilson_just-in-time_2020}, kilka kalibracji na dobę dla urządzeń santiago i~bogota wobec około jednej dla quito, belem i~lima~\cite{etxezarreta_multiqubit_2023} oraz pełną kalibrację rano i~częściową wieczorem~\cite{yeter-aydeniz_measuring_2023}.
+Sama częstość kalibracji procesorów IBM nie była stała: prace z~lat 2019--2023 podają dwie kalibracje na dobę~\cite{murali_noise-adaptive_2019}, okres 28--49~godzin bez kalibracji~\cite{wilson_just-in-time_2020}, kilka kalibracji na dobę dla urządzeń Santiago i~Bogota wobec około jednej dla Quito, Belem i~Lima~\cite{etxezarreta_multiqubit_2023} oraz pełną kalibrację rano i~częściową wieczorem~\cite{yeter-aydeniz_measuring_2023}.
 % ŹRÓDŁO: murali_noise-adaptive_2019, sekcja 2, arXiv:1901.11054; wilson_just-in-time_2020, sekcja V-B; etxezarreta_multiqubit_2023, dodatek C; yeter-aydeniz_measuring_2023, podpis tabeli C3.
 
 \paragraph{Znaczenie dla założeń metody PDU.}
 Wnioski dla PDU są pośrednie i~własne: prawie wszystkie przytoczone prace mierzą parametry składowe (czasy koherencji, błędy bramek i~odczytu, parametry modelu szumu), a~nie systematyczny błąd wyniku obwodu, którego dotyczą założenie~(\ref{itm:pdu:Z4}) i~warunek~\eqref{eq:pdu:stability}.
-Z~tym zastrzeżeniem literatura nie potwierdza założenia~(\ref{itm:pdu:Z4}) w~postaci mocnej, czyli stałości błędu do następnej kalibracji urządzenia: przeciw niej świadczą zmiany skokowe w~skali minut, zmienność $\Tone$ w~oknie kalibracji, zmiany błędu bramek w~ciągu doby i~niestabilność odczytu.
+Z~tym zastrzeżeniem literatura nie potwierdza założenia~(\ref{itm:pdu:Z4}) w~postaci mocnej, czyli stałości błędu do następnej kalibracji urządzenia: przeciw niej świadczą zmiany skokowe w~skali minut, zmienność $\Tone$ między kalibracjami, zmiany błędu bramek w~ciągu doby i~niestabilność odczytu.
 Szum zmienny w~trakcie zbierania powtórzeń, których wymagają założenia~(\ref{itm:pdu:Z1}) i~(\ref{itm:pdu:Z3}), obciąża estymaty~\cite{kim_error_2025,proctor_detecting_2020}.
 Literatura jest zgodna z~postacią słabszą: korekta wyznaczona eksperymentalnie ma czas ważności rzędu godzin, nie przenosi się między dniami ani miesiącami i~jest przypisana do konkretnych kubitów, bo fluktuacje są lokalne~\cite{burnett_decoherence_2019,etxezarreta_multiqubit_2023}, co odpowiada założeniu~(\ref{itm:pdu:Z5}).
 Żadna ze sprawdzonych prac nie mierzy jednak przełożenia fluktuacji parametrów na dryf błędu wyniku, więc spełnienia warunku~\eqref{eq:pdu:stability} nie da się ocenić na podstawie literatury.

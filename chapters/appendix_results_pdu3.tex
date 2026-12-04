@@ -1,6 +1,6 @@
 % !TeX root = ./../main.tex
 
-\section{Symulacja PDU z szumem (do rozdziału~\ref{chapter:pdu})}\label{app:results:pdu3}
+\section{Odtworzenie PDU na zaszumionym symulatorze (do rozdziału~\ref{chapter:pdu})}\label{app:results:pdu3}
 \agentinfo{
 Sekcja utworzona w zadaniu PHD-TS-103 (2026-11-28): układ i wyniki szczegółowe eksperymentu X8 (symulacja z szumem metody PDU dla obwodów QCoSamp, hipotezy H1--H4), do których odsyła podrozdział 4.7.5 (subsec:pdu:results:sim).
 Źródła: \agentref{eksperymenty/pdu-qcosamp-symulator/README.md} \agentref{eksperymenty/pdu-qcosamp-symulator/OPIS.md} i pliki wynikowe w katalogu wyniki tego eksperymentu; raport niezależnej weryfikacji: \agentref{eksperymenty/_build/weryfikacja-x8/RAPORT.md}.
@@ -13,9 +13,10 @@ Nie przeniesiono z README: zdania o ponownej kalibracji przy zmienionym szumie (
 Przypisanie metod do pozycji literatury według tabeli z punktu 5 pliku OPIS.md; regresja liniowa na danych kalibracyjnych PDU nie jest metodą z pracy źródłowej, tylko zasadą metody CDR zastosowaną do danych PDU, dlatego nie ma przy niej cytowania.
 Wiersz input dla tego pliku dopisuje orkiestrator w pliku chapters/appendix_results.tex po wierszu z appendix_results_pdu2.tex.
 Zadanie PHD-TS-109 (2026-11-29): porównania z urządzeniami uzgodniono z danymi pierwotnymi i z rozdziałem 4 (zakres MSE serii obwodu referencyjnego 0,007--0,17 zamiast 0,01--0,06, liczba powtórzeń na urządzeniach, wynik E5 w 72 pierwszych i 268 kolejnych iteracjach); wiersz tabeli z dopiskiem jak w E5 zostawiono, bo tak samo brzmi wiersz tabeli tab:pdu:sim w rozdziale 4, a zdanie pod tabelą mówi, którą wersję sumy symulowano (\agentref{eksperymenty/_build/PHD-TS-109/zmiany.md}).
+Zadanie PHD-TS-114 (2026-11-30, recenzje \agentref{eksperymenty/recenzje/rozdzial-4-po-danych-a.md} i \agentref{eksperymenty/recenzje/rozdzial-4-po-danych-b.md}): zdanie o wyniku E5 na urządzeniach mówi teraz o 243 iteracjach funkcji dwóch zmiennych (wzrost MSE w każdej), a 72 iteracje z lutego 2022 r. przypisano funkcji jednej zmiennej (ustalenia B1 i B2 recenzji A); porównanie współczynników korelacji z tabelą tab:pdu:corr zastrzega, że tam liczono je łącznie dla serii z wielu dni (D9 recenzji B); zdanie o transpilacji oryginalnych eksperymentów uzgodniono z podrozdziałem 4.6 (D10 recenzji B); wykaz: \agentref{eksperymenty/_build/PHD-TS-114/p/zmiany.md}.
 }
 
-Sekcja uzupełnia podrozdział~\ref{subsec:pdu:results:sim}: opisuje układ symulacji metody PDU z szumem i podaje wyniki szczegółowe dla czterech hipotez, oznaczonych H1--H4.
+Sekcja uzupełnia podrozdział~\ref{subsec:pdu:results:sim}: opisuje układ odtworzenia metody PDU na zaszumionym symulatorze i podaje wyniki szczegółowe dla czterech hipotez, oznaczonych H1--H4.
 Wszystkie liczby pochodzą z symulacji przy podanych modelach szumu, a nie z urządzeń.
 
 \paragraph{Obwody i korekta.}
@@ -35,7 +36,7 @@ Model taki zawiera depolaryzację bramek, relaksację, także w czasie bezczynno
 Każda migawka opisuje jeden moment kalibracji urządzenia, a cztery z nich (Manila, Jakarta, Lagos i Perth) pochodzą z 2024~r., czyli spoza okresu badań.
 % ŹRÓDŁO: OPIS.md, punkt 1 (tabela migawek z datami) i punkt 3; README.md, sekcja ,,Ograniczenia''.
 Drugi rodzaj to rodzina parametryczna o jednakowych kubitach, w której mnożnik $s$ skaluje szum stochastyczny (depolaryzację bramek, relaksację i błąd odczytu); $s=1$ odpowiada medianom migawek pięciokubitowych, a zbadano $s\in\{0; 0{,}01; 0{,}03; 0{,}1; 0{,}3; 1; 3\}$.
-Przy $s=1$ dodawano opcjonalnie błąd koherentny jednego z dwóch typów: stałe przesunięcie fazy kubitu odczytu o $\cohangle\in\{0{,}05; 0{,}15; 0{,}5\}$~rad (model~\eqref{eq:tb:noise:fringe}) albo dodatkowy obrót po każdej bramce CNOT (o $0{,}02; 0{,}05; 0{,}1$~rad), którego skutek zależy od stanu kubitu sterującego.
+Przy $s=1$ dodawano opcjonalnie błąd koherentny jednego z dwóch typów: stałe przesunięcie fazy kubitu odczytu o $\cohangle\in\{0{,}05; 0{,}15; 0{,}5\}$~rad (model~\eqref{eq:tb:noise:fringe}) albo dodatkowy obrót po każdej bramce CNOT (o $0{,}02; 0{,}05; 0{,}1$~rad), którego skutek zależy od stanu kubitu kontrolnego.
 Poziomy błędów koherentnych są założeniem, a nie pomiarem.
 % ŹRÓDŁO: wyniki/a_parametry.json, pole poziomy (s, K1_rad, K2_rad); OPIS.md, punkt 3 (rodzina parametryczna, typy błędu koherentnego).
 
@@ -104,7 +105,7 @@ Współczynnik Pearsona prawie się nie zmienia (na migawkach 0,9986--0,9998 prz
 % ŹRÓDŁO: wyniki/a_wyniki.csv, kolumny r_przed i r_po: 14 wierszy H1 dla migawek (r_przed 0.998565 w.157 i 0.9998 w.139; r_po 0.999827 w.77 i 0.999875 w.201); przesunięcie fazy 0,5 rad: w.354 (0.881988 i 0.999854).
 Trzy kontrole dla funkcji referencyjnej potwierdzają, że działa indeksowanie argumentem: tablica o losowo przestawionych argumentach szkodzi we wszystkich $20$ modelach szumu (iloraz 1,81--2,12), odjęcie stałej równej średniej tablicy prawie nie zmienia MSE na migawkach (iloraz 0,92--1,00), a tablica z innego układu kubitów pomaga na migawkach słabiej niż własna (iloraz 0,014--0,072), co odpowiada założeniu~(\ref{itm:pdu:Z5}).
 % ŹRÓDŁO: wyniki/a_wyniki.csv, zadanie O1: wariant K_przetasowana (20 wierszy, iloraz w.325 i w.418), K_stala dla migawek (w.36 i w.67), K_inny_uklad dla migawek (w.68 i w.161).
-Migawki zaniżają przy tym błąd urządzeń: MSE obwodu referencyjnego przed korektą wynosi w nich 0,0021--0,027 wobec $0{,}007$--$0{,}17$ (mediana $0{,}034$) w $540$ seriach na siedmiu urządzeniach (podrozdział~\ref{sec:pdu:reference}), a współczynnik Pearsona przed korektą jest bliski $1$ wobec $0{,}65$--$0{,}98$ w tabeli~\ref{tab:pdu:corr}.
+Migawki zaniżają przy tym błąd urządzeń: MSE obwodu referencyjnego przed korektą wynosi w nich 0,0021--0,027 wobec $0{,}007$--$0{,}17$ (mediana $0{,}034$) w $540$ seriach na siedmiu urządzeniach (podrozdział~\ref{sec:pdu:reference}), a współczynnik Pearsona przed korektą jest bliski $1$ wobec $0{,}65$--$0{,}98$ w tabeli~\ref{tab:pdu:corr} (eksperyment E3; tam łącznie dla serii z wielu dni).
 % ŹRÓDŁO: wyniki/a_wyniki.csv, mse_przed, zadanie O1, wariant W, migawki: w.188 (0.00207949) i w.64 (0.0266008); wartości z urządzeń (PHD-TS-109): eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md, tabela Wartości przyjęte w rozprawie, wiersz MSE serii obwodu referencyjnego (A07: 0,0070--0,172, mediana 0,0336, 540 serii), i rozdzial-4-dane-a.md, pozycja A07 (540 serii obwodu referencyjnego na 7 urządzeniach); rozprawa, podrozdział 4.3 (sec:pdu:reference); tabela tab:pdu:corr (r przed korektą od 0,646 do 0,978).
 
 \paragraph{Hipoteza H2: przenoszenie korekty z funkcji referencyjnej.}
@@ -147,10 +148,10 @@ Ta sama tablica odczytana dla konfiguracji wejścia zamiast dla fazy szkodzi w k
 Dla fazy położonej między węzłami interpolacja liniowa i okresowa funkcja sklejana dają wynik bliski własnej kalibracji; w eksperymentach na urządzeniach interpolacji nie używano.
 Gdy budowa obwodu się różni, przenoszenie słabnie: dla składnika transpilowanego osobno, dla szeregu korygowanego średnią poprawek referencyjnych i dla funkcji dwóch zmiennych korygowanej tablicą jednego rejestru korekta pomaga, ale strata sięga od kilku do kilkuset razy.
 Korekta szeregu w tej postaci jest wariantem pomocniczym, bo rozdział~\ref{chapter:pdu} jej nie definiuje.
-Prosta suma poprawek obu rejestrów, czyli jedna z dwóch wersji korekty eksperymentu E5 zachowanych w repozytorium kodu, szkodzi we wszystkich $11$ modelach szumu i obniża współczynnik Pearsona z 0,88--1,00 do 0,57--0,96, co co do kierunku odpowiada łącznemu wynikowi z urządzeń.
+Prosta suma poprawek obu rejestrów, czyli jedna z dwóch wersji korekty eksperymentu E5 zachowanych w repozytorium kodu, szkodzi we wszystkich $11$ modelach szumu i obniża współczynnik Pearsona z 0,88--1,00 do 0,57--0,96, co co do kierunku odpowiada wynikowi z urządzeń.
 % ŹRÓDŁO: wyniki/a_wyniki.csv, zadanie O4, wariant S (11 wierszy): r_przed w.514 (0.883675) i w.484 (0.99974); r_po w.489 (0.572417) i w.479 (0.958857); wariant S to tab_x + tab_y (eksperymenty/pdu-qcosamp-symulator/x8_czesc_a.py, w. 352), czyli wersja e1[a] + e2[b] z commitu bc4311c; druga wersja (b588481) odejmuje dodatkowo błędy obu rejestrów w węźle -pi (PHD-TS-109: eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md, pozycja 9; rozdzial-4-dane-a.md, w. 117).
-Na urządzeniach korekta pomagała jednak w $72$ pierwszych iteracjach, liczonych niezachowaną wersją kodu, a szkodziła w $268$ kolejnych; przyczyny tej różnicy dane nie rozstrzygają (podrozdział~\ref{subsec:pdu:results:two}).
-% ŹRÓDŁO (PHD-TS-109): eksperymenty/weryfikacja-liczb/rozdzial-4-dane-b.md, punkt 5 (E5: 72 iteracje z 13--14.02.2022, r 0,513 -> 0,752, spadek MSE w 72 z 72; 268 późniejszych, r 0,507 -> 0,335, spadek MSE w 14 z 268) i akapit Fazy kodu (b7); rozprawa, podrozdział 4.7.4 i dodatek, tabela tab:pdu:app:e5.
+Na urządzeniach korekta zwiększyła błąd w każdej z $243$ iteracji funkcji dwóch zmiennych, w tym w iteracjach liczonych prostą sumą; $72$ iteracje z lutego 2022~r., w których pomagała, dotyczą funkcji jednej zmiennej (podrozdział~\ref{subsec:pdu:results:two}).
+% ŹRÓDŁO (PHD-TS-114, zastępuje zdanie z PHD-TS-109 o 72 i 268 iteracjach): eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/c/c1_e5_zbiory_wynik.txt, sekcje 3, 4 i 6 (243 iteracje z wartościami oczekiwanymi dla x+y: MSE wzrósł w 243 z 243; 72 iteracje z 13--14.02.2022: funkcja jednej zmiennej na sześciu kubitach, spadek MSE w 72 z 72); prosta suma w iteracjach z 17.02.2022: eksperymenty/_build/PHD-TS-113/e5_sesje_wynik.txt (16 iteracji, wzrost MSE w każdej); rozprawa, podrozdział 4.7.4 i dodatek, tabela tab:pdu:app:e5.
 Oba wyjaśnienia podane w podrozdziale~\ref{subsec:pdu:results:two} mają w symulacji udział: odczyt tablicy rejestru $x$ dla fazy łącznej $x+y$ zamiast sumowania zamienia szkodę w częściową poprawę, a kalibracja na ośmiu obwodach zawierających bramki obu rejestrów daje wynik bliski pełnej kalibracji na $64$ obwodach (strata 1,53--2,40, a przy obrocie o $0{,}1$~rad po bramce CNOT 11,2).
 % ŹRÓDŁO: wyniki/a_wyniki.csv, zadanie O4, wariant F2: strata w.486 (1.52755) i w.521 (2.40008) w dziesięciu modelach; w.531 (11.2359) dla param7_s1_K2_0.1.
 Na migawkach obwody kalibracyjne rejestru $x$ odczytują po transpilacji inny kubit fizyczny niż obwód zadania, więc różnica między dwoma ostatnimi wariantami obejmuje tam także inny błąd odczytu; w rodzinie parametrycznej, w której kubity są jednakowe, tablica jednego rejestru daje podobny iloraz (0,11--0,30).
@@ -244,7 +245,7 @@ Opracowanie własne.}
 \midrule
 PDU & 16 & 0,0019--0,070 & -- & -- & -- & -- & -- \\
 \addlinespace[2pt]
-mitygacja odczytu~\cite{maciejewski_mitigation_2020} & 2 & 0,53--0,87 & 0,0021--0,026 & 0,0036--0,12 & 0,014 & 0,0091 & 0,012 \\
+korekta odczytu macierzą~\cite{maciejewski_mitigation_2020} & 2 & 0,53--0,87 & 0,0021--0,026 & 0,0036--0,12 & 0,014 & 0,0091 & 0,012 \\
 ekstrapolacja liniowa~\cite{giurgica-tiron_digital_2020} & 0 & 0,23--0,69 & 0,0027--0,072 & 0,0045--0,26 & 0,024 & 0,012 & 0,022 \\
 ekstrapolacja Richardsona & 0 & 0,088--0,44 & 0,010--0,084 & 0,017--0,49 & 0,054 & 0,015 & 0,052 \\
 ekstrapolacja wykładnicza & 0 & 0,048--0,53 & 0,0037--0,16 & 0,0059--0,92 & 0,089 & 0,017 & 0,079 \\
@@ -280,9 +281,9 @@ $s=1$, obrót $0{,}05$ rad & 0,68 [0,61; 0,76] & lepsza & 0,81 [0,72; 0,92] & le
 % ŹRÓDŁO tabeli: (a) wyniki/c_parametry.json, pole koszty[].obwody_kalibracyjne; wyniki/c_wyniki.csv, kolumny iloraz_do_braku (20 wierszy metody) i iloraz_pdu_do_metody (zadanie O1: 10 wierszy; zadanie O2b: 7 migawek oraz konfiguracje param5_s1, param5_s1_K1_0.15, param5_s1_K2_0.05); (b) wyniki/c_wyniki.csv, zadanie O2b, metody M4a i M4b, kolumny iloraz_pdu_do_metody, iloraz_pdu_do_metody_lo, iloraz_pdu_do_metody_hi, werdykt_pdu, p_holm (gwiazdka przy p_holm >= 0,05: w.39 i w.159, p_holm = 0.459748); strata: wyniki/a_wyniki.csv, zadanie O2b, wariant P, kolumna strata; numery wierszy: rozdzial-4-x8.csv, klucze h4:* i h4b:*.
 Zadaniami są funkcja referencyjna (PDU z własną tablicą) i składnik $\coscomp_{2,0}$, nazywany w rozdziale~\ref{chapter:pdu} funkcją przenoszoną (PDU z tablicą referencyjną odczytaną dla fazy; pozostałe metody także kalibrowane raz), a modelami szumu siedem migawek pięciokubitowych i trzy modele rodziny parametrycznej.
 Metody pokrewne z podrozdziału~\ref{sec:lr:qem} zaimplementowano w wariantach uproszczonych.
-Mitygacja odczytu odwraca macierz $2\times2$ jednego mierzonego kubitu.
-Ekstrapolacja do zerowego szumu ma trzy warianty (liniowy, Richardsona i wykładniczy) i nie jest łączona z mitygacją odczytu.
-Przeskalowanie jednym współczynnikiem rozciąga wynik wokół $\tfrac{1}{2}$ o współczynnik wyznaczony z jednego obwodu o wyniku idealnym $1$, na wzór metody obwodu szacującego szum, bez kompilacji losowej.
+W korekcie odczytu macierzą odwraca się macierz $2\times2$ jednego mierzonego kubitu.
+Ekstrapolacja do zerowego szumu ma trzy warianty (liniowy, Richardsona i wykładniczy) i nie jest łączona z korektą odczytu macierzą.
+Przeskalowanie jednym współczynnikiem rozciąga wynik wokół $\tfrac{1}{2}$ o współczynnik wyznaczony z jednego obwodu o wyniku idealnym $1$, na wzór metody obwodu szacującego szum, bez randomizacji obwodu.
 Regresja liniowa wyniku dokładnego względem zmierzonego, czyli zasada metody CDR, jest dopasowywana w dwóch wariantach: na tych samych $16$ obwodach referencyjnych, z których powstaje tablica PDU, oraz na $16$ obwodach o kątach bramek zamienionych na wielokrotności $\pi$ (obwody Clifforda).
 Pierwszy wariant różni się od PDU tylko tym, że korekta zależy od wartości zmierzonej, a nie od argumentu.
 Odjęcie błędu jednego punktu, na wzór metody REM, odejmuje od każdego wyniku błąd zmierzony w jednym węźle.
@@ -309,7 +310,7 @@ Porównanie dotyczy uproszczonych wariantów, tych obwodów i ustalonego podzia�
 Nie jest to ocena metod źródłowych w ogóle, a ponieważ struktura błędu urządzeń nie jest znana, z porównania nie wynika, która metoda byłaby lepsza na urządzeniach.
 
 \paragraph{Czego symulacja nie obejmuje.}
-Transpilacja i układ kubitów oryginalnych eksperymentów nie są znane, więc tutaj je ustalono; wspólny szablon obwodów sprzyja przenoszeniu korekty.
+Układu kubitów oryginalnych eksperymentów nie zapisywano, a w 2021~r. i w E5 obwody transpilowano w każdej serii; tutaj układ ustalono raz, a wspólny szablon obwodów sprzyja przenoszeniu korekty.
 Rodzina parametryczna ma jednakowe kubity, a zmiany szumu badano tylko w niej, dla jednego obwodu na pięciu kubitach.
 Wierności uproszczonych wariantów metod pokrewnych wobec prac źródłowych nie sprawdzano, podobnie jak innego podziału budżetu i przypadku jednej korygowanej serii.
 % ŹRÓDŁO: README.md, sekcje ,,Ograniczenia'' i ,,Czego nie zweryfikowano''.

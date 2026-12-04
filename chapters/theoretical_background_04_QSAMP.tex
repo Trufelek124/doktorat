@@ -7,14 +7,15 @@ QCoSamp i kodowanie danych w fazie pochodzą z pracy Wereszczyńskiego i in. \ag
 Konwencja (za pracą źródłową i kodem z pracy magisterskiej \agentref{artykuły/magisterka_werner_final/chapters/03.tex}): argument x_D = -pi + suma po j od 0 do m-1 z pi d_j / 2^j, bit d_0 najbardziej znaczący, siatka od -pi do pi - pi/2^(m-1); wartość składnika jest prawdopodobieństwem wyniku 0 na kubicie odczytu.
 Rozbieżności źródeł niewidoczne po skróceniu: warunek lambda^2 + gamma^2 <= 2 w pracy źródłowej (z tożsamości trygonometrycznej wynika <= 4) i wzór odtwarzania szeregu Fouriera dotyczyły usuniętego akapitu o funkcji FCoSamp; dziedzina [-1, 1] funkcji referencyjnej w artykule ICCS \agentref{artykuły/Quantum_Errors_ICCS/main.tex} należy do rozdziału 4.
 Etykiety używane przez rozdział 4 (nie usuwać): subsec:tb:qsamp:sampling, subsec:tb:qsamp:qcosamp, def:tb:qsamp:sampling, def:tb:qsamp:component, def:tb:qsamp:argument, def:tb:qsamp:circuit, thm:tb:qsamp:readout, fig:tb:qsamp:component, eq:tb:qsamp:two-variables.
+PHD-TS-127 (2026-12-03, przyjęte przez autora i przeniesione do rozprawy tego samego dnia): zdanie intuicji na początku; w 2.4.2 obwód z przykładu ex:tb01:interference (przykład przewodni) przed formalizmem, w miejsce dawnego zdania w środku definicji i przeniesionego tu zdania o pojedynczej bramce P(nx+r), ze zdaniem o tym, jak bramki fazowe składają fazę (po recenzji, D7); wzory składnika, kodowania argumentu i odczytu wpisane w zdania (etykiety eq:tb:qsamp:component, :argument, :readout usunięte, bez odwołań spoza podrozdziału), E(D) z wzoru obwodu przeniesione do zdania z gdzie; zdanie o funkcji i obwodzie referencyjnym PDU przeniesione do podpisu rysunku i akapitu Wykorzystanie w pracy; ogólna konstrukcja szeregu (stan z amplitudami pierwiastek z w_c) zastąpiona jednym zdaniem, bo rozdział 4 używa tylko szeregu dwuskładnikowego; zamiast zdania o fazie x+y+pi w danych pierwotnych krótsza wzmianka (głównie inna faza) z odesłaniem do 4.6, który podaje liczby; podpis rysunku poprawiony (obwód (a) ma kąty ogólne, nie dla n=1 i r=0). Wykaz: eksperymenty/_build/PHD-TS-127/b/zmiany.md.
 }
 
-Metody redukcji błędów rozwijane w rozprawie korygują wynik obliczeń, który ma postać rozkładu prawdopodobieństwa, a nie pojedynczego ciągu bitów.
-Podrozdział definiuje ten sposób prowadzenia obliczeń i metodę QCoSamp, na obwodach której opracowano metodę PDU (rozdział~\ref{chapter:pdu}); metoda ta i kodowanie danych w fazie pochodzą z pracy Wereszczyńskiego i~in.~\cite{wereszczynski_cosine_2020}, dostępnej jako preprint, i nie są wkładem autora rozprawy.
+Wynik obliczenia kwantowego można odczytywać na różne sposoby; w pracy jest nim rozkład prawdopodobieństwa wyników pomiaru, a ten rozkład albo wielkości z niego odtworzone poprawia redukcja błędów.
+Podrozdział definiuje ten sposób prowadzenia obliczeń i metodę QCoSamp, na której obwodach opracowano metodę PDU (rozdział~\ref{chapter:pdu}); metoda ta i kodowanie danych w fazie pochodzą z pracy Wereszczyńskiego i~in.~\cite{wereszczynski_cosine_2020}, dostępnej jako preprint, i nie są wkładem autora rozprawy.
 
 \subsection{Obliczenia oparte na próbkowaniu}\label{subsec:tb:qsamp:sampling}
 
-Pojedyncze wykonanie obwodu kończy się pomiarem, który zwraca jeden stan bazowy (podrozdział~\ref{subsec:tb:measurement}); w \glslink{quantum-sampling}{próbkowaniu kwantowym} wynikiem obliczeń nie jest pojedynczy taki stan, lecz rozkład prawdopodobieństwa stanów bazowych, szacowany z wielu wykonań tego samego obwodu~\cite{wereszczynski_cosine_2020,werner_experiment_driven_2022}.
+Pojedyncze wykonanie obwodu kończy się pomiarem dającym jeden stan bazowy (podrozdział~\ref{subsec:tb:measurement}); w \glslink{quantum-sampling}{próbkowaniu kwantowym} wynikiem obliczeń jest natomiast rozkład prawdopodobieństwa stanów bazowych, szacowany z wielu wykonań obwodu~\cite{wereszczynski_cosine_2020,werner_experiment_driven_2022}.
 
 \begin{Definition}[Eksperyment próbkowania i znormalizowany histogram]\label{def:tb:qsamp:sampling}
 Niech $U$ będzie operatorem ewolucji obwodu, a $\mathbb{E}$ bazą pomiarową złożoną ze stanów bazowych mierzonych kubitów.
@@ -26,27 +27,22 @@ Oprócz obwodu i eksperymentu próbkowania obliczenie wymaga słownika, który s
 \subsection{Metoda QCoSamp}\label{subsec:tb:qsamp:qcosamp}
 
 Metoda \gls{qcosamp}, czyli kwantowe próbkowanie szeregiem cosinusów, służy do budowy operatorów ewolucji, dla których prawdopodobieństwo wyniku pomiaru jednego kubitu jest ważoną sumą przesuniętych funkcji cosinus argumentu wprowadzonego do obwodu~\cite{wereszczynski_cosine_2020}.
+Jej obwód uogólnia przykład przewodni (przykład~\ref{ex:tb01:interference}): faza między dwiema bramkami $\mathrm{H}$ ma postać $\varphi=nx+r$, więc prawdopodobieństwo wyniku 0 daje wzór~\eqref{eq:tb01:interference}, a argument $x$ wprowadza się do obwodu jako stan bazowy osobnego rejestru.
+Fazę $nx+r$ składają kontrolowane bramki fazowe, z których każda dodaje przez \glslink{phase-kickback}{przeniesienie fazy} (podrozdział~\ref{subsec:tb:gates}) wkład jednego bitu argumentu, oraz jedna bramka fazowa o stałym kącie.
+W odróżnieniu od pojedynczej bramki $\mathrm{P}(nx+r)$, dającej tę samą wartość, obwód zawiera więc bramki dwukubitowe, dlatego to on służy w rozdziale~\ref{chapter:pdu} do badania błędów.
 
 \begin{Definition}[Składnik cosinusowy]\label{def:tb:qsamp:component}
-\emph{Składnikiem cosinusowym} o częstotliwości (krotności argumentu) $n\in\{1,2,\dots\}$ i fazie $r\in\mathbb{R}$ nazywa się funkcję o wartościach w przedziale $[0,1]$
-\begin{equation}\label{eq:tb:qsamp:component}
-\coscomp_{n,r}(x)=\frac{1}{2}\bigl(1+\cos(nx+r)\bigr),\qquad x\in[-\pi,\pi).
-\end{equation}
+\emph{Składnikiem cosinusowym} o częstotliwości (krotności argumentu) $n\in\{1,2,\dots\}$ i fazie $r\in\mathbb{R}$ nazywa się funkcję $\coscomp_{n,r}(x)=\tfrac{1}{2}\bigl(1+\cos(nx+r)\bigr)$ o wartościach w przedziale $[0,1]$, określoną dla $x\in[-\pi,\pi)$.
 \end{Definition}
 
-Wartość składnika powstaje przez \glslink{interference}{interferencję} na jednym kubicie: zgodnie z~\eqref{eq:tb01:interference} układ bramek $\mathrm{H}\,\mathrm{P}(\varphi)\,\mathrm{H}$ daje $\prob(\ket{0})=\coscomp_{n,r}(x)$ dla $\varphi=nx+r$, a argument $x$ wprowadza się do obwodu jako stan bazowy osobnego rejestru.
-W pracy źródłowej składnikiem (ang.\ \emph{component}) nazywa się parę takich funkcji o wspólnej częstotliwości, a kubit, na którym zachodzi interferencja, kubitem pomocniczym (\emph{ancilla}); w rozprawie składnikiem jest pojedyncza funkcja, a kubit ten nazywa się kubitem odczytu.
+W pracy źródłowej składnikiem (\emph{component}) nazywa się parę takich funkcji o wspólnej częstotliwości, a kubit, na którym zachodzi interferencja, kubitem pomocniczym (\emph{ancilla}); tu składnikiem jest pojedyncza funkcja, a kubit ten nazywa się kubitem odczytu.
 \agenttask{
 Pytanie do autora (recenzja 2.4-I1): czy zaakceptować odstępstwa od zapisu pracy źródłowej metody QCoSamp (składnik jako pojedyncza funkcja, nazwa kubit odczytu zamiast ancilla, oznaczenia własne składnika, obwodu i bloku fazowego) i czy potwierdzić u współautorów preprintu dwie usterki jego zapisu, których rozprawa po skróceniu już nie przytacza (warunek na współczynniki z prawą stroną 2 zamiast 4 oraz wzór odtwarzania bez odjęcia wyrazu stałego)?
 }
 
 \begin{Definition}[Kodowanie argumentu]\label{def:tb:qsamp:argument}
 Niech $D=(d_0,\dots,d_{m-1})\in\{0,1\}^{m}$ będzie ciągiem bitów zapisanym w stanie bazowym $\ket{D}=\ket{d_0\dots d_{m-1}}$ \emph{rejestru argumentu} o $m$ kubitach.
-Ciąg $D$ koduje argument
-\begin{equation}\label{eq:tb:qsamp:argument}
-x_D=-\pi+\sum_{j=0}^{m-1}\frac{\pi d_j}{2^{j}} ,
-\end{equation}
-a liczbę $2^{m}$ kodowanych wartości nazywa się \emph{rozdzielczością} argumentu.
+Ciąg $D$ koduje argument $x_D=-\pi+\sum_{j=0}^{m-1}\pi d_j/2^{j}$, a liczbę $2^{m}$ kodowanych wartości nazywa się \emph{rozdzielczością} argumentu.
 \end{Definition}
 
 Bit $d_0$ jest najbardziej znaczący, a kodowane argumenty tworzą siatkę równomierną o kroku $\Delta x=\pi/2^{m-1}$ od $-\pi$ do $\pi-\Delta x$.
@@ -55,19 +51,14 @@ Bit $d_0$ jest najbardziej znaczący, a kodowane argumenty tworzą siatkę równ
 \emph{Obwodem składnika} $\coscomp_{n,r}$ nazywa się obwód o $m+1$ kubitach, złożony z rejestru argumentu i \emph{kubitu odczytu} $a$, jedynego kubitu podlegającego pomiarowi, inicjowany stanem $\ket{0}^{\otimes(m+1)}$ i opisany operatorem
 \begin{equation}\label{eq:tb:qsamp:circuit}
 \compcirc_{n,r}(D)=\mathrm{H}_a\,\compphase^{(a)}_{n,r}\,\mathrm{H}_a\,E(D),
-\quad
+\qquad
 \compphase^{(a)}_{n,r}=\Bigl[\,\prod_{j=0}^{m-1}\mathrm{CP}_{j\to a}\bigl(\tfrac{n\pi}{2^{j}}\bigr)\Bigr]\mathrm{P}_a(r-n\pi),
-\quad
-E(D)=\bigotimes_{j=0}^{m-1}\mathrm{X}^{d_j},
 \end{equation}
-gdzie $\mathrm{CP}_{j\to a}(\theta)$ oznacza bramkę przesunięcia fazy o kąt $\theta$ na kubicie $a$ kontrolowaną $j$-tym kubitem rejestru argumentu.
+gdzie $E(D)=\bigotimes_{j=0}^{m-1}\mathrm{X}^{d_j}$, a $\mathrm{CP}_{j\to a}(\theta)$ oznacza bramkę przesunięcia fazy o kąt $\theta$ na kubicie $a$ kontrolowaną $j$-tym kubitem rejestru argumentu.
 \end{Definition}
 
 \begin{Theorem}[Odczyt składnika]\label{thm:tb:qsamp:readout}
-Po ewolucji $\compcirc_{n,r}(D)\ket{0}^{\otimes(m+1)}$ prawdopodobieństwa wyników pomiaru kubitu odczytu wynoszą
-\begin{equation}\label{eq:tb:qsamp:readout}
-\prob(\ket{0}_a)=\coscomp_{n,r}(x_D),\qquad \prob(\ket{1}_a)=1-\coscomp_{n,r}(x_D).
-\end{equation}
+Po ewolucji $\compcirc_{n,r}(D)\ket{0}^{\otimes(m+1)}$ prawdopodobieństwa wyników pomiaru kubitu odczytu wynoszą $\prob(\ket{0}_a)=\coscomp_{n,r}(x_D)$ i $\prob(\ket{1}_a)=1-\coscomp_{n,r}(x_D)$.
 \end{Theorem}
 \begin{proof}
 Operator $E(D)$ przeprowadza rejestr argumentu w stan $\ket{D}$, a diagonalny blok $\compphase^{(a)}_{n,r}$ nie zmienia składowej $\ket{D}\ket{0}_a$ i zwiększa fazę składowej $\ket{D}\ket{1}_a$ o $r-n\pi+\sum_{j}n\pi d_j/2^{j}$, czyli o $nx_D+r$, więc teza wynika z~\eqref{eq:tb01:interference} dla $\varphi=nx_D+r$.
@@ -87,27 +78,31 @@ Operator $E(D)$ przeprowadza rejestr argumentu w stan $\ket{D}$, a diagonalny bl
 \caption{szereg $\tfrac{1}{2}(\coscomp_{1,0}+\coscomp_{2,0})$}
 \label{fig:tb:qsamp:two-components}
 \end{subfigure}
-\caption{Obwody metody QCoSamp: (a)~obwód składnika cosinusowego (definicja~\ref{def:tb:qsamp:circuit}) z kątami bramek fazowych dla $n=1$ i $r=0$; (b)~schemat obwodu szeregu dwuskładnikowego, w którym blok $(\compphase^{(ab)}_{3,0})^{\dagger}$, dodatkowo kontrolowany kubitem $a$, usuwa iloczyn faz $\mathrm{e}^{\mathrm{i}3x_D}$ ze składowej $\ket{1}_a\ket{1}_b$.
+\caption{Obwody metody QCoSamp: (a)~obwód składnika cosinusowego (definicja~\ref{def:tb:qsamp:circuit}), przy $n=1$ i $r=0$ obwód referencyjny metody PDU; (b)~schemat obwodu szeregu dwuskładnikowego, w którym blok $(\compphase^{(ab)}_{3,0})^{\dagger}$, dodatkowo kontrolowany kubitem $a$, usuwa iloczyn faz $\mathrm{e}^{\mathrm{i}3x_D}$ ze składowej $\ket{1}_a\ket{1}_b$.
 Opracowanie własne na podstawie~\cite{wereszczynski_cosine_2020,werner_magisterka_2022}.}
 \label{fig:tb:qsamp:circuits}
 \end{figure}
 
 Obwód składnika (rysunek~\ref{fig:tb:qsamp:component}) wymaga $m$ kontrolowanych bramek fazowych, a stablicowanie składnika na całej siatce $2^{m}$ eksperymentów próbkowania, po jednym dla każdego ciągu $D$.
-W odróżnieniu od pojedynczej bramki $\mathrm{P}(nx+r)$, która daje tę samą wartość, angażuje on wiele kubitów i \glslink{phase-kickback}{przeniesienie fazy} z bramek dwukubitowych (podrozdział~\ref{subsec:tb:gates}), dlatego to on służy w rozprawie do badania błędów.
-Dla $n=1$ i $r=0$ otrzymuje się funkcję $\coscomp_{1,0}(x)=\tfrac{1}{2}(1+\cos x)$ i obwód $\compcirc_{1,0}(D)$, które w metodzie PDU pełnią rolę funkcji referencyjnej i obwodu referencyjnego (podrozdział~\ref{sec:pdu:reference}).
 
 \emph{Szeregiem wieloskładnikowym} nazywa się kombinację wypukłą składników cosinusowych, $\cosseries(x)=\sum_{c}w_c\,\coscomp_{n_c,r_c}(x)$, gdzie $w_c>0$ i $\sum_{c}w_c=1$.
-W obwodzie realizującym szereg składnik wskazują stany bazowe $\ket{c}$ dodatkowych kubitów pomocniczych, wprowadzonych w superpozycję: jeżeli przed końcową bramką Hadamarda układ jest w stanie $\sum_{c}\sqrt{w_c}\,\ket{c}\otimes(\ket{0}+\mathrm{e}^{\mathrm{i}\varphi_c}\ket{1})_a/\sqrt{2}$, to ze względu na ortogonalność stanów $\ket{c}$ składniki nie interferują ze sobą i $\prob(\ket{0}_a)=\sum_{c}w_c(1+\cos\varphi_c)/2$, czyli $\cosseries(x_D)$ dla $\varphi_c=n_cx_D+r_c$; niepożądane iloczyny faz różnych składników usuwa się przez \glslink{uncomputation}{dekomputację}.
-W obwodzie z rysunku~\ref{fig:tb:qsamp:two-components}, użytym w pracy magisterskiej autora~\cite{werner_magisterka_2022}, kubit odczytu $a$ otrzymuje fazę $x_D$, kubit pomocniczy $b$ fazę $2x_D$, a po dekomputacji stan kubitu $b$ wskazuje, którą z~dwóch faz niesie kubit odczytu, więc $\prob(\ket{0}_a)=\tfrac{1}{4}(1+\cos x_D)+\tfrac{1}{4}(1+\cos 2x_D)$.
+W obwodzie realizującym szereg składnik wskazują stany bazowe dodatkowych kubitów pomocniczych, a iloczyny faz różnych składników usuwa się przez \glslink{uncomputation}{dekomputację}.
+W obwodzie z rysunku~\ref{fig:tb:qsamp:two-components}, użytym w pracy magisterskiej autora~\cite{werner_magisterka_2022}, kubit odczytu $a$ otrzymuje fazę $x_D$, kubit pomocniczy $b$ fazę $2x_D$, a po dekomputacji stan kubitu $b$ wskazuje, którą z~dwóch faz niesie kubit odczytu.
+Stany $\ket{0}_b$ i $\ket{1}_b$ są ortogonalne, więc składniki nie interferują i $\prob(\ket{0}_a)=\tfrac{1}{4}(1+\cos x_D)+\tfrac{1}{4}(1+\cos 2x_D)$.
 
 Funkcję dwóch zmiennych otrzymuje się, dodając drugi rejestr argumentu, przechowujący ciąg $D'$, i kontrolując nim drugi blok fazowy, o częstotliwości $n'$ i zerowej fazie, na tym samym kubicie odczytu; fazy pochodzące od obu rejestrów sumują się i
 \begin{equation}\label{eq:tb:qsamp:two-variables}
 \prob(\ket{0}_a)=\frac{1}{2}\bigl(1+\cos(nx_D+n'y_{D'}+r)\bigr)=\coscomp_{n,\,r+n'y_{D'}}(x_D),
 \end{equation}
-gdzie $y_{D'}$ jest argumentem kodowanym przez $D'$ zgodnie z~\eqref{eq:tb:qsamp:argument}.
-Konstrukcję tego typu autor zastosował do funkcji zapisanej w pracy~\cite{werner_magisterka_2022} jako $\tfrac{1}{2}(1+\cos(x+y))$ (podrozdział~\ref{subsec:pdu:results:two}); stałego przesunięcia fazy w tamtym obwodzie źródło nie podaje jednoznacznie.
+gdzie $y_{D'}$ jest argumentem kodowanym przez $D'$ zgodnie z definicją~\ref{def:tb:qsamp:argument}.
+Konstrukcję tego typu autor zastosował do funkcji zapisanej w pracy~\cite{werner_magisterka_2022} jako $\tfrac{1}{2}(1+\cos(x+y))$; w danych pierwotnych wartości oczekiwane liczono jednak głównie dla innej fazy (podrozdział~\ref{sec:pdu:methodology}).
 
 Drugim sposobem wprowadzania danych, opisanym w pracy źródłowej jako kodowanie danych stałych, jest zapisanie wektora liczb w \glslink{local-phase}{fazach lokalnych} stanów bazowych operatorem diagonalnym~\cite{wereszczynski_cosine_2020}; opiera się na nim reprezentacja LPIQE, zdefiniowana wraz z odczytem tych faz w podrozdziale~\ref{subsec:tb:qimg:lpiqe}.
 \agenttask{
 Pytanie do autora (recenzja 2.4-I3): po skróceniu rozprawa nie używa nazwy operator zniekształcenia fazy (PDO), która pochodzi z koncepcji z 2022 r., a nie ze źródeł opublikowanych, i myliła się z nazwą PDU; czy nazwa ma wrócić (jedno zdanie w tym akapicie albo w definicji LPIQE)?
 }
+
+\paragraph{Wykorzystanie w pracy.}
+Z całego podrozdziału korzysta rozdział~\ref{chapter:pdu}, w którym $\compcirc_{1,0}$ jest obwodem referencyjnym PDU (podrozdział~\ref{sec:pdu:reference}).
+Korektę $\coscomp_{2,0}$, szeregu z rysunku~\ref{fig:tb:qsamp:two-components} i funkcji~\eqref{eq:tb:qsamp:two-variables} badają podrozdziały~\ref{subsec:pdu:results:one} i~\ref{subsec:pdu:results:two}, a~przenoszenie korekty z~obwodu referencyjnego na $\coscomp_{2,0}$ --- początek podrozdziału~\ref{sec:pdu:results}.
+% PHD-TS-131 (recenzja dopisków eksperymenty/recenzje/rozdzial-4-x12-dopiski.md, D5): dopisano myślnik w miejscu opuszczonego orzeczenia (bada); łamanie stron bez zmian (test eksperymenty/_build/PHD-TS-131/test131.py, wariant q_a).

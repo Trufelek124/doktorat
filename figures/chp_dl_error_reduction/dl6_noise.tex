@@ -1,0 +1,50 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:dl:noise (podrozdział 6.5.1): średni MSE obrazu po korekcie PDU (wariant Z), sieci N-PDU i obrazu średniego R-SR
+% w funkcji natężenia szumu (krotność median migawki ibm_fez; 0 = bez szumu urządzenia), (a) obrazy 8x8, (b) 16x16.
+% Wynik symulacji eksperymentu X2b; rysunek własny w pgfplots.
+% Dane: eksperymenty/pix2pix-po-pdu/results/metrics.csv, czesc = a, kolumna mse, wiersze wariant = pdu, n_pdu, r_sr
+% dla poziomów ideal, param_x0.1, param_x0.3, param_x1, param_x3 i pomiary 8192 oraz 100000
+% (wyciąg: eksperymenty/_build/PHD-TS-47/m/liczby_m.py, plik m/dl6_noise.dat; wartości zaokrąglone do 4 cyfr znaczących).
+% Komórki realistyczne (3 ziarna sieci): param_x1 dla obu rozmiarów i param_x3 dla 8x8; pozostałe punkty to komórki kontekstowe (1 ziarno).
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.6cm},
+  width=0.5\textwidth,
+  height=4.3cm,
+  ymode=log,
+  ymin=3e-4, ymax=1,
+  xmin=-0.3, xmax=4.3,
+  xtick={0,1,2,3,4},
+  xticklabels={0, {0,1}, {0,3}, 1, 3},
+  ymajorgrids,
+  grid style={black!15},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize},
+  legend style={font=\scriptsize, draw=black!40, fill=white, inner sep=1.5pt, row sep=-1.5pt},
+  legend cell align=left,
+  xlabel={natężenie szumu},
+]
+% ---------- (a) 8x8 ----------
+\nextgroupplot[ylabel={MSE}, legend columns=5, legend style={at={(1.08,1.04)}, anchor=south, /tikz/every even column/.append style={column sep=2mm}}]
+\node[font=\footnotesize, anchor=north west] at (rel axis cs:0.01,0.99) {(a) $8\times8$};
+\addplot[black!55, dashed, mark=square, mark size=1.8pt, mark options={solid}] coordinates {(0,0.01222) (1,0.03098) (2,0.05546) (3,0.1358) (4,0.3050)};
+\addlegendentry{PDU, $8192$}
+\addplot[black!55, mark=square*, mark size=1.8pt] coordinates {(0,0.0006724) (1,0.007211) (2,0.01450) (3,0.03979) (4,0.1838)};
+\addlegendentry{PDU, $100\,000$}
+\addplot[black, dashed, mark=o, mark size=2pt, mark options={solid}] coordinates {(0,0.007235) (1,0.01091) (2,0.01681) (3,0.04224) (4,0.07685)};
+\addlegendentry{N-PDU, $8192$}
+\addplot[black, mark=*, mark size=2pt] coordinates {(0,0.001049) (1,0.002259) (2,0.003792) (3,0.01090) (4,0.06245)};
+\addlegendentry{N-PDU, $100\,000$}
+\addplot[black, densely dotted, thick] coordinates {(-0.3,0.07385) (4.3,0.07385)};
+\addlegendentry{R-SR}
+% ---------- (b) 16x16 ----------
+\nextgroupplot
+\node[font=\footnotesize, anchor=north west] at (rel axis cs:0.01,0.99) {(b) $16\times16$};
+\addplot[black!55, dashed, mark=square, mark size=1.8pt, mark options={solid}] coordinates {(0,0.03077) (1,0.1502) (2,0.2644) (3,0.3793) (4,0.3876)};
+\addplot[black!55, mark=square*, mark size=1.8pt] coordinates {(0,0.002704) (1,0.03673) (2,0.09393) (3,0.3286) (4,0.4004)};
+\addplot[black, dashed, mark=o, mark size=2pt, mark options={solid}] coordinates {(0,0.007812) (1,0.02553) (2,0.04570) (3,0.05098) (4,0.05105)};
+\addplot[black, mark=*, mark size=2pt] coordinates {(0,0.001544) (1,0.005456) (2,0.01561) (3,0.05019) (4,0.05079)};
+\addplot[black, densely dotted, thick] coordinates {(-0.3,0.04768) (4.3,0.04768)};
+\end{groupplot}
+\end{tikzpicture}

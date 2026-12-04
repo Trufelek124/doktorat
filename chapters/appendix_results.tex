@@ -38,8 +38,8 @@ Tabela~\ref{tab:pdu:app:pvalues} podaje p-wartości testów istotności współc
 Przyjęta w podrozdziale~\ref{sec:pdu:methodology} definicja próbki (wynik dla jednego węzła w jednej serii) jest zgodna z kodem analizy, a liczności pięciu z siedmiu urządzeń, niebędące wielokrotnościami $16$, wynikają z niepełnych serii z 2021~r. (dodatek~\ref{app:results:pdu5}).
 % ŹRÓDŁO: PearsonWilcoxonTest.ipynb; 134 wiersze zbioru artykułu z niepełnych serii (Athens 4, Lima 14, Manila 67, Quito 26, Santiago 23); wykaz A, A40, wykaz B, B-068.
 Przedziały ufności z tabeli~\ref{tab:pdu:corr} zakładają niezależność próbek i rozkład normalny obu zmiennych, są więc przybliżone i optymistyczne: próbki z jednej serii dzielą stan urządzenia, a wartości oczekiwane tworzą stałą siatkę.
-Gdy za niezależną jednostkę przyjąć serię, czyli w miejsce liczby próbek $N$ wstawić $N/16$ w eksperymencie E3 i $N/64$ w eksperymencie E5, przedziały przed korektą i po korekcie pozostają w eksperymencie E3 rozłączne dla wszystkich urządzeń poza Athens, a w eksperymencie E5 zachodzą na siebie dla każdego urządzenia i dla zbioru łącznego ($[0{,}42;\,0{,}58]$ i $[0{,}33;\,0{,}50]$).
-% ŹRÓDŁO: wartości z danych, eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/b/wyniki/b1_tab_corr.tsv, klucze msc:*:PU_serie_przed, PU_serie_po, PU_serie_rozlaczne (E3, n = część całkowita N/16) i E5:*:PU_serie_* (n = N/64); E5 łącznie: n = 340: [0,423; 0,582] i [0,326; 0,502]; wykaz B, sekcja 2.1 (wniosek potwierdzony także po zmianie wiersza Lima).
+Gdy za niezależną jednostkę przyjąć serię, czyli w miejsce liczby próbek $N$ wstawić $N/16$ w eksperymencie E3 i $N/64$ w eksperymencie E5, przedziały przed korektą i po korekcie pozostają w eksperymencie E3 rozłączne dla wszystkich urządzeń poza Athens, a w eksperymencie E5 zachodzą na siebie dla każdego urządzenia i dla zbioru łącznego $243$ iteracji funkcji dwóch zmiennych ($[0{,}49;\,0{,}66]$ i $[0{,}29;\,0{,}50]$).
+% ŹRÓDŁO: wartości z danych, eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/b/wyniki/b1_tab_corr.tsv, klucze msc:*:PU_serie_przed, PU_serie_po, PU_serie_rozlaczne (E3, n = część całkowita N/16) i E5:*:PU_serie_* (n = N/64); E5 łącznie po poprawce z PHD-TS-114 (tylko 243 iteracje z wartościami oczekiwanymi funkcji dwóch zmiennych): n = 243: [0,494; 0,661] i [0,285; 0,498], skrypt eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/c/c1_e5_zbiory.py (wynik sekcja 4); przedziały zachodzą także dla każdego z czterech urządzeń (przeliczenie orkiestratora 2026-11-30); wcześniejsze wartości dla 340 iteracji całego pliku ([0,423; 0,582] i [0,326; 0,502]) obejmowały serie innej funkcji; wykaz B, sekcja 2.1 (wniosek potwierdzony także po zmianie wiersza Lima).
 Tabela~\ref{tab:pdu:app:iccs} zawiera wyniki dla mniejszego zbioru danych, opisanego w pracy~\cite{werner_experiment_driven_2022}, w postaci zapisanej i po oczyszczeniu, a tabela~\ref{tab:pdu:app:discrepancies} zestawia różnice między danymi a pracami źródłowymi.
 Rysunek~\ref{fig:pdu:app:density} przedstawia macierz gęstości kubitu odczytu omawianą w podrozdziale~\ref{subsec:pdu:results:devices}, a rysunek~\ref{fig:pdu:app:scatter} rozrzut pojedynczych pomiarów błędu, do którego odnosi się podrozdział~\ref{subsec:pdu:results:stability}.
 
@@ -117,7 +117,7 @@ Opracowanie własne.}\label{tab:pdu:app:discrepancies}\\
 \bottomrule
 \endfoot
 liczba powtórzeń obwodu & $8192$ & -- & $1024$; od 05.2022 i w tomografii $4000$ \\
-okres pomiarów obwodu referencyjnego (E2) & 05.2021--01.2022 & 02.2021--05.2022 & 23.05.2021--20.01.2022 \\
+okres pomiarów obwodu referencyjnego (E2) & 05.2021--01.2022 & 02.2021--05.2022 & 23.05.2021--10.01.2022 \\
 serie obwodu referencyjnego na dobę & -- & $15$ & od $1$ do $50$ (mediana $1$) \\
 odstępy między seriami & -- & od kilku minut do ponad godziny & od $0{,}4$~min do $13{,}7$~h (mediana $14$~min) \\
 urządzenia & sześć dostępnych, wyniki dla siedmiu; mowa o komputerach sześciokubitowych & siedem pięciokubitowych i cztery siedmiokubitowe & jak w pracy magisterskiej \\
@@ -141,7 +141,8 @@ seria z Quito (rysunek~\ref{fig:pdu:example}): MSE i $\sigma_e$ przed i po korek
 seria z Quito: czas od kalibracji & -- & $20$~h & $18{,}8$~h od deklarowanej kalibracji, $15$~min od tablicy \\
 wykresy MSE i $\sigma_e$ serii (rysunek~\ref{fig:pdu:example}) & podpis: szereg dwuskładnikowy, Lima & funkcja jednej zmiennej, Belem; oś: czas od kalibracji funkcji PDU & Belem, 14.12.2021; oś: czas od uruchomienia programu \\
 szereg dwuskładnikowy (E4): urządzenia i data słupków & -- & Lima; 19.06.2022 (nazwy plików) & pięć urządzeń, 18--19.01.2022; słupki: Lima, 19.01.2022 \\
-funkcja dwóch zmiennych (E5) & -- & $\tfrac{1}{2}(1+\cos(x+y))$ & $\tfrac{1}{2}(1-\cos(x+y))$, faza $x+y+\pi$ \\
+funkcja dwóch zmiennych (E5) & -- & $\tfrac{1}{2}(1+\cos(x+y))$ & $\tfrac{1}{2}(1-\cos(x+y))$, faza $x+y+\pi$, w $243$ z $340$ iteracji; w $72$ iteracjach z 13--14.02.2022 funkcja jednej zmiennej na sześciu kubitach \\
+współczynnik $r$ w E5 przed korektą i po korekcie & -- & $0{,}507$ i $0{,}418$ (wszystkie iteracje pliku) & $0{,}584$ i $0{,}397$ ($243$ iteracje funkcji dwóch zmiennych) \\
 liczba obwodów pełnej kalibracji dwóch rejestrów & -- & $2^{nm}$ & $2^{m+m'}$ (obliczenie) \\
 \end{longtable}
 }
@@ -154,11 +155,11 @@ liczba obwodów pełnej kalibracji dwóch rejestrów & -- & $2^{nm}$ & $2^{m+m'}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.62\textwidth]{figures/chp_pdu/pdu_density_matrix.png}
-\caption[Macierz gęstości kubitu odczytu po wykonaniu obwodu referencyjnego]{Macierz gęstości kubitu odczytu odtworzona metodą tomografii stanu po wykonaniu obwodu referencyjnego na urządzeniu Lima w~węźle $x_D=\tfrac{7}{8}\pi$, 13.01.2022~r. (eksperyment E1; tomografia jednego kubitu, $3$ obwody po $4000$ powtórzeń): część rzeczywista (po lewej) i urojona (po prawej).
+\caption[Macierz gęstości kubitu odczytu po wykonaniu obwodu referencyjnego]{Macierz gęstości kubitu odczytu odtworzona metodą tomografii stanu po wykonaniu obwodu referencyjnego na urządzeniu Lima w~węźle $x_D=\tfrac{7}{8}\pi$, 13.01.2022~r. (eksperyment E1; tomografia jednego kubitu, $3$ obwody po $4000$ powtórzeń): część rzeczywista (po lewej) i urojona (po prawej); elementy diagonalne wynoszą $0{,}28$ i $0{,}72$.
 Rysunek własny autora, przeniesiony z~pracy~\cite{werner_magisterka_2022}.}
 \label{fig:pdu:app:density}
 \end{figure}
-% ŹRÓDŁO podpisu (PHD-TS-108): dm/densitymatrix_01_13_2022_09_38_16_ibmq_lima_1_1_1_1.csv (rho00 0,276, rho11 0,724, rho01 0,054 - 0,125i; plik rysunku identyczny co do MD5 z plikiem repozytorium); quantum_tomography_1q.py (3 obwody, shots 4000); wykaz A, pozycje A71 i A72. Praca magisterska (03.tex) opisuje rysunek jako Quito, pi.
+% ŹRÓDŁO podpisu (PHD-TS-108; elementy diagonalne przeniesione z sekcji 4.7.1 w PHD-TS-123): dm/densitymatrix_01_13_2022_09_38_16_ibmq_lima_1_1_1_1.csv (rho00 0,276, rho11 0,724, rho01 0,054 - 0,125i; plik rysunku identyczny co do MD5 z plikiem repozytorium); quantum_tomography_1q.py (3 obwody, shots 4000); wykaz A, pozycje A71 i A72. Praca magisterska (03.tex) opisuje rysunek jako Quito, pi.
 
 \begin{figure}[htbp]
 \centering
@@ -166,11 +167,11 @@ Rysunek własny autora, przeniesiony z~pracy~\cite{werner_magisterka_2022}.}
 \includegraphics[width=0.45\textwidth]{figures/chp_pdu/pdu_scatter_manila.png} &
 \includegraphics[width=0.45\textwidth]{figures/chp_pdu/pdu_scatter_santiago.png}
 \end{tabular}
-\caption[Błąd wyniku obwodu referencyjnego w funkcji czasu od kalibracji urządzenia]{Bezwzględna wartość błędu wyniku obwodu referencyjnego w~jednym węźle siatki w~funkcji czasu od deklarowanej kalibracji urządzenia (w~minutach): urządzenie Manila, $x_D=-\pi$, $102$ pomiary z~maja--listopada 2021~r. (po lewej) i urządzenie Santiago, $x_D=\tfrac{3}{4}\pi$, $82$ pomiary z~maja--września 2021~r. (po prawej); pominięto, jak w~kodzie autora, wartość najmniejszą i największą oraz serie wysyłane od grudnia 2021~r. jednym zadaniem.
+\caption[Błąd wyniku obwodu referencyjnego w funkcji czasu od kalibracji urządzenia]{Bezwzględna wartość błędu wyniku obwodu referencyjnego w~jednym węźle siatki w~funkcji czasu od deklarowanej kalibracji urządzenia (w~minutach; nie przekracza on trzech godzin): urządzenie Manila, $x_D=-\pi$, $102$ pomiary z~maja--listopada 2021~r. (po lewej) i urządzenie Santiago, $x_D=\tfrac{3}{4}\pi$, $82$ pomiary z~maja--września 2021~r. (po prawej); pominięto, jak w~kodzie autora, wartość najmniejszą i największą oraz serie wysyłane od grudnia 2021~r. jednym zadaniem (z $21$ takimi seriami odsetek wartości urządzenia Manila w paśmie $\pm20\%$ wokół średniej spada z~$83\%$ do $61\%$).
 Rysunki własne autora, przeniesione z~pracy~\cite{werner_magisterka_2022}.}
 \label{fig:pdu:app:scatter}
 \end{figure}
-% ŹRÓDŁO podpisu (PHD-TS-108): wyniki.csv, program 1/2(1+cosphi), wiersze wybrane po etykiecie kąta jak w error_statistics_helper.py (funkcja retrieve_error_dataframe_for_backend_for_angle: usunięcie wartości równych minimum i maksimum): Manila -pi 102 z 104 wierszy (27.05--4.11.2021), Santiago 3/4 pi 82 z 84 (23.05--24.09.2021); oś x = last_calibrated [min], oś y = |0percent - expected_value|; serie równoległe od 2.12.2021 r. mają stałą etykietę kąta i kod ich nie wybiera; wykaz A, pozycje A12, A47, A73; zakresy dat: eksperymenty/_build/PHD-TS-108/skrypty/manila.py; pliki rysunków identyczne (MD5) z plikami repozytorium.
+% ŹRÓDŁO podpisu (PHD-TS-108; zdanie o trzech godzinach przeniesione z sekcji 4.5, a odsetek 61 procent z sekcji 4.7.2 w PHD-TS-123): odsetek w paśmie dla Manili, węzeł -pi: 85/102 = 83,3% (wiersze wybrane jak w kodzie autora), wszystkie 125 wartości węzła, także 21 serii równoległych z grudnia 2021 r.: 60,8% (wyniki.csv; wykaz A, pozycje A47--A49, skrypt s02_pasmo.py); kolumna last_calibrated punktów rysunków: Manila 1--66 min, Santiago 1--173 min (wykaz A, A12); wyniki.csv, program 1/2(1+cosphi), wiersze wybrane po etykiecie kąta jak w error_statistics_helper.py (funkcja retrieve_error_dataframe_for_backend_for_angle: usunięcie wartości równych minimum i maksimum): Manila -pi 102 z 104 wierszy (27.05--4.11.2021), Santiago 3/4 pi 82 z 84 (23.05--24.09.2021); oś x = last_calibrated [min], oś y = |0percent - expected_value|; serie równoległe od 2.12.2021 r. mają stałą etykietę kąta i kod ich nie wybiera; wykaz A, pozycje A12, A47, A73; zakresy dat: eksperymenty/_build/PHD-TS-108/skrypty/manila.py; pliki rysunków identyczne (MD5) z plikami repozytorium.
 
 \clearpage
 \input{chapters/appendix_results_pdu2.tex}  % rozdział 4: rysunki przeniesione przy skracaniu (PHD-TS-97)
@@ -181,10 +182,17 @@ Rysunki własne autora, przeniesione z~pracy~\cite{werner_magisterka_2022}.}
 \clearpage
 \input{chapters/appendix_results_pdu5.tex}  % rozdział 4: zbiory danych pierwotnych, czas od wyznaczenia tablicy, eksperyment E4 (PHD-TS-108)
 \clearpage
+\input{chapters/appendix_results_x11.tex}    % rozdział 4, sekcja 4.8: eksperyment X11 (PHD-TS-123)
+\clearpage
 \input{chapters/appendix_results_pdui_src.tex}  % rozdział 5: protokoły i rozbieżności źródeł (PHD-TS-44)
 \clearpage
 \input{chapters/appendix_results_pdui.tex}  % rozdział 5: odtworzenie na symulatorze, eksperymenty X2a, X7, X9 i X10 część B (PHD-TS-106)
 \clearpage
+\input{chapters/appendix_results_repr.tex}  % rozdział 5: porównanie reprezentacji FRQI, NEQR, LPIQE i kodowania uczonego, eksperyment X6b (PHD-TS-115)
+\clearpage\input{chapters/appendix_results_dl.tex}  % rozdział 6: sieć pix2pix po korekcie PDU, eksperyment X2b, tabele szczegółowe (PHD-TS-47)
+\clearpage
 \input{chapters/appendix_results_le.tex}    % rozdział 7: tabele i szczegóły protokołu (PHD-TS-98)
 \clearpage
 \input{chapters/appendix_results_cls.tex}   % rozdział 8: tabele i szczegóły protokołu (PHD-TS-99)
+\clearpage
+\input{chapters/appendix_results_cls_x3.tex}    % rozdział 8, podrozdział 8.4.4: eksperyment X3 (PHD-TS-84, PHD-TS-86)

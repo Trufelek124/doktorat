@@ -1,0 +1,435 @@
+% !TeX root = ./../main.tex
+
+\section{Sieć pix2pix po korekcie PDU: wyniki szczegółowe (do rozdziału~\ref{chapter:dl_error_reduction})}\label{app:results:dl}
+\agentinfo{
+Sekcja utworzona w zadaniu PHD-TS-47 (agent d, 2026-12-02): pełne tabele eksperymentu X2b (sieć pix2pix po korekcie PDU, symulacja), do których odsyła podrozdział 6.5 \agentref{chapters/dl_error_reduction.tex}.
+Źródła liczb (tylko odczyt): pliki metrics.csv, hypotheses.csv, koszt.csv, m7_przypisania_klas.json i kontrole.json w katalogu results eksperymentu \agentref{eksperymenty/pix2pix-po-pdu/OPIS.md}; zastrzeżenia z raportu niezależnej weryfikacji \agentref{eksperymenty/_build/weryfikacja-x2b/RAPORT.md} (oraz raportów szczegółowych a/RAPORT.md i b/RAPORT.md w tym samym katalogu); liczb z README.md eksperymentu nie używano, a hypotheses.json służy tylko do kontroli werdyktów.
+Zestaw liczb z plikiem, wierszem, filtrem, kolumną i wartością niezaokrągloną: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-6.csv} (opis i wykaz kontroli: rozdzial-6.md obok).
+Plik jest składany skryptem \agentref{eksperymenty/weryfikacja-liczb/rozdzial-6-skrypty/liczby.py} z szablonu appendix_results_dl.szablon.tex w tym samym katalogu; poprawki wprowadzać w szablonie albo skrypcie i złożyć plik ponownie (skrypt sprawdza też, czy zdania z liczbami i wyliczeniami komórek nadal zgadzają się z danymi).
+Zasady ze zlecenia PHD-TS-47 \agentref{eksperymenty/_build/PHD-TS-47/ZLECENIE.md}: K-STAŁE nie jest siecią bez informacji z pomiaru (zwraca obraz jednolity, kontrola K5 niespełniona); wyniki części D dla sieci, PDU i regresji oraz odsetki M7 dla sieci nie są zweryfikowane niezależnie; P-MS ma jedno ziarno, wyniki opisowe; zastrzeżenia do wartości p i przedziałów (tylko zmienność obrazów testowych, poprawka Holma w obrębie porównania, zależne pary H6) podaje raz dyskusja rozdziału 6, a nie ta sekcja; liczb z preprintu i tezy T3 sekcja nie przytacza.
+UWAGA DO ZASADY 7 ZLECENIA: zakres 20--61 procent dla M7 samej PDU (raport weryfikacji, zdanie 7) dotyczy tylko 8192 pomiarów; we wszystkich 16 komórkach realistycznych PDU daje 3--65 procent (przy 100 000 pomiarów dla obrazów 8x8 3--49 procent); sekcja podaje oba zakresy.
+MSE podano do dwóch cyfr znaczących, jak w dodatkach app:results:pdui i app:results:repr; ilorazy do trzech miejsc po przecinku (w części D do dwóch); wartości niezaokrąglone są w zestawie liczb.
+Pominięto dla objętości (są w results/tables.md i w plikach eksperymentu): miary M2 (r), M4 (odchylenie standardowe błędu) i M6 (równoważna jakość JPEG), przedziały ufności MSE poza siecią P-MS, korelację odchyleń wariantów innych niż N-PDU, p-wartości poza komórką graniczną H3b, tabelę cyfr znanych 0--4 w części C (podano liczby komórek), obraz surowy, regresję, K-STAŁE i N-RAW w części D, wyniki przenoszenia dla poszczególnych par (podano zakresy i pary niekorzystne), krzywe uczenia i przykłady obrazów.
+Odwołania tylko do etykiet chapter:dl_error_reduction, sec:dl:protocol, sec:dl:results i tab:dl:arch w rozdziale 6 (podrozdziały 6.5.x zmieniały etykiety w czasie pisania) oraz chapter:pdu_images i app:results:pdui.
+Etykiety: app:results:dl, tab:dl:app:mse, tab:dl:app:hyp1, tab:dl:app:hyp2, tab:dl:app:transfer, tab:dl:app:classes, tab:dl:app:ood, tab:dl:app:pms, tab:dl:app:cost.
+Zmiany w zadaniu PHD-TS-122 (2026-12-02; recenzje eksperymenty/recenzje/rozdzial-6-sekcje-6.5.3-6.7-dodatek.md i rozdzial-6-sekcje-6.1-6.5.2.md; wykaz eksperymenty/_build/PHD-TS-122/h/zmiany.md): skrypt czyta też results/runs/**/meta.json; zakres najlepszych epok sieci N-RAW liczony z tych plików zamiast stałej 282--298 z raportu weryfikacji (I3); zastrzeżenia o normalizacji przy ocenie P-MS i o losowaniach wspólnych z eksperymentem adaptacji korekty (I4); zdanie o czasie epoki (D8) i o pomiarze czasu wnioskowania (D7); odesłanie do dodatku app:results:pdui w podpisie tabeli MSE i skrót bezcz. (D13); twarde spacje po jednoliterowych słowach (D14); ziarna w komórkach kontekstowych (recenzja 6.1--6.5.2, D2). Liczby z raportu weryfikacji, których nie ma w plikach wynikowych: przedział i losowania E1 oraz ilorazy E3 w losowaniach (b/RAPORT.md, punkt 7), 53 przebiegi i 92 epoki (Z16).
+PHD-TS-125 (2026-12-02, nowa kompozycja rozdziału 6; pilotaż przyjęty przez autora tego samego dnia; wykaz eksperymenty/_build/PHD-TS-125/p/zmiany.md): dopisano zdania z liczbami, które zniknęły z podrozdziału 6.5, a nie było ich w dodatku: korelacja odchyleń N-PDU a PDU i a obraz jednolity (część A), sieć przeniesiona a obraz średni i a sieć uczona w komórce docelowej (część B), komórki porażek H7 i H7_znane wobec H2 oraz iloraz na cyfrach 5--9 a 0--4, odsetki M7 sieci i regresji (część C), obraz jednolity na losowych pikselach (część D), czasy G-L1 i N-PDU w parach przebiegów (koszt), K5 jako krotność MSE obrazu średniego (kontrole). Runda 2 (recenzja pilotażu eksperymenty/recenzje/rozdzial-6-pilotaz-kompozycji.md): zdanie o korelacji odchyleń bez oceny (D10), PDU a obraz średni i krotności H1 według rozmiaru (I2), rozłączność komórek korzystnych H2 i H4 (I3), 23 z 58 par H6b (I2), 6 par niekorzystnych H6b ze zmianą liczby pomiarów (I6). Klucze z przedrostkami a:pdu_gt_rsr, a:pdu_rsr16, h1:krot*, c4:*, b:H6b:niek:pom, b:H6b:tylko*, a:rdev:*, b:rsr:*, b:wB8*, c:sr:n, c:gorzej*, m7:n04*, m7:l04*, d:H8a:kst, k:gl1:*, k5:r* w zestawie liczb (kopia: eksperymenty/_build/PHD-TS-125/p/rozdzial-6.csv).
+PHD-TS-138 (2026-12-04): część D zweryfikowano niezależnie (zestawienie orkiestratora eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md, raport weryfikatora eksperymenty/_build/weryfikacja-x2b-ood/a/RAPORT.md: zgodne z zastrzeżeniami); zasada ze zlecenia PHD-TS-47 o niezweryfikowanej części D przestała obowiązywać, odsetki M7 dla sieci pozostają niezweryfikowane. W akapicie o części D dopisano skalę przewagi obrazu jednolitego nad siecią (klucze d:H8a:kst:o16 i d:H8a:kst:o8), odniesienie do obrazu średniego dla cyfr z innego zbioru 16x16 (klucze d:H8c:rsr16 i d:H8c:rsr16:fez) oraz cztery zdania o weryfikacji: odtworzenie wyników, nowe losowania pomiarów, sposób odwracania charakterystyki piksela i jasność obrazów. Liczby z trzech ostatnich zdań pochodzą z analiz weryfikatora spoza protokołu eksperymentu (pliki w eksperymenty/_build/weryfikacja-x2b-ood/a/wyniki/), nie z plików wynikowych X2b, i są wpisane w szablonie na stałe; autor zdecydował 2026-12-04, że te trzy zdania zostają w dodatku.
+}
+
+Sekcja podaje dla każdej komórki wyniki eksperymentu z~rozdziału~\ref{chapter:dl_error_reduction}, do których odsyła podrozdział~\ref{sec:dl:results}: MSE wariantów, ilorazy MSE w~porównaniach hipotez H1--H8, wyniki sieci P-MS, koszt i~kontrole poprawności.
+Wszystkie liczby są wynikami symulacji przy szumie stałym w~czasie, dla obrazów cyfr $8\times8$ i~$16\times16$ i~skali fazy $\phasescale=1$, a~nie pomiarami na urządzeniach.
+% ŹRÓDŁO: OPIS.md X2b, sekcje 4 i 5 (zbiory cyfr X2a, symulator macierzy gęstości, szum stały w czasie, skala fazy 1).
+
+\paragraph{Oznaczenia.}
+Warianty mają nazwy z~podrozdziału~\ref{sec:dl:protocol}, a~w~plikach wynikowych eksperymentu te same nazwy małymi literami, bez polskich znaków, z~podkreśleniem w~miejscu łącznika (na przykład \texttt{n\_pdu}); sieć P-MS ma tam klucze \texttt{p\_ms\_raw} i~\texttt{p\_ms\_pdu}, a~warianty wyznaczone z~cyfr 0--4, oznaczone dopiskiem (0--4), mają klucze z~końcówką \texttt{04} albo \texttt{\_c04}.
+Komórkę wyznaczają rozmiar obrazu, poziom szumu i~liczba pomiarów $\nshots$; poziomy, nazwane jak w~dodatku~\ref{app:results:pdui} (słowo bezczynność skrócono tu do bezcz.), to: bez szumu (\texttt{ideal}), param.\ $\times k$ (\texttt{param\_x}$k$), czyli model parametryczny o~$k$-krotnych medianach migawki ibm\_fez, ibm\_fez (\texttt{fez}) oraz ibm\_fez i~Nairobi z~relaksacją w~czasie bezczynności (klucze z~końcówką \texttt{\_idle}).
+Gwiazdka oznacza \glslink{realistic-cell}{komórkę realistyczną}; tylko takie komórki rozstrzygają o~hipotezach, a~sieci P-MAŁA uczono w~nich z~trzema ziarnami, a~w~komórkach kontekstowych tylko N-PDU i~N-RAW, z~jednym ziarnem.
+Iloraz MSE to iloraz średnich MSE wariantu i~odniesienia (poniżej $1$: wariant ma mniejszy błąd), w~nawiasach kwadratowych podano jego $95\%$ przedział bootstrap, a~znaki $^{+}$, $^{-}$ i~$^{\circ}$ oznaczają komórkę albo parę komórek korzystną, niekorzystną i~nierozstrzygniętą dla hipotezy według kryteriów z~podrozdziału~\ref{sec:dl:protocol}.
+% ŹRÓDŁO: OPIS.md X2b, sekcje 5, 6.3--6.5, 10 i 11 oraz zmiana Z15; metrics.csv, kolumny czesc, wariant, oznaczenie, poziom, rola, ziarna; hypotheses.csv, kolumny iloraz, ci_dolny, ci_gorny, kategoria. Ziarna według komórek (PHD-TS-122, recenzja rozdziału 6, sekcje 6.1--6.5.2, D2, przeniesione do dodatku): results/runs/**/meta.json, w komórkach kontekstowych tylko n_pdu i n_raw z ziarnem 0; nazwa bezczynność w dodatku app:results:pdui (recenzja 6.5.3--6.7, D13).
+
+\paragraph{MSE wariantów (część A).}
+Tabela~\ref{tab:dl:app:mse} podaje MSE obrazów testowych każdego wariantu w~każdej komórce, a~dla sieci N-PDU także wskaźnik zysku $S$, czyli jeden minus iloraz jej MSE i~MSE obrazu średniego R-SR, i~korelację odchyleń od obrazu średniego.
+Bez szumu urządzenia sieć ma większy MSE niż jej wejście tylko przy $100\,000$ pomiarów (N-RAW względem RAW dla obu rozmiarów, N-PDU względem PDU dla obrazów $8\times8$), a~przy $8192$ pomiarach obie sieci zmniejszają MSE wejścia.
+% ŹRÓDŁO: metrics.csv, czesc a, poziom ideal, warianty raw, pdu, n_raw, n_pdu (wzorzec sprawdzany w skrypcie liczby.py); weryfikacja-x2b/RAPORT.md, zdanie 6.
+Korelacja odchyleń od obrazu średniego jest dla sieci N-PDU większa niż dla obrazu po korekcie PDU w~14 z~16 komórek realistycznych, a~dla obrazów $16\times16$ przy $8192$ pomiarach wynosi 0,03--0,06, wobec 0,025 dla obrazu jednolitego z~sieci K-STAŁE, który o~konkretnym obrazie nie mówi nic.
+Obraz po korekcie PDU ma większy MSE niż obraz średni w~13 z~16 komórek realistycznych, dla obrazów $16\times16$ od 4,1 do 8,0 razy.
+Sieć N-PDU zmniejsza MSE obrazu po korekcie dla obrazów $8\times8$ od 2,5 do 5,1 razy, a~dla $16\times16$ od 5,2 do 7,4 razy.
+% ŹRÓDŁO (PHD-TS-125, runda 2, recenzja pilotażu I2): metrics.csv, czesc a, warianty pdu i r_sr; hypotheses.csv, H1, kolumna iloraz (klucze a:pdu_gt_rsr, a:pdu_rsr16, h1:krot8, h1:krot16; kontrola w skrypcie).
+% ŹRÓDŁO (PHD-TS-125, zdanie przeniesione z podrozdziału 6.5.1): metrics.csv, czesc a, kolumna r_dev, warianty n_pdu, pdu i k_stale (klucze a:rdev:wiekszy, a:rdev16:8192, a:rdev:kst16; K-STAŁE ma tę samą korelację w każdej komórce danego rozmiaru, kontrola w skrypcie).
+
+\begin{table}[!htb]
+\centering
+\caption[MSE wariantów w~części A]{MSE obrazów testowych w~części A ($269$~obrazów $8\times8$ i~$300$~obrazów $16\times16$): obraz odtworzony (RAW) i~po korekcie (PDU), regresja grzbietowa (L-RAW, L-PDU), filtr Gaussa (F-PDU), korekta ważona niepewnością (B-GK0, B-G, B-P), sieci P-MAŁA (N-RAW, N-PDU, G-L1), a~dla N-PDU wskaźnik $S$ i~korelacja odchyleń od obrazu średniego ($r$ odch.); średnie z~pięciu losowań pomiarów obrazów testowych i~kalibracji (dodatek~\ref{app:results:pdui} podaje dla RAW i~PDU pierwsze z~nich), dla sieci także z~ziaren; obraz średni R-SR ma w~każdej komórce MSE 0,074 ($8\times8$) i~0,048 ($16\times16$), a~obraz jednolity z~sieci K-STAŁE 0,14 i~0,074; $^{*}$komórka realistyczna; kreska: wariantu nie wyznaczano.
+Opracowanie własne.}
+\label{tab:dl:app:mse}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l*{13}{c}@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{bez uczenia}} & \multicolumn{6}{c}{\textbf{metody klasyczne}} & \multicolumn{3}{c}{\textbf{sieci P-MAŁA}} & \multicolumn{2}{c}{\textbf{N-PDU}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-9}\cmidrule(lr){10-12}\cmidrule(l){13-14}
+\textbf{Szum} & RAW & PDU & L-RAW & L-PDU & F-PDU & B-GK0 & B-G & B-P & N-RAW & N-PDU & G-L1 & $S$ & $r$ odch. \\
+\midrule
+\multicolumn{14}{@{}l}{\textit{$8\times8$, $\nshots=8192$}} \\
+bez szumu & 0,0044 & 0,012 & 0,0037 & 0,010 & 0,012 & -- & -- & -- & 0,0039 & 0,0072 & -- & 0,90 & 0,95 \\
+param.\ $\times0{,}1$ & 0,071 & 0,031 & 0,0088 & 0,013 & 0,028 & -- & -- & -- & 0,0071 & 0,011 & -- & 0,85 & 0,92 \\
+param.\ $\times0{,}3$ & 0,21 & 0,055 & 0,014 & 0,020 & 0,047 & -- & -- & -- & 0,012 & 0,017 & -- & 0,77 & 0,88 \\
+param.\ $\times1$$^{*}$ & 0,58 & 0,14 & 0,034 & 0,041 & 0,097 & 0,090 & 0,080 & 0,046 & 0,034 & 0,042 & 0,042 & 0,43 & 0,67 \\
+param.\ $\times3$$^{*}$ & 0,62 & 0,30 & 0,072 & 0,073 & 0,17 & 0,15 & 0,15 & 0,080 & 0,078 & 0,077 & 0,077 & $-0{,}04$ & 0,04 \\
+ibm\_fez$^{*}$ & 0,33 & 0,083 & 0,021 & 0,030 & 0,067 & 0,052 & 0,048 & 0,031 & 0,017 & 0,026 & 0,025 & 0,64 & 0,82 \\
+ibm\_fez, bezcz.$^{*}$ & 0,34 & 0,095 & 0,026 & 0,034 & 0,077 & 0,061 & 0,057 & 0,037 & 0,022 & 0,032 & 0,032 & 0,56 & 0,76 \\
+Nairobi, bezcz.$^{*}$ & 0,51 & 0,23 & 0,064 & 0,067 & 0,14 & 0,14 & 0,14 & 0,079 & 0,076 & 0,072 & 0,073 & 0,02 & 0,21 \\
+\multicolumn{14}{@{}l}{\textit{$8\times8$, $\nshots=100\,000$}} \\
+bez szumu & 0,00035 & 0,00067 & 0,00036 & 0,00071 & 0,00067 & -- & -- & -- & 0,00066 & 0,0010 & -- & 0,99 & 0,99 \\
+param.\ $\times0{,}1$ & 0,068 & 0,0072 & 0,0018 & 0,0031 & 0,0072 & -- & -- & -- & 0,0016 & 0,0023 & -- & 0,97 & 0,98 \\
+param.\ $\times0{,}3$ & 0,21 & 0,014 & 0,0032 & 0,0052 & 0,014 & -- & -- & -- & 0,0026 & 0,0038 & -- & 0,95 & 0,97 \\
+param.\ $\times1$$^{*}$ & 0,61 & 0,040 & 0,0085 & 0,013 & 0,038 & 0,019 & 0,017 & 0,012 & 0,0070 & 0,011 & 0,011 & 0,85 & 0,92 \\
+param.\ $\times3$$^{*}$ & 0,62 & 0,18 & 0,049 & 0,056 & 0,12 & 0,12 & 0,11 & 0,061 & 0,060 & 0,062 & 0,061 & 0,15 & 0,45 \\
+ibm\_fez$^{*}$ & 0,33 & 0,026 & 0,0048 & 0,0084 & 0,026 & 0,011 & 0,011 & 0,0081 & 0,0039 & 0,0065 & 0,0061 & 0,91 & 0,95 \\
+ibm\_fez, bezcz.$^{*}$ & 0,34 & 0,038 & 0,0060 & 0,010 & 0,038 & 0,019 & 0,019 & 0,016 & 0,0049 & 0,0075 & 0,0074 & 0,90 & 0,95 \\
+Nairobi, bezcz.$^{*}$ & 0,52 & 0,11 & 0,031 & 0,042 & 0,097 & 0,080 & 0,073 & 0,051 & 0,028 & 0,043 & 0,041 & 0,42 & 0,68 \\
+\multicolumn{14}{@{}l}{\textit{$16\times16$, $\nshots=8192$}} \\
+bez szumu & 0,0088 & 0,031 & 0,0052 & 0,0099 & 0,025 & -- & -- & -- & 0,0048 & 0,0078 & -- & 0,84 & 0,91 \\
+param.\ $\times0{,}1$ & 0,37 & 0,15 & 0,023 & 0,029 & 0,085 & -- & -- & -- & 0,019 & 0,026 & -- & 0,46 & 0,68 \\
+param.\ $\times0{,}3$ & 0,75 & 0,26 & 0,039 & 0,042 & 0,14 & -- & -- & -- & 0,046 & 0,046 & -- & 0,04 & 0,31 \\
+param.\ $\times1$$^{*}$ & 0,83 & 0,38 & 0,048 & 0,048 & 0,20 & 0,080 & 0,085 & 0,055 & 0,052 & 0,051 & 0,051 & $-0{,}07$ & 0,03 \\
+param.\ $\times3$ & 0,83 & 0,39 & 0,048 & 0,048 & 0,21 & -- & -- & -- & 0,052 & 0,051 & -- & $-0{,}07$ & 0,03 \\
+ibm\_fez$^{*}$ & 0,79 & 0,33 & 0,047 & 0,047 & 0,17 & 0,082 & 0,085 & 0,054 & 0,052 & 0,050 & 0,051 & $-0{,}05$ & 0,06 \\
+ibm\_fez, bezcz.$^{*}$ & 0,64 & 0,35 & 0,047 & 0,048 & 0,19 & 0,083 & 0,088 & 0,056 & 0,052 & 0,051 & 0,051 & $-0{,}07$ & 0,04 \\
+\multicolumn{14}{@{}l}{\textit{$16\times16$, $\nshots=100\,000$}} \\
+bez szumu & 0,00078 & 0,0027 & 0,00073 & 0,0018 & 0,0025 & -- & -- & -- & 0,0011 & 0,0015 & -- & 0,97 & 0,98 \\
+param.\ $\times0{,}1$ & 0,37 & 0,037 & 0,0056 & 0,0087 & 0,027 & -- & -- & -- & 0,0036 & 0,0055 & -- & 0,89 & 0,94 \\
+param.\ $\times0{,}3$ & 0,83 & 0,094 & 0,015 & 0,019 & 0,058 & -- & -- & -- & 0,011 & 0,016 & -- & 0,67 & 0,81 \\
+param.\ $\times1$$^{*}$ & 0,83 & 0,33 & 0,047 & 0,047 & 0,17 & 0,080 & 0,084 & 0,054 & 0,054 & 0,050 & 0,050 & $-0{,}05$ & 0,06 \\
+param.\ $\times3$ & 0,83 & 0,40 & 0,048 & 0,048 & 0,22 & -- & -- & -- & 0,054 & 0,051 & -- & $-0{,}07$ & 0,03 \\
+ibm\_fez$^{*}$ & 0,83 & 0,20 & 0,031 & 0,035 & 0,11 & 0,070 & 0,069 & 0,043 & 0,034 & 0,036 & 0,035 & 0,24 & 0,49 \\
+ibm\_fez, bezcz.$^{*}$ & 0,67 & 0,25 & 0,041 & 0,044 & 0,14 & 0,081 & 0,082 & 0,053 & 0,052 & 0,048 & 0,046 & 0,00 & 0,16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: results/metrics.csv, czesc a, kolumny mse (warianty raw, pdu, l_raw, l_pdu, f_pdu, b_gk0, b_g, b_p, n_raw, n_pdu, g_l1), S i r_dev (wariant n_pdu); w.2--321 (274 wiersze); kreska: brak wiersza (B-*, G-L1 i K-STAŁE tylko w komórkach realistycznych); R-SR i K-STAŁE w podpisie (klucze a:rsr:*, a:kst:*). Zestaw: eksperymenty/weryfikacja-liczb/rozdzial-6.csv, klucze a:mse:<rozmiar>:<pomiary>:<poziom>:<wariant>, a:S:*, a:rdev:*.
+% ŹRÓDŁO dopisku w podpisie (PHD-TS-122, recenzja rozdziału 6, sekcje 6.5.3--6.7, D13): losowanie 0 wejść testowych to zbiory eksperymentu korekty obrazów, z których pochodzą tabele dodatku app:results:pdui (kontrola K1, kontrole.json, dane.komorki.*.k1, różnica najwyżej 3e-8; weryfikacja-x2b/b/RAPORT.md, punkt 2); przykład: 8x8, ibm_fez, 8192: PDU 0,076 w app:results:pdui wobec średniej 0,083 z pięciu losowań tutaj.
+
+\paragraph{Hipotezy H1--H5.}
+Tabele~\ref{tab:dl:app:hyp1} i~\ref{tab:dl:app:hyp2} podają ilorazy MSE w~porównaniach hipotez H1--H5 w~każdej komórce realistycznej.
+Sieć K-STAŁE zwraca obraz jednolity (akapit o~kontrolach), więc o~H2 rozstrzyga porównanie z~R-SR, korzystne dla obrazów $16\times16$ tylko w~komórce ibm\_fez przy $100\,000$ pomiarów.
+% ŹRÓDŁO: hypotheses.csv, H2, porownanie n_pdu~r_sr, kolumna kategoria (klucze h2:*, w tym h2:k16 = 1); weryfikacja-x2b/RAPORT.md, zdanie 2 i zastrzeżenie o K-STAŁE.
+Dla obrazów $16\times16$ przy param.\ $\times1$ i~$8192$ pomiarach parametr regularyzacji regresji L-PDU leży na górnym brzegu siatki, więc regresja jest tam praktycznie obrazem średnim.
+% ŹRÓDŁO: weryfikacja-x2b/b/RAPORT.md, punkt 4 (brzeg siatki: 16x16 param_x1, 8192, L-PDU).
+Komórki korzystne dla H2 (9, porównanie z~R-SR) i~dla H4 (7) są rozłączne i~razem dają wszystkie 16, a~w~żadnej z~komórek korzystnych dla H4 sieć N-RAW nie ma mniejszego MSE niż R-SR: korekta PDU przed siecią pomaga więc tylko tam, gdzie od obrazu średniego nie jest lepsza ani sieć N-PDU (według H2), ani N-RAW (według średnich MSE).
+% ŹRÓDŁO (PHD-TS-125, runda 2, recenzja pilotażu I3): hypotheses.csv, H2 (n_pdu~r_sr) i H4 (n_pdu~n_raw), kolumna kategoria; metrics.csv, czesc a, n_raw i r_sr (klucze c4:h2k, c4:h4k; rozłączność i porównanie z R-SR sprawdzane w skrypcie).
+Werdykt H3b zależy od jedynej komórki niekorzystnej, granicznej ($8\times8$, param.\ $\times3$, $100\,000$ pomiarów: iloraz 1,031, przedział $[1{,}005;\,1{,}057]$, p-wartość po poprawce Holma 0,040, iloraz większy od $1$ w~4 z~$5$ losowań); przy wymogu zgodnego kierunku we wszystkich losowaniach H3b byłaby potwierdzona.
+% ŹRÓDŁO: hypotheses.csv, H3b, 8x8, 100000, param_x3, kolumny iloraz, ci_dolny, ci_gorny, p_holm, ilorazy_losowan (klucze h3b:x3:*); weryfikacja-x2b/a/RAPORT.md, akapit o wrażliwości na próg (14/0/2 przy wymogu 5 z 5 losowań).
+Ilorazy dla ziaren w~porównaniach dwóch sieci (z~K-STAŁE, w~H4, H5 i~H6b) liczono w~parach ziaren o~tym samym numerze; bez parowania dwie komórki H5 ($8\times8$, ibm\_fez, bezcz.) byłyby niekorzystne zamiast nierozstrzygniętych, przy tym samym werdykcie.
+% ŹRÓDŁO: weryfikacja-x2b/RAPORT.md, zastrzeżenie o ilorazach ziaren; a/RAPORT.md, punkt 1 (H5 bez parowania 1/9/6).
+
+\begin{table}[!htb]
+\centering
+\caption[Hipotezy H1--H3a w~komórkach realistycznych]{Hipotezy H1--H3a w~komórkach realistycznych: iloraz MSE sieci N-PDU do MSE odniesienia, jego $95\%$ przedział i~kategoria komórki ($^{+}$ korzystna, $^{-}$ niekorzystna, $^{\circ}$ nierozstrzygnięta); sieć K-STAŁE zwraca obraz jednolity; w~ostatnich wierszach liczby komórek $^{+}$/$^{-}$/$^{\circ}$ i~werdykt, w~H2 dla komórek korzystnych w~obu porównaniach.
+Opracowanie własne.}
+\label{tab:dl:app:hyp1}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \textbf{H1} & \multicolumn{2}{c}{\textbf{H2}} & \textbf{H3a} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(l){5-5}
+\textbf{Szum} & N-PDU / PDU & N-PDU / R-SR & N-PDU / K-STAŁE & N-PDU / L-PDU \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{$8\times8$, $\nshots=8192$}} \\
+param.\ $\times1$ & 0,311$^{+}$ [0,299; 0,324] & 0,572$^{+}$ [0,549; 0,596] & 0,298$^{+}$ [0,285; 0,312] & 1,031$^{-}$ [1,012; 1,049] \\
+param.\ $\times3$ & 0,252$^{+}$ [0,246; 0,258] & 1,041$^{-}$ [1,034; 1,047] & 0,542$^{+}$ [0,529; 0,556] & 1,055$^{-}$ [1,050; 1,060] \\
+ibm\_fez & 0,319$^{+}$ [0,308; 0,329] & 0,357$^{+}$ [0,341; 0,375] & 0,186$^{+}$ [0,179; 0,194] & 0,889$^{+}$ [0,870; 0,907] \\
+ibm\_fez, bezcz. & 0,342$^{+}$ [0,330; 0,354] & 0,439$^{+}$ [0,420; 0,460] & 0,229$^{+}$ [0,220; 0,239] & 0,955$^{+}$ [0,936; 0,975] \\
+Nairobi, bezcz. & 0,312$^{+}$ [0,304; 0,320] & 0,980$^{\circ}$ [0,965; 0,996] & 0,511$^{+}$ [0,496; 0,526] & 1,082$^{-}$ [1,072; 1,092] \\
+\multicolumn{5}{@{}l}{\textit{$8\times8$, $\nshots=100\,000$}} \\
+param.\ $\times1$ & 0,274$^{+}$ [0,265; 0,283] & 0,148$^{+}$ [0,141; 0,154] & 0,077$^{+}$ [0,074; 0,080] & 0,821$^{+}$ [0,803; 0,838] \\
+param.\ $\times3$ & 0,340$^{+}$ [0,330; 0,350] & 0,846$^{+}$ [0,822; 0,870] & 0,441$^{+}$ [0,425; 0,457] & 1,111$^{-}$ [1,097; 1,126] \\
+ibm\_fez & 0,250$^{+}$ [0,242; 0,259] & 0,088$^{+}$ [0,084; 0,092] & 0,046$^{+}$ [0,044; 0,048] & 0,777$^{+}$ [0,756; 0,798] \\
+ibm\_fez, bezcz. & 0,197$^{+}$ [0,191; 0,204] & 0,102$^{+}$ [0,097; 0,106] & 0,053$^{+}$ [0,051; 0,055] & 0,723$^{+}$ [0,704; 0,741] \\
+Nairobi, bezcz. & 0,393$^{+}$ [0,379; 0,409] & 0,580$^{+}$ [0,554; 0,607] & 0,302$^{+}$ [0,290; 0,316] & 1,015$^{\circ}$ [0,993; 1,037] \\
+\multicolumn{5}{@{}l}{\textit{$16\times16$, $\nshots=8192$}} \\
+param.\ $\times1$ & 0,134$^{+}$ [0,129; 0,140] & 1,069$^{-}$ [1,063; 1,075] & 0,693$^{+}$ [0,679; 0,707] & 1,069$^{-}$ [1,063; 1,075] \\
+ibm\_fez & 0,153$^{+}$ [0,146; 0,160] & 1,052$^{-}$ [1,045; 1,059] & 0,682$^{+}$ [0,668; 0,696] & 1,064$^{-}$ [1,057; 1,072] \\
+ibm\_fez, bezcz. & 0,146$^{+}$ [0,140; 0,151] & 1,074$^{-}$ [1,068; 1,079] & 0,696$^{+}$ [0,683; 0,710] & 1,076$^{-}$ [1,070; 1,081] \\
+\multicolumn{5}{@{}l}{\textit{$16\times16$, $\nshots=100\,000$}} \\
+param.\ $\times1$ & 0,153$^{+}$ [0,146; 0,159] & 1,053$^{-}$ [1,046; 1,059] & 0,682$^{+}$ [0,669; 0,696] & 1,060$^{-}$ [1,050; 1,068] \\
+ibm\_fez & 0,184$^{+}$ [0,178; 0,190] & 0,759$^{+}$ [0,736; 0,783] & 0,492$^{+}$ [0,474; 0,511] & 1,044$^{-}$ [1,029; 1,059] \\
+ibm\_fez, bezcz. & 0,193$^{+}$ [0,185; 0,201] & 1,002$^{\circ}$ [0,990; 1,014] & 0,650$^{+}$ [0,635; 0,664] & 1,075$^{-}$ [1,060; 1,090] \\
+\midrule
+$8\times8$: $+/-/\circ$ & 10/0/0 & 8/1/1 & 10/0/0 & 5/4/1 \\
+$16\times16$: $+/-/\circ$ & 6/0/0 & 1/4/1 & 6/0/0 & 0/6/0 \\
+werdykt & potwierdzona & \multicolumn{2}{c}{obalona (korzystne w obu: 9)} & obalona \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: results/hypotheses.csv, hipotezy H1, H2, H3a, kolumny iloraz, ci_dolny, ci_gorny, kategoria; w.2--65 (64 wiersze); liczby kategorii: zliczenia kolumny kategoria (H2 łącznie: kategoria_jednostki); werdykty z reguły OPIS.md X2b, sekcja 11, i zmiany Z15, zgodne z results/hypotheses.json (kontrola w skrypcie). Zestaw: rozdzial-6.csv, klucze h:<hipoteza>:<odniesienie>:<rozmiar>:<pomiary>:<poziom>:il|lo|hi.
+
+\begin{table}[!htb]
+\centering
+\caption[Hipotezy H3b--H5 w~komórkach realistycznych]{Hipotezy H3b--H5 w~komórkach realistycznych, oznaczenia jak w~tabeli~\ref{tab:dl:app:hyp1}.
+Opracowanie własne.}
+\label{tab:dl:app:hyp2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{H3b} & \textbf{H4} & \textbf{H5} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-3}\cmidrule(l){4-4}
+\textbf{Szum} & N-PDU / B-P & N-PDU / N-RAW & N-PDU / G-L1 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{$8\times8$, $\nshots=8192$}} \\
+param.\ $\times1$ & 0,914$^{+}$ [0,881; 0,946] & 1,245$^{-}$ [1,215; 1,277] & 1,014$^{\circ}$ [1,006; 1,023] \\
+param.\ $\times3$ & 0,959$^{+}$ [0,950; 0,968] & 0,980$^{+}$ [0,971; 0,989] & 0,996$^{\circ}$ [0,991; 1,000] \\
+ibm\_fez & 0,856$^{+}$ [0,826; 0,888] & 1,523$^{-}$ [1,490; 1,557] & 1,061$^{-}$ [1,053; 1,068] \\
+ibm\_fez, bezcz. & 0,886$^{+}$ [0,855; 0,917] & 1,447$^{-}$ [1,415; 1,479] & 1,024$^{\circ}$ [1,017; 1,031] \\
+Nairobi, bezcz. & 0,911$^{+}$ [0,896; 0,926] & 0,950$^{+}$ [0,933; 0,967] & 0,998$^{\circ}$ [0,992; 1,005] \\
+\multicolumn{4}{@{}l}{\textit{$8\times8$, $\nshots=100\,000$}} \\
+param.\ $\times1$ & 0,910$^{+}$ [0,879; 0,941] & 1,558$^{-}$ [1,520; 1,596] & 1,037$^{-}$ [1,027; 1,048] \\
+param.\ $\times3$ & 1,031$^{-}$ [1,005; 1,057] & 1,042$^{-}$ [1,018; 1,067] & 1,016$^{-}$ [1,010; 1,022] \\
+ibm\_fez & 0,801$^{+}$ [0,773; 0,831] & 1,675$^{-}$ [1,617; 1,735] & 1,060$^{-}$ [1,048; 1,073] \\
+ibm\_fez, bezcz. & 0,477$^{+}$ [0,459; 0,495] & 1,521$^{-}$ [1,480; 1,563] & 1,011$^{\circ}$ [1,002; 1,021] \\
+Nairobi, bezcz. & 0,835$^{+}$ [0,804; 0,866] & 1,523$^{-}$ [1,474; 1,573] & 1,045$^{-}$ [1,033; 1,057] \\
+\multicolumn{4}{@{}l}{\textit{$16\times16$, $\nshots=8192$}} \\
+param.\ $\times1$ & 0,933$^{+}$ [0,919; 0,947] & 0,975$^{+}$ [0,970; 0,980] & 1,000$^{\circ}$ [0,999; 1,000] \\
+ibm\_fez & 0,930$^{+}$ [0,914; 0,946] & 0,964$^{+}$ [0,960; 0,969] & 0,980$^{+}$ [0,975; 0,986] \\
+ibm\_fez, bezcz. & 0,916$^{+}$ [0,903; 0,928] & 0,978$^{+}$ [0,971; 0,987] & 1,000$^{\circ}$ [0,999; 1,000] \\
+\multicolumn{4}{@{}l}{\textit{$16\times16$, $\nshots=100\,000$}} \\
+param.\ $\times1$ & 0,932$^{+}$ [0,917; 0,947] & 0,924$^{+}$ [0,915; 0,933] & 1,000$^{\circ}$ [0,999; 1,000] \\
+ibm\_fez & 0,844$^{+}$ [0,824; 0,864] & 1,065$^{-}$ [1,045; 1,086] & 1,042$^{-}$ [1,035; 1,049] \\
+ibm\_fez, bezcz. & 0,898$^{+}$ [0,882; 0,915] & 0,915$^{+}$ [0,907; 0,923] & 1,036$^{-}$ [1,026; 1,047] \\
+\midrule
+$8\times8$: $+/-/\circ$ & 9/1/0 & 2/8/0 & 0/5/5 \\
+$16\times16$: $+/-/\circ$ & 6/0/0 & 5/1/0 & 1/2/3 \\
+werdykt & częściowo potwierdzona & obalona & obalona \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: results/hypotheses.csv, hipotezy H3b, H4, H5, kolumny iloraz, ci_dolny, ci_gorny, kategoria; w.66--113 (48 wierszy); liczby kategorii: zliczenia kolumny kategoria (H2 łącznie: kategoria_jednostki); werdykty z reguły OPIS.md X2b, sekcja 11, i zmiany Z15, zgodne z results/hypotheses.json (kontrola w skrypcie). Zestaw: rozdzial-6.csv, klucze h:<hipoteza>:<odniesienie>:<rozmiar>:<pomiary>:<poziom>:il|lo|hi.
+
+\paragraph{Przenoszenie między komórkami (część B).}
+Tabela~\ref{tab:dl:app:transfer} zestawia $68$ par komórek tego samego rozmiaru ($52$ ze zmianą poziomu szumu i~$16$ ze zmianą liczby pomiarów), w~których sieć uczoną w~komórce A oceniano na wejściu z~komórki B, z~korektą PDU skalibrowaną w~B; hipoteza H6a jest potwierdzona, a~H6b częściowo potwierdzona.
+% ŹRÓDŁO: hypotheses.csv, H6a i H6b, kolumny poziom_zrodlowy, pomiary_zrodlowe, poziom, pomiary, kategoria (klucze h6:*, b:H6a:*, b:H6b:*); OPIS.md X2b, sekcja 6.5 (52 + 16 par).
+Jedyna para niekorzystna dla H6a to $8\times8$, param.\ $\times3\to{}$ibm\_fez przy $100\,000$ pomiarów (iloraz 1,351), a~nierozstrzygnięte są pary param.\ $\times3\to{}$ibm\_fez, bezcz.\ i~Nairobi, bezcz.${}\to{}$ibm\_fez, także obrazów $8\times8$ przy $100\,000$ pomiarów.
+% ŹRÓDŁO: hypotheses.csv, H6a i H6b, kolumny poziom_zrodlowy, pomiary_zrodlowe, poziom, pomiary, kategoria, iloraz (klucze h6a:*, b:H6*:werdykt; zbiory par sprawdzane w skrypcie).
+Pary niekorzystne dla H6b (8) dotyczą wyłącznie obrazów $8\times8$: ibm\_fez${}\to{}$ibm\_fez, bezcz.\ i~odwrotnie przy $8192$ pomiarach oraz zmiany liczby pomiarów w~obu kierunkach przy param.\ $\times1$, ibm\_fez i~ibm\_fez, bezcz.
+% ŹRÓDŁO: hypotheses.csv, H6b, kolumna kategoria (klucz h6b:niek:n; zbiór par sprawdzany w skrypcie; 6 z nich ze zmianą liczby pomiarów, klucz b:H6b:niek:pom).
+W~23 z~58 par korzystnych dla H6b (w~tym 22 dla obrazów $8\times8$) od obrazu średniego R-SR ma mniejszy średni MSE tylko sieć N-PDU, a~sieć N-RAW nie (porównanie średnich, bez testu).
+% ŹRÓDŁO (PHD-TS-125, runda 2, recenzja pilotażu I2, wariant opcjonalny): metrics.csv, czesc b, warianty n_pdu i n_raw, wobec czesc a, r_sr w komórce B, w parach korzystnych H6b (klucze b:H6b:tylko, b:H6b:tylko8; kontrola w skrypcie).
+Średni MSE sieci przeniesionej jest mniejszy od MSE obrazu średniego R-SR w~35 z~50 par obrazów $8\times8$ i~w~1 z~18 par $16\times16$ (porównanie średnich, bez testu), a~dla obrazów $8\times8$ jest od 1,024 do 5,399 razy (mediana 1,373) większy niż MSE sieci uczonej w~komórce B.
+% ŹRÓDŁO (PHD-TS-125, liczby przeniesione z podrozdziału 6.5.3): metrics.csv, czesc b, wariant n_pdu, wobec czesc a, warianty r_sr i n_pdu w komórce B (klucze b:rsr:*, b:wB8, b:wB8:med; dawniej eksperymenty/_build/PHD-TS-122/g/liczby_g.py, punkt 8).
+
+\begin{table}[!htb]
+\centering
+\caption[Przenoszenie sieci N-PDU między komórkami]{Przenoszenie sieci N-PDU między komórkami tego samego rozmiaru (część B), według zmiany z~komórki A na B (poziom szumu przy danej liczbie pomiarów albo liczba pomiarów przy tym samym poziomie): liczba par, liczby par $^{+}$/$^{-}$/$^{\circ}$ i~zakres ilorazu MSE w~H6a (N-PDU uczona w~A do PDU skalibrowanej w~B) i~H6b (N-PDU do N-RAW, obie uczone w~A) oraz zakres ilorazu MSE N-PDU uczonej w~A do N-PDU uczonej w~B (opisowo).
+Opracowanie własne.}
+\label{tab:dl:app:transfer}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{\textbf{H6a}} & \multicolumn{2}{c}{\textbf{H6b}} & \textbf{A / B} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-8}
+\textbf{Rozmiar} & \textbf{Zmiana} & \textbf{Pary} & $+/-/\circ$ & iloraz & $+/-/\circ$ & iloraz & iloraz \\
+\midrule
+$8\times8$ & poziom, $\nshots=8192$ & 20 & 20/0/0 & 0,260--0,864 & 18/2/0 & 0,339--1,357 & 1,031--2,710 \\
+ & poziom, $\nshots=100\,000$ & 20 & 17/1/2 & 0,212--1,351 & 20/0/0 & 0,039--0,835 & 1,024--5,399 \\
+ & $\nshots$: $8192\to100\,000$ & 5 & 5/0/0 & 0,405--0,584 & 2/3/0 & 0,833--1,615 & 1,191--2,315 \\
+ & $\nshots$: $100\,000\to8192$ & 5 & 5/0/0 & 0,312--0,458 & 1/3/1 & 0,678--1,460 & 1,239--1,471 \\
+\addlinespace[2pt]
+$16\times16$ & poziom, $\nshots=8192$ & 6 & 6/0/0 & 0,134--0,156 & 6/0/0 & 0,723--0,960 & 0,989--1,017 \\
+ & poziom, $\nshots=100\,000$ & 6 & 6/0/0 & 0,153--0,244 & 6/0/0 & 0,147--0,821 & 1,005--1,376 \\
+ & $\nshots$: $8192\to100\,000$ & 3 & 3/0/0 & 0,155--0,246 & 3/0/0 & 0,934--0,975 & 1,012--1,336 \\
+ & $\nshots$: $100\,000\to8192$ & 3 & 3/0/0 & 0,134--0,204 & 2/0/1 & 0,903--0,983 & 1,000--1,331 \\
+\midrule
+razem & & 68 & 65/1/2 &  & 58/8/2 &  & \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: results/hypotheses.csv, hipotezy H6a i H6b (w.114--181 (68 wierszy) i w.182--249 (68 wierszy)), kolumny poziom_zrodlowy, pomiary_zrodlowe, poziom, pomiary, iloraz, kategoria; ostatnia kolumna: results/metrics.csv, czesc b, wariant n_pdu, wobec czesc a, wariant n_pdu w komórce B (iloraz średnich MSE, bez testu); werdykty z reguły OPIS.md X2b, sekcja 11, zgodne z hypotheses.json. Zestaw: rozdzial-6.csv, klucze b:*.
+
+\paragraph{Klasy wyłączone z~uczenia (część C).}
+Tabela~\ref{tab:dl:app:classes} podaje MSE na cyfrach 5--9 ze zbioru testowego ($134$~obrazy $8\times8$ i~$150$~obrazów $16\times16$) wariantów wyznaczonych z~cyfr 0--4 i~miarę M7, czyli odsetek obrazów cyfr 5--9 przypisanych do klas 0--4 przez regresję logistyczną nauczoną na oryginałach zbioru uczącego.
+Sieć N-PDU (0--4) ma mniejszy MSE niż PDU we wszystkich 16 komórkach, więc o~H7 rozstrzyga porównanie z~obrazem średnim cyfr 0--4; na cyfrach 0--4 ze zbioru testowego ($135$ i~$150$ obrazów, porównanie opisowe) ta sama sieć wygrywa z~PDU w~16 komórkach, a~z~obrazem średnim cyfr 0--4 w~11 (przegrywa w~5).
+% ŹRÓDŁO: hypotheses.csv, H7 i H7_znane, porownania n_pdu_c04~pdu i n_pdu_c04~r_sr04, kolumna kategoria; metrics.csv, czesc c, n_obrazow (klucze c:*).
+Każda z~5 komórek przegranych na cyfrach 0--4 należy do 7 komórek niekorzystnych dla H7, a~te są dokładnie komórkami, w~których sieć uczona na wszystkich cyfrach nie jest lepsza od obrazu średniego (niekorzystnymi albo nierozstrzygniętymi dla H2); iloraz MSE sieci do MSE obrazu średniego cyfr 0--4 jest na cyfrach 5--9 większy niż na cyfrach 0--4 we wszystkich 10 komórkach $8\times8$ i~w~3 z~6 komórek $16\times16$.
+% ŹRÓDŁO (PHD-TS-125, zdania przeniesione z podrozdziału 6.5.3): hypotheses.csv, H7, H7_znane (n_pdu_c04~r_sr04) i H2 (n_pdu~r_sr), kolumny kategoria i iloraz (klucze c:sr:n, c:gorzej8, c:gorzej16; równość zbiorów komórek sprawdzana w skrypcie; dawniej eksperymenty/_build/PHD-TS-122/g/liczby_g.py, punkt 7).
+Klasyfikator przypisuje do klas 0--4 1,5\% oryginałów cyfr 5--9 dla obrazów $8\times8$ i~4,7\% dla $16\times16$ (trafność na oryginałach testowych 95,2\% i~87,3\%), a~obrazów po samej korekcie PDU od 3 do 65\% (przy $8192$ pomiarach od 20 do 61\%), więc M7 nie mierzy wyłącznie skłonności metod opartych na uczeniu do odtwarzania kształtów znanych klas; odsetków dla sieci nie zweryfikowano niezależnie.
+Wyników sieci N-PDU (0--4) klasyfikator przypisuje do klas 0--4 od 5 do 98\%, w~każdej z~16 komórek nie mniej niż wyników PDU, a~wyników regresji L-PDU (0--4) od 6 do 100\%, więcej niż sieci w~9 komórkach.
+% ŹRÓDŁO (PHD-TS-125, liczby przeniesione z podrozdziału 6.5.3): m7_przypisania_klas.json, pola n_pdu_c04_ziarno0--2 (średnia), pdu i l_pdu04 (klucze m7:n04*, m7:l04*).
+% ŹRÓDŁO: m7_przypisania_klas.json, pola oryginaly, dokladnosc_klasyfikatora_oryginaly_test i pdu (klucze m7:*); weryfikacja-x2b/RAPORT.md, zdanie 7 i ,,Czego nie zweryfikowano'' (zakres 20--61% z raportu dotyczy tylko 8192 pomiarów).
+
+\begin{table}[!htb]
+\centering
+\caption[Klasy wyłączone z~uczenia]{Klasy wyłączone z~uczenia (część C), cyfry 5--9 ze zbioru testowego: MSE obrazu po korekcie (PDU) i~wariantów wyznaczonych z~cyfr 0--4 (obraz średni R-SR, regresja L-PDU, sieci N-RAW i~N-PDU), iloraz MSE N-PDU (0--4) do R-SR (0--4) z~kategorią dla H7 (porównanie z~PDU jest korzystne w~każdej komórce) oraz miara M7 w~procentach; M7 sieci to średnia z~trzech ziaren, niezweryfikowana niezależnie.
+Opracowanie własne.}
+\label{tab:dl:app:classes}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{\textbf{wyznaczone z~cyfr 0--4}} & \textbf{H7} & \multicolumn{3}{c}{\textbf{M7 [\%]}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-7}\cmidrule(l){8-10}
+\textbf{Szum} & PDU & R-SR & L-PDU & N-RAW & N-PDU & N-PDU / R-SR & PDU & L-PDU & N-PDU \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{$8\times8$, $\nshots=8192$}} \\
+param.\ $\times1$ & 0,14 & 0,075 & 0,055 & 0,057 & 0,061 & 0,813$^{+}$ & 37 & 81 & 81 \\
+param.\ $\times3$ & 0,30 & 0,075 & 0,076 & 0,080 & 0,081 & 1,073$^{-}$ & 60 & 72 & 91 \\
+ibm\_fez & 0,083 & 0,075 & 0,041 & 0,032 & 0,043 & 0,572$^{+}$ & 20 & 48 & 49 \\
+ibm\_fez, bezcz. & 0,095 & 0,075 & 0,047 & 0,041 & 0,051 & 0,684$^{+}$ & 21 & 59 & 51 \\
+Nairobi, bezcz. & 0,23 & 0,075 & 0,077 & 0,084 & 0,082 & 1,087$^{-}$ & 55 & 93 & 96 \\
+\multicolumn{10}{@{}l}{\textit{$8\times8$, $\nshots=100\,000$}} \\
+param.\ $\times1$ & 0,040 & 0,075 & 0,019 & 0,013 & 0,016 & 0,215$^{+}$ & 5 & 11 & 8 \\
+param.\ $\times3$ & 0,18 & 0,075 & 0,068 & 0,082 & 0,077 & 1,020$^{\circ}$ & 47 & 85 & 92 \\
+ibm\_fez & 0,026 & 0,075 & 0,012 & 0,0085 & 0,0094 & 0,125$^{+}$ & 3 & 6 & 5 \\
+ibm\_fez, bezcz. & 0,038 & 0,075 & 0,015 & 0,010 & 0,013 & 0,169$^{+}$ & 7 & 6 & 7 \\
+Nairobi, bezcz. & 0,11 & 0,075 & 0,055 & 0,055 & 0,062 & 0,823$^{+}$ & 49 & 67 & 65 \\
+\multicolumn{10}{@{}l}{\textit{$16\times16$, $\nshots=8192$}} \\
+param.\ $\times1$ & 0,38 & 0,048 & 0,048 & 0,053 & 0,051 & 1,055$^{-}$ & 44 & 100 & 98 \\
+ibm\_fez & 0,33 & 0,048 & 0,048 & 0,055 & 0,051 & 1,066$^{-}$ & 54 & 89 & 95 \\
+ibm\_fez, bezcz. & 0,35 & 0,048 & 0,048 & 0,053 & 0,051 & 1,062$^{-}$ & 61 & 100 & 97 \\
+\multicolumn{10}{@{}l}{\textit{$16\times16$, $\nshots=100\,000$}} \\
+param.\ $\times1$ & 0,33 & 0,048 & 0,049 & 0,056 & 0,050 & 1,037$^{-}$ & 65 & 96 & 91 \\
+ibm\_fez & 0,20 & 0,048 & 0,040 & 0,041 & 0,041 & 0,848$^{+}$ & 44 & 77 & 75 \\
+ibm\_fez, bezcz. & 0,25 & 0,048 & 0,047 & 0,059 & 0,050 & 1,041$^{-}$ & 54 & 82 & 96 \\
+\midrule
+\multicolumn{6}{@{}l}{$8\times8$: $+/-/\circ$} & 7/2/1 & & & \\
+\multicolumn{6}{@{}l}{$16\times16$: $+/-/\circ$} & 1/5/0 & & & \\
+\multicolumn{6}{@{}l}{werdykt} & obalona & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: results/metrics.csv, czesc c, podzbior nowe, kolumna mse (w.458--553 (80 wierszy)); results/hypotheses.csv, H7, porownanie n_pdu_c04~r_sr04, kolumny iloraz i kategoria (w.266--281 (16 wierszy)); results/m7_przypisania_klas.json, pola pdu, l_pdu04, n_pdu_c04 (średnia z pól n_pdu_c04_ziarno0--2) dla kluczy <rozmiar>_shots<pomiary>__<poziom>. Zestaw: rozdzial-6.csv, klucze c:* i m7:*.
+
+\paragraph{Obrazy spoza rozkładu (część D).}
+Tabela~\ref{tab:dl:app:ood} podaje MSE PDU i~sieci N-PDU z~części A na $300$ obrazach każdego rodzaju i~rozmiaru: losowych pikselach (H8a), figurach geometrycznych (H8b) i~cyfrach z~innego zbioru (H8c).
+Obraz średni cyfr R-SR ma na nich MSE 0,19, 0,19 i~0,10 dla obrazów $8\times8$ oraz 0,25, 0,25 i~0,15 dla $16\times16$.
+% ŹRÓDŁO: metrics.csv, czesc d, wariant r_sr (taki sam w każdej komórce danego rozmiaru i rodzaju; klucze d:rsr:*).
+W~każdej z~5 komórek korzystnych dla H8a obraz jednolity z~sieci K-STAŁE ma na losowych pikselach jeszcze mniejszy MSE niż sieć N-PDU: o~1,7--3,8\% w~czterech komórkach $16\times16$ i~o~31\% w~komórce $8\times8$.
+% ŹRÓDŁO (PHD-TS-125, zdanie przeniesione z podrozdziału 6.5.3): metrics.csv, czesc d, typ_ood piksele, warianty k_stale i n_pdu w komórkach korzystnych H8a (hypotheses.csv; klucz d:H8a:kst; kontrola w skrypcie); skala różnicy dopisana w PHD-TS-138: 1 - mse(k_stale)/mse(n_pdu), klucze d:H8a:kst:o16 i d:H8a:kst:o8.
+Dla cyfr z~innego zbioru MSE sieci N-PDU stanowi w~pięciu z~sześciu komórek $16\times16$ 94--100\% MSE obrazu średniego R-SR, a~w~szóstej (ibm\_fez przy $100\,000$ pomiarów) 72\%; porównanie jest opisowe, bez testu.
+% ŹRÓDŁO (PHD-TS-138): metrics.csv, czesc d, typ_ood cyfry2, rozmiar 16x16, mse(n_pdu)/mse(r_sr) (klucze d:H8c:rsr16 i d:H8c:rsr16:fez; kontrola w skrypcie).
+Wyniki tej części odtworzono w~niezależnej weryfikacji: wejścia i~kalibrację PDU wylosowano ponownie z~zapisanych rozkładów dokładnych tymi samymi ziarnami, a~MSE wszystkich wariantów i~porównania H8a--H8c obliczono osobnym kodem z~zapisanych parametrów regresji i~wag sieci; symulacji obwodów, uczenia sieci ani dopasowania regresji nie powtarzano.
+% ŹRÓDŁO: eksperymenty/_build/weryfikacja-x2b-ood/a/RAPORT.md, punkty 2 i 3 (936 000 wartości MSE z 48 plików per_image/d i 576 pól wierszy H8a--H8c zgodnych) oraz ,,Czego nie zweryfikowano''; zestawienie orkiestratora: eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md.
+Przy trzech zestawach po pięć nowych losowań pomiarów kategoria porównania była taka sama jak w~tabeli w~$143$ ze~$144$ przypadków, a~liczba komórek niekorzystnych dla H8a i~H8b wynosiła za każdym razem $10$; w~jednym zestawie sieć N-PDU miała jednak w~jednej z~komórek korzystnych dla H8a ($16\times16$, ibm\_fez z~bezczynnością, $8192$ pomiary) mniejszy MSE niż obraz jednolity.
+% ŹRÓDŁO (analiza weryfikatora spoza protokołu, liczby wpisane na stałe): eksperymenty/_build/weryfikacja-x2b-ood/a/wyniki/s4_podsumowanie_stdout.txt (ta sama kategoria 16/16 albo 15/16 w dziewięciu grupach, niekorzystne 10 dla H8a i H8b w zestawach A, B i C); s4_B_stdout.txt, wiersz 16x16_shots8192__fez_idle (N-PDU 0,2188 wobec K-STAŁE 0,2195); a/RAPORT.md, punkty 4 i 5.1.
+Liczba $10$ zależy od sposobu odwracania charakterystyki piksela tam, gdzie jest ona płaska: wartości równej poziomowi płaskiego odcinka eksperyment przypisuje jego środek, a~przy przypisaniu końca odcinka komórka $16\times16$ ibm\_fez z~bezczynnością przy $100\,000$ pomiarów staje się dla losowych pikseli i~dla figur nierozstrzygnięta, co daje $9$ z~$16$.
+% ŹRÓDŁO (analiza weryfikatora spoza protokołu, liczby wpisane na stałe): eksperymenty/_build/weryfikacja-x2b-ood/a/wyniki/s3_stdout.txt, wiersz ,,Alternatywna implementacja PDU'' (H8a: iloraz 1,075 -> 1,034; H8b: 1,280 -> 1,224; obie z niekorzystnej na nierozstrzygniętą); a/RAPORT.md, punkt 6.
+Losowe piksele i~figury mają średnią jasność 0,50--0,51, a~cyfry, na których uczono sieć, 0,31 ($8\times8$) i~0,13 ($16\times16$), więc H8a i~H8b łączą zmianę kształtów ze zmianą zakresu jasności.
+% ŹRÓDŁO (poza protokołem, liczby wpisane na stałe; przeliczone przez orkiestratora): pix2pix-po-pdu/results/ood/obrazy_8x8.npz i obrazy_16x16.npz, tablice piksele__images_u8 i figury__images_u8 (średnie 0,4997, 0,5149, 0,5007, 0,5076); lpiqe-pdu-pix2pix/results/dataset_8x8_exact.npz i dataset_16x16_exact.npz, tablica originals (0,3053 i 0,1304); a/RAPORT.md, punkt 6.
+
+\begin{table}[!htb]
+\centering
+\caption[Obrazy spoza rozkładu zbioru uczącego]{Obrazy spoza rozkładu zbioru uczącego (część D), po $300$~obrazów każdego rodzaju i~rozmiaru: MSE obrazu po korekcie (PDU) i~sieci N-PDU uczonej na cyfrach oraz iloraz MSE N-PDU / PDU z~kategorią; w~ostatnich wierszach liczby komórek $^{+}$/$^{-}$/$^{\circ}$ i~werdykt.
+Opracowanie własne.}
+\label{tab:dl:app:ood}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{losowe piksele (H8a)}} & \multicolumn{3}{c}{\textbf{figury (H8b)}} & \multicolumn{3}{c}{\textbf{inne cyfry (H8c)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+\textbf{Szum} & PDU & N-PDU & iloraz & PDU & N-PDU & iloraz & PDU & N-PDU & iloraz \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{$8\times8$, $\nshots=8192$}} \\
+param.\ $\times1$ & 0,11 & 0,19 & 1,77$^{-}$ & 0,10 & 0,17 & 1,71$^{-}$ & 0,14 & 0,078 & 0,57$^{+}$ \\
+param.\ $\times3$ & 0,24 & 0,18 & 0,75$^{+}$ & 0,22 & 0,17 & 0,78$^{+}$ & 0,31 & 0,10 & 0,33$^{+}$ \\
+ibm\_fez & 0,065 & 0,18 & 2,70$^{-}$ & 0,060 & 0,15 & 2,47$^{-}$ & 0,085 & 0,043 & 0,50$^{+}$ \\
+ibm\_fez, bezcz. & 0,077 & 0,19 & 2,46$^{-}$ & 0,067 & 0,16 & 2,43$^{-}$ & 0,091 & 0,057 & 0,63$^{+}$ \\
+Nairobi, bezcz. & 0,19 & 0,19 & 1,00$^{\circ}$ & 0,15 & 0,18 & 1,15$^{\circ}$ & 0,21 & 0,096 & 0,47$^{+}$ \\
+\multicolumn{10}{@{}l}{\textit{$8\times8$, $\nshots=100\,000$}} \\
+param.\ $\times1$ & 0,025 & 0,13 & 5,27$^{-}$ & 0,022 & 0,11 & 5,28$^{-}$ & 0,040 & 0,018 & 0,46$^{+}$ \\
+param.\ $\times3$ & 0,15 & 0,20 & 1,36$^{-}$ & 0,13 & 0,18 & 1,39$^{-}$ & 0,18 & 0,094 & 0,54$^{+}$ \\
+ibm\_fez & 0,013 & 0,11 & 8,66$^{-}$ & 0,010 & 0,11 & 10,15$^{-}$ & 0,024 & 0,012 & 0,50$^{+}$ \\
+ibm\_fez, bezcz. & 0,021 & 0,11 & 5,41$^{-}$ & 0,013 & 0,10 & 7,95$^{-}$ & 0,028 & 0,011 & 0,41$^{+}$ \\
+Nairobi, bezcz. & 0,080 & 0,20 & 2,52$^{-}$ & 0,053 & 0,17 & 3,19$^{-}$ & 0,081 & 0,062 & 0,77$^{+}$ \\
+\multicolumn{10}{@{}l}{\textit{$16\times16$, $\nshots=8192$}} \\
+param.\ $\times1$ & 0,27 & 0,23 & 0,86$^{+}$ & 0,26 & 0,23 & 0,89$^{+}$ & 0,35 & 0,15 & 0,42$^{+}$ \\
+ibm\_fez & 0,24 & 0,23 & 0,95$^{+}$ & 0,23 & 0,23 & 0,99$^{\circ}$ & 0,31 & 0,14 & 0,47$^{+}$ \\
+ibm\_fez, bezcz. & 0,25 & 0,22 & 0,89$^{+}$ & 0,23 & 0,22 & 0,95$^{\circ}$ & 0,33 & 0,14 & 0,44$^{+}$ \\
+\multicolumn{10}{@{}l}{\textit{$16\times16$, $\nshots=100\,000$}} \\
+param.\ $\times1$ & 0,24 & 0,23 & 0,94$^{+}$ & 0,23 & 0,22 & 0,99$^{\circ}$ & 0,31 & 0,14 & 0,46$^{+}$ \\
+ibm\_fez & 0,16 & 0,22 & 1,43$^{-}$ & 0,14 & 0,17 & 1,26$^{-}$ & 0,19 & 0,10 & 0,57$^{+}$ \\
+ibm\_fez, bezcz. & 0,20 & 0,22 & 1,07$^{-}$ & 0,16 & 0,21 & 1,28$^{-}$ & 0,25 & 0,14 & 0,54$^{+}$ \\
+\midrule
+$8\times8$: $+/-/\circ$ & \multicolumn{3}{c}{1/8/1} & \multicolumn{3}{c}{1/8/1} & \multicolumn{3}{c}{10/0/0} \\
+$16\times16$: $+/-/\circ$ & \multicolumn{3}{c}{4/2/0} & \multicolumn{3}{c}{1/2/3} & \multicolumn{3}{c}{6/0/0} \\
+werdykt & \multicolumn{3}{c}{obalona (5/10/1)} & \multicolumn{3}{c}{obalona (2/10/4)} & \multicolumn{3}{c}{potwierdzona (16/0/0)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: results/metrics.csv, czesc d, typ_ood piksele, figury, cyfry2, warianty pdu i n_pdu, kolumna mse (w.651--985 (96 wierszy)); results/hypotheses.csv, H8a, H8b, H8c, kolumny iloraz i kategoria; część D zweryfikowana niezależnie 2026-12-04 (eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md, PHD-TS-138). Zestaw: rozdzial-6.csv, klucze d:*.
+
+\paragraph{Sieć P-MS (część E).}
+Tabela~\ref{tab:dl:app:pms} porównuje sieć P-MS, uczoną z~jednym ziarnem, z~siecią P-MAŁA w~komórkach odpowiadających eksperymentom E1--E4 preprintu (podrozdział~\ref{sec:dl:protocol}).
+P-MS ma mniejszy MSE tylko w~odpowiedniku E1 (iloraz 0,908, przedział $[0{,}893;\,0{,}924]$, mniejszy MSE w~każdym z~$5$ losowań), a~w~E2--E4 większy (w~E3 nie w~każdym losowaniu); przy jednym ziarnie, uczeniu na procesorze graficznym bez powtarzalności bitowej i~ocenie z~normalizacją wsadową ze statystyk ocenianego obrazu (w~sieci P-MAŁA ze statystyk z~uczenia) wyniki te są opisowe.
+% ŹRÓDŁO: metrics.csv, czesc e i czesc a (klucze e:*); przedział ilorazu i wynik w losowaniach: weryfikacja-x2b/RAPORT.md, zdanie 5 (nie ma ich w plikach wynikowych); OPIS.md X2b, sekcje 6.2 i 13, punkt 7. PHD-TS-122 (recenzja rozdziału 6, sekcje 6.5.3--6.7, I4 i D9): normalizacja przy ocenie: OPIS.md X2b, zmiana Z7 (P-MS ze statystyk ocenianego obrazu, P-MAŁA w trybie wnioskowania), uczenie.py, _ms_eval_mode; weryfikacja-x2b/b/RAPORT.md, punkt 7 i zastrzeżenie 5; ilorazy E3 w poszczególnych losowaniach 0,98--1,13 (b/RAPORT.md, punkt 7; nie ma ich w plikach wynikowych).
+
+\begin{table}[!htb]
+\centering
+\caption[Sieć P-MS i~sieć P-MAŁA w~odpowiednikach eksperymentów E1--E4]{Sieć P-MS (jedno ziarno; MSE i~jego $95\%$ przedział) i~P-MAŁA (średnia i~zakres trzech ziaren) w~komórkach odpowiadających eksperymentom E1--E4 preprintu: iloraz MSE P-MS / P-MAŁA i~MSE obrazu po korekcie (PDU) w~tej komórce.
+Opracowanie własne.}
+\label{tab:dl:app:pms}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{\textbf{P-MS}} & \multicolumn{2}{c}{\textbf{P-MAŁA}} & & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & \textbf{Komórka} & \textbf{Sieć} & MSE & przedział & MSE & ziarna & \textbf{Iloraz} & \textbf{PDU} \\
+\midrule
+E1 & $16\times16$, ibm\_fez, $100\,000$ & N-RAW & 0,031 & [0,030; 0,032] & 0,034 & 0,034 & 0,908 & 0,20 \\
+E2 & $8\times8$, Nairobi, bezcz., $8192$ & N-RAW & 0,087 & [0,084; 0,090] & 0,076 & 0,075--0,077 & 1,138 & 0,23 \\
+E3 & $16\times16$, ibm\_fez, $100\,000$ & N-PDU & 0,038 & [0,037; 0,039] & 0,036 & 0,036 & 1,043 & 0,20 \\
+E4 & $8\times8$, Nairobi, bezcz., $8192$ & N-PDU & 0,093 & [0,090; 0,095] & 0,072 & 0,072--0,073 & 1,280 & 0,23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: results/metrics.csv, czesc e (p_ms_raw, p_ms_pdu: mse, mse_ci_dolny, mse_ci_gorny) i czesc a w tej samej komórce (n_raw albo n_pdu: mse, mse_ziarna; pdu: mse); w.986, w.298, w.289, w.987, w.88, w.79, w.988, w.299, w.289, w.989, w.89, w.79; iloraz = mse P-MS / mse P-MAŁA. Zestaw: rozdzial-6.csv, klucze e:*.
+
+\paragraph{Koszt.}
+Tabela~\ref{tab:dl:app:cost} podaje koszt sieci (porównanie liczby parametrów sieci P-MS z~preprintem: tabela~\ref{tab:dl:arch}); każdy obraz danych to jeden obwód zmierzony raz, a~sieć K-STAŁE uczy się na samych oryginałach.
+Sieci P-MAŁA uczono na procesorze, po jednym wątku w~każdym z~około $12$ równoczesnych przebiegów, z~zatrzymaniem wczesnym, a~P-MS na procesorze graficznym; czasów i~liczby parametrów nie zweryfikowano niezależnie.
+% ŹRÓDŁO: koszt.csv (kolumny w źródle tabeli); OPIS.md X2b, sekcja 6.1 (12 procesów), zmiany Z14 i Z16; tables.md, sekcja 10 (czas wnioskowania mierzony na procesorze jednym wątkiem, także dla P-MS); weryfikacja-x2b/RAPORT.md, ,,Czego nie zweryfikowano''.
+Czas uczenia zależał od warunków pracy komputera (czas jednej epoki tego samego wariantu różni się między przebiegami do 3,8 razy) i~od zatrzymania wczesnego, więc czasy różnych wariantów i~części eksperymentu można porównywać tylko co do rzędu wielkości.
+W~parach przebiegów o~tych samych komórkach realistycznych i~ziarnach generator G-L1 uczył się średnio 12,5~min wobec 26,6~min sieci N-PDU dla obrazów $8\times8$ (30 par) i~46,0 wobec 103,1~min dla $16\times16$ (18 par), czyli około dwa razy krócej; średnie N-PDU w~tabeli obejmują też komórki kontekstowe.
+% ŹRÓDŁO (PHD-TS-125, liczby przeniesione z podrozdziału 6.5.2): results/runs/<rozmiar>/<poziom>/<pomiary>/{g_l1,n_pdu}/ziarno<k>/meta.json, pole sekundy (klucze k:gl1:*; dawniej eksperymenty/_build/PHD-TS-122/g/liczby_g.py, punkt 4).
+% ŹRÓDŁO (PHD-TS-122, recenzja rozdziału 6, sekcje 6.5.3--6.7, D8): results/runs/**/meta.json, pola sekundy i epoki_wykonane (300 dla 53 przebiegów sprzed zmiany Z16), największy iloraz najdłuższego do najkrótszego czasu epoki w grupach rozmiar x wariant (klucz k:ep:max); OPIS.md X2b, zmiana Z16 (po ponownym uruchomieniu komputera uczenie około trzy razy wolniejsze).
+
+\begin{table}[!htb]
+\centering
+\caption[Koszt sieci: parametry, czas i~dane uczące]{Koszt sieci: liczba przebiegów (wszystkie zaplanowane są gotowe), parametry uczone generatora (G) i~dyskryminatora (D), czas uczenia przebiegu (średnia i~zakres) i~wnioskowania na obraz (dla wszystkich sieci na procesorze, w~jednym wątku), liczba obwodów danych uczących i~walidacyjnych i~jej krotność względem $6$ obwodów kalibracji PDU (dane uczące; z~walidacyjnymi); P-MS w~odpowiednikach E1--E4 z~tabeli~\ref{tab:dl:app:pms}.
+Opracowanie własne.}
+\label{tab:dl:app:cost}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcrrcrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Parametry}} & \multicolumn{2}{c}{\textbf{Czas}} & \multicolumn{2}{c}{\textbf{Obwody danych}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Wariant} & \textbf{Przebiegi} & G & D & uczenie [min] & [ms/obraz] & ucz.; walid. & krotność \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{P-MAŁA, $8\times8$, procesor}} \\
+N-PDU & 36 & 1\,445\,505 & 135\,489 & 24,5 (6,7--56,7) & 0,38 & 1\,259; 269 & 210; 255 \\
+N-RAW & 36 & 1\,445\,505 & 135\,489 & 28,3 (6,7--56,8) & 0,38 & 1\,259; 269 & 210; 255 \\
+G-L1 & 30 & 1\,445\,505 & -- & 12,5 (2,9--27,2) & 0,38 & 1\,259; 269 & 210; 255 \\
+K-STAŁE & 3 & 1\,445\,505 & 135\,489 & 29,2 (20,3--45,8) & 0,38 & -- & -- \\
+N-PDU (0--4) & 30 & 1\,445\,505 & 135\,489 & 5,4 (3,4--8,9) & 0,38 & 631; 135 & 105; 128 \\
+N-RAW (0--4) & 30 & 1\,445\,505 & 135\,489 & 8,0 (3,5--10,5) & 0,38 & 631; 135 & 105; 128 \\
+\multicolumn{8}{@{}l}{\textit{P-MAŁA, $16\times16$, procesor}} \\
+N-PDU & 26 & 4\,067\,969 & 135\,489 & 85,0 (26,8--209,4) & 1,04 & 1\,400; 300 & 233; 283 \\
+N-RAW & 26 & 4\,067\,969 & 135\,489 & 89,8 (25,3--208,8) & 1,04 & 1\,400; 300 & 233; 283 \\
+G-L1 & 18 & 4\,067\,969 & -- & 46,0 (20,8--77,7) & 1,04 & 1\,400; 300 & 233; 283 \\
+K-STAŁE & 3 & 4\,067\,969 & 135\,489 & 139,8 (107,2--191,7) & 1,04 & -- & -- \\
+N-PDU (0--4) & 18 & 4\,067\,969 & 135\,489 & 13,9 (13,4--14,9) & 1,04 & 700; 150 & 117; 142 \\
+N-RAW (0--4) & 18 & 4\,067\,969 & 135\,489 & 14,3 (13,2--16,0) & 1,04 & 700; 150 & 117; 142 \\
+\multicolumn{8}{@{}l}{\textit{P-MS, procesor graficzny}} \\
+E1, N-RAW & 1 & 54\,407\,809 & 2\,764\,545 & 237,0 & 33,8 & 1\,400; 300 & 233; 283 \\
+E2, N-RAW & 1 & 54\,407\,809 & 2\,764\,545 & 95,4 & 32,8 & 1\,259; 269 & 210; 255 \\
+E3, N-PDU & 1 & 54\,407\,809 & 2\,764\,545 & 247,4 & 33,8 & 1\,400; 300 & 233; 283 \\
+E4, N-PDU & 1 & 54\,407\,809 & 2\,764\,545 & 102,3 & 32,8 & 1\,259; 269 & 210; 255 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: results/koszt.csv, w.2--17 (16 wierszy), kolumny przebiegi_gotowe, przebiegi_oczekiwane, parametry_generatora_uczone, parametry_dyskryminatora_uczone, sekundy_uczenia_srednia, _min, _max (podzielone przez 60), urzadzenie_uczenia (cpu, mps), ms_wnioskowania_na_obraz, obwody_uczace, obwody_walidacyjne, krotnosc_kalibracji_uczace, krotnosc_kalibracji_z_walidacja; czasy i liczby parametrów niezweryfikowane niezależnie (weryfikacja-x2b/RAPORT.md). Zestaw: rozdzial-6.csv, klucze k:*.
+
+\paragraph{Kontrole i~zastrzeżenia.}
+Kontrole K1--K3 i~K12 są spełnione: MSE wejść PDU i~RAW każdego obrazu testowego zgadza się z~wynikami eksperymentu korekty obrazów z~rozdziału~\ref{chapter:pdu_images} (różnica najwyżej $3\cdot10^{-8}$), a~MSE wejść czterech kolejnych losowań i~obrazów B-GK0, B-G i~B-P w~16 komórkach realistycznych z~wynikami eksperymentu adaptacji korekty (różnica $0$); zbiory są rozłączne, kod nie wczytuje wariantu~O korekty, a~w~części C cyfry 5--9 nie trafiają do uczenia ani walidacji.
+% ŹRÓDŁO: kontrole.json, dane.komorki.*.k1 (pdu, raw; klucz k1:max), dane.komorki.*.k2, dane.K1_spelniona, K2_spelniona, K3_dane_spelniona, dane.podzial.*.rozlaczne_source_index, czesc_c_bez_klas_5_9_w_uczeniu, oracle_zablokowane, odniesienia.K12 i K12_spelniona (klucz k12:n).
+Wejścia testowe są więc we wszystkich pięciu losowaniach te same co w~eksperymencie adaptacji korekty (jego pierwsze losowanie to zbiory eksperymentu korekty obrazów), co pozwala porównywać sieć z~korektami ważonymi na tych samych zliczeniach, lecz wyniki obu eksperymentów nie są przez to niezależnymi próbami.
+% ŹRÓDŁO (PHD-TS-122, recenzja rozdziału 6, sekcje 6.5.3--6.7, I4): weryfikacja-x2b/b/RAPORT.md, punkt 2 (wejścia testowe w losowaniach 1--4 identyczne z miarami X9, losowanie 0 równe zbiorom X2a, B-* identyczne z X9 dla każdego obrazu i losowania) i zastrzeżenie 7; pierwsze losowanie X9 to losowanie z tabel X2a: dodatek app:results:pdui, akapit o pięciu losowaniach eksperymentu adaptacji korekty; brzmienie uzgodnione z 6.6 (agent g, PHD-TS-122).
+Kontrola regresji K6 jest spełniona w~brzmieniu z~tolerancją $10\%$, przyjętym przy implementacji (bez szumu przy $100\,000$ pomiarów MSE L-PDU 0,00071 wobec 0,00067 dla PDU przy obrazach $8\times8$ i~0,0018 wobec 0,0027 przy $16\times16$).
+% ŹRÓDŁO: kontrole.json, odniesienia.K6 (mse_l_pdu, mse_pdu), K6_spelniona = true, K6_spelniona_w_brzmieniu_z_etapu_1 = false (klucze k6:*); OPIS.md X2b, zmiana Z2.
+Kontrola K5 nie jest spełniona: wynik sieci K-STAŁE różni się od mediany pikseli zbioru uczącego o~MSE 0,10 dla obrazów $8\times8$ i~0,025 dla $16\times16$, czyli o~1,3 i~0,5 MSE obrazu średniego, przy progach 0,0074 i~0,0048 (0,1 MSE obrazu średniego).
+% ŹRÓDŁO: kontrole.json, raport.K5.K5.*.mse_do_mediany i prog, K5_spelniona = false (klucze k5:*; zakres po trzech ziarnach).
+Przy wejściu zerowym sploty bez wyrazów wolnych dają zera, a~parametry przesunięcia normalizacji wsadowej pozostają równe zeru, więc uczenie zmienia tylko wyraz wolny ostatniej warstwy i~sieć może zwrócić jedynie obraz o~jednej jasności; K-STAŁE nie jest więc siecią bez informacji z~pomiaru, lecz obrazem jednolitym, a~o~H2 rozstrzyga porównanie z~obrazem średnim R-SR.
+% ŹRÓDŁO: weryfikacja-x2b/RAPORT.md, zastrzeżenie o K-STAŁE; b/RAPORT.md, punkt 5 (wagi zapisanych sieci, wyjście stałe w 6 przebiegach; MSE równy MSE obrazu jednolitego o średniej jasności zbioru uczącego do 4 cyfr, czego tekst nie podaje).
+W~9 przebiegach MSE walidacyjne w~żadnej epoce nie spadło poniżej MSE wejścia: we wszystkich 6 przebiegach K-STAŁE (z~obrazem średnim jako odniesieniem) i~w~3 przebiegach bez szumu przy $100\,000$ pomiarów (N-PDU i~N-RAW dla $8\times8$, N-RAW dla $16\times16$).
+% ŹRÓDŁO: kontrole.json, raport.krzywe_uczenia.nie_lepsze_od_wejscia (klucze kz:*; lista sprawdzana w skrypcie).
+Przebiegi P-MAŁA kończyły się po $300$ epokach albo po $100$ epokach bez poprawy MSE walidacyjnego; regułę przyjęto w~trakcie obliczeń, a~w~53 przebiegach części A, policzonych wcześniej w~pełni, punkt kontrolny byłby przy niej ten sam, choć najdłuższa przerwa między poprawami wynosiła tam 92 epoki; przebiegów części C i~komórek kontekstowych tak nie sprawdzano.
+% ŹRÓDŁO: OPIS.md X2b, zmiana Z16; weryfikacja-x2b/RAPORT.md, zastrzeżenie o zatrzymaniu wczesnym (klucze z16:*).
+W~części A sieć N-RAW dla obrazów $8\times8$ przy $100\,000$ pomiarów w~komórkach param.\ $\times1$, ibm\_fez i~ibm\_fez, bezcz.\ osiąga najmniejsze MSE walidacyjne w~epokach 256--298 (8 z~9 przebiegów), podobnie jak jeden przebieg N-RAW dla obrazów $16\times16$ (ibm\_fez, $100\,000$ pomiarów, epoka 261), więc uczenie tej sieci mogło się tam nie zakończyć, a~jej MSE może być zawyżony, co nie zmienia kierunku wyniku H4 w~tych komórkach.
+% ŹRÓDŁO: results/runs/<rozmiar>/<poziom>/shots100000/n_raw/ziarno<k>/meta.json, pole najlepsza_epoka (klucze z16:ep, z16:ep:n, z16:ep:N, z16:ep16; 8x8: param_x1 293, 296, 96; fez 298, 296, 284; fez_idle 282, 282, 256; param_x3 53, 18, 15; nairobi_idle 71, 88, 111; 16x16 fez ziarno 0: 261); próg późnej epoki 250 jak w weryfikacja-x2b/b/RAPORT.md, punkt 6; H4 w tych komórkach niekorzystna (hypotheses.csv, kontrola w skrypcie). PHD-TS-122 (recenzja rozdziału 6, sekcje 6.5.3--6.7, I3): dawny zakres 282--298 z raportu zbiorczego weryfikacji pomijał przebieg z epoką 256 i przypisywał późne epoki całej grupie.
+Niezależna weryfikacja przeliczyła z~miar poszczególnych obrazów wszystkie wiersze plików z~miarami i~porównaniami hipotez i~oceniła ponownie zapisane sieci, lecz nie sprawdziła odsetków M7 dla sieci, czasów, liczby parametrów ani obliczeń eksperymentu korekty obrazów, z~którego pochodzą dane; część D sprawdzono w~osobnej weryfikacji (akapit o~obrazach spoza rozkładu).
+% ŹRÓDŁO: weryfikacja-x2b/RAPORT.md, ,,Werdykt'' i ,,Czego nie zweryfikowano''; część D: eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md (PHD-TS-138).

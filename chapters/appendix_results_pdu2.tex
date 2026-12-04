@@ -1,27 +1,142 @@
 % !TeX root = ./../main.tex
 
-\section{Rysunki uzupełniające do rozdziału~\ref{chapter:pdu}}\label{app:results:pdu2}
+\section{Uzupełnienia metody, rysunki i algorytmy do rozdziału~\ref{chapter:pdu}}\label{app:results:pdu2}
 \agentinfo{
+PHD-TS-128 (2026-12-03, przyjęte przez autora i przeniesione do rozprawy tego samego dnia): na początku sekcji nowy akapit Własności pomocnicze funkcji PDU z pięcioma zdaniami przeniesionymi bez zmian treści z podrozdziału 4.4 (wyjście wyniku skorygowanego poza przedział od 0 do 1 i rzutowanie; przypadek kubitu; suma błędów po stanach bazy; interpolacja liniowa i sklejana; gęstość węzłów), razem z komentarzami źródłowymi; jedyne zmiany to odesłania (do definicji i wzoru rozdziału 4 zamiast w dodatku) i zdanie wprowadzające akapit; tytuł sekcji uzupełniono o uzupełnienia metody, etykiety bez zmian; ponadto akapit Przykład korekty z trzema zdaniami przeniesionymi bez zmian treści z początku podrozdziału 4.7.3 (opis serii Quito i Belem z rysunku fig:pdu:example, z komentarzami źródłowymi; w rozdziale zostały liczby główne i zdanie o rozbieżności z pracą ICCS); wykaz \agentref{eksperymenty/_build/PHD-TS-128/k/zmiany.md}, część c.
 Sekcja utworzona w zadaniu PHD-TS-97 (2026-11-27, skracanie rozdziału 4 z 18 do 16 stron); wykaz cięć: \agentref{eksperymenty/recenzje/rozdzial-4-skracanie.md}.
-Zawiera dwa rysunki przeniesione z rozdziału 4 bez zmian treści i podpisów (trzeci, schemat blokowy fig:pdu:flowchart, wrócił do sekcji 4.5 decyzją autora z 2026-11-28): fig:pdu:pearson (z sekcji 4.7.3) i fig:pdu:two-comp (z sekcji 4.7.4).
+Zawiera dwa rysunki przeniesione z rozdziału 4 (od PHD-TS-114 fig:pdu:pearson z wartościami z danych) (trzeci, schemat blokowy fig:pdu:flowchart, wrócił do sekcji 4.5 decyzją autora z 2026-11-28): fig:pdu:pearson (z sekcji 4.7.3) i fig:pdu:two-comp (z sekcji 4.7.4).
 Pierwszy powtarza w postaci graficznej treść, która w rozdziale pozostała (wartości r z tabel tab:pdu:corr i tab:pdu:app:iccs); drugi jest przykładem do eksperymentu E4, którego wynik rozdział opisuje jako jakościowy.
 Wiersz input dla tego pliku dopisuje orkiestrator w pliku chapters/appendix_results.tex (po sekcji app:results:pdu).
-Zmiany w zadaniu PHD-TS-108 (dane pierwotne): plik rysunku fig:pdu:pearson (figures/chp_pdu/pdu_corr_pearson.tex) ma dla urządzenia Lima i zbioru łącznego wartości z pracy magisterskiej (0,892 -> 0,997 i 0,761 -> 0,987; wykaz B, B-075 i B-076), a zbiór artykułu z wykresu pearson.png; zgodnie ze zleceniem plików rysunków nie zmieniano, a podpis mówi, skąd są wartości (pytanie do autora w zadaniu w sekcji 4.8); podpis fig:pdu:two-comp poprawiono według danych (wykaz B, B-039: słupki i przebieg MSE to jeden przebieg E4 z 19.01.2022 na urządzeniu Lima).
+Zmiany w zadaniu PHD-TS-108 (dane pierwotne): podpis fig:pdu:two-comp poprawiono według danych (wykaz B, B-039: słupki i przebieg MSE to jeden przebieg E4 z 19.01.2022 na urządzeniu Lima).
+Zmiany w zadaniu PHD-TS-114 (2026-11-30; rozstrzygnięcie A1 w \agentref{eksperymenty/_indeks/PYTANIA-uporzadkowane.md}, recenzja \agentref{eksperymenty/recenzje/rozdzial-4-po-danych-a.md}, B2): rysunek fig:pdu:pearson przerysowano z danych; panel (a) ma wartości tabel tab:pdu:corr (zbiór pracy magisterskiej) i tab:pdu:app:iccs (zbiór artykułu w postaci zapisanej), a panel (b) wiersze E5 tabeli tab:pdu:corr, czyli 243 iteracje funkcji dwóch zmiennych (wcześniej: cały plik E5 z wartościami pracy magisterskiej, 0,507 -> 0,418); podpis mówi, że wartości przeliczono z danych.
+Zmiany w zadaniu PHD-TS-123 (2026-12-02; miejsce na sekcję 4.8 o eksperymencie X11; wykaz cięć \agentref{eksperymenty/_build/PHD-TS-123/m/ciecia.md}; cięcia przyjęte przez autora 2026-12-02): z rozdziału 4 przeniesiono tu bez zmian treści algorytmy alg:pdu:calibration i alg:pdu:correction (z sekcji 4.5; w rozdziale został schemat blokowy fig:pdu:flowchart) oraz rysunki fig:pdu:trends (z sekcji 4.7.2) i fig:pdu:example (z sekcji 4.7.3), razem z ich komentarzami źródłowymi; tytuł sekcji uzupełniono o algorytmy; nowej sekcji nie tworzono, żeby nie przesuwać numeracji dodatku.
 }
 \agenttask{
 Pytanie do autora (skracanie rozdziału 4, zadanie PHD-TS-97): czy wykres fig:pdu:pearson i przykład fig:pdu:two-comp mają zostać w dodatku, czy któryś z nich ma wrócić do rozdziału 4? Schemat blokowy fig:pdu:flowchart wrócił do sekcji 4.5 decyzją autora z 2026-11-28.
 Powrót kosztuje około 0,4 strony (wykres) albo 0,3 strony (przykład); po przywróceniu schematu rozdział ma 16 stron i 6 wierszy na siedemnastej, co autor zaakceptował 2026-11-28 (plik eksperymenty/recenzje/rozdzial-4-skracanie.md).
+Uzupełnienie z zadania PHD-TS-123: to samo pytanie dotyczy przeniesionych wtedy algorytmów alg:pdu:calibration i alg:pdu:correction (około 0,75 strony) oraz rysunków fig:pdu:trends i fig:pdu:example (po około 0,55 strony); powrót któregokolwiek z nich wymaga przy sekcji 4.8 cięcia tej samej wielkości w rozdziale 4 (warianty w wykazie eksperymenty/_build/PHD-TS-123/m/ciecia.md).
 }
 
-Sekcja zawiera dwa rysunki do rozdziału~\ref{chapter:pdu}.
+Sekcja zawiera własności pomocnicze funkcji PDU, opis przykładu korekty, dwa algorytmy i cztery rysunki do rozdziału~\ref{chapter:pdu}.
+
+\paragraph{Własności pomocnicze funkcji PDU.}
+Własności te dotyczą funkcji PDU z definicji~\ref{def:pdu:function} i~\ref{def:pdu:general} oraz wyniku skorygowanego z definicji~\ref{def:pdu:correction}.
+Wynik skorygowany może nieznacznie wyjść poza przedział $[0,1]$, gdy wartość oczekiwana leży blisko jego krańca (rysunek~\ref{fig:pdu:example}); jeżeli ma być prawdopodobieństwem, rzutuje się go na ten przedział.
+Funkcja PDU kubitu jest przypadkiem szczególnym funkcji PDU układu, w którym $\mathbb{E}=\{\ket{0},\ket{1}\}$ oraz $\pdu(\ket{1},x)=-\pdu(\ket{0},x)$.
+W ogólności błędy wyznaczone sumują się w każdym węźle po stanach bazy do zera, bo oba rozkłady są unormowane; przy operatorze $\mathcal{I}$ liniowym względem wartości w węzłach własność tę ma także funkcja PDU, a rozkład skorygowany bez rzutowania na przedział $[0,1]$ pozostaje unormowany.
+% PHD-TS-128: trzy zdania wyżej przeniesiono bez zmian treści z podrozdziału 4.4 (sec:pdu:definition); w pierwszym usunięto słowa ,,w dodatku'' przy odesłaniu do rysunku, w drugim dopisano słowa ,,funkcji PDU układu'' (definicja def:pdu:general).
+Gdy faza wypada między węzłami, interpolacja odcinkami liniowa nie wzmacnia błędu statystycznego węzłów i dla gładkiej funkcji błędu ma błąd rzędu $h^{2}$ ($h$: krok siatki), a okresowa funkcja sklejana trzeciego stopnia, przyjęta w pracy~\cite{werner_error_reduction_2025}, zmniejsza go do rzędu $h^{4}$, lecz przenosi zaburzenie pojedynczego węzła na sąsiednie przedziały.
+Gęstość węzłów ogranicza rejestr argumentu: $K=2^{m}$, a każdy dodatkowy kubit rejestru podwaja koszt kalibracji i dodaje do obwodu bramkę kontrolowaną.
+W postaci ogólnej funkcji PDU z pracy~\cite{werner_error_reduction_2025} miejsce operatora interpolacji zajmuje warunek minimalności całki.
+% ŹRÓDŁO: artykuły/CoDIT_2025_final_paper/root.tex, sekcja ,,Error reduction'', definicja General PDU function (warunek z całką po przedziale od -pi do pi). PHD-TS-128: treść przeniesiona z podrozdziału 4.4 (wtrącenie ,,z warunkiem minimalności całki w miejscu operatora interpolacji'' w zdaniu o postaci ogólnej).
+% PHD-TS-128: dwa zdania wyżej przeniesiono bez zmian z podrozdziału 4.4 (dawny akapit Wybór interpolacji i gęstość węzłów); w rozdziale zostało zdanie, że w eksperymentach rozdziału funkcję PDU stosowano wyłącznie w węzłach siatki.
+
+Według prac~\cite{werner_experiment_driven_2022,werner_magisterka_2022} już zamiana miejscami dwóch kubitów może wymagać wyznaczenia funkcji PDU od nowa.
+% PHD-TS-128: treść przeniesiona z podrozdziału 4.2 (koniec zdania o ponownej kalibracji: toteż już zamiana miejscami dwóch kubitów może wymagać wyznaczenia jej od nowa); w rozdziale zostało uzasadnienie z tymi samymi cytowaniami.
+
+\paragraph{Przykład korekty.}
+Działanie korekty na pojedynczym wyniku pokazuje górny wiersz rysunku~\ref{fig:pdu:example}: wartości składnika $\coscomp_{2,0}$ uzyskane na urządzeniu Quito około 19~godzin po deklarowanej kalibracji urządzenia i około kwadransa po wyznaczeniu tablicy.
+Błąd średniokwadratowy tej serii spada po korekcie z $0{,}046$ do $0{,}00046$, a $\sigma_e$ z $0{,}208$ do $0{,}021$; wartości podane przy tym rysunku w pracy~\cite{werner_experiment_driven_2022} dotyczą innej serii (tabela~\ref{tab:pdu:app:discrepancies}).
+% ŹRÓDŁO: wyniki_5_v2.csv, ibmq_quito, COS_2_PHI, seria 11.04.2022 01:55:25 (wiersze 5074--5089; RMS różnicy do słupków rysunku 0,0019 przed i 0,0025 po korekcie): MSE 0,046142 -> 0,000464, sigma_e 0,2083 -> 0,0214; 1130 min od deklarowanej aktualizacji parametrów; 10. seria z 10 w grupie, 14,9 min po pierwszej serii (tablica tuż przed nią, bez znacznika czasu); wyniki.csv, ibmq_quito, 1/2(1+cosphi), seria 14.12.2021 23:13:58 (wiersz 11455), tablica 19:35:47: MSE 0,019018 -> 0,001671, sigma_e 0,133300 -> 0,040068; wykaz B, B-003--B-008 (skrypt b3_przyklady.py). Artykuł: ICCS main.tex, sekcja Results (in the cases shown there); praca magisterska (03.tex, opis rysunku fig:corrections_q): 20 godzin po kalibracji.
+Dolny wiersz przedstawia MSE i $\sigma_e$ dziewięciu kolejnych serii na urządzeniu Belem z 14.12.2021~r., od 16 do 145~minut po wyznaczeniu tablicy: błąd średniokwadratowy po korekcie stanowił od $13\%$ do $38\%$ błędu przed korektą.
+% ŹRÓDŁO: wyniki.csv, ibmq_belem, 14.12.2021, tablica z serii 15:34:32 (wiersze 11199--11214), dziewięć serii 15:50:32--17:59:32: czas od tablicy 16,0--145,0 min, MSE przed 0,029--0,062, po 0,0054--0,0152, iloraz 0,128--0,378; oś rysunku (33--162 min) liczy czas od uruchomienia programu; wykaz B, B-002 i B-014 (b3_przyklady.py).
+% PHD-TS-128: trzy zdania wyżej przeniesiono bez zmian treści z początku podrozdziału 4.7.3 (usunięto tylko słowa ,,w dodatku'' przy odesłaniu do rysunku); w rozdziale zostały liczby MSE serii Quito, zakres 13--38 procent dla Belem i zdanie o rozbieżności z pracą ICCS.
+
+\paragraph{Algorytmy i rysunki.}
+Algorytmy~\ref{alg:pdu:calibration} i~\ref{alg:pdu:correction} zapisują w pseudokodzie procedurę kalibracji i korekty z podrozdziału~\ref{sec:pdu:procedure}, przedstawioną tam schematem blokowym (rysunek~\ref{fig:pdu:flowchart}).
+Rysunek~\ref{fig:pdu:trends} przedstawia linie trendu błędu omawiane w podrozdziale~\ref{subsec:pdu:results:stability}, a rysunek~\ref{fig:pdu:example} przykład korekty z podrozdziału~\ref{subsec:pdu:results:one}.
 Rysunek~\ref{fig:pdu:pearson} przedstawia współczynniki korelacji Pearsona z tabel~\ref{tab:pdu:corr} i~\ref{tab:pdu:app:iccs}, omawiane w podrozdziałach~\ref{subsec:pdu:results:one} i~\ref{subsec:pdu:results:two}, a rysunek~\ref{fig:pdu:two-comp} przykład korekty szeregu dwuskładnikowego w eksperymencie E4 (podrozdział~\ref{subsec:pdu:results:two}).
+
+\begin{algorithm}[htbp]
+\algrenewcommand\algorithmicrequire{\textbf{Wejście:}}
+\algrenewcommand\algorithmicensure{\textbf{Wyjście:}}
+\algrenewcommand\algorithmicfor{\textbf{dla}}
+\algrenewcommand\algorithmicdo{\textbf{wykonaj}}
+\algrenewcommand\algorithmicend{\textbf{koniec}}
+\algrenewcommand\algorithmicreturn{\textbf{zwróć}}
+\caption{Kalibracja funkcji PDU}\label{alg:pdu:calibration}
+\begin{algorithmic}[1]
+\Require urządzenie $B$, układ kubitów $L$, liczba kubitów rejestru argumentu $m$, liczba powtórzeń $\nshots$, funkcja referencyjna $\reffun$, operator interpolacji $\mathcal{I}$
+\Ensure funkcja PDU $\pdu$ dla pary $(B,L)$, chwila kalibracji $t_0$
+\State $\mathcal{V}_m\gets\emptyset$
+\For{każdego $D\in\{0,1\}^m$}
+  \State zbuduj obwód referencyjny $\compcirc_{1,0}(D)$ i przypisz go do kubitów $L$ urządzenia $B$
+\EndFor
+\State wykonaj wszystkie $2^{m}$ obwodów na urządzeniu $B$, każdy $\nshots$ razy, i zapisz chwilę $t_0$
+\For{każdego $D\in\{0,1\}^m$}
+  \State $\reffunexp(x_D)\gets\tilde{\prob}_D(\ket{0}_a)$ \Comment{znormalizowany histogram}
+  \State $\pdu_D\gets\reffunexp(x_D)-\reffun(x_D)$ \Comment{błąd wyznaczony}
+  \State $\mathcal{V}_m\gets\mathcal{V}_m\cup\{(x_D,\pdu_D)\}$
+\EndFor
+\State $\pdu\gets\mathcal{I}[\mathcal{V}_m]$
+\State \Return $\pdu$, $t_0$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[htbp]
+\algrenewcommand\algorithmicrequire{\textbf{Wejście:}}
+\algrenewcommand\algorithmicensure{\textbf{Wyjście:}}
+\algrenewcommand\algorithmicif{\textbf{jeżeli}}
+\algrenewcommand\algorithmicthen{\textbf{to}}
+\algrenewcommand\algorithmicend{\textbf{koniec}}
+\algrenewcommand\algorithmicreturn{\textbf{zwróć}}
+\caption{Korekta wyniku obliczenia funkcją PDU}\label{alg:pdu:correction}
+\begin{algorithmic}[1]
+\Require funkcja PDU $\pdu$ z chwilą kalibracji $t_0$ dla pary $(B,L)$; wynik $\tilde{f}$ obliczenia wykonanego na $(B,L)$ w chwili $t$; faza $\varphi$ kubitu odczytu, znana z konstrukcji obwodu (założenie~\ref{itm:pdu:Z7})
+\Ensure wynik skorygowany $\hat{f}$ albo żądanie ponownej kalibracji
+\If{między $t_0$ a $t$ nastąpiła kalibracja fizyczna urządzenia $B$ albo zmienił się układ kubitów $L$ lub sposób transpilacji}
+  \State \Return żądanie ponownej kalibracji (algorytm~\ref{alg:pdu:calibration})
+\EndIf
+\State sprowadź $\varphi$ do przedziału $[-\pi,\pi)$
+\State $\hat{f}\gets\tilde{f}-\pdu(\varphi)$
+\State opcjonalnie: $\hat{f}\gets\min\{1,\max\{0,\hat{f}\}\}$ \Comment{rzutowanie na $[0,1]$}
+\State \Return $\hat{f}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.63\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/chp_pdu/pdu_trend_iccs.jpg}
+\caption{w funkcji czasu w godzinach (według pracy~\cite{werner_experiment_driven_2022} od kalibracji ustalającej błędy urządzenia)}
+\label{fig:pdu:trends:iccs}
+\end{subfigure}
+
+\smallskip
+\begin{subfigure}{0.63\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/chp_pdu/pdu_trend_msc.png}
+\caption{w funkcji godziny doby~\cite{werner_magisterka_2022}}
+\label{fig:pdu:trends:msc}
+\end{subfigure}
+\caption[Linie trendu błędu średniokwadratowego przed korektą]{Linie trendu błędu średniokwadratowego wyników przed korektą: (a)~według pracy~\cite{werner_experiment_driven_2022} obwód referencyjny, siedem urządzeń pięciokubitowych, (b)~eksperyment E3 z 2022~r. ($\coscomp_{1,0}$, dla Bogoty i Quito także $\coscomp_{2,0}$) i eksperyment E5 (Lagos, Perth, Casablanca; w lutym 2022~r. także funkcja jednej zmiennej).
+Rysunki własne autora, przeniesione z~prac źródłowych bez zmian; na rysunku (a) oś pionowa to błąd średniokwadratowy.}
+\label{fig:pdu:trends}
+\end{figure}
+% ŹRÓDŁO podpisu (PHD-TS-108): (b) Trendlines.ipynb czyta wyniki_5_v2.csv i wyniki_seven.csv, filtrem jest tylko nazwa urządzenia, punkt to średni kwadrat błędu wierszy o tej samej godzinie zapisu (wykaz A, pozycja A61); (a) oś czasu nie do odtworzenia (A59), podpis podaje opis artykułu. PHD-TS-114: linie siedmiokubitowe obejmują iteracje funkcji jednej zmiennej z 13--14.02.2022 (Lagos 27, Perth 25, Casablanca 10), 5 iteracji Casablanca z 14.02 i 1 iterację Lagos z 22.05.2022 z wartościami oczekiwanymi niezgodnymi z obwodem (c1_e5_zbiory_wynik.txt, sekcja 7); nachylenia po ograniczeniu do iteracji funkcji dwóch zmiennych: Lagos 0,0138 [0,0019; 0,0258], Perth 0,0472 [0,0324; 0,0620], Casablanca 0,0015 [-0,008; 0,011] (recenzja rozdzial-4-po-danych-a.md, B2, skrypt eksperymenty/_build/PHD-TS-111/a/r10_trendy7.py), wniosek o przedziałach wykluczających zero bez zmian. Rysunek przeniesiony z sekcji 4.7.2 w zadaniu PHD-TS-123.
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}cc@{}}
+\includegraphics[width=0.30\textwidth]{figures/chp_pdu/pdu_quito_cos2x_before.png} &
+\includegraphics[width=0.30\textwidth]{figures/chp_pdu/pdu_quito_cos2x_after.png} \\
+\includegraphics[width=0.30\textwidth]{figures/chp_pdu/pdu_belem_mse.png} &
+\includegraphics[width=0.30\textwidth]{figures/chp_pdu/pdu_belem_stddev.png}
+\end{tabular}
+\caption[Przykład korekty funkcją PDU na urządzeniach Quito i Belem]{Górny wiersz: wartości składnika $\coscomp_{2,0}$ uzyskane na urządzeniu Quito (słupki) na tle wartości oczekiwanych (linia), przed korektą (po lewej) i po korekcie (po prawej).
+Dolny wiersz: błąd średniokwadratowy (po lewej) i odchylenie standardowe błędu (po prawej) kolejnych serii na urządzeniu Belem w~funkcji czasu od uruchomienia programu w~minutach (tablicę wyznaczono w~17.~minucie); linia czerwona oznacza wynik przed korektą, linia turkusowa po korekcie.
+Rysunki własne autora, przeniesione z~prac~\cite{werner_experiment_driven_2022,werner_magisterka_2022}.}
+\label{fig:pdu:example}
+\end{figure}
+% Rysunek przeniesiony z sekcji 4.7.3 w zadaniu PHD-TS-123 bez zmian; identyfikacja serii i liczby: komentarze ŹRÓDŁO przy zdaniach o tym rysunku w sekcji 4.7.3 (wiersze 5074--5089 wyniki_5_v2.csv dla Quito; wyniki.csv, Belem 14.12.2021, tablica 15:34:32) i konspekt tej sekcji.
 
 
 \begin{figure}[htbp]
 \centering
 \input{figures/chp_pdu/pdu_corr_pearson.tex}
-\caption[Współczynnik korelacji Pearsona przed korektą i po korekcie funkcją PDU]{Współczynnik korelacji Pearsona między wynikami a wartościami oczekiwanymi przed korektą (znaczniki puste) i po korekcie funkcją PDU (znaczniki pełne): (a)~funkcje jednej zmiennej według dwóch zbiorów danych, (b)~funkcja dwóch zmiennych.
-Wartości według prac~\cite{werner_experiment_driven_2022,werner_magisterka_2022}; przeliczone z danych podają tabele~\ref{tab:pdu:corr} i~\ref{tab:pdu:app:iccs}, w których dla urządzenia Lima i zbioru łącznego pracy~\cite{werner_magisterka_2022} wartości są inne ($0{,}896\to0{,}979$ i $0{,}798\to0{,}979$).
+\caption[Współczynnik korelacji Pearsona przed korektą i po korekcie funkcją PDU]{Współczynnik korelacji Pearsona między wynikami a wartościami oczekiwanymi przed korektą (znaczniki puste) i po korekcie funkcją PDU (znaczniki pełne): (a)~funkcje jednej zmiennej w zbiorach danych z prac~\cite{werner_magisterka_2022} i~\cite{werner_experiment_driven_2022}, (b)~funkcja dwóch zmiennych ($243$ iteracje eksperymentu E5).
+Wartości przeliczone z danych, jak w tabelach~\ref{tab:pdu:corr} i~\ref{tab:pdu:app:iccs}.
 Opracowanie własne.}
 \label{fig:pdu:pearson}
 \end{figure}

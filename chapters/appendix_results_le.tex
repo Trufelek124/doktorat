@@ -1,6 +1,7 @@
 % !TeX root = ./../main.tex
-% Dodatek B, część do rozdziału 7 (zadanie PHD-TS-98, 2026-11-27).
+% Dodatek B, część do rozdziału 7 (zadanie PHD-TS-98, 2026-11-27; rozszerzona w PHD-TS-126, 2026-12-03, przyjęta przez autora tego samego dnia).
 % Tabele tab:le:data, tab:le:hw i tab:le:paired oraz rysunek fig:le:shots przeniesiono z pliku learned_encoding.tex bez zmiany liczb i etykiet;
+% w PHD-TS-126 dołączyły tabele tab:le:configs i tab:le:sim (bez zmian) oraz szczegóły metodyki i wyników przeniesione z tekstu rozdziału.
 % wiersz \input{chapters/appendix_results_le.tex} dopisuje do appendix_results.tex orkiestrator.
 
 \section{Wyniki uzupełniające do rozdziału~\ref{chapter:learned_encoding}}\label{app:results:le}
@@ -8,15 +9,41 @@
 \agentinfo{
 Sekcja powstała w zadaniu PHD-TS-98 przy skracaniu rozdziału 7: zawiera pełne zestawienia, z których tekst rozdziału przytacza tylko wartości potrzebne w wywodzie.
 Liczby i komentarze źródłowe przeniesiono bez zmian z pliku learned_encoding.tex; dwa zdania o protokole (parametry optymalizatora, obwody echa przebiegu H1) pochodzą z sekcji 7.3 sprzed skrócenia.
+PHD-TS-126 (nowa kompozycja rozdziału 7, wykaz eksperymenty/_build/PHD-TS-126/s/zmiany.md): dodano akapity z parametrami przebiegów, uczenia, symulatorów i miar przeniesionymi z sekcji 7.3, tabele tab:le:configs (z 7.2) i tab:le:sim (z 7.4.1; w rozdziale zastąpił ją rysunek fig:le:sim) oraz szczegóły wyników negatywnych i warunkowych przeniesione z 7.4.1--7.4.4; zdania i komentarze źródłowe przeniesiono bez zmiany liczb, a każda liczba usunięta z tekstu rozdziału jest tu (kontrola skryptem eksperymenty/_build/PHD-TS-126/s/kontrola_liczb.py).
+Dodatek ma po tej zmianie więcej niż dawne 1,5 strony; budżety są od 2026-12-03 orientacyjne.
 Tabeli wszystkich wariantów korekty z podrozdziału 7.4.4 tu nie ma: czeka na decyzję autora (zadanie w podrozdziale 7.4.4).
 }
 
-Dodatek zawiera pełne zestawienia, z których rozdział~\ref{chapter:learned_encoding} przytacza tylko wartości potrzebne w wywodzie: dane, podział i trening konfiguracji autoenkodera (tabela~\ref{tab:le:data}), błąd rekonstrukcji w funkcji liczby pomiarów (rys.~\ref{fig:le:shots}), wyniki przebiegu H2 według źródła rozkładu wyników (tabela~\ref{tab:le:hw}) i porównania sparowane na zbiorze K10 (tabela~\ref{tab:le:paired}).
-Sieć uczono optymalizatorem Adam o współczynniku uczenia $10^{-3}$, zmniejszanym o połowę po pięciu epokach bez poprawy straty walidacyjnej, w paczkach po 8 obrazów.
-Przebieg H1 obejmował, oprócz 228 pomiarów rejestrów, 12 obwodów echa, złożonych z obwodu i jego odwrotności, z których pochodzi jedno z kryteriów dopasowania współczynnika $c_{\mathrm{kal}}$ (podrozdział~\ref{subsec:le:results:hardware}).
-% ŹRÓDŁO: output/hw_run1/analysis/report.json, echo.lambda_crossing (jak w komentarzu do zdania o modelu kalibracyjnym w podrozdziale 7.4.2); parametry treningu: train_autoencoder7.py (jak w agentinfo sekcji 7.3).
-Umieszczenie dziewięciu rejestrów w jednym obwodzie sprawdzono pomiarem kontrolnym: dla 12 obrazów zmierzonych na tym samym łańcuchu osobno i wśród ośmiu innych rejestrów różnica wierności Hellingera wynosi, przy wyrównanej liczbie pomiarów, średnio $+0{,}0011$ (przedział ufności $[-0{,}0038;\,+0{,}0061]$), co dotyczy \glslink{crosstalk}{przesłuchu} między rejestrami, a nie między sąsiednimi kubitami jednego rejestru.
-% ŹRÓDŁO: output/hw_run1/analysis/report.json, crosstalk_packed_vs_alone (mean_delta_F_packed_minus_alone, per_image) (zestaw: wiersz 156); przedział ufności wyliczony z per_image, spoza zestawu.
+Dodatek zawiera parametry badań i pełne zestawienia, z których rozdział~\ref{chapter:learned_encoding} przytacza tylko wartości potrzebne w wywodzie: konfiguracje autoenkodera (tabela~\ref{tab:le:configs}), dane, podział i trening (tabela~\ref{tab:le:data}), błąd rekonstrukcji na symulatorze (tabela~\ref{tab:le:sim} i rys.~\ref{fig:le:shots}), wyniki przebiegu H2 według źródła rozkładu wyników (tabela~\ref{tab:le:hw}) i porównania parami na zbiorze K10 (tabela~\ref{tab:le:paired}), a także szczegóły wyników korekty wyniku.
+
+\paragraph{Konfiguracje, dane i uczenie.}
+Tabela~\ref{tab:le:configs} podaje parametry czterech konfiguracji z podrozdziału~\ref{sec:le:architecture}.
+Kafle lotnicze wyeksportowano z serwisu Roboflow jako zbiór do wykrywania pojazdów z częściami uczącą, walidacyjną i testową (85, 21 i 16 kafli).
+W katalogu danych 21 kafli części walidacyjnej eksportu występuje dwukrotnie (143 pliki o 122 różnych treściach), stąd kopie obrazów walidacyjnych w części uczącej A9 (podrozdział~\ref{par:le:leakage}).
+% ŹRÓDŁO: skróty SHA-256 plików w positive/positive/{train,valid,test}/images pakietu: 106, 21 i 16 plików, 122 różne treści, 21 treści wspólnych dla train i valid (przeliczone ponownie w zadaniu PHD-TS-92); eksperymenty/weryfikacja-liczb/rozdzial-7.md, część o przeciekach (143 pliki, 122 treści, 21 par).
+Sieć uczono optymalizatorem Adam o współczynniku uczenia $10^{-3}$, zmniejszanym o połowę po pięciu epokach bez poprawy straty walidacyjnej, we wsadach po 8 obrazów, a oceniano punkt kontrolny o najmniejszej stracie walidacyjnej.
+% ŹRÓDŁO: train_autoencoder7.py (jak w agentinfo sekcji 7.3).
+Architekturę A16 wybrano po 278 próbach doboru hiperparametrów w bibliotece Optuna~\cite{akiba_optuna_2019}, w których celem był MAE na zbiorze K12.
+% ŹRÓDŁO: article/data/hpo_trials.json, <badanie>.counts (zestaw: wiersze 345-349: 278 = 89 + 186 + 1 + 2); funkcja celu: hpo_autoencoder.py (rozdzial-7.md, część o przeciekach).
+
+\begin{table}[htbp]
+\centering
+\caption[Badane konfiguracje autoenkodera]{Badane konfiguracje autoenkodera (obrazy RGB). Głębokość w warstwach bramek H, U3 i CP oraz, po ukośniku, bramek CZ. Sieć klasyczna: liczby kanałów splotów i szerokości warstw ukrytych części kodującej, w nawiasie wymiar wąskiego gardła.}
+\label{tab:le:configs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrllr@{}}
+\toprule
+Konf. & Obraz & $N$ & $n+1$ & $L$ & Kąty & CZ & Głębokość & Sieć klasyczna & Wagi \\
+\midrule
+% ŹRÓDŁO tabeli (PHD-TS-126; tabela przeniesiona bez zmian z podrozdziału 7.2): liczby parametrów i bramek: pliki architecture.txt przebiegów, article/data/eval_results.json i output/hw_run1/experiment.json (rejestr A8 po translacji na bramki natywne: 128 CZ); głębokości policzone samodzielnie (harmonogram najwcześniejszego wykonania bramek; skrypt w komentarzu do zadania PHD-TS-76), dla 9 kubitów zgodne z manuskryptem roboczym; kąty 4nL i bramki CZ 2nL z równania eq:le:state.
+A8 & $8\times8$ & 192 & 9 & 8 & 256 & 128 & 39 / 44 & MLP 512 (23) & 911\,157 \\
+A9 & $9\times9$ & 243 & 9 & 8 & 256 & 128 & 39 / 44 & MLP 512 (256) & 1\,176\,094 \\
+A16 & $16\times16$ & 768 & 11 & 12 & 480 & 240 & 55 / 64 & splot 64; MLP 64 (64) & 1\,131\,326 \\
+A16K & $16\times16$ & 768 & 11 & 13 & 520 & 260 & 58 / 68 & sploty 16, 32; MLP 64, 128 (64) & 642\,982 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[htbp]
 \centering
@@ -36,12 +63,82 @@ A16K & 2000 z 7481 obrazów & 1500 z 7518 obrazów & brak & 300 (59) & 423 \\
 \end{tabular}
 \end{table}
 
+\paragraph{Symulatory i przebiegi na urządzeniu.}
+Parametry symulatora poziomu 4, stosowane po każdym bloku na każdy kubit, wynoszą $\qdep=0{,}0029837$ dla kanału depolaryzującego i $\cohangle=0{,}0012756$~rad dla odstrojenia.
+Obie wartości przeniesiono z poziomu 4 kodu klasyfikatora z rozdziału~\ref{chapter:classification}, czyli z kalibracji sześciokubitowym stanem GHZ, gdzie odpowiadają szumowi po jednej bramce CNOT.
+% ŹRÓDŁO: rozprawa/chapters/classification.tex, tabela tab:cls:models, wiersze M1, M2 i M6 (stan z 2026-11-27; oznaczenia M1--M11 należą do rozdziału 8 i nie są konfiguracjami autoenkodera); wartości pełne: /Users/krzysztofwerner/git/quantum-classifier/torus_classifier/ibm_fez_ghz_calibrations.json, klucz 6, pola depolarizing_p i detuning_eps_rad; pochodzenie: komentarz przy akapicie par:le:simulators w rozdziale 7 (PHD-TS-113, pozycja A3 w eksperymenty/_indeks/PYTANIA-uporzadkowane.md).
+Oba przebiegi wykonano przy limicie 10 minut czasu procesora na 28 dni przez pakiet qiskit-ibm-runtime~\cite{qiskit_ibm_runtime_2026}, z wyłączonym dynamicznym odsprzęganiem oraz randomizacją bramek i pomiaru.
+% ŹRÓDŁO: output/hw_experiment/EXPERIMENT.md (limit), output/hw_experiment/run_hardware.py (opcje wykonania), jak w agentinfo sekcji 7.3.
+Łańcuchy wybierano zachłannie według sumy błędów bramek i odczytu z danych kalibracyjnych, jako rozłączne i bez wspólnej krawędzi; kilka rejestrów umieszczano w jednym obwodzie, bo czas procesora zależy od liczby pomiarów, a nie od szerokości obwodu.
+% ŹRÓDŁO: output/hw_experiment/chains.py (agentinfo sekcji 7.3, punkt f).
+Przebieg H1 (67 sekund) objął 12 rejestrów pojedynczych po 8192 pomiary i 24 obwody po 9 rejestrów po 4096 pomiarów, razem 228 pomiarów rejestrów, oraz 12 obwodów echa, złożonych z obwodu i jego odwrotności, z których pochodzi jedno z kryteriów dopasowania współczynnika $c_{\mathrm{kal}}$ (podrozdział~\ref{subsec:le:results:hardware}).
+% ŹRÓDŁO: output/hw_run1/experiment.json (shots_single 8192, shots_packed 4096, shots_echo 4096); czas 67 s jak w podrozdziale 7.1 (203 s razem z H2); output/hw_run1/analysis/report.json, echo.lambda_crossing (jak w komentarzu do zdania o modelu kalibracyjnym w podrozdziale 7.4.2); parametry treningu: train_autoencoder7.py (jak w agentinfo sekcji 7.3).
+Umieszczenie dziewięciu rejestrów w jednym obwodzie sprawdzono pomiarem kontrolnym: dla 12 obrazów zmierzonych na tym samym łańcuchu osobno i wśród ośmiu innych rejestrów różnica wierności Hellingera wynosi, przy wyrównanej liczbie pomiarów, średnio $+0{,}0011$ (przedział ufności $[-0{,}0038;\,+0{,}0061]$), co dotyczy \glslink{crosstalk}{przesłuchu} między rejestrami, a nie między sąsiednimi kubitami jednego rejestru.
+% ŹRÓDŁO: output/hw_run1/analysis/report.json, crosstalk_packed_vs_alone (mean_delta_F_packed_minus_alone, per_image) (zestaw: wiersz 156); przedział ufności wyliczony z per_image, spoza zestawu.
+Średnia wierność Hellingera 228 rozkładów H1 ma odchylenie standardowe $0{,}068$, a strata wierności przypisana urządzeniu, czyli różnica względem obwodu bezszumowego próbkowanego tak samo, wynosi $0{,}132$.
+% ŹRÓDŁO: article/data/hw_results.json, run1_fidelity.fidelity_all (sd) i fidelity_noiseless_same_shots; strata wyliczona jako 0,9644 - 0,8323 (zestaw: wiersze 122, 124, 125).
+Dopasowanie łączne modelu warstwowego do zliczeń H1 daje $\qdep=0{,}0181$ przy pomijalnym prawdopodobieństwie odwrócenia fazy i odstrojeniu $\cohangle=4{,}6\cdot10^{-4}$~rad.
+% ŹRÓDŁO: output/hw_run1/analysis/combo_fit.json, fitted_params (zestaw: wiersze 157-159).
+% ŹRÓDŁO nazwy kanału: output/hw_experiment/fit_noise_combo.py używa w dopasowaniach H1 kanału odwrócenia fazy (PhaseFlip; fitted_params.dephasing_p = 9,2e-5), a symulator treningu (circuit.py) kanału tłumienia fazy (PhaseDamping); są to różne kanały z tabeli w podrozdziale 2.2, dlatego nie ujednolicono nazw (recenzja, ustalenie D24c).
+Przebieg H2 (136 sekund) objął zadanie początkowe ze zbiorem K10 po 16\,384 pomiary, pięć zadań dostrajania, każde po 8192 pomiary 35 obrazów uczących i 5 walidacyjnych z części uczącej pierwotnego treningu, oraz zadanie końcowe.
+% ŹRÓDŁO: hw_run2_finetune/plan.json (shots_test 16384, shots_train 8192, n_train 35, n_val 5, epochs 5); czas 136 s jak w podrozdziale 7.1 (203 s razem z H1).
+W dostrajaniu sieć uczy się na rozkładzie bliźniaka dopasowanego do zliczeń zadania początkowego, przesuniętym o różnicę między pomiarem a bliźniakiem, wyznaczaną raz na epokę dla wag z jej początku, a epokę wybiera się według MAE zmierzonego na obrazach walidacyjnych.
+% ŹRÓDŁO (opis zgodny z kodem, recenzja PHD-TS-85, ustalenie I8): hw_finetune/core.py, klasa ResidualTwinLayer (wyjście = bliźniak + stała poprawka); hw_finetune/cli.py, cmd_finetune (jeden pomiar zbioru uczącego na epokę dla wag z jej początku, residual = train_hw - twin_probs; candidates = range(1, epochs + 1)) i train_one_epoch (kroki epoki na stałej poprawce).
+
+\paragraph{Miary.}
+MSE jest w plikach wynikowych pakietu tylko dla A9.
+SSIM~\eqref{eq:tb:qimg:ssim} ma okno gaussowskie $5\times5$ o odchyleniu standardowym 1, bo okno $11\times11$ z pracy~\cite{wang_image_2004} nie mieści się w obrazie o boku 8 pikseli, i stałe $C_1=0{,}01^2$, $C_2=0{,}03^2$.
+% ŹRÓDŁO: article/scripts/eval_article.py i eval_hardware.py (jak w agentinfo rozdziału, punkt 6).
+Przedziały ufności metodą bootstrap są przy 10 obrazach optymistyczne: przedziały t-Studenta dla porównań z tabeli~\ref{tab:le:paired} są szersze o 15--30\%, lecz żaden wniosek się nie zmienia.
+% ŹRÓDŁO: przeliczenie przedziałów t-Studenta dla wierszy tabeli tab:le:paired z wartości na obraz (eksperymenty/recenzje/_robocze/PHD-TS-85/03_t_przedzialy.py, uruchomione ponownie w PHD-TS-92): przedziały percentylowe są węższe o 15--30 procent.
+
+\paragraph{Jakość rekonstrukcji na symulatorze.}
+Tabela~\ref{tab:le:sim} podaje wartości pokazane na rys.~\ref{fig:le:sim}, a rys.~\ref{fig:le:shots} błąd w funkcji liczby pomiarów.
+Przy 8192 pomiarach przyrost MAE od próbkowania jest w A16 trzykrotnie większy niż w A16K ($0{,}0237$ wobec $0{,}0079$), choć obie konfiguracje mają taki sam rejestr; pliki wynikowe nie pozwalają tego wyjaśnić.
+% ŹRÓDŁO: article/data/eval_results.json, c16_best i c16_kitti2000: shots_mae['8192'] minus model.mae (zestaw: wiersze 042, 063); zdanie przeniesione z podrozdziału 7.4.1 w rundzie 2 PHD-TS-126 (recenzja eksperymenty/recenzje/rozdzial-7-nowa-kompozycja.md, część Podział objętości); brak przedziałów ufności dla średnich z losowań podaje podpis rysunku fig:le:sim.
+W A9 SSIM modelu jest wyższy od SSIM obrazu jednolitego nieznacznie ($0{,}315$ wobec $0{,}296$).
+% ŹRÓDŁO: article/data/hw_results.json, run2_finetune.methods.sim_level4.ssim i flat_own_colour.ssim (zestaw: wiersze 230, 238); MSE: hw_run2_finetune/baseline/summary.csv, wiersze symulatora poziomu 4 (0,011683) i płaskiego obrazu własnego koloru (jak w tabeli tab:le:hw); dla SSIM i MSE pliki nie podają przedziałów ufności.
+
+\begin{table}[htbp]
+\centering
+\caption[Błąd rekonstrukcji na symulatorze na tle dwóch punktów odniesienia]{Błąd rekonstrukcji na symulatorze na tle dwóch punktów odniesienia (zbiory oceny z tabeli~\ref{tab:le:data}; szum: model szumu w ocenie). PSNR w dB. Przedział: 95-procentowy przedział ufności różnicy MAE; lepszy: liczba obrazów z mniejszym MAE modelu i liczność zbioru; ostatnia kolumna: średnia z trzech losowań. Obraz średni dla A16K policzono z innej próby 2000 obrazów uczących niż w treningu.}
+\label{tab:le:sim}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrcrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Model} & \multicolumn{2}{c}{MAE odniesień} & \multicolumn{2}{c}{Model $-$ obraz jednolity} & MAE, \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Konf. & Szum & MAE & PSNR & SSIM & średni & jednolity & przedział & lepszy & $\nshots=8192$ \\
+\midrule
+% ŹRÓDŁO wierszy A8, A16, A16K: article/data/eval_results.json (c8, c16_best, c16_kitti2000: n_eval, model, mean_baseline, shots_mae['8192']) i article/data/hw_results.json (own_colour_baseline.<klucz>).
+% ŹRÓDŁO wierszy A9: article/data/hw_results.json, run2_finetune.methods (sim_ideal, sim_level4, mean_train_image, flat_own_colour), paired.sim_level4_vs_flat_own_colour, shots_mae_level4['8192']; przedział w wierszu A9 bez szumu wyliczony z mae_per_image (spoza zestawu zweryfikowanego).
+A8 & brak & 0,0644 & 21,84 & 0,495 & 0,1323 & 0,0819 & $[-0{,}0260;\,-0{,}0100]$ & 15/16 & 0,0720 \\
+A9 & brak & 0,0795 & 20,06 & 0,302 & 0,1329 & 0,0833 & $[-0{,}0139;\,+0{,}0058]$ & 7/10 & --- \\
+A9 & poziom 4 & 0,0787 & 20,22 & 0,315 & 0,1329 & 0,0833 & $[-0{,}0135;\,+0{,}0039]$ & 7/10 & 0,0853 \\
+A16 & brak & 0,0736 & 19,80 & 0,394 & 0,1261 & 0,0895 & $[-0{,}0247;\,-0{,}0090]$ & 12/12 & 0,0973 \\
+A16K & brak & 0,1078 & 17,01 & 0,457 & 0,1861 & 0,2039 & $[-0{,}0982;\,-0{,}0940]$ & 1497/1500 & 0,1157 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{figure}[htbp]
 \centering
 \input{figures/chp_learned_encoding/le_shots.tex}
 \caption[Błąd rekonstrukcji w funkcji liczby pomiarów]{MAE rekonstrukcji w funkcji liczby pomiarów $\nshots$ (oś pozioma; średnia z trzech losowań, obie osie logarytmiczne, zakres osi pionowej osobny dla każdego panelu) na tle wartości dokładnej i obu punktów odniesienia; znacznik pusty: jedno losowanie przy 16\,384 pomiarach, jak w przebiegu H2. Opracowanie własne.}
 \label{fig:le:shots}
 \end{figure}
+
+\paragraph{Przebieg H2: urządzenie, bliźniak i dostrajanie.}
+Tabela~\ref{tab:le:hw} podaje wyniki przebiegu H2 według źródła rozkładu wyników, a tabela~\ref{tab:le:paired} wszystkie porównania parami na zbiorze K10.
+W dostrajaniu MAE zmierzony na 5 obrazach walidacyjnych wynosił na początku $0{,}0816$, a po kolejnych epokach $0{,}0802$, $0{,}0810$, $0{,}0760$, $0{,}0785$ i $0{,}0814$ (odchylenie standardowe średniej od samego próbkowania: $0{,}0013$).
+% ŹRÓDŁO: hw_run2_finetune/finetune/history.json (val_mae); article/data/hw_results.json, run2_finetune.shot_noise_sd_of_mean_mae.val_5_images_8192_shots (zestaw: wiersze 265, 267, 269, 271, 273-275, 325).
+Wybrano epokę trzecią; spadek o $0{,}0056$ przekracza skutek samego wyboru najlepszego z pięciu pomiarów przy takim szumie (około $0{,}0016$), lecz błąd wraca potem do wartości początkowej, a zmienności między zadaniami nie zmierzono, więc minimum nie dowodzi poprawy.
+% ŹRÓDŁO: spadek 0,08164 - 0,07604 = 0,0056 (history.json); wybór spośród epok 1--5: hw_finetune/cli.py, cmd_finetune (candidates = range(1, epochs + 1)); oczekiwane minimum z pięciu niezależnych losowań rozkładu normalnego leży 1,163 odchylenia standardowego poniżej średniej (całkowanie numeryczne, PHD-TS-92), czyli 1,163 * 0,00134 = 0,0016.
+W zadaniu końcowym różnica MSE między siecią dostrojoną a pierwotną wynosi $-0{,}00096$ (przedział ufności $[-0{,}00200;\,+0{,}00021]$), a ta sama sieć pierwotna różni się między zadaniem początkowym a końcowym o $+0{,}0017$ (przedział ufności $[-0{,}0004;\,+0{,}0036]$, wzrost na 8 z 10 obrazów).
+% ŹRÓDŁO: hw_run2_finetune/final_best/original_vs_finetuned.json (mse); article/data/hw_results.json, run2_finetune.paired.drift_original_between_jobs (zestaw: wiersze 318-321).
+W próbie generalnej na symulatorze zmiana MAE po dostrojeniu wynosi $-0{,}0004$ z przedziałem ufności $[-0{,}0051;\,+0{,}0055]$.
+% ŹRÓDŁO: hw_run_rehearsal/final_best/original_vs_finetuned.json (mae) (zestaw: wiersz 341).
 
 \begin{table}[htbp]
 \centering
@@ -59,13 +156,13 @@ symulator poziomu 4 & $0{,}0787\pm0{,}028$ & 0,0117 & 20,22 & 0,315 & 0,991 & 0,
 symulator poziomu 4, próbkowanie & $0{,}0819\pm0{,}026$ & 0,0123 & 19,85 & 0,278 & 0,984 & 0,083 \\
 bliźniak ($\qdep=0{,}015$) & $0{,}0869\pm0{,}029$ & 0,0133 & 19,49 & 0,322 & 0,928 & 0,192 \\
 bliźniak, próbkowanie & $0{,}0894$\phantom{${}\pm0{,}000$} & --- & --- & --- & --- & --- \\
-urządzenie, zadanie bazowe & $0{,}1009\pm0{,}032$ & 0,0171 & 18,31 & 0,233 & 0,905 & 0,225 \\
+urządzenie, zadanie początkowe & $0{,}1009\pm0{,}032$ & 0,0171 & 18,31 & 0,233 & 0,905 & 0,225 \\
 \midrule
 urządzenie, zadanie końcowe & $0{,}1026\pm0{,}031$ & 0,0178 & 18,10 & 0,205 & 0,900 & 0,233 \\
 urządzenie, zadanie końcowe, sieć dostrojona & $0{,}0995\pm0{,}031$ & 0,0168 & 18,45 & 0,242 & 0,887 & 0,252 \\
 symulator poziomu 4, sieć dostrojona & $0{,}0997\pm0{,}021$ & 0,0175 & 17,85 & 0,241 & 0,990 & 0,057 \\
 \midrule
-płaski obraz własnego koloru & $0{,}0833\pm0{,}038$ & 0,0134 & 20,10 & 0,296 & --- & --- \\
+obraz jednolity & $0{,}0833\pm0{,}038$ & 0,0134 & 20,10 & 0,296 & --- & --- \\
 obraz średni & $0{,}1329\pm0{,}045$ & --- & 16,80 & 0,286 & --- & --- \\
 \bottomrule
 \end{tabular}
@@ -73,7 +170,7 @@ obraz średni & $0{,}1329\pm0{,}045$ & --- & 16,80 & 0,286 & --- & --- \\
 
 \begin{table}[htbp]
 \centering
-\caption[Porównania sparowane na zbiorze K10]{Porównania sparowane na zbiorze K10 (model A9): średnia różnica MAE, jej 95-procentowy przedział ufności, liczba obrazów, na których odjemna ma mniejszy MAE (,,niżej''), i p-wartość testu znaków, bez poprawki na wielokrotne porównania. Płaski obraz: płaski obraz własnego koloru; urządzenie bez dopisku: zadanie bazowe.}
+\caption[Porównania parami na zbiorze K10]{Porównania parami na zbiorze K10 (model A9): średnia różnica MAE, jej 95-procentowy przedział ufności, liczba obrazów, na których odjemna ma mniejszy MAE (,,niżej''), i p-wartość testu znaków, bez poprawki na wielokrotne porównania. Urządzenie bez dopisku: zadanie początkowe.}
 \label{tab:le:paired}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -83,15 +180,35 @@ Porównanie & Różnica & Przedział ufności & Niżej & $p$ \\
 \midrule
 % ŹRÓDŁO: article/data/hw_results.json, run2_finetune.paired.* (te same wartości w hw_run2_finetune/baseline/hardware_vs_simulator.json i final_best/original_vs_finetuned.json); wiersze z obrazem średnim wyliczone z run2_finetune.methods.*.mae_per_image (zestaw: wiersze 106, 243, 245, 318, 321-323 i tabele w rozdzial-7.md).
 symulator poziomu 4 $-$ obraz średni & $-0{,}0542$ & $[-0{,}0787;\,-0{,}0352]$ & 10/10 & 0,002 \\
-symulator poziomu 4 $-$ płaski obraz & $-0{,}0046$ & $[-0{,}0135;\,+0{,}0039]$ & 7/10 & 0,34 \\
+symulator poziomu 4 $-$ obraz jednolity & $-0{,}0046$ & $[-0{,}0135;\,+0{,}0039]$ & 7/10 & 0,34 \\
 urządzenie $-$ symulator poziomu 4 & $+0{,}0222$ & $[+0{,}0153;\,+0{,}0295]$ & 0/10 & 0,002 \\
 urządzenie $-$ obraz średni & $-0{,}0320$ & $[-0{,}0569;\,-0{,}0129]$ & 7/10 & 0,34 \\
-urządzenie $-$ płaski obraz & $+0{,}0176$ & $[+0{,}0112;\,+0{,}0247]$ & 0/10 & 0,002 \\
+urządzenie $-$ obraz jednolity & $+0{,}0176$ & $[+0{,}0112;\,+0{,}0247]$ & 0/10 & 0,002 \\
 \midrule
 urządzenie, zadanie końcowe: sieć dostrojona $-$ pierwotna & $-0{,}0032$ & $[-0{,}0076;\,+0{,}0016]$ & 7/10 & 0,34 \\
-urządzenie, sieć pierwotna: zadanie końcowe $-$ bazowe & $+0{,}0017$ & $[-0{,}0004;\,+0{,}0036]$ & 2/10 & 0,11 \\
+urządzenie, sieć pierwotna: zadanie końcowe $-$ początkowe & $+0{,}0017$ & $[-0{,}0004;\,+0{,}0036]$ & 2/10 & 0,11 \\
 symulator poziomu 4: sieć dostrojona $-$ pierwotna & $+0{,}0210$ & $[+0{,}0120;\,+0{,}0306]$ & 0/10 & 0,002 \\
-urządzenie, sieć dostrojona $-$ płaski obraz & $+0{,}0161$ & $[+0{,}0081;\,+0{,}0250]$ & 0/10 & 0,002 \\
+urządzenie, sieć dostrojona $-$ obraz jednolity & $+0{,}0161$ & $[+0{,}0081;\,+0{,}0250]$ & 0/10 & 0,002 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Korekty wyniku na zliczeniach z urządzenia.}
+W przebiegu H1 przedziały ufności wyznaczono metodą bootstrap po 228 rejestrach.
+% ŹRÓDŁO: pdu-ibm-fez/autoenkoder/wyniki/wyniki.json, parametry (n_folds, n_reps, n_boot) i dane_h1 (rejestry, grupy_podzialu).
+Dolna granica MAE obrazu w przebiegu H1, wyznaczona z próbkowania rozkładu idealnego przy tych samych liczbach pomiarów, wynosi $0{,}154$.
+% ŹRÓDŁO: pdu-ibm-fez/autoenkoder/wyniki/h1_podsumowanie.csv, kolumna podloga_srednia dla mae_obraz = 0,1542, to samo w wyniki.json, podloga_h1.mae_obraz.
+Dwa najsłabsze łańcuchy H1 mają współczynnik skurczenia $\distshrink$ równy $0{,}33$ i $0{,}03$, a na siedmiu pozostałych wzrost MAE obrazu wynosi $+0{,}0060$ ($[+0{,}0033;\,+0{,}0088]$) po odwróceniu krzywej błędu i $+0{,}0019$ ($[-0{,}0001;\,+0{,}0040]$) po odwróceniu depolaryzacji.
+% ŹRÓDŁO: pdu-ibm-fez/autoenkoder/wyniki/wyniki.json, parametry_h1_caly_zbior.depol_s_lancuch (0,328 i 0,026, czyli 1/s = 3,0 i 38; pozostałe od 0,461 do 0,563) i h1_slabe_lancuchy (rejestry_pozostale = 180); h1_podsumowanie_bez_slabych_lancuchow.csv, wiersze depol/lancuch i PDU-V/lancuch, mae_obraz; analiza dodana po obejrzeniu wyników: PROTOKOL.md, punkt 9.
+W kontroli syntetycznej o jednorodnym skurczeniu ($\distshrink=0{,}43$ na wszystkich łańcuchach) odwrócenie depolaryzacji przy tych samych liczbach pomiarów zmniejsza MAE z $0{,}186$ do $0{,}167$ i TVD, choć obniża wierność; samo wzmocnienie szumu próbkowania nie tłumaczy więc wyniku na siedmiu sprawnych łańcuchach, a skurczenia dwóch najsłabszych kontrola nie odtwarza.
+% ŹRÓDŁO: pdu-ibm-fez/autoenkoder/wyniki/blizniaki_podsumowanie.csv, wiersze C_jednorodna_depolaryzacja (surowe i depol/lancuch: mae_obraz, TVD, F); wyniki.json, parametry_h1_caly_zbior.depol_s_glob; konstrukcja kontroli: pdu-ibm-fez/autoenkoder/run.py (C = s_hw * T + (1 - s_hw)/D, jeden współczynnik dla wszystkich rejestrów).
+W przebiegu H2 z kalibracją z tego samego dnia błąd względem rekonstrukcji bezszumowej po korekcie addytywnej maleje w zadaniu początkowym i w powtórnym pomiarze o około $0{,}01$ (przedziały ufności $[-0{,}021;\,+0{,}001]$ i $[-0{,}025;\,-0{,}002]$); są to wyniki eksploracyjne wśród 28 wariantów korekty.
+% ŹRÓDŁO: pdu-ibm-fez/autoenkoder/wyniki/h2_podsumowanie.csv, zbiory H2 zadanie bazowe i H2 drugi pomiar, wariant PDU-S/lancuch z dopiskiem kal. H2, ten sam dzien: mae_obraz_ideal_roznica z przedziałami (-0,0097 i -0,0133, jak w agentinfo podrozdziału 7.4.4); 28 wariantów korekty na zbiór w tym pliku.
+
+\paragraph{Korekty wyniku na symulatorze.}
+Siatka obejmuje 13 wartości $\qdep$ od $0$ do $0{,}05$ i poziom 4 oraz liczby pomiarów od 1024 do $16\,777\,216$ i rozkład dokładny; kalibrację i test losuje się od nowa 20 razy przy co najwyżej 16\,384 pomiarach i 10 razy przy większych liczbach, a w liczbach komórek podawanych w rozdziale pominięto $\qdep=0$ i poziom 4 (108 komórek).
+% ŹRÓDŁO: krzywe-degradacji/autoenkoder/PROTOKOL.md, punkt 4 (siatka p, liczby pomiarów N, powtórzenia losowania); wartości p i N w krzywe.csv (s/liczby_s.py, wydruk wartości szum i pomiary).
+Przy $\qdep=0{,}018$ i 4096 pomiarach korekta addytywna zmniejsza MAE względem rekonstrukcji bezszumowej o $0{,}0072$ (przedział ufności $[-0{,}0099;\,-0{,}0045]$, 8 z 10 obrazów).
+Na symulatorze przy $\qdep=0{,}018$ i 16\,384 pomiarach udziały modelu, próbkowania i szumu w MSE wynoszą $82\%$, $4\%$ i $14\%$ (na urządzeniu w MAE: $78\%$, $3\%$ i $19\%$, podrozdział~\ref{sec:le:discussion}).
+% ŹRÓDŁO (poprawka orkiestratora po recenzji PHD-TS-85, 2026-11-27, sprawdzona ponownie w PHD-TS-92): eksperymenty/krzywe-degradacji/autoenkoder/wyniki/podzial_bledu.csv, konfiguracja A, p=0.018, 16384 pomiary: mse_model 0,011872 (81,8 procent), wariancja_probkowania 0,000584 (4,0 procent), mse_szum_systematyczny + czlon_mieszany 0,002051 (14,1 procent), suma 0,014507; udziały z urządzenia: dyskusja 7.5 (obliczenie własne z hw_results.json).
+% ŹRÓDŁO: krzywe.csv, konfiguracja A, p=0.018, pomiary 4096, wariant PDU-S: mae_y0 roznica_vs_surowe -0,00723 z przedziałem [-0,00991; -0,00445] (8 z 10 obrazów).

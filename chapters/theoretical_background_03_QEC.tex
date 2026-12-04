@@ -3,23 +3,25 @@
 \section{Korekcja, mitygacja i redukcja błędów}\label{sec:tb:qec}
 \agentinfo{
 Stan (PHD-TS-95, 2026-11-27): podrozdział skrócony (rysunek taksonomii, kod powtórzeniowy z rysunkiem, formalizm stabilizatorów, wzory ZNE i PEC) i poprawiony po recenzji \agentref{eksperymenty/recenzje/rozdzial-2-sekcje-2.3-2.4.md}; lista cięć w \agentref{eksperymenty/recenzje/rozdzial-2-skracanie.md}.
-Terminologia całej pracy: korekcja błędów oznacza wyłącznie QEC, poprawianie wyniku po stronie klasycznej to korekta wyniku, mitygacja bez dopowiedzenia to metody QEM inne niż redukcja.
+Terminologia całej pracy: korekcja błędów oznacza wyłącznie QEC, poprawianie wyniku po stronie klasycznej to korekta wyniku, mitygacja to metody ingerujące przed pomiarem, redukcja to metody działające wyłącznie po pomiarze, a własne działania przed pomiarem (wybór reprezentacji i skali fazy, uczenie na zaszumionym symulatorze) nie są nazywane mitygacją (decyzja autora z 2026-12-01, zadanie PHD-TS-121; reguły i przypisanie metod do rodzin: eksperymenty/_build/PHD-TS-121/ZLECENIE.md).
 Metodę PDU definiuje rozdział 4; kryteria K1--K6 i tabela tab:tb03:cost służą rozdziałowi 4 i sekcji 3.2.
 Decyzja autora z 2026-11-27: PDU jest metodą rozwijaną w ramach tego doktoratu i ważnym wkładem rozprawy, z wyróżnikami podanymi w sekcji 3.3.
 Usunięto sprzeczności wewnętrzne wskazane w recenzji (zamknięte wyliczenie metod redukcji, zdanie o nieprzenoszeniu korekty na inne zadania, podwójne zaliczenie weryfikacji symetrii); tekst jest prawdziwy przy obu wariantach decyzji z zadania poniżej.
 Rysunek taksonomii fig:tb03:taxonomy wrócił do tekstu decyzją autora z 2026-11-28 (po skracaniu z PHD-TS-95 był usunięty). Rysunek kodu powtórzeniowego (tb03_repetition_code.tex) został w katalogu rysunków i można go przywrócić, jeśli budżet stron pozwoli.
+PHD-TS-127 (2026-12-03, przyjęte przez autora i przeniesione do rozprawy tego samego dnia): po definicjach w 2.3.1 trzy zdania o tym, co każda rodzina robi z przykładem przewodnim (zgodne z definicjami i z sekcją 4.8); zdanie o ekstrapolacji do zerowego szumu w 2.3.1 skrócone, bo mechanizm podaje przykład; w 2.3.3 usunięto zdanie wstępne o obciążeniu i wariancji estymatora (jest w 3.3 z tym samym cytowaniem) i skrócono opis dynamicznego odsprzęgania do jednego zdania; definicje 2.3.1 i opisy ZNE, PEC i korekty błędu odczytu bez zmian; na końcu akapit Wykorzystanie w pracy. Wykaz zmian: \agentref{eksperymenty/_build/PHD-TS-127/a/zmiany.md}.
+PHD-TS-127, runda 2 po recenzji \agentref{eksperymenty/recenzje/rozdzial-2-przyklad-przewodni.md}: wielu kubitów zamiast kilku; zdanie o mitygacji bez powtórzenia słowa ekstrapolacja; przykład oddzielony od ogólnej charakterystyki rodzin nowym akapitem; w opisie ZNE natężenia zamiast poziomów szumu (termin autora); akapit końcowy w dwóch zdaniach, z 3.2 i 3.3.
 }
 
-Składowa systematyczna błędu wyniku~\eqref{eq:tb01:errordecomp} nie maleje ze wzrostem liczby powtórzeń obwodu; podrozdział definiuje trzy rodziny metod, które jej przeciwdziałają, opisuje mechanizmy metod bazowych i wprowadza kryteria kosztu.
+Składowa systematyczna błędu wyniku~\eqref{eq:tb01:errordecomp} nie maleje ze wzrostem liczby powtórzeń obwodu; podrozdział definiuje trzy rodziny metod, które jej przeciwdziałają, opisuje mechanizmy głównych metod i wprowadza kryteria kosztu.
 
 \subsection{Terminologia przyjęta w pracy}\label{subsec:tb:qec:taxonomy}
 
-O przynależności metody do jednej z trzech rodzin decyduje to, czy zmienia ona obwód kwantowy zadania i jakich dodatkowych zasobów wymaga (rysunek~\ref{fig:tb03:taxonomy}).
+Rodzinę metody wyznacza miejsce ingerencji: korekcja działa w trakcie obliczeń na zakodowanym stanie, mitygacja przed pomiarem, a redukcja wyłącznie po pomiarze (rysunek~\ref{fig:tb03:taxonomy}).
 
 \begin{figure}[tb]
   \centering
   \input{figures/chp_theoretical_background/tb03_taxonomy.tex}
-  \caption[Miejsce ingerencji korekcji, mitygacji i redukcji błędów w proces obliczeń]{Miejsce ingerencji trzech rodzin metod w proces obliczeń; pas każdej rodziny leży pod etapami, które ta rodzina zmienia.}
+  \caption[Miejsce ingerencji korekcji, mitygacji i redukcji błędów w proces obliczeń]{Miejsce ingerencji trzech rodzin metod w proces obliczeń; pas każdej rodziny leży pod etapami, w które ta rodzina ingeruje.}
   \label{fig:tb03:taxonomy}
 \end{figure}
 
@@ -28,71 +30,80 @@ O przynależności metody do jednej z trzech rodzin decyduje to, czy zmienia ona
 \end{Definition}
 
 \begin{Definition}[Mitygacja błędów kwantowych]\label{def:tb03:qem}
-\glsdisp{error-mitigation}{Mitygacją błędów kwantowych} (ang. \emph{quantum error mitigation}, QEM) nazywa się metody, które zmniejszają wywołane szumem obciążenie estymatora wartości oczekiwanej lub rozkładu wyników przez klasyczną obróbkę wyników wielu wykonań obwodu, jego zmodyfikowanych wariantów lub obwodów kalibracyjnych, bez kodowania informacji w kubitach logicznych.
+\glsdisp{error-mitigation}{Mitygacją błędów kwantowych} nazywa się w niniejszej pracy metody, które zmniejszają wpływ szumu na wynik, ingerując przed pomiarem: zmieniają obwód zadania lub sposób jego wykonania albo wykonują jego zmienione warianty, bez kodowania informacji w kubitach logicznych; wyniki tak zmienionych wykonań można potem obrabiać klasycznie.
 \end{Definition}
 
 \begin{Definition}[Redukcja błędów kwantowych]\label{def:tb03:reduction}
-\glsdisp{error-reduction}{Redukcją błędów kwantowych} nazywa się w niniejszej pracy metody, które korygują wynik obliczeń kwantowych wyłącznie po stronie klasycznej, modelem korekty wyznaczonym eksperymentalnie dla danego zadania obliczeniowego i urządzenia, przy czym obwód zadania jest wykonywany bez zmian: bez dodatkowych kubitów i bramek, a dodatkowe wykonania służą tylko kalibracji modelu.
+\glsdisp{error-reduction}{Redukcją błędów kwantowych} nazywa się w niniejszej pracy metody działające wyłącznie po pomiarze: obwód zadania wykonuje się bez zmian, bez dodatkowych kubitów i bramek, a wynik pomiaru koryguje się po stronie klasycznej modelem korekty wyznaczonym z pomiarów kalibracyjnych albo z danych uczących; dodatkowe wykonania służą tylko kalibracji modelu.
 \end{Definition}
 
-Korekcja usuwa błędy ze stanu kwantowego w każdym wykonaniu obwodu, a mitygacja i redukcja poprawiają dopiero wynik wyznaczony ze zbioru wykonań, w których poziom szumu pozostaje taki sam albo wyższy~\cite{cai2023quantum}; tytułowe ,,ograniczanie błędów'' obejmuje te dwie rodziny.
-Do redukcji należą metody będące przedmiotem pracy: funkcja odwracania zniekształceń fazy (PDU; rozdział~\ref{chapter:pdu}) oraz korekta odtworzonych obrazów modelem generatywnym (rozdział~\ref{chapter:dl_error_reduction}).
-Termin korekcja błędów jest w pracy zastrzeżony dla QEC, a krok poprawiania wyniku po stronie klasycznej nazywa się korektą wyniku; we wcześniejszych pracach autora metodę PDU nazywano korekcją błędów~\cite{werner_experiment_driven_2022}, a jej działanie mitygacją~\cite{werner_magisterka_2022}.
+W~przykładzie przewodnim (przykład~\ref{ex:tb01:interference}) korekcja koduje stan kubitu z~wpisaną fazą $\varphi$ nadmiarowo w~stanie wielu kubitów i~w~trakcie obliczeń odwraca błędy wykryte pomiarem syndromu.
+Mitygacja zmienia obwód albo wykonuje jego zmienione warianty, na przykład w~ekstrapolacji do zerowego szumu wykonuje obwód przy kilku natężeniach szumu i~z~ich wyników wyznacza $\prob(\ket{0})$ bez szumu.
+Redukcja wykonuje obwód bez zmian i~koryguje zmierzone $\prob(\ket{0})$ modelem korekty wyznaczonym z~pomiarów kalibracyjnych, na przykład na obwodach o~znanym $\varphi$; trzy rodziny porównuje na tym zadaniu podrozdział~\ref{sec:pdu:compare}.
+
+Korekcja usuwa w każdym wykonaniu obwodu błędy stanu kwantowego, które kod może skorygować, a mitygacja i redukcja nie naprawiają stanu w trakcie obliczeń, lecz zmniejszają błąd wyniku wyznaczanego z wielu wykonań obwodu~\cite{cai2023quantum}; tytułowe ,,ograniczanie błędów'' obejmuje te dwie rodziny.
+Termin korekcja błędów jest w pracy zastrzeżony dla QEC, a krok poprawiania wyniku po stronie klasycznej nazywa się \glslink{result-correction}{korektą wyniku}; we wcześniejszych pracach autora metodę PDU nazywano korekcją błędów~\cite{werner_experiment_driven_2022}, a jej działanie mitygacją~\cite{werner_magisterka_2022}.
 \agenttask{
 Pytanie do autora (recenzja 2.3-D4): tytuł rozprawy zawiera słowo korekcja, a tekst zastrzega je dla QEC, której rozprawa nie rozwija. Czy dopisać zdanie, że tytułowa korekcja oznacza korektę wyniku, nazywaną we wcześniejszych pracach autora korekcją błędów?
 }
 
-Granice między rodzinami są częściowo umowne: mitygacja nie ma powszechnie przyjętej definicji, a definicja robocza z przeglądu~\cite{cai2023quantum}, za którą idzie definicja~\ref{def:tb03:qem}, obejmuje każdą obróbkę wyników zbioru wykonań obwodu zmniejszającą obciążenie wywołane szumem.
-W tym szerokim sensie redukcja jest szczególnym przypadkiem mitygacji (termin \emph{error reduction} nie jest w tym przeglądzie nazwą odrębnej klasy metod); w pracy wyodrębniono ją, ponieważ nie modyfikuje obwodu zadania i jest zorientowana na problem: korektę wyznacza się dla wyniku całego zadania, bez modelu szumu bramek lub pomiaru.
-Definicję~\ref{def:tb03:reduction} spełniają także opisane w literaturze metody, w których korektę wyniku kalibruje się na obwodach o znanym wyniku~\cite{jattana_general_2020,czarnik_error_2021,lolur_reference-state_2023}; przegląd~\cite{cai2023quantum} omawia je jako metody uczone, a ich zestawienie z metodą PDU zawiera podrozdział~\ref{sec:lr:qem} (tabela~\ref{tab:lr:qem:calibrated}).
-Słowo mitygacja bez dopowiedzenia oznacza dalej metody QEM inne niż redukcja.
-\agenttask{
+W literaturze obie rodziny nazywa się łącznie mitygacją (ang. \emph{quantum error mitigation}, QEM)~\cite{cai2023quantum}, a ich rozdzielenie według miejsca ingerencji (definicje~\ref{def:tb03:qem} i~\ref{def:tb03:reduction}) jest konwencją tej pracy; słowo mitygacja bez dopowiedzenia oznacza dalej metody ingerujące przed pomiarem.
+Metodę mieszaną, która zmienia to, co wykonuje urządzenie, a potem obrabia wyniki, zalicza się do mitygacji; tak jest w opisanej wyżej ekstrapolacji do zerowego szumu.
+Do mitygacji należą też dynamiczne odsprzęganie, które wstawia do obwodu impulsy w okresach bezczynności kubitów (w literaturze nazywane tłumieniem błędów~\cite{ezzell_dynamical_2023}), i weryfikacja symetrii w wariancie, w którym do obwodu dodaje się pomiar symetrii zadania i odrzuca wykonania, które ją łamią~\cite{cai2023quantum}.
+\agenttaskDONE{
 Decyzja autora (recenzja 2.3-I1, otwarta od 2026-11-27): czy nazwa redukcja ma obejmować metody z literatury kalibrowane na obwodach o znanym wyniku (wariant A), czy pozostać nazwą metod rozwijanych w rozprawie (wariant B), oraz czy dodać dla tych metod wiersz w tabeli tab:tb03:cost? Gotowe brzmienia obu wariantów: \agentref{eksperymenty/recenzje/rozdzial-2-sekcje-2.3-2.4.md}, punkt 4.
+ROZSTRZYGNIĘTE 2026-12-01 (PHD-TS-121): autor ustalił podział według miejsca ingerencji (mitygacja przed pomiarem, redukcja po pomiarze), więc redukcja obejmuje metody z literatury kalibrowane na obwodach o znanym wyniku oraz korektę błędu odczytu macierzą kalibracyjną (wariant A w mocniejszej postaci); tabela tab:tb03:cost ma wiersze Redukcja: korekta odczytu i Redukcja: korekta wyniku zadania.
 }
 
-Blisko redukcji leży mitygacja błędu odczytu (podrozdział~\ref{subsec:tb:qec:mitigation}), która także nie zmienia obwodu zadania~\cite{maciejewski_mitigation_2020,bravyi_mitigating_2021}; kalibruje się w niej jednak sam pomiar, niezależnie od obwodu, więc korekta przenosi się na dowolne zadanie, ale obejmuje tylko błąd odczytu.
-W redukcji kalibruje się wynik całego zadania, więc korekta obejmuje łącznie skutki błędów bramek, dekoherencji i odczytu, lecz jest związana z zadaniem, urządzeniem i układem kubitów, dla których ją wyznaczono; to, na jak szeroką rodzinę obwodów się przenosi, jest dla metody PDU pytaniem badawczym rozdziału~\ref{chapter:pdu}.
-Weryfikacja symetrii, która wykonania z wykrytym błędem odrzuca, zamiast je naprawiać, zalicza się do mitygacji~\cite{cai2023quantum}, a dynamiczne odsprzęganie, technika sterowania działająca bez pomiaru i bez obróbki wyników, nie spełnia żadnej z trzech definicji; nazywa się je tłumieniem błędów~\cite{ezzell_dynamical_2023} i omawia razem z mitygacją.
+Do redukcji należy korekta błędu odczytu macierzą kalibracyjną~\cite{maciejewski_mitigation_2020,bravyi_mitigating_2021} (podrozdział~\ref{subsec:tb:qec:mitigation}), która kalibruje sam pomiar, niezależnie od obwodu, więc stosuje się do dowolnego zadania, ale obejmuje tylko błąd odczytu.
+Należą do niej też metody kalibrowane na obwodach o znanym wyniku~\cite{jattana_general_2020,czarnik_error_2021,lolur_reference-state_2023}, w przeglądzie~\cite{cai2023quantum} zaliczane do metod opartych na uczeniu, oraz funkcja odwracania zniekształceń fazy (PDU; rozdziały~\ref{chapter:pdu} i~\ref{chapter:pdu_images}).
+Metody te są ukierunkowane na zadanie: korektę wyznacza się dla wyniku całego zadania, więc obejmuje ona łącznie skutki błędów bramek, dekoherencji i odczytu, lecz jest związana z zadaniem, urządzeniem i układem kubitów, dla których ją wyznaczono.
+Redukcją jest też korekta odtworzonych obrazów modelem generatywnym (rozdział~\ref{chapter:dl_error_reduction}).
+Badane w rozprawie sposoby ustalania postaci i parametrów obwodu zadania (wybór reprezentacji obrazu i skali fazy, kodowanie obrazu fragmentami, uczenie kodowania i klasyfikatora na zaszumionym symulatorze, dostrajanie kodowania na urządzeniu; rozdziały~\ref{chapter:pdu_images}, \ref{chapter:learned_encoding} i~\ref{chapter:classification}) nazywa się działaniami przed pomiarem: leżą po tej samej stronie pomiaru co mitygacja, lecz nie są znanymi z literatury metodami mitygacji.
 
 \subsection{Kwantowa korekcja błędów}\label{subsec:tb:qec:codes}
 
 W kodach kwantowych stan zapisuje się w splątanym stanie wielu kubitów, a mierzy wyłącznie syndrom, czyli wielkości zależne od błędu, lecz nie od zakodowanych amplitud, ponieważ nieznanego stanu nie można skopiować~\cite{wootters_single_1982}, a pomiar kubitów danych niszczy superpozycję~\cite{NielsenChuang2010,bib:error_corr_intr}.
 Pomiar syndromu rzutuje dowolny błąd pojedynczego kubitu na jeden z operatorów $\identity$, $\mathrm{X}$, $\mathrm{Y}$, $\mathrm{Z}$, więc kod korygujący odwrócenia bitu i fazy, jak kod Shora~\cite{bib:shor_code}, koryguje każdy błąd jednokubitowy.
-Kody te należą do rodziny kodów stabilizatorowych, w których syndromem są wyniki pomiaru przemiennych operatorów Pauliego, generatorów stabilizatora~\cite{gottesman_stabilizer_1997}; kod oznacza się symbolem $[[n,k,d]]$, w którym dystans $d$ jest najmniejszą liczbą kubitów, na które musi działać operator Pauliego, aby zmienić stan logiczny bez zmiany syndromu, i koryguje on dowolne błędy na $\lfloor(d-1)/2\rfloor$ kubitach.
+Kody te należą do rodziny kodów stabilizatorowych, w których syndromem są wyniki pomiaru przemiennych operatorów Pauliego, generatorów stabilizatora~\cite{gottesman_stabilizer_1997}; kod oznacza się symbolem $[[n,k,d]]$, w którym odległość kodu (ang.~\emph{code distance}) $d$ jest najmniejszą liczbą kubitów, na które musi działać operator Pauliego, aby zmienić stan logiczny bez zmiany syndromu, i koryguje on dowolne błędy na $\lfloor(d-1)/2\rfloor$ kubitach.
 
 W kodach powierzchniowych kubity leżą na dwuwymiarowej siatce, a generatorami są iloczyny operatorów $\mathrm{X}$ albo $\mathrm{Z}$ na co najwyżej czterech sąsiednich kubitach danych, mierzone cyklicznie kubitami pomocniczymi; z ciągu syndromów klasyczny dekoder wyznacza najbardziej prawdopodobny układ błędów~\cite{kitaev_fault-tolerant_2003,bib:surface_codes_fowler}.
-O skalowalności korekcji rozstrzyga twierdzenie progowe: jeżeli prawdopodobieństwo błędu pojedynczej operacji $p$ jest mniejsze od wartości progowej $\pth$, to błąd obliczeń logicznych można uczynić dowolnie małym kosztem narzutu rosnącego polilogarytmicznie z rozmiarem obliczeń~\cite{aharonov_fault-tolerant_2008,knill_resilient_1998,NielsenChuang2010}.
-Dla kodu powierzchniowego próg jest rzędu $1\%$ (w modelu błędów z pracy~\cite{bib:surface_codes_fowler} $\pth=0{,}57\%$), a poniżej progu prawdopodobieństwo błędu logicznego maleje wykładniczo z dystansem.
-Ceną są kubity pomiarowe, pomiary w trakcie obwodu i dekodowanie w czasie rzeczywistym: według oszacowania z pracy~\cite{bib:surface_codes_fowler} kubit logiczny o użytecznie małym błędzie wymaga rzędu $10^3$--$10^4$ kubitów fizycznych, czyli więcej, niż mają urządzenia ery NISQ (podrozdział~\ref{subsec:tb:noise:sources}), co motywuje metody opisane dalej.
+O skalowalności korekcji rozstrzyga twierdzenie progowe: jeżeli prawdopodobieństwo błędu pojedynczej operacji $p$ jest mniejsze od wartości progowej $\pth$, to błąd obliczeń logicznych można dowolnie zmniejszyć kosztem narzutu rosnącego polilogarytmicznie z rozmiarem obliczeń~\cite{aharonov_fault-tolerant_2008,knill_resilient_1998,NielsenChuang2010}.
+Dla kodu powierzchniowego próg jest rzędu $1\%$ (w modelu błędów z pracy~\cite{bib:surface_codes_fowler} $\pth=0{,}57\%$), a poniżej progu prawdopodobieństwo błędu logicznego maleje wykładniczo z odległością kodu.
+Korekcja wymaga kubitów pomocniczych, pomiarów w trakcie obliczeń i dekodowania w czasie rzeczywistym, czyli wyznaczania poprawek przez klasyczny dekoder w tempie kolejnych cykli pomiaru syndromu.
+Według oszacowania z pracy~\cite{bib:surface_codes_fowler} kubit logiczny o dostatecznie małym błędzie zajmuje rzędu $10^3$--$10^4$ kubitów fizycznych, czyli więcej, niż mają urządzenia ery NISQ (podrozdział~\ref{subsec:tb:noise:sources}), co uzasadnia potrzebę metod opisanych dalej.
 
-\subsection{Mitygacja błędów}\label{subsec:tb:qec:mitigation}
-
-Metody mitygacji szacują ze statystyk zaszumionych wykonań wartość oczekiwaną obserwabli albo rozkład wyników obwodu idealnego~\cite{cai2023quantum}; estymator ma wtedy mniejsze obciążenie, lecz większą wariancję niż estymator~\eqref{eq:tb01:estimator}, co trzeba skompensować liczbą wykonań obwodu rosnącą wykładniczo ze średnią liczbą błędów przypadających na jedno wykonanie.
+\subsection{Mitygacja i redukcja błędów}\label{subsec:tb:qec:mitigation}
 
 \paragraph{Ekstrapolacja do zerowego szumu} (ang. \emph{zero-noise extrapolation}, ZNE)~\cite{richardson-extrapolation,quasi-probability}.
-Ten sam obwód wykonuje się przy kilku poziomach szumu, zwiększanego przez wydłużanie impulsów sterujących~\cite{kandala2021hardware} albo przez zastępowanie bramki $G$ ciągiem $GG^{\dagger}G$~\cite{giurgica-tiron_digital_2020}, a wartość obserwabli ekstrapoluje się do poziomu zerowego; metoda zakłada szum słaby, skalowalny i stały w czasie zbierania danych, a jej kosztem są dodatkowe serie wykonań, głębsze obwody i wzrost wariancji wyniku.
+Ten sam obwód wykonuje się przy kilku natężeniach szumu, zwiększanego wydłużaniem impulsów sterujących~\cite{kandala2021hardware} albo zastępowaniem bramki $G$ ciągiem $GG^{\dagger}G$~\cite{giurgica-tiron_digital_2020}, a wartość obserwabli ekstrapoluje się do zerowego szumu; metoda zakłada szum słaby, o sterowanym natężeniu i stały podczas zbierania danych, a kosztem są dodatkowe serie wykonań, większa głębokość obwodów i wzrost wariancji.
 
 \paragraph{Probabilistyczne znoszenie błędów} (ang. \emph{probabilistic error cancellation}, PEC)~\cite{quasi-probability,endo_practical_2018}.
 Idealną operację przedstawia się jako kombinację liniową operacji wykonalnych na zaszumionym urządzeniu, o współczynnikach częściowo ujemnych (quasi-praw\-do\-po\-do\-bień\-stwach), i próbkuje zgodnie z ich modułami, co wymaga znajomości i stałości kanału szumu każdej bramki (podrozdział~\ref{subsec:tb:noise:characterisation}) oraz liczby wykonań rosnącej wykładniczo z liczbą bramek.
 
-\paragraph{Mitygacja błędu odczytu macierzą kalibracyjną}~\cite{maciejewski_mitigation_2020,bravyi_mitigating_2021}.
+\paragraph{Dynamiczne odsprzęganie} (ang. \emph{dynamical decoupling}, DD)~\cite{viola_dynamical_1999,ezzell_dynamical_2023} wstawia w okresach bezczynności kubitu ciąg impulsów o złożeniu równym identyczności, uśredniający wolnozmienne sprzężenie z otoczeniem, bez dodatkowych wykonań obwodu.
+
+\paragraph{Korekta błędu odczytu macierzą kalibracyjną} (redukcja; w literaturze: mitygacja błędu odczytu)~\cite{maciejewski_mitigation_2020,bravyi_mitigating_2021}.
 Metoda odwraca klasyczny model błędu odczytu~\eqref{eq:tb:noise:readout}: kolumny macierzy $\confmat$ wyznacza się, przygotowując i mierząc kolejne stany bazowe, a wektor zmierzonych częstości mnoży się przez $\confmat^{-1}$, zastępując wynik z wartościami ujemnymi najbliższym rozkładem prawdopodobieństwa.
 Pełna kalibracja rejestru $n$ kubitów wymaga $2^n$ obwodów, a przy założeniu niezależności błędów odczytu poszczególnych kubitów macierz ma tylko $2n$ parametrów; metoda zakłada ponadto pomijalny błąd przygotowania stanów bazowych i stałość macierzy między kalibracją a użyciem.
 
-\paragraph{Dynamiczne odsprzęganie} (ang. \emph{dynamical decoupling}, DD)~\cite{viola_dynamical_1999,ezzell_dynamical_2023}.
-W okresach bezczynności kubitu wstawia się ciąg szybkich impulsów, na przykład $\mathrm{X}$--$\mathrm{X}$, którego złożenie jest identycznością, lecz który uśrednia wolnozmienne sprzężenie kubitu z otoczeniem; metoda dodaje bramki, ale nie wymaga dodatkowych wykonań obwodu ani obróbki wyników.
+\subsection{Wymagane zasoby jako kryterium porównania}\label{subsec:tb:qec:cost}
 
-\subsection{Koszt zasobów jako kryterium porównania}\label{subsec:tb:qec:cost}
-
-Opisane metody płacą za poprawę wyniku zasobami różnego rodzaju, dlatego dalej porównuje się je według sześciu kryteriów.
+Opisane metody wymagają do poprawy wyniku zasobów różnego rodzaju, dlatego dalej porównuje się je według sześciu kryteriów.
 Kryteria K1--K3 dotyczą zasobów kwantowych: dodatkowych kubitów (K1), dodatkowych bramek, zwiększających głębokość obwodu zadania i jego podatność na szum (K2), oraz dodatkowych wykonań obwodu, czyli obwodów kalibracyjnych i powtórzeń potrzebnych do zachowania dokładności statystycznej (K3).
-Kryterium K4 to koszt obliczeń klasycznych, w tym konieczność prowadzenia ich w czasie rzeczywistym, K5 założenia o szumie, czyli wymagany model szumu i jego stabilność między kalibracją a użyciem (podrozdział~\ref{subsec:tb:noise:sources}), a K6 zorientowanie metody.
-Metoda zorientowana na bramkę przeciwdziała błędom elementów urządzenia (bramek, kubitów w~spoczynku, pomiaru) i stosuje się do dowolnego obwodu, a metoda zorientowana na problem wyznacza korektę dla wyniku konkretnego zadania, urządzenia i układu kubitów, traktując obwód jak czarną skrzynkę.
-Wśród metod zestawionych w tabeli~\ref{tab:tb03:cost} redukcja błędów zajmuje położenie skrajne: poza kalibracją nie zużywa zasobów kwantowych, lecz ma najwęższy zakres stosowalności i opiera się na założeniu powtarzalności błędu, które trzeba sprawdzić eksperymentalnie (rozdział~\ref{chapter:pdu}); położenie to dzielą z nią metody kalibrowane na obwodach o znanym wyniku, zestawione w tabeli~\ref{tab:lr:qem:calibrated}.
+Kryterium K4 to koszt obliczeń klasycznych, w tym konieczność prowadzenia ich w czasie rzeczywistym, K5 założenia o szumie, czyli wymagany model szumu i jego stabilność między kalibracją a użyciem (podrozdział~\ref{subsec:tb:noise:sources}), a K6 ukierunkowanie metody.
+Metoda ukierunkowana na bramki przeciwdziała błędom elementów urządzenia (bramek, kubitów w~spoczynku, pomiaru) i stosuje się do dowolnego obwodu, a metoda ukierunkowana na zadanie wyznacza korektę dla wyniku konkretnego zadania, urządzenia i układu kubitów, traktując obwód jak czarną skrzynkę.
+Metody redukcji w tabeli~\ref{tab:tb03:cost} poza kalibracją nie zużywają zasobów kwantowych, a korekta wyniku zadania (rozdziały~\ref{chapter:pdu}--\ref{chapter:dl_error_reduction}), jak metody z tabeli~\ref{tab:lr:qem:calibrated}, ma najwęższy zakres stosowalności i wymaga powtarzalności błędu, sprawdzanej w rozdziale~\ref{chapter:pdu}.
+Własne liczby z symulacji jednego zadania, przy tym samym modelu szumu i równej liczbie wykonań obwodu, podaje tabela~\ref{tab:pdu:compare} (podrozdział~\ref{sec:pdu:compare}).
+% PHD-TS-123 (decyzja autora z 2026-12-02): zdanie o własnych liczbach dopisano w miejsce powtórzenia z podrozdziału 2.3.1 (zakres korekty odczytu: dowolny obwód, tylko błąd odczytu; korekta wyniku zadania obejmuje łącznie błędy różnego pochodzenia).
+
+\paragraph{Wykorzystanie w~pracy.}
+Definicje~\ref{def:tb03:qec}--\ref{def:tb03:reduction} obowiązują w~rozdziałach~\ref{chapter:pdu}--\ref{chapter:classification}.
+Kryteria K1--K6, tabela~\ref{tab:tb03:cost} i~opisy metod służą porównaniom w~podrozdziałach~\ref{sec:lr:qec}, \ref{sec:lr:qem}, \ref{sec:pdu:compare} i~\ref{sec:pdu:discussion}.
 
 \begin{table}[htb]
   \centering
-  \caption[Koszt zasobów metod korekcji, mitygacji i redukcji błędów]{Koszt zasobów metod korekcji, mitygacji i redukcji błędów: dodatkowe kubity (K1), bramki (K2) i wykonania obwodu (K3), obliczenia klasyczne (K4), założenia o szumie (K5), zorientowanie na bramkę albo na problem (K6).}
+  \caption[Zasoby wymagane przez metody korekcji, mitygacji i redukcji błędów]{Zasoby wymagane przez metody korekcji, mitygacji i redukcji błędów: dodatkowe kubity (K1), bramki (K2) i wykonania obwodu (K3), obliczenia klasyczne (K4), założenia o szumie (K5), ukierunkowanie na bramki albo zadanie (K6).}
   \label{tab:tb03:cost}
   \footnotesize
   \setlength{\tabcolsep}{3pt}
@@ -101,12 +112,12 @@ Wśród metod zestawionych w tabeli~\ref{tab:tb03:cost} redukcja błędów zajmu
     \toprule
     \tbc{\textbf{Metoda}} & \tbc{\textbf{K1}} & \tbc{\textbf{K2}} & \tbc{\textbf{K3}} & \tbc{\textbf{K4}} & \tbc{\textbf{K5}} & \tbc{\textbf{K6}} \tabularnewline
     \midrule
-    \tbc{QEC (kod powierzchniowy)} & \tbc{tak} & \tbc{cykle pomiaru syndromu} & \tbc{nie} & \tbc{dekoder czasu rzeczywistego} & \tbc{błąd operacji poniżej progu} & \tbc{bramka} \tabularnewline
-    \tbc{ZNE} & \tbc{nie} & \tbc{przy powielaniu bramek} & \tbc{kilka serii, wzrost wariancji} & \tbc{dopasowanie krzywej} & \tbc{szum skalowalny, stały, słaby} & \tbc{bramka} \tabularnewline
-    \tbc{PEC} & \tbc{nie} & \tbc{wstawiane operacje} & \tbc{rosną wykładniczo} & \tbc{losowanie i~ważenie} & \tbc{znany, stały kanał każdej bramki} & \tbc{bramka} \tabularnewline
-    \tbc{Mitygacja błędu odczytu} & \tbc{nie} & \tbc{nie} & \tbc{kalibracja, do $2^n$ obwodów} & \tbc{odwrócenie macierzy} & \tbc{klasyczny, stały błąd odczytu} & \tbc{bramka} \tabularnewline
-    \tbc{DD} & \tbc{nie} & \tbc{impulsy w~przerwach} & \tbc{nie} & \tbc{brak} & \tbc{szum wolnozmienny} & \tbc{bramka} \tabularnewline
-    \tbc{Redukcja (rozdz.~\ref{chapter:pdu},~\ref{chapter:dl_error_reduction})} & \tbc{nie} & \tbc{nie} & \tbc{kalibracja na zadaniach wzorcowych} & \tbc{model korekty} & \tbc{powtarzalny błąd zadania} & \tbc{problem} \tabularnewline
+    \tbc{Korekcja: kod powierzchniowy} & \tbc{tak} & \tbc{cykle pomiaru syndromu} & \tbc{nie} & \tbc{dekoder czasu rzeczywistego} & \tbc{błąd operacji poniżej progu} & \tbc{bramki} \tabularnewline
+    \tbc{Mitygacja: ZNE} & \tbc{nie} & \tbc{przy powielaniu bramek} & \tbc{kilka serii, wzrost wariancji} & \tbc{dopasowanie krzywej} & \tbc{szum słaby, stały, o sterowanym natężeniu} & \tbc{bramki} \tabularnewline
+    \tbc{Mitygacja: PEC} & \tbc{nie} & \tbc{wstawiane operacje} & \tbc{rosną wykładniczo} & \tbc{losowanie i~ważenie} & \tbc{znany, stały kanał każdej bramki} & \tbc{bramki} \tabularnewline
+    \tbc{Mitygacja: DD} & \tbc{nie} & \tbc{impulsy w~przerwach} & \tbc{nie} & \tbc{brak} & \tbc{szum wolnozmienny} & \tbc{bramki} \tabularnewline
+    \tbc{Redukcja: korekta odczytu} & \tbc{nie} & \tbc{nie} & \tbc{kalibracja, do $2^n$ obwodów} & \tbc{odwrócenie macierzy} & \tbc{klasyczny, stały błąd odczytu} & \tbc{bramki} \tabularnewline
+    \tbc{Redukcja: korekta wyniku zadania} & \tbc{nie} & \tbc{nie} & \tbc{kalibracja na zadaniach wzorcowych} & \tbc{model korekty} & \tbc{powtarzalny błąd zadania} & \tbc{zadanie} \tabularnewline
     \bottomrule
   \end{tabular}
 \end{table}

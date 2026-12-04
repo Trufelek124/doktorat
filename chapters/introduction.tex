@@ -27,74 +27,128 @@ Oś narracji całej pracy:
 (8) od 2026-11-27 nie jest osobnym elementem narracji ani rozdziałem: prace powiązane z udziałem autora o strukturze szumu (generatory łamiące symetrię; klasyczne sieci oparte na grupach Liego) są omawiane w przeglądzie literatury (sekcje 3.5 i 3.7); preprint o sieciach nie zawiera danych o wykorzystaniu takiego zaburzenia w uczeniu, więc nie pisać, że szum wzorowany na kwantowym jest w uczeniu zasobem.
 }
 
+Rozdział wyjaśnia, dlaczego błędy urządzeń są dziś główną przeszkodą w~obliczeniach kwantowych i~dlaczego w~rozprawie bada się ich ograniczanie na przykładzie przetwarzania i~klasyfikacji obrazów.
+Następnie formułuje problem badawczy, określa zakres i~wkład pracy oraz opisuje jej układ.
+
 \section{Motywacja}\label{sec:introduction:motivation}
 \agentinfo{
-Treść: ograniczenia sprzętu ery NISQ (liczba kubitów, objętość kwantowa, dekoherencja), koszt kwantowej korekcji błędów, potencjał kwantowego przetwarzania obrazów (wykładnicza pojemność rejestru), napięcie między liczbą kubitów przeznaczonych na obliczenia a przeznaczonych na korekcję.
-Kontekst aplikacyjny z artykułów: platformy fotoniczne, komunikacja kwantowa, rozpoznawanie przyrządów lotniczych w symulatorze lotu.
-Źródła: wstępy artykułów \agentref{artykuły/Quantum_Errors_ICCS/main.tex} \agentref{artykuły/PROCS_KES2023_LATEX_Template/k23-558.tex} \agentref{artykuły/CoDIT_2025_final_paper/root.tex} \agentref{artykuły/Quantum_journal_GAN__Copy_/article.tex} oraz koncepcja rozprawy \agentref{inne/Wstępna koncepcja rozprawy doktorskiej.docx}.
-Dane liczbowe o sprzęcie z koncepcji z 2022 r. są nieaktualne i wymagają aktualizacji na podstawie bieżących źródeł.
+Napisano 2026-11-30 (PHD-TS-110), poprawiono 2026-12-01 według odręcznych uwag autora. Ustalenia: ciężar na błędach, kodowanie obrazów tylko jako sprawdzian; trzy drogi w nazewnictwie z podrozdziału 2.3.1; pytanie rozprawy opisowo, bez numerów pytań i bez brzmienia tez; nie pisać, że PDU jest pierwsza (zasada korekty kalibrowanej na obwodach o znanym wyniku jest znana, sekcja 3.3); liczby o sprzęcie i kosztach tylko przez odwołania do rozdziałów 2 i 3 oraz dodatku A; nie powtarzać sekcji 3.1 i 3.8.
+UWAGI AUTORA z 2026-12-01 (odręczne, plik w katalogu poprawki ręczne), obowiązujące przy dalszych zmianach tej sekcji:
+(1) odczyt wyniku z rozkładu wielu pomiarów to jedna z możliwości, nie jedyna, więc nie pisać o tym jak o regule wszystkich obliczeń kwantowych;
+(2) losowość pomiaru jest własnością urządzeń kwantowych, a nie błędem; błędy trzeba nazwać (dekoherencja, sterowanie bramkami, przesłuch, przygotowanie stanu i odczyt); nazwy błąd statystyczny i błąd sprzętowy za równaniem eq:tb01:errordecomp, nie pisać składowa systematyczna bez wyjaśnienia;
+(3) o tym, co da się wykonać, decydują liczba bramek i mapa połączeń kubitów (gdzie można wytworzyć splątanie), nie ogólnie szum;
+(4) korekcja: dodatkowe kubity, aby odzyskać stan mimo dekoherencji części z nich, czyli zachować stan; próg trzeba wyjaśnić przy pierwszym użyciu; nie pisać o dekodowaniu w czasie rzeczywistym;
+(5) wiele wykonań obwodu jest normalnym sposobem uzyskania wyniku, więc kosztem mitygacji są wykonania dodatkowe, zmienione obwody, model szumu albo obliczenia na komputerze klasycznym; nie pisać zmniejsza obciążenie wyniku;
+(6) redukcja nie wymaga powtarzalnego błędu, lecz korzysta z tego, że w próbkowaniu kwantowym błąd ma tendencję do uśredniania się (dopowiedzenie o powtarzalnym odchyleniu jest interpretacją orkiestratora, do potwierdzenia przez autora);
+(7) zdanie o przyrządach pokładowych w kabinie symulatora lotu autor uznał za niepotrzebne i zostało usunięte;
+(8) nie pisać prace najbliższe; pisać metody pokrewne.
+Źródła: wstępy artykułów \agentref{artykuły/Quantum_Errors_ICCS/main.tex} \agentref{artykuły/PROCS_KES2023_LATEX_Template/k23-558.tex} \agentref{artykuły/CoDIT_2025_final_paper/root.tex} \agentref{artykuły/Quantum_journal_GAN__Copy_/article.tex}.
 }
+
+W~wielu algorytmach kwantowych, w~tym we wszystkich rozważanych w~rozprawie, wynik obliczenia odczytuje się z~rozkładu wyników pomiaru, estymowanego z~wielu wykonań tego samego obwodu (podrozdział~\ref{subsec:tb:measurement}).
+Losowość pojedynczego pomiaru wynika z~natury pomiaru kwantowego, a~nie z~niedoskonałości urządzenia, i~związany z~nią błąd statystyczny maleje ze wzrostem liczby pomiarów.
+Urządzenie dokłada do niego błąd sprzętowy, którego źródłami są dekoherencja kubitów, czyli relaksacja i~defazowanie wskutek oddziaływania z~otoczeniem, niedokładne sterowanie bramkami, przesłuch między kubitami oraz błędy przygotowania stanu i~odczytu (podrozdział~\ref{subsec:tb:noise:sources}).
+Błąd sprzętowy zmienia sam rozkład, z~którego pochodzą wyniki, więc nie maleje, gdy obwód wykonuje się więcej razy (równanie~\eqref{eq:tb01:errordecomp}).
+Widać to już na jednym kubicie: obwód, który zamienia fazę $\varphi$ na prawdopodobieństwo wyniku $(1+\cos\varphi)/2$, daje w~obecności szumu zależność przesuniętą i~spłaszczoną (przykład~\ref{ex:tb01:interference}, rysunek~\ref{fig:tb01:interference}), a~do tego obwodu wracają rozdziały~\ref{chapter:pdu} i~\ref{chapter:classification}.
+% PHD-TS-127 (2026-12-03, przyjęte przez autora i przeniesione do rozprawy tego samego dnia): zdanie odsyłające do przykładu przewodniego rozdziału 2; treść: wzory eq:tb01:interference i eq:tb:noise:fringe.
+Największe procesory nadprzewodzące ery NISQ~\cite{preskill_quantum_2018} mają ponad sto kubitów (dodatek~\ref{appendix:experiments}), ale o~tym, jakie obliczenie da się na nich wykonać wiarygodnie, decyduje nie liczba kubitów, lecz liczba bramek obwodu i~mapa połączeń kubitów: bramkę splątującą można wykonać tylko między kubitami połączonymi fizycznie, więc splątanie pozostałych par wymaga dodatkowych bramek, a~każda bramka dokłada błąd (podrozdział~\ref{subsec:tb:gates}).
+Główną przeszkodą w~obliczeniach o~użytecznej skali są więc dziś błędy, a~nie brak kubitów.
+
+Rozprawa rozróżnia trzy drogi przeciwdziałania błędom, nazywane zgodnie z~definicjami z~podrozdziału~\ref{subsec:tb:qec:taxonomy}.
+Kwantowa korekcja błędów (QEC) korzysta z~dodatkowych kubitów: stan kubitu logicznego zapisuje w~stanie wielu kubitów fizycznych tak, aby dało się go odzyskać także wtedy, gdy część z~nich ulegnie dekoherencji albo innemu błędowi (podrozdział~\ref{subsec:tb:qec:codes}).
+Pozwala więc zachować stan kwantowy przez całe obliczenie, lecz jej ceną są dodatkowe kubity i~bramki, a~pomaga dopiero wtedy, gdy prawdopodobieństwo błędu pojedynczej operacji jest mniejsze od wartości progowej właściwej dla kodu; powyżej tej wartości dodatkowe kubity i~bramki wnoszą więcej błędów, niż kod usuwa.
+Działanie poniżej wartości progowej wykazano już eksperymentalnie~\cite{google_quantum_2025}, ale na urządzeniach nadprzewodzących liczących około stu kubitów pełna korekcja zużywa cały rejestr na jeden lub kilka kubitów logicznych (podrozdział~\ref{sec:lr:qec}), więc zadaniu, które samo potrzebuje całego rejestru, nie zostawia miejsca.
+Mitygacja błędów (QEM) nie naprawia stanu w~trakcie obliczeń, lecz ingeruje przed pomiarem: zmienia obwód zadania lub sposób jego wykonania albo wykonuje dodatkowo zmienione warianty obwodu, a~z~wyników tych wykonań można potem obliczyć klasycznie oszacowanie mniej zniekształcone przez szum~\cite{cai2023quantum}.
+Jej ceną są, zależnie od metody, zmienione obwody, aktualny model szumu, obliczenia na komputerze klasycznym albo dodatkowe wykonania obwodów, których liczba rośnie wykładniczo ze średnią liczbą błędów w~jednym wykonaniu obwodu~\cite{cai2023quantum}, co potwierdzają dolne ograniczenia narzutu~\cite{takagi_fundamental_2022,quek_exponentially_2024}.
+Trzecią drogą, nazywaną w~pracy redukcją błędów, a~w~literaturze zaliczaną do mitygacji, jest korekta wyniku wyłącznie po pomiarze: obwód zadania wykonuje się bez zmian, a~zmierzony wynik koryguje się po stronie klasycznej modelem wyznaczonym z~pomiarów kalibracyjnych albo z~danych uczących.
+Poza obwodami kalibracyjnymi nie zużywa ona zasobów kwantowych (koszt metod: tabela~\ref{tab:tb03:cost}).
+Korekta samego błędu odczytu nadaje się do dowolnego obwodu, lecz obejmuje tylko ten błąd, a~korekta wyznaczona dla wyniku zadania obejmuje łącznie skutki błędów bramek, dekoherencji i~odczytu, ale dotyczy tylko zadania, urządzenia i~kubitów, dla których ją wyznaczono.
+Ta druga nie zakłada przy tym modelu szumu: korzysta z~tego, że w~próbkowaniu kwantowym błąd sprzętowy ma tendencję do uśredniania się, czyli po wielu pomiarach pozostaje odchylenie wyniku, które powtarza się w~kolejnych seriach (rozdział~\ref{chapter:pdu}).
+
+Kwantowe przetwarzanie obrazów jest dla tych metod wymagającym sprawdzianem.
+Obraz o~$N$ pikselach mieści się w~rejestrze, którego liczba kubitów rośnie jak $\log_2 N$ (podrozdział~\ref{sec:tb:qimg}; przegląd reprezentacji:~\cite{cai_survey_2018}), lecz w~reprezentacjach dokładnych, takich jak FRQI, liczba bramek dwukubitowych obwodu kodującego rośnie proporcjonalnie do liczby pikseli (podrozdział~\ref{sec:lr:qimg}), więc z~rozmiarem obrazu rośnie narażenie obwodu na szum, a~zadanie zajmuje cały rejestr.
+Wynikiem jest przy tym po jednej wartości na piksel, odczytywanej z~prawdopodobieństwa stanu bazowego rzędu $1/N$: aby utrzymać błąd względny piksela, liczba pomiarów musi rosnąć proporcjonalnie do liczby pikseli (podrozdział~\ref{subsec:tb:measurement}), a~błąd sprzętowy zniekształca każdą z~tych wartości z~osobna.
+W~klasyfikacji ocenia się z~kolei decyzję, a~błąd, który nie przenosi próbki przez granicę decyzyjną, niczego w~niej nie zmienia, więc zmniejszenie błędu wyniku nie musi poprawić skuteczności.
+
+Skoro na takich urządzeniach korekcja jest dla zadań zajmujących cały rejestr niedostępna, a~mitygacja wymaga dodatkowych wykonań, zmiany obwodu, modelu szumu albo obliczeń klasycznych, najtańszą pod względem zasobów kwantowych drogą pozostaje korekta wyniku kalibrowana pomiarem.
+Jej zasada jest znana z~literatury~\cite{jattana_general_2020,czarnik_error_2021,lolur_reference-state_2023}, a~rozprawa rozwija jej własną realizację, funkcję odwracania zniekształceń fazy (PDU)~\cite{werner_experiment_driven_2022}.
+Wynika stąd pytanie rozprawy: w~jakim zakresie korekta wyniku wyznaczona eksperymentalnie dla obliczeń opartych na próbkowaniu kwantowym zmniejsza błąd na obecnych urządzeniach i~jak długo pozostaje ważna, czy przenosi się na obrazy i~klasyfikację, czy uzupełnia ją klasyczny model uczony oraz jakie warunki muszą być spełnione, aby dało się ją zastosować.
+Wybór ten uzasadnia, w~zestawieniu z~metodami pokrewnymi opisanymi w~literaturze, podrozdział~\ref{sec:lr:gap}, a~pytania badawcze i~tezy formułuje podrozdział~\ref{sec:introduction:theses}.
 
 \section{Problem badawczy, tezy i cele pracy}\label{sec:introduction:theses}
 \agentinfo{
-Tezy z koncepcji rozprawy z 2022 r. (punkt wyjścia):
-T1. Metody redukcji błędów kwantowych oparte na pomiarze, w tym funkcja PDU, w sposób statystycznie istotny zmniejszają wpływ dekoherencji i szumu powstających w obliczeniach kwantowych.
-T2. Błąd średniokwadratowy obrazu zrekonstruowanego po zastosowaniu PDU w kwantowym przetwarzaniu obrazów jest na poziomie standardowych metod kompresji obrazów.
-
-Robocza propozycja rozszerzenia, DO UZGODNIENIA Z PROMOTOREM (nie wpisywać do tekstu bez akceptacji autora):
-T3. Połączenie PDU z klasycznym modelem generatywnym typu obraz--obraz pozwala dalej zmniejszyć błąd rekonstrukcji obrazu bez użycia dodatkowych zasobów kwantowych.
-T4. Klasyczna redukcja błędów oparta na pomiarze poprawia skuteczność klasyfikacji prowadzonej na wynikach zaszumionych obliczeń kwantowych; teza do sprawdzenia w nowych eksperymentach na symulatorze, wynik może być negatywny.
-Wcześniejsza robocza teza o strukturze szumu odpada: prace z S. Raubitzkiem są pracami powiązanymi z udziałem autora, a nie wkładem rozprawy (ustalenie autora z 2026-11-26).
-Autor dopuszcza dorobienie badań, preferencyjnie na symulatorze, aby tezy miały pokrycie w wynikach.
-
-Robocze pytania badawcze:
-PB1. Czy błąd obliczeń opartych na próbkowaniu kwantowym jest stabilny między kalibracjami urządzenia w stopniu pozwalającym wyznaczyć jego korektę eksperymentalnie?
-PB2. Czy korekta wyznaczona dla funkcji referencyjnej poprawia wyniki innych obliczeń na tym samym układzie kubitów?
-PB3. Jak duża jest utrata danych w metodach FRQI, NEQR i LPIQE na symulatorze i na rzeczywistych urządzeniach oraz w jakim stopniu ogranicza ją PDU?
-PB4. Czy klasyczna sieć generatywna może usunąć błąd pozostały po PDU i jakim kosztem?
-PB5. Jak redukcja błędów wpływa na skuteczność klasyfikacji obrazów?
-PB6. Jak uczone kodowanie obrazów znosi szum rzeczywistego urządzenia i czy korekta kalibracyjna zmniejsza lukę między symulatorem a sprzętem?
-
-DECYZJE AUTORA z 2026-11-27 (po przeglądzie literatury i wynikach rozdziałów 7 i 8):
-PDU jest metodą rozwijaną w ramach tego doktoratu i ma być opisana jako ważny wkład rozprawy.
-Jej wyróżnikami względem metod pokrewnych z lat 2020--2023 (klucze jattana_general_2020, czarnik_error_2021, urbanek_mitigating_2021, lolur_reference-state_2023) są: korekta indeksowana znanym argumentem, wyznaczana raz dla rodziny obwodów, oraz zbadanie stabilności błędu między kalibracjami urządzenia; metody pokrewne trzeba przy tym przywołać i nie wolno pisać, że ich nie ma (zestawienie w sekcji 3.3, tabela tab:lr:qem:calibrated).
-Robocza teza T4 odpada: klasyfikacja zostaje pytaniem badawczym (PB5) z odpowiedzią warunkową z rozdziału 8, bez osobnej tezy.
-W luce badawczej elementy (a)--(d) mają węższe brzmienie, a element o strukturze szumu usunięto (konspekt sekcji sec:lr:gap).
-Uwaga orkiestratora do rozważenia przez autora (to nie jest decyzja): teza T1 w brzmieniu ogólnym obejmuje wszystkie metody redukcji oparte na pomiarze, a wyniki rozdziałów 7 i 8 dla korekty typu PDU poza obliczeniami QCoSamp są w większości negatywne, więc T1 warto zawęzić do zakresu, w którym PDU zbadano w rozdziale 4.
-
-DECYZJA AUTORA z 2026-11-28 (po wynikach eksperymentów X7 i X9): T2 odpada jako teza i staje się pytaniem badawczym PB7 z odpowiedzią negatywną, tak jak wcześniej T4 stała się pytaniem PB5.
-PB7. Czy błąd średniokwadratowy obrazu zrekonstruowanego po PDU osiąga poziom standardowej kompresji stratnej i ile można zyskać zmianą korekty i sposobu kodowania?
-Odpowiedź z danych (symulator, obie liczby zweryfikowane niezależnie): w 16 komórkach realistycznych błąd po PDU nieznającej oryginału jest od 7,8 do 188 razy większy niż błąd JPEG o jakości 50 (X7, jedno losowanie pomiarów; po pięciu powtórzeniach według plików 6,5--197).
-Korekta ważona niepewnością z rozkładem jasności ze zbioru uczącego, skala fazy pi oraz, tylko dla obrazów 16x16, kodowanie czterema fragmentami 8x8 zmniejszają razem błąd względem PDU z artykułów od 1,5 do 75 razy, lecz żadna komórka realistyczna nie osiąga poziomu JPEG o jakości 50 (X9; najlepsza równoważna jakość 31).
-Źródła liczb: \agentref{eksperymenty/kompresja-t2/README.md} i \agentref{eksperymenty/pdu-adaptacje/README.md}; raporty weryfikacji: \agentref{eksperymenty/_build/weryfikacja-x7/RAPORT.md} i \agentref{eksperymenty/_build/weryfikacja-x9/RAPORT.md}.
-Nie pisać T2 jako tezy ani jako wyniku potwierdzonego; wariantu korekty znającego obraz oryginalny nie wolno używać do odpowiedzi na PB7.
-Przy opisie rozdzielać: korekta ważona korzysta ze zbioru uczącego (PDU z artykułów tego nie robi), a skala fazy i fragmenty zmieniają kodowanie, nie korektę.
-Tezami pozostają T1 i T3; obie nadal czekają na zatwierdzenie (T3 także na uzgodnienie z promotorem).
-Tytuł pracy obejmuje klasyfikację obrazów, a dotychczasowe artykuły jej nie pokrywają; pokrycie dają nowe eksperymenty opisane w rozdziale 8 \agentref{chapters/classification.tex}.
+Napisano 2026-12-04 (PHD-TS-136) po zatwierdzeniu brzmień tez przez autora 2026-12-04 (PHD-TS-135); historia formułowania tez, warianty i tabele pokrycia członów: \agentref{eksperymenty/_build/PHD-TS-135/BRZMIENIA.md}.
+Wersja pełna sekcji 1.2 i 1.4 (rozdział ma 8 stron zamiast 6) wybrana przez autora 2026-12-04; wersja skrócona do 6 stron: eksperymenty/_build/PHD-TS-136/w/skrocona/introduction.tex. Recenzja niezależna: eksperymenty/recenzje/wprowadzenie-1.2-1.4-i-rozdzial-9.md; poprawki po niej i pytania do autora: \agentref{eksperymenty/_build/PHD-TS-136/ORKIESTRATOR.md}.
+Robocze T1 i T3 to w druku teza 1 i teza 2; w tekście pisać teza 1, teza 2. Brzmienia wklejono dosłownie z pliku \agentref{eksperymenty/_build/PHD-TS-136/tezy.tex}; zmiana choćby jednego słowa wymaga decyzji autora.
+Obie tezy podają zakres i granice metod: pisać, że wyniki potwierdzają je w podanym zakresie, bez rozszerzania na inne urządzenia, obwody, sieci i zbiory; teza 2 jest w większości stwierdzeniem o granicy połączenia PDU z siecią.
+Pytania PB1--PB7 mają numery zatwierdzone razem z tezami i używane w rozdziałach 4--6: PB1, PB2 i PB4 dosłownie jak w rozdziałach 4 i 6, PB7 jak w podrozdziale 5.5.6, PB3, PB5 i PB6 według dawnej listy roboczej uzgodnionej z pytaniami z sekcji Cel i zakres rozdziałów 5, 8 i 7. Dawna teza T2 z koncepcji z 2022 r. jest pytaniem PB7 (odpowiedź negatywna), klasyfikacja nie ma tezy (PB5, odpowiedź warunkowa); w tekście nie pisać o historii tez.
+Człon tezy 2 o losowych pikselach i figurach geometrycznych: wyniki części D eksperymentu X2b zweryfikowano niezależnie 2026-12-04 (PHD-TS-138, zestawienie eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md: zgodne z zastrzeżeniami; 10 z 16 komórek niekorzystnych dla obu rodzajów obrazów, z czego 8 to komórki 8x8, co podaje podrozdział 9.2).
 }
+
+Problem badawczy rozprawy dotyczy zakresu stosowalności korekty wyniku kalibrowanej pomiarem: w~jakich obliczeniach i~przy jakim szumie zmniejsza ona błąd i~jak długo pozostaje ważna.
+Dotyczy też tego, gdzie korekta, sama albo połączona z~modelem uczonym, przestaje działać lub nie daje przewagi nad prostszymi punktami odniesienia.
+Rozprawa stawia dwie tezy.
+\begingroup\setlength{\emergencystretch}{1em}%
+% Brzmienia tez zatwierdzone przez autora 2026-12-04 (PHD-TS-135, eksperymenty/_build/PHD-TS-135/BRZMIENIA.md).
+% Wklejać bez zmian słów i interpunkcji; zmiana brzmienia wymaga decyzji autora.
+\begin{description}
+\item[Teza 1] W~obliczeniach opartych na próbkowaniu kwantowym, w~których argument obwodu jest znany w~chwili korekty, klasyczna korekta wyniku funkcją PDU, czyli tablicą błędów wyznaczoną eksperymentalnie na obwodach korygowanej funkcji, zmniejsza na badanych pięciokubitowych urządzeniach nadprzewodzących błąd średniokwadratowy wyniku w~niemal każdej serii pomiarów, a~tablica wyznaczona raz pozostaje skuteczna przy kolejnych wykonaniach tych samych obwodów, w~zbadanych seriach do $21{,}8$~godziny.
+Tablica jednej funkcji, odczytana dla tej samej fazy, zmniejsza także błąd innej funkcji o~tym samym ciągu bramek, co na urządzeniach wykazano dla jednej pary funkcji z~tablicą sprzed minut lub godzin, natomiast dla funkcji dwóch zmiennych korekta złożona z~tablic dwóch rejestrów zwiększała błąd na urządzeniach i~w~symulacji.
+W~symulacji z~szumem stałym w~czasie, o~natężeniu jak na urządzeniach, korekta tablicą wyznaczoną dla korygowanego obwodu zmniejsza błąd także w~obwodach z~kwantową transformatą Fouriera i~ze wzmacnianiem amplitudy, a~tablica przeniesiona na obwód innej budowy działa słabiej albo zwiększa błąd.
+\item[Teza 2] W~symulacji sieć pix2pix, klasyczny model translacji obrazu na obraz, zastosowana po PDU zmniejsza błąd rekonstrukcji obrazów cyfr względem samej PDU, lecz w~żadnym z~$16$ zbadanych ustawień o~realistycznym natężeniu szumu nie wykazano, by była jednocześnie lepsza od obrazu średniego zbioru uczącego i~od tej samej sieci uczonej na obrazach bez korekty PDU: tam, gdzie jest lepsza od obrazu średniego, korekta PDU przed nią zwiększa błąd.
+Dla obrazów $16\times16$ mniejszy błąd niż sieć daje regresja grzbietowa uczona na tych samych danych, a~na losowych pikselach i~figurach geometrycznych sieć jest w~większości ustawień gorsza od samej PDU.
+\end{description}
+\endgroup
+% ŹRÓDŁO: brzmienia tez: eksperymenty/_build/PHD-TS-136/tezy.tex (zatwierdzone przez autora 2026-12-04, PHD-TS-135). Liczby w tezach: 21,8 godziny – sec:pdu:results i fig:pdu:time (eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md; dodatek B.6, tab:pdu:app:time); 16 ustawień i obrazy 16x16 – tab:dl:verdicts (eksperymenty/pix2pix-po-pdu/results/hypotheses.csv, 16 komórek realistycznych w każdej hipotezie).
+
+Obie tezy podają zakres, w~którym metody zbadano, i~granice ich działania: tezę~1 sprawdza rozdział~\ref{chapter:pdu}, tezę~2 rozdział~\ref{chapter:dl_error_reduction}, a~człon po członie rozlicza je podrozdział~\ref{sec:summary:theses}.
+Ustawieniem jest w~tezie~2 \glslink{realistic-cell}{komórka realistyczna} rozdziału~\ref{chapter:dl_error_reduction}, czyli połączenie rozmiaru obrazu, liczby pomiarów i~modelu szumu o~realistycznym natężeniu.
+Z~metod klasycznych teza wymienia regresję grzbietową, bo dostaje ona ten sam obraz wejściowy i~te same dane uczące co sieć.
+Od korekty ważonej niepewnością, odmiany PDU korzystającej z~rozkładu jasności zbioru uczącego i~niewymagającej obwodów uczących, sieć jest lepsza w~$15$ z~$16$ ustawień (podrozdział~\ref{sec:dl:results}).
+% ŹRÓDŁO: sec:dl:results i tab:dl:verdicts, wiersz H3b (9/1/0 dla 8x8 i 6/0/0 dla 16x16); eksperymenty/pix2pix-po-pdu/results/hypotheses.csv, hipoteza H3b, porownanie n_pdu~b_p, kategoria_jednostki korzystna w 15 z 16 wierszy (odczyt 2026-12-04); regresja L-PDU na tych samych danych co sieć: sec:dl:protocol i subsec:dl:results:comparison.
+
+Pytania badawcze i~rozdziały, które na nie odpowiadają, są następujące.
+\begin{description}
+\item[PB1] Czy błąd obliczeń opartych na próbkowaniu kwantowym jest stabilny między kalibracjami urządzenia w~stopniu pozwalającym wyznaczyć jego korektę eksperymentalnie? (rozdział~\ref{chapter:pdu})
+\item[PB2] Czy korekta wyznaczona dla funkcji referencyjnej poprawia wyniki innych obliczeń wykonywanych na tym samym układzie kubitów? (rozdział~\ref{chapter:pdu})
+\item[PB3] Jak duża jest utrata danych w~reprezentacjach FRQI, NEQR i~LPIQE na symulatorze i~na rzeczywistych urządzeniach oraz w~jakiej postaci i~w~jakim stopniu ogranicza ją funkcja PDU? (rozdział~\ref{chapter:pdu_images})
+\item[PB4] Czy klasyczna sieć generatywna może usunąć błąd pozostały po PDU i~jakim kosztem? (rozdział~\ref{chapter:dl_error_reduction})
+\item[PB5] Jak szum obwodu i~skończona liczba pomiarów wpływają na skuteczność klasyfikacji prowadzonej na wynikach obliczeń kwantowych i~czy przywraca ją redukcja błędów, w~tym korekta wyniku kalibrowana na wzór funkcji PDU? (rozdział~\ref{chapter:classification})
+\item[PB6] Jak odporne na szum rzeczywistego urządzenia jest kodowanie obrazów oparte na sieci neuronowej, jakie składniki ma różnica między wynikiem z~symulatora a~z~urządzenia i~którą jej część może usunąć klasyczna korekta wyniku wyznaczona z~pomiarów? (rozdział~\ref{chapter:learned_encoding})
+\item[PB7] Czy błąd średniokwadratowy obrazu po korekcie PDU osiąga poziom standardowej kompresji stratnej i~ile dają zmiany korekty i~kodowania? (rozdział~\ref{chapter:pdu_images})
+\end{description}
+Tezie~1 odpowiadają pytania PB1 i~PB2, a~tezie~2 pytanie PB4; na pytania PB3, PB5, PB6 i~PB7 rozprawa odpowiada bez tez (podrozdział~\ref{sec:summary:theses}).
+
+Celem głównym pracy jest wyznaczenie zakresu stosowalności korekty wyniku kalibrowanej pomiarem, na urządzeniach i~w~symulacji, dla obliczeń opartych na próbkowaniu kwantowym, w~tym dla przetwarzania i~klasyfikacji obrazów.
+Cele szczegółowe dotyczące metody PDU to przedstawienie jej definicji z~ilościowym zapisem założeń, zbadanie na urządzeniach powtarzalności błędu, ważności tablicy w~czasie i~jej przenoszenia na inną funkcję oraz zestawienie redukcji z~korekcją i~mitygacją w~symulacji (rozdział~\ref{chapter:pdu}).
+Pozostałe cele szczegółowe to ocena korekty obrazu bez znajomości oryginału na tle utraty danych w~reprezentacjach i~kompresji stratnej (rozdział~\ref{chapter:pdu_images}), ocena sieci stosowanej po korekcie na tle punktów odniesienia niewymagających pomiaru (rozdział~\ref{chapter:dl_error_reduction}), rozłożenie na składniki błędu kodowania opartego na sieci neuronowej na urządzeniu (rozdział~\ref{chapter:learned_encoding}) oraz ocena wpływu szumu i~redukcji błędów na klasyfikację (rozdział~\ref{chapter:classification}).
 
 \section{Zakres pracy}\label{sec:introduction:scope}
 \agentinfo{
-Wskazać, co praca obejmuje: obliczenia oparte na próbkowaniu kwantowym, redukcję błędów po stronie klasycznej, obrazy monochromatyczne małych rozmiarów (8x8 na urządzeniach, 16x16 na symulatorze), urządzenia nadprzewodzące IBM Quantum oraz symulatory.
-Wskazać, czego praca nie obejmuje: projektowania nowych kodów korekcyjnych, eksperymentów na sprzęcie fotonicznym (LPIQE jest projektowana dla tej platformy, ale badania wykonano na urządzeniach nadprzewodzących i symulatorach).
-Wyjaśnić użycie terminów ,,ograniczanie'' (redukcja), ,,mitygacja'' i ,,korekcja'' błędów oraz odesłać do definicji w rozdziale 2 \agentref{chapters/theoretical_background_03_QEC.tex}.
+Napisano 2026-11-30 (PHD-TS-110) na podstawie sekcji Cel i zakres rozdziałów 4, 5, 7 i 8 oraz tabeli urządzeń w dodatku A (stan plików z 2026-11-29).
+Terminy korekcja, mitygacja i redukcja wprowadza podrozdział 1.1 z odesłaniem do definicji w 2.3.1 \agentref{chapters/theoretical_background_03_QEC.tex}; tutaj nie interpretuje się słowa korekcja w tytule pracy. UWAGA AUTORA z 2026-12-01 (w rozmowie): praca ma obejmować korekcję, mitygację i redukcję błędów, a mitygacja różni się od redukcji tym, że działa przed pomiarem, a redukcja po pomiarze; pierwszy akapit sekcji uporządkowano według tej osi w zadaniu PHD-TS-121 (reguły: eksperymenty/_build/PHD-TS-121/ZLECENIE.md), a własnych działań przed pomiarem nie nazywa się mitygacją. Ostatni akapit (kody korekcyjne poza zakresem) zmieniono w zadaniu PHD-TS-123 (2026-12-02, przyjęte przez autora) po wynikach eksperymentu X11 (PHD-TS-120, eksperymenty/korekcja-mitygacja-redukcja/): praca nie buduje ani nie uruchamia kodów na urządzeniach, ale zawiera symulacyjne porównanie trzech rodzin na jednym zadaniu (sekcja sec:pdu:compare).
+Zakres klasyfikacji uzupełniono w zadaniu PHD-TS-124 (2026-12-02; recenzja eksperymenty/recenzje/rozdzial-8-calosc-b.md, I8) po napisaniu podrozdziału 8.4.4: oprócz klasyfikatora z odczytem fazowym na danych syntetycznych obejmuje klasyfikację obrazów cyfr odtworzonych z pomiarów po redukcji błędów (eksperyment X3, w tekście drukowanym eksperyment z klasyfikacją obrazów); słowa z użyciem obwodu kwantowego usunięto, bo główny klasyfikator tego eksperymentu jest klasyczny (sieć splotowa).
+UWAGA AUTORA z 2026-12-01 (odręczna) do pierwszego zdania: rozprawa nie dotyczy tylko ograniczania błędów po stronie klasycznej, zajmuje się wszystkim; pierwszy akapit przepisano tak, aby obejmował też wybór reprezentacji i skali kodowania, uczenie w obecności szumu i model uczony po korekcie. Do potwierdzenia przez autora: czy to wszystko ma obejmować także kwantową korekcję błędów (od PHD-TS-123 ostatni akapit sekcji wyłącza tylko konstrukcję kodów i ich uruchamianie na urządzeniach, a porównanie w symulacji obejmuje).
 }
+
+Rozprawa dotyczy ograniczania wpływu błędów urządzeń kwantowych na wynik obliczeń w~przetwarzaniu i~klasyfikacji obrazów.
+Obejmuje ona działania po obu stronach pomiaru (podrozdział~\ref{subsec:tb:qec:taxonomy}): przed pomiarem wybór reprezentacji obrazu i~skali kodowania oraz uczenie kodowania i~klasyfikatora na zaszumionym symulatorze, a~po pomiarze redukcję błędów, czyli korektę wyniku po stronie klasycznej przy niezmienionym obwodzie zadania, która zajmuje w~pracy najwięcej miejsca, i~klasyczny model poprawiający wynik po tej korekcie.
+Rdzeniem pracy jest redukcja błędów kalibrowana pomiarem w~obliczeniach opartych na próbkowaniu kwantowym (podrozdział~\ref{sec:tb:qsamp}), czyli metoda PDU zbadana głównie na obwodach metody QCoSamp (rozdział~\ref{chapter:pdu}).
+Kolejne rozdziały sprawdzają, jak daleko sięga ta sama zasada: w~kodowaniu i~rekonstrukcji obrazów monochromatycznych $8\times8$ i~$16\times16$ w~reprezentacji LPIQE, zestawianej z~FRQI i~NEQR (rozdział~\ref{chapter:pdu_images}), w~połączeniu z~klasycznym modelem translacji obrazu na obraz (rozdział~\ref{chapter:dl_error_reduction}), w~kodowaniu małych obrazów barwnych opartym na sieci neuronowej, w~autoenkoderze hybrydowym (rozdział~\ref{chapter:learned_encoding}) oraz w~klasyfikacji, badanej na klasyfikatorze z~odczytem fazowym i~danych syntetycznych, a~także na obrazach cyfr odtworzonych z~pomiarów po redukcji błędów (rozdział~\ref{chapter:classification}).
+Metoda QCoSamp i~reprezentacja LPIQE pochodzą z~pracy~\cite{wereszczynski_cosine_2020}, a~na autoenkoderze i~klasyfikatorze mierzy się wpływ szumu i~korekty; nie są one propozycjami konkurencyjnymi wobec metod klasycznych.
+
+Badania wykonano na procesorach nadprzewodzących IBM Quantum, pięcio- i~siedmiokubitowych w~latach 2021--2023 oraz 156-kubitowym ibm\_fez w~2026~r. (dodatek~\ref{appendix:experiments}), z~rejestrami do dziewięciu kubitów, a~także na symulatorach bez szumu i~na zaszumionych symulatorach.
+Eksperymenty dodane w~rozprawie prowadzono na symulatorach i~zapisanych wynikach z~urządzeń, bez nowych przebiegów na sprzęcie kwantowym.
+
+Rozprawa nie obejmuje konstrukcji kodów korekcyjnych ani obliczeń odpornych na błędy i~nie uruchamia kodów korekcyjnych na urządzeniach; kwantową korekcję błędów porównuje z~innymi metodami według wymaganych zasobów na podstawie literatury (podrozdziały~\ref{subsec:tb:qec:cost} i~\ref{sec:lr:qec}) oraz w~symulacji jednego zadania, w~której kody o~odległości $3$ i~$5$ zestawiono z~mitygacją i~redukcją przy tym samym modelu szumu i~tej samej liczbie wykonań obwodu (podrozdział~\ref{sec:pdu:compare}).
+Nie obejmuje też platform innych niż nadprzewodzące, w~tym fotonicznych, dla których według prac~\cite{werner_data_loss_2023,werner_error_reduction_2025} przeznaczona jest reprezentacja LPIQE (podrozdział~\ref{subsec:tb:noise:sources}), przetwarzania ani przesyłania zakodowanego stanu obrazu między kodowaniem a~odczytem, obrazów barwnych w~reprezentacjach FRQI, NEQR i~LPIQE ani obrazów większych niż $16\times16$ pikseli.
 
 \section{Wkład pracy}\label{sec:introduction:contribution}
 \agentinfo{
-Wkład należy wyliczyć w punktach i powiązać z rozdziałami:
-(a) metoda PDU: definicja, procedura kalibracji, dowód eksperymentalny stabilności i istotności statystycznej (rozdział 4);
-(b) uogólnienie PDU na przetwarzanie obrazów i schemat kodowanie--rekonstrukcja z LPIQE (rozdział 5);
-(c) porównanie utraty danych w FRQI, NEQR i LPIQE na symulatorze i rzeczywistych urządzeniach (rozdział 5);
-(d) zastosowanie sieci pix2pix do redukcji błędu pozostałego po PDU (rozdział 6);
-(e) charakterystyka szumu i korekta kalibracyjna dla uczonego kodowania obrazów na rzeczywistym urządzeniu (rozdział 7);
-(f) ocena wpływu szumu i redukcji błędów na klasyfikację, w tym klasyfikację obrazów (rozdział 8).
-Prace S. Raubitzka i in. omawiane w przeglądzie literatury (sekcje 3.5 i 3.7; do 2026-11-27 osobny rozdział 9) nie są wkładem rozprawy; autor implementował w nich część kodu i uruchamiał eksperymenty.
-W punktach (e) i (f) oddzielić wkład własny autora od wkładu współautorów manuskryptów roboczych.
-Decyzja autora z 2026-11-28: wprowadzenie nie ma sekcji ani wykazu publikacji (dawna sekcja 1.5 usunięta; etykiety sec:introduction:publications już nie ma i nie wolno jej używać).
-Zamiast wykazu każdy punkt wkładu przywołuje cytowaniem pracę, w której go opisano: (a) werner_experiment_driven_2022 oraz praca magisterska werner_magisterka_2022; (b) werner_error_reduction_2025; (c) werner_data_loss_2023 (i praca współautorska kordasz_image_encoding_2025); (d) preprint werner_deep_learning_manuscript; (e) i (f) manuskrypty robocze, współautorskie i nieopublikowane.
-Jedno zdanie tej sekcji ma stwierdzać, że dwie prace, których pierwszym autorem jest S. Raubitzek, nie są wkładem rozprawy; udział autora w nich podają akapity par:lr:noise:generators (3.5) i par:lr:cls:lie (3.7).
-Usunięty tekst wykazów jest w historii repozytorium (commit 965caa1 i wcześniejsze).
+Napisano 2026-12-04 (PHD-TS-136) według notatki z 2026-11-28 (punkty a--f) i notek otwierających rozdziałów 4--8, które mówią, co jest w rozprawie nowe względem prac źródłowych.
+Pierwszy wyróżnik PDU podawać z zakresem według decyzji autora z 2026-12-03 (wariant W1, PHD-TS-133): dane z urządzeń potwierdzają go tylko dla jednej pary funkcji o tym samym ciągu bramek; E3 i E4 świadczą o powtarzalności błędu, a suma tablic dwóch rejestrów w E5 zwiększała błąd; nie pisać, że PDU jest pierwsza ani że metod podobnych nie ma.
+W punktach o rozdziałach 7 i 8 podziału wkładu między współautorów manuskryptów roboczych nie wyliczać (sprawa otwarta; zdanie o udziale autora w 8.1 czeka na potwierdzenie).
+Wykazu publikacji nie ma (decyzja autora z 2026-11-28); etykiety sec:introduction:publications nie używać; usunięty tekst wykazów jest w historii repozytorium (commit 965caa1 i wcześniejsze). Prace S. Raubitzka nie są wkładem rozprawy, a udział autora w nich podają akapity par:lr:noise:generators (3.5) i par:lr:cls:lie (3.7).
 }
 
 \agentinfo{
@@ -119,9 +173,70 @@ Pytania do autora (przeniesione z dawnej sekcji 9.1; zadania PHD-TS-38 i PHD-TS-
 (3) Czy zostawić zdanie, że koncepcja zaburzeń generatorów i aparat matematyczny nie pochodzą od autora rozprawy (oparte na oświadczeniach o wkładzie: mathematics przy S.R., w preprincie także przy G.G., concepts przy S.R., oraz na tym, że konstrukcja pochodzi z pracy raubitzek_obfuscation_2025).
 }
 
+Przy każdym punkcie podano rozdział, pracę, w~której wynik wcześniej opisano, jeśli taka jest, i~to, co nowego wnosi rozprawa; pierwszym autorem przywołanych prac, z~wyjątkiem pracy~\cite{kordasz_image_encoding_2025}, jest autor rozprawy.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Metoda PDU (rozdział~\ref{chapter:pdu}), opublikowana w~pracy~\cite{werner_experiment_driven_2022} i~opisana szerzej w~pracy magisterskiej~\cite{werner_magisterka_2022}: definicja, procedura kalibracji i~korekty oraz zbadanie na urządzeniach powtarzalności błędu i~ważności tablicy w~czasie.
+Nowe w~rozprawie są ilościowy zapis założenia stabilności i~warunku opłacalności korekty oraz przeliczenie wyników z~zachowanych danych z~lat 2021--2022, z~analizą przenoszenia tablicy na inną funkcję.
+Nowe są też dwa eksperymenty na symulatorze: z~obwodami metody QCoSamp oraz z~kwantową transformatą Fouriera i~wzmacnianiem amplitudy.
+Wyróżnikami PDU względem metod pokrewnych (podrozdział~\ref{sec:lr:qem}) są korekta w~postaci tablicy błędów indeksowanej znanym argumentem, wyznaczanej raz dla rodziny obwodów (samo wyznaczanie korekty raz dla obwodów o~stałej strukturze ma odpowiednik w~preprincie~\cite{shen_circuit_2025}), oraz zbadanie stabilności błędu między kalibracjami, którego w~tekstach głównych omówionych prac pokrewnych nie znaleziono.
+Dane z~urządzeń potwierdzają pierwszy wyróżnik tylko dla jednej pary funkcji o~tym samym ciągu bramek, a~stabilność w~postaci słabszej (podrozdział~\ref{sec:pdu:discussion}).
+% ŹRÓDŁO: chapter:pdu, notka otwierająca (nowe w rozprawie: zapis założenia stabilności i warunku opłacalności, przeliczenie z zachowanych danych z lat 2021–2022, trzy eksperymenty na symulatorze, w tym porównanie z korekcją i mitygacją, czyli poza nim dwa: subsec:pdu:results:sim i subsec:pdu:results:alg); analiza przenoszenia: sec:pdu:methodology, par:pdu:transfer; wyróżniki i zakres: sec:pdu:discussion i sec:pdu:summary (decyzja autora W1, PHD-TS-133).
+\item Porównanie w~symulacji korekcji, mitygacji i~redukcji błędów na jednym zadaniu, przy tym samym modelu szumu i~tej samej liczbie wykonań obwodu (podrozdział~\ref{sec:pdu:compare}), wykonane na potrzeby rozprawy.
+\item Przeniesienie PDU na kodowanie i~rekonstrukcję obrazów w~reprezentacji LPIQE i~porównanie utraty danych w~reprezentacjach FRQI, NEQR i~LPIQE (rozdział~\ref{chapter:pdu_images}), opisane w~pracach~\cite{werner_data_loss_2023,werner_error_reduction_2025}; FRQI i~LPIQE porównuje na urządzeniach także praca~\cite{kordasz_image_encoding_2025} z~udziałem autora.
+Nowe w~rozprawie są wskazanie argumentu korekty piksela i~odtworzenie potoku na symulatorze z~korektą bez znajomości oryginału, porównaniem z~kompresją stratną, zmianami korekty i~kodowania oraz korektą widma obrazu fazowego.
+% ŹRÓDŁO: chapter:pdu_images, notka otwierająca i sec:pdui:scope (dwie publikacje, których pierwszym autorem jest autor rozprawy; co dodaje rozdział; praca kordasz_image_encoding_2025 znana tylko ze streszczenia, przywołana w sec:lr:qimg).
+\item Ocena sieci pix2pix stosowanej po PDU (rozdział~\ref{chapter:dl_error_reduction}): metodę opisano w~preprincie~\cite{werner_deep_learning_manuscript}, a~nowa w~rozprawie jest jej ocena na zaszumionym symulatorze z~wariantami kontrolnymi, które wyznaczyły granice połączenia ujęte w~tezie~2.
+\item Badanie kodowania obrazów opartego na sieci neuronowej na procesorze ibm\_fez (rozdział~\ref{chapter:learned_encoding}).
+Model, oba przebiegi na urządzeniu i~podstawowa analiza ich wyników pochodzą z~badań prowadzonych przez autora wspólnie ze współautorami nieopublikowanego manuskryptu roboczego.
+Nowe w~rozprawie są analiza nakładania się kafli i~wyboru punktu kontrolnego oraz dwa eksperymenty z~korektą wyniku po pomiarze.
+% ŹRÓDŁO: chapter:learned_encoding, notka otwierająca (architektura, kod uczenia, oba przebiegi i podstawowa analiza z badań ze współautorami manuskryptu; nowe: analiza nakładania się kafli i wyboru punktu kontrolnego oraz dwa eksperymenty z korektą wyniku po pomiarze).
+\item Badanie klasyfikacji w~obecności szumu i~wpływu redukcji błędów (rozdział~\ref{chapter:classification}).
+Klasyfikator z~odczytem fazowym i~wyniki jego przebiegów pochodzą z~badań opisanych w~nieopublikowanym manuskrypcie roboczym, przygotowywanym przez autora z~innymi osobami.
+Nowe w~rozprawie są analiza klasyfikatora od strony redukcji błędów i~cztery eksperymenty bez nowych przebiegów na urządzeniu, w~tym z~korektą odczytu wzorowaną na metodzie PDU i~z~klasyfikacją obrazów po redukcji błędów.
+% ŹRÓDŁO: chapter:classification, notka otwierająca (klasyfikator i istniejące wyniki przebiegów z badań opisanych w manuskrypcie; nowe: analiza od strony redukcji błędów i cztery eksperymenty bez nowych przebiegów na urządzeniu).
+\end{enumerate}
+Wkładem rozprawy nie są metoda QCoSamp i~reprezentacja LPIQE~\cite{wereszczynski_cosine_2020} ani dwie prace powiązane, których pierwszym autorem jest S.~Raubitzek~\cite{raubitzek_quantum_noise,raubitzek_lie_group_manuscript}; udział w~nich autora podają podrozdziały~\ref{par:lr:noise:generators} i~\ref{par:lr:cls:lie}.
+
 \section{Struktura pracy}\label{sec:introduction:structure}
 \agentinfo{
-Przewodnik po rozdziałach: po jednym akapicie na rozdział, z odwołaniami przez etykiety chapter:... .
-Pisać na końcu.
-Układ od 2026-11-27: rozdziały 1--8 jak dotąd, podsumowanie jest rozdziałem 9 (etykieta chapter:summary); rozdziału o strukturze szumu nie ma, więc nie odwoływać się do jego dawnej etykiety (prace powiązane z udziałem autora są w sekcjach 3.5 i 3.7).
+Napisano 2026-11-30 (PHD-TS-110) według stanu plików z 2026-11-29: rozdział 6 opisano samym tematem, bez wyniku; po napisaniu rozdziału 6, podrozdziałów 8.4.4--8.6 i rozdziału 9 sprawdzić zgodność opisu.
+Opis rozdziału 8 uzupełniono o klasyfikację obrazów odtworzonych z pomiarów w zadaniu PHD-TS-124 (2026-12-02; recenzja eksperymenty/recenzje/rozdzial-8-calosc-b.md, I8); pozostałych punktów tej notatki zadanie nie sprawdzało.
+Podsumowanie jest rozdziałem 9 (etykieta chapter:summary); rozdziału o strukturze szumu nie ma i nie wolno odwoływać się do jego dawnej etykiety.
 }
+
+Rozdział~\ref{chapter:theoretical_background} wprowadza pojęcia i~oznaczenia: podstawy obliczeń kwantowych, modele szumu, definicje korekcji, mitygacji i~redukcji błędów z~kryteriami kosztu, próbkowanie kwantowe, reprezentacje obrazów i~elementy uczenia maszynowego.
+Rozdział~\ref{chapter:literature_review} omawia prace o~korekcji, mitygacji i~redukcji błędów, o~zmienności szumu urządzeń oraz o~obrazach i~klasyfikacji w~obecności szumu, a~kończy się zestawieniem zagadnień podejmowanych w~rozprawie (podrozdział~\ref{sec:lr:gap}).
+
+Rozdziały~\ref{chapter:pdu}--\ref{chapter:classification} łączy jedna zasada: korekta wyniku wyznaczana po pomiarze z~obwodów o~znanym wyniku.
+Rozdział~\ref{chapter:pdu} definiuje ją i~bada dla pojedynczej fazy, rozdział~\ref{chapter:pdu_images} stosuje do obrazu, rozdział~\ref{chapter:dl_error_reduction} dodaje po niej model uczony, a~rozdziały~\ref{chapter:learned_encoding} i~\ref{chapter:classification} sprawdzają, czy przenosi się ona na kodowanie oparte na sieci neuronowej i~na klasyfikację (tabela~\ref{tab:introduction:map}).
+
+\begin{table}[tb]
+\centering
+\caption[Rozdziały z~wynikami własnymi: przedmiot, pochodzenie danych i~dodatek]{Rozdziały z~wynikami własnymi: przedmiot, pochodzenie danych i~dodatek z~wynikami uzupełniającymi.
+Opracowanie własne.}
+\label{tab:introduction:map}
+\footnotesize
+\begin{tabular}{@{}lp{0.43\textwidth}p{0.29\textwidth}l@{}}
+\toprule
+\textbf{Rozdział} & \textbf{Przedmiot} & \textbf{Dane} & \textbf{Dodatek} \\
+\midrule
+\ref{chapter:pdu} & korekta wyniku dla pojedynczej fazy (PDU); zestawienie z~korekcją i~mitygacją & urządzenia pięcio- i~siedmiokubitowe, zaszumiony symulator & \ref{app:results:pdu}--\ref{app:results:x11} \\
+\ref{chapter:pdu_images} & korekta obrazu odtworzonego z~pomiarów (FRQI, NEQR, LPIQE) & urządzenia, zaszumiony symulator & \ref{app:results:pdui:src}--\ref{app:results:repr} \\
+\ref{chapter:dl_error_reduction} & model uczony stosowany po korekcie & zaszumiony symulator & \ref{app:results:dl} \\
+\ref{chapter:learned_encoding} & kodowanie oparte na sieci neuronowej: składniki błędu na urządzeniu & procesor ibm\_fez, zaszumiony symulator & \ref{app:results:le} \\
+\ref{chapter:classification} & klasyfikacja: wpływ szumu, korekta odczytu, obrazy po redukcji błędów & zapisane pomiary z~ibm\_fez, zaszumiony symulator & \ref{app:results:cls}, \ref{app:results:cls:x3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+% Mapę i zdanie o wspólnym wątku dopisano 2026-12-02 (prośba autora: tanie poprawki kompozycji; raport eksperymenty/notatki/wyniki-negatywne/RAPORT-2-prowadzenie-czytelnika.md). Kolumna pytań badawczych pominięta do czasu zatwierdzenia ich numeracji.
+
+Rozdział~\ref{chapter:pdu} przedstawia metodę PDU: założenia, definicję, procedurę kalibracji i~korekty, wyniki z~urządzeń pięcio- i~siedmiokubitowych, w~tym stabilność błędu w~czasie, oraz wyniki z~zaszumionego symulatora, także dla obwodów z~transformatą Fouriera i~wzmacnianiem amplitudy, z~porównaniem z~metodami pokrewnymi; zawiera też symulacyjne zestawienie korekcji, mitygacji i~redukcji błędów na jednym zadaniu.
+Rozdział~\ref{chapter:pdu_images} przenosi metodę na kodowanie i~rekonstrukcję obrazów: porównuje utratę danych w~reprezentacjach FRQI, NEQR i~LPIQE, ustala, co musi być znane w~chwili korekty piksela, i~zestawia błąd po korekcie z~błędem kompresji stratnej.
+Rozdział~\ref{chapter:dl_error_reduction} bada klasyczny model translacji obrazu na obraz, oparty na sieci neuronowej, jako kolejny etap po korekcie PDU, oceniany na obrazach z~symulatora.
+Rozdział~\ref{chapter:learned_encoding} rozkłada na składniki różnicę między wynikami, jakie kodowanie obrazów barwnych oparte na sieci neuronowej daje na symulatorze i~na procesorze ibm\_fez, i~sprawdza, którą jej część usuwa korekta kalibracyjna typu PDU.
+Rozdział~\ref{chapter:classification} bada, jak szum i~skończona liczba pomiarów wpływają na dokładność klasyfikatora z~odczytem fazowym, czy przywraca ją korekta odczytu wzorowana na metodzie PDU, w~porównaniu z~uczeniem na zaszumionym symulatorze, oraz czy redukcja błędów obrazów odtworzonych z~pomiarów poprawia ich klasyfikację.
+
+Rozdział~\ref{chapter:summary} zestawia wyniki, odnosi je do tez i~pytań badawczych z~podrozdziału~\ref{sec:introduction:theses}, omawia ograniczenia i~wskazuje kierunki dalszych badań.
+Dodatek~\ref{appendix:experiments} opisuje środowisko eksperymentalne i~dostępność danych, a~dodatek~\ref{appendix:results} zawiera wyniki uzupełniające.

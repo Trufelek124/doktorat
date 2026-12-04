@@ -9,6 +9,7 @@
 %   to brak szumu obwodu i jest pomijany, bo oś jest logarytmiczna.
 % Poziom ibm_fez modelu M2: odstrojenie 0,0012756 rad, depolaryzacja 0,0029837, tłumienie fazy 0 (kolumna ibm_fez = 1).
 % Najlepsza stała predykcja: 0,1555 (wyniki/kontrole.csv, kolumna dokl_stala_predykcja).
+% PHD-TS-126: wysokość wykresów zmniejszona o 0,3 cm (objętość rozdziału 8).
 % Wymaga: pgfplots z biblioteką groupplots i biblioteki calc (wczytane w config/my-settings.tex).
 \begin{tikzpicture}
 \pgfplotsset{
@@ -20,7 +21,7 @@
 \begin{groupplot}[
   group style={group size=3 by 1, horizontal sep=0.45cm, y descriptions at=edge left},
   width=0.385\textwidth,
-  height=4.2cm,
+  height=3.9cm,
   xmode=log,
   xmin=0.001, xmax=0.7,
   xtick={0.001,0.01,0.1},
