@@ -4,7 +4,7 @@
 \agentinfo{
 Stan (PHD-TS-95, 2026-11-27): podrozdział skrócony i poprawiony po recenzji \agentref{eksperymenty/recenzje/rozdzial-2-sekcje-2.1-2.2.md}; lista cięć (w tym rysunek z kulą Blocha, równanie Lindblada, miary QV i EPLG, tomografia zbioru bramek, wzór zaniku w teście RB) w \agentref{eksperymenty/recenzje/rozdzial-2-skracanie.md}.
 Tabela kanałów tab:tb:noise:channels jest przeniesiona do dodatku \agentref{chapters/appendix_results_tb.tex} (sekcja app:results:tb); wiersz input tego pliku w appendix_results.tex dopisuje orkiestrator.
-Etykiety używane przez inne pliki (nie usuwać): etykiety podsekcji, eq:tb:noise:affine i tab:tb:noise:channels (rozdział 8), eq:tb:noise:shrink (rozdział 7), eq:tb:noise:readout (podrozdział 2.3, dodatek A), eq:tb:noise:fringe (rozdziały 3 i 4), eq:tb:noise:ptm-blocks (plik archiwalny noise_structure.tex).
+Etykiety używane przez inne pliki (nie usuwać): etykiety podsekcji, eq:tb:noise:affine i tab:tb:noise:channels (rozdział 8), eq:tb:noise:shrink (rozdział 7), eq:tb:noise:readout (podrozdział 2.3, dodatek A), eq:tb:noise:fringe (rozdziały 3 i 4); etykietę eq:tb:noise:ptm-blocks usunięto 2026-12-06 razem ze wzorem (odwoływał się do niej tylko plik archiwalny noise_structure.tex).
 Notacja: parametry kanałów to q_d, q_a, q_phi (nie gamma, bo gamma to funkcja referencyjna), kąt błędu koherentnego to vartheta (nie epsilon, bo epsilon to funkcja PDU), rozkład na zaszumionym urządzeniu to makro probnoisy, macierz odczytu to makro confmat.
 Kanał depolaryzujący ma dwie parametryzacje: lambda (Qiskit Aer) i q_d (PennyLane); dla jednego kubitu lambda = 4 q_d / 3.
 Model warstwowy: szum po każdym bloku ansatzu, tak jak w rozdziałach 7 i 8 (słowo warstwa pochodzi z kodu).
@@ -13,6 +13,17 @@ Liczby dla ibm_fez pochodzą z migawki kalibracyjnej z 2025-02-26 dołączonej d
 Twierdzenie o układach fotonicznych sprawdzono tylko na poziomie streszczeń.
 PHD-TS-127 (2026-12-03, przyjęte przez autora i przeniesione do rozprawy tego samego dnia): w 2.2.4 skrócono opis tomografii i testu RB do tego, z czego korzystają rozdział 4 i podrozdział 3.5 (zdania o błędach SPAM w tomografii procesu i o nierozróżnianiu błędów koherentnych przez RB są w 3.5 z tymi samymi cytowaniami); postać blokowa i zdania o niej bez zmian; na końcu akapit Wykorzystanie w pracy; odesłanie do 3.5 o częstości kalibracji przeniesiono do tego akapitu. Wykaz zmian: \agentref{eksperymenty/_build/PHD-TS-127/a/zmiany.md}.
 PHD-TS-127, runda 2 po recenzji \agentref{eksperymenty/recenzje/rozdzial-2-przyklad-przewodni.md}: akapit końcowy podzielony na dwa zdania, z rozdziałami 4--8; zdanie o częstości kalibracji w latach 2021--2022 podzielone; zdanie o przykładzie w 2.2.2 (propozycja recenzenta) sprawdzono w składzie i nie wprowadzono, bo przesuwało 2.4 o około 3 wiersze.
+UWAGI AUTORA 2026-12-06 (PHD-TS-139; strony i wiersze wersji do uwag z 2026-12-04):
+str. 14 w. 419 (losowość pomiaru nie jest błędem, ale jak wchodzi do wyniku): dwa zdania na końcu akapitu o źródłach błędów, bez terminu problem pomiaru, który w literaturze oznacza zagadnienie interpretacyjne;
+str. 14 w. 439: rozwinięcie skrótu NISQ;
+str. 15 tytuł 2.2.2 (po co formalizm): zdanie otwierające 2.2.2; w. 452: objaśnienie operatorów Krausa i własności CPTP; w. 470: przekształcenie afiniczne to liniowe z przesunięciem; w. 474-475: sfera zamiast kuli, opis elipsoidy i przesunięcia jej środka przy relaksacji, przywrócony w zmniejszonej postaci rysunek fig:tb02:bloch (plik tb02_bloch_channels.tex z PHD-TS-13, usunięty przy skracaniu w PHD-TS-95; kosztuje około 9 wierszy składu; do decyzji autora, czy zostaje: usunięcie to blok figure i odwołanie w zdaniu o elipsoidzie);
+str. 16 w. 500-501: uproszczony model zamiast fenomenologiczny, ansatz z objaśnieniem i odesłaniem do 2.6.4;
+str. 17 w. 513-522: akapit Szum a składowe błędu wyniku napisany prościej (co znaczy korekta addytywna i jaki ma skutek, dlaczego odwrócenie skurczenia dzieli przez s); w. 530: zdanie o PennyLane i symulatorze macierzy gęstości w PyTorch, zgodne z tabelą tab:app:env:simulators; uwaga bez znacznika w tekście (macierz gęstości z tomografii jest tylko oszacowaniem): zdanie o tomografii stanu na początku 2.2.4, miejsce do potwierdzenia przez autora; w. 535-537: skąd 16 do potęgi n i rozwinięcie skrótu QPT; w. 541: symbol a objaśniony wyłącznie jako pozostałe elementy pierwszego wiersza macierzy we wzorze eq:tb:noise:ptm-blocks (ustalenie B1 bez zmian, żadnych zliczeń);
+str. 18 w. 543-546: opis testu RB i zdanie o tym, jak kanał depolaryzujący trafia do symulacji (w modelu z danych kalibracyjnych wstawia go Qiskit Aer, w modelu warstwowym i w modelach o zadanych parametrach z rozdziałów 4 i 5 wstawiono go jawnie; sprawdzone w kodzie eksperymentów X2a, X8 i X10 oraz w tabeli tab:app:env:simulators).
+Reguły R5 (słowo przed numerem wzoru) i R6 (rozdzielone łańcuszki cytowań: tomografia stanu, tomografia procesu, test RB).
+DECYZJA AUTORA 2026-12-06 (w rozmowie, dla objętości i według jego reguły: czego praca nie używa, tego nie wprowadzać): z 2.2.4 usunięto postać blokową macierzy transferu Pauliego (wzór z etykietą eq:tb:noise:ptm-blocks, elementy R_ab, R_00 i symbol a oraz zdanie o rekonstrukcji bez zachowania śladu); zostało jedno zdanie z nazwami blok unitalny i część nieunitalna, potrzebne akapitowi par:lr:noise:generators w 3.5. Usunięty tekst: eksperymenty/_build/PHD-TS-139/przed/chapters/theoretical_background_02_noise.tex (wersja sprzed uwag) i eksperymenty/_build/PHD-TS-139/c/zmiany.md.
+Kandydat do usunięcia, nieużywany poza podrozdziałem 2.2 i tabelą w dodatku B.1: operatory Krausa w tekście głównym.
+Wykaz zmian i odpowiedzi na pytania autora: \agentref{eksperymenty/_build/PHD-TS-139/c/zmiany.md}.
 }
 
 Rzeczywisty procesor kwantowy nie jest układem izolowanym o~dokładnych bramkach i~bezbłędnym pomiarze, jak założono w~podrozdziale~\ref{sec:tb:quantum}.
@@ -23,6 +34,8 @@ W~pracy \emph{szumem} nazywa się procesy fizyczne i~niedoskonałości sterowani
 Podstawowym źródłem błędów jest \gls{decoherence}, czyli utrata kwantowych własności układu wskutek niekontrolowanego oddziaływania z~otoczeniem~\cite{zurek_decoherence_2003,bib:quantum-decoherence}.
 W~kubitach nadprzewodzących opisują ją czas relaksacji $\Tone$, z~którym zanika obsadzenie stanu $\ket{1}$, i~czas koherencji $\Ttwo$, z~którym zanikają koherencje (podrozdział~\ref{subsec:tb:density}), a~wraz z~nimi dane zapisane w~fazie~\cite{krantz_quantum_2019}; fazę niszczy zarówno relaksacja, jak i~czyste defazowanie o~stałej czasowej $\Tphi$, stąd $1/\Ttwo=1/(2\Tone)+1/\Tphi$.
 Pozostałe źródła to błędy sterowania~\cite{krantz_quantum_2019}, błędy przygotowania stanu i~pomiaru (SPAM), \gls{crosstalk}, czyli zaburzanie kubitu przez operacje wykonywane w~jego sąsiedztwie~\cite{sarovar_detecting_2020,mundada2019crosstalk}, oraz \glslink{qubit-leakage}{wyciek}, czyli przejście układu do stanu spoza przestrzeni obliczeniowej~\cite{Wood2015}; wskutek dwóch ostatnich błąd obwodu nie jest prostym złożeniem błędów bramek, lecz zależy od wyboru kubitów fizycznych i~od kontekstu, w~którym bramka jest wykonywana.
+Błędem nie jest natomiast losowość samego pomiaru, która jest własnością mechaniki kwantowej: wynik pojedynczego pomiaru jest losowy także na urządzeniu idealnym (podrozdział~\ref{subsec:tb:measurement}).
+Wnosi ona do wyniku niepewność statystyczną, która maleje jak $1/\sqrt{\nshots}$ z~liczbą powtórzeń obwodu $\nshots$, a~skutków wymienionych wyżej błędów powtarzanie obwodu nie usuwa (wzór~\eqref{eq:tb01:errordecomp}).
 
 Skalę tych zjawisk ilustruje \glslink{calibration-snapshot}{migawka kalibracyjna} 156-kubitowego procesora ibm\_fez z~26~lutego 2025~r., dołączona do pakietu qiskit-ibm-runtime w~wersji 0.49.0~\cite{qiskit_ibm_runtime_2026}: mediany wynoszą $\Tone=145~\mu\mathrm{s}$, $\Ttwo=88~\mu\mathrm{s}$, błąd bramki jednokubitowej $2{,}3\cdot10^{-4}$, błąd bramki dwukubitowej CZ $3{,}8\cdot10^{-3}$ (bez par oznaczonych jako niesprawne) i~błąd odczytu $7{,}6\cdot10^{-3}$, więc o~jakości wyniku obwodu z~wieloma bramkami dwukubitowymi decyduje przede wszystkim ich liczba po transpilacji (podrozdział~\ref{subsec:tb:gates}).
 
@@ -34,14 +47,16 @@ Tak samo zmieniały się w~danych rozdziału~\ref{chapter:pdu} deklarowane błę
 Metoda PDU zakłada, że między kolejnymi kalibracjami błąd urządzenia jest w~przybliżeniu ustalony (założenie sprawdzane w~podrozdziałach~\ref{subsec:pdu:results:stability} i~\ref{subsec:pdu:results:one}), a~każda charakterystyka szumu, także korekta wyznaczona eksperymentalnie, dotyczy konkretnych kubitów fizycznych i~ma ograniczony czas ważności.
 
 \paragraph{Era NISQ i~platformy sprzętowe.}
-Obecne procesory należą do okresu określanego jako \gls{nisq}~\cite{preskill_quantum_2018}: szum bramek ogranicza rozmiar obwodu, który można wykonać wiarygodnie, a~liczba kubitów nie wystarcza do pełnej korekcji błędów.
+Obecne procesory należą do okresu określanego jako \gls{nisq} (ang. \emph{noisy intermediate-scale quantum}, czyli zaszumione urządzenia kwantowe średniej skali)~\cite{preskill_quantum_2018}: szum bramek ogranicza rozmiar obwodu, który można wykonać wiarygodnie, a~liczba kubitów nie wystarcza do pełnej korekcji błędów.
 Eksperymenty na sprzęcie wykonano w~tej pracy na procesorach IBM Quantum z~kubitami nadprzewodzącymi~\cite{krantz_quantum_2019}, w~których połączenia tylko między sąsiednimi kubitami wymuszają dodatkowe bramki dwukubitowe przy transpilacji; parametry użytych urządzeń zebrano w~dodatku~\ref{appendix:experiments}.
 Kodowanie LPIQE (podrozdział~\ref{subsec:tb:qimg:lpiqe}) zaprojektowano dla układów fotonicznych, w~których fazę zadaje przesuwnik fazy, a~głównymi źródłami błędów są straty i~niepełna nierozróżnialność fotonów~\cite{slussarenko_photonic_2019,taballione_20-mode_2022}, więc wyników z~urządzeń nadprzewodzących nie można wprost przenosić na tę platformę.
 
 \subsection{Formalizm kanałów kwantowych}\label{subsec:tb:noise:channels}
 
-Zmiany stanu kubitu oddziałującego z~otoczeniem nie opisuje macierz unitarna, lecz \gls{quantum-channel}: liniowe odwzorowanie $\channel$ macierzy gęstości, całkowicie dodatnie i~zachowujące ślad (CPTP)~\cite{NielsenChuang2010,bib:quantum_noise}.
+Kanałami kwantowymi opisuje się w~tej pracy szum: zbudowane są z~nich modele szumu symulacji w~rozdziałach~\ref{chapter:pdu}--\ref{chapter:classification} (podrozdział~\ref{subsec:tb:noise:models}), a~działanie kanału na wektor Blocha wyjaśnia postać funkcji PDU (rozdział~\ref{chapter:pdu}) i~korekty odczytu klasyfikatora (rozdział~\ref{chapter:classification}).
+Zmiany stanu kubitu oddziałującego z~otoczeniem nie opisuje macierz unitarna, lecz \gls{quantum-channel}: liniowe odwzorowanie $\channel$ macierzy gęstości, całkowicie dodatnie i~zachowujące ślad (CPTP), czyli przeprowadzające macierze gęstości w~macierze gęstości~\cite{NielsenChuang2010,bib:quantum_noise}.
 Każdy kanał ma postać sumy operatorowej $\channel(\rho)=\sum_{k}\kraus_k\,\rho\,\kraus_k^{\dagger}$ z~operatorami Krausa $\kraus_k$ spełniającymi $\sum_{k}\kraus_k^{\dagger}\kraus_k=\identity$.
+Każdy operator $\kraus_k$ opisuje jeden z~możliwych skutków oddziaływania z~otoczeniem, na przykład brak zmiany albo oddanie energii przez kubit, a~warunek nałożony na operatory oznacza, że prawdopodobieństwa tych skutków sumują się do jedności.
 Bramka idealna $U$ jest kanałem o~jednym operatorze Krausa, $\mathcal{U}(\rho)=U\rho U^{\dagger}$, a~bramkę zaszumioną przedstawia się jako złożenie $\errch\circ\mathcal{U}$ bramki idealnej i~\emph{kanału błędu} $\errch$.
 
 \paragraph{Błędy koherentne i~niekoherentne.}
@@ -51,12 +66,22 @@ Przy błędach koherentnych sumują się amplitudy, więc $k$ powtórzeń bramki
 
 \paragraph{Kanały unitalne i~nieunitalne.}
 Kanał jest \glslink{unital-channel}{unitalny}, jeżeli nie zmienia stanu maksymalnie mieszanego, $\channel(\identity/d)=\identity/d$, gdzie $d=2^n$; kanały unitarne i~kanały Pauliego są unitalne, a~nieunitalna jest na przykład relaksacja, która po długim czasie sprowadza każdy stan do $\ket{0}$.
-Dla jednego kubitu, w~reprezentacji~\eqref{eq:tb01:blochrho}, każdy kanał jest przekształceniem afinicznym wektora Blocha,
+Dla jednego kubitu, w~reprezentacji ze wzoru~\eqref{eq:tb01:blochrho}, każdy kanał jest przekształceniem afinicznym wektora Blocha, czyli przekształceniem liniowym złożonym z~przesunięciem,
 \begin{equation}\label{eq:tb:noise:affine}
 \blochvec\;\longmapsto\;\ptmblock\,\blochvec+\ptmshift,
 \end{equation}
 z~rzeczywistą macierzą $\ptmblock$ o~wymiarach $3\times3$ i~wektorem przesunięcia $\ptmshift$~\cite{NielsenChuang2010}, a~unitalność oznacza $\ptmshift=\mathbf{0}$.
-Dla bramki unitarnej $\ptmblock$ jest macierzą obrotu, szum niekoherentny zmniejsza jej wartości osobliwe poniżej jedności, czyli kurczy kulę Blocha, a~kanał nieunitalny przesuwa ponadto jej środek.
+Dla bramki unitarnej $\ptmblock$ jest macierzą obrotu, więc sfera Blocha przechodzi na siebie.
+Szum niekoherentny skraca wektory Blocha: obrazem sfery Blocha jest elipsoida, która nie wychodzi poza sferę, czyli stany czyste na ogół stają się mieszane (rysunek~\ref{fig:tb02:bloch}).
+Kanał nieunitalny przesuwa ponadto środek tej elipsoidy o~wektor $\ptmshift$: relaksacja przesuwa go w~stronę stanu $\ket{0}$, do którego zbliża wszystkie stany.
+
+\begin{figure}[tb]
+  \centering
+  \input{figures/chp_theoretical_background/tb02_bloch_channels.tex}
+  \caption[Działanie kanałów jednokubitowych na sferę Blocha]{Przekrój sfery Blocha płaszczyzną $xz$ (stany czyste) i~jego obrazy w~trzech kanałach z~podrozdziału~\ref{subsec:tb:noise:models}; tłumienie amplitudy (relaksacja), jedyny z~nich kanał nieunitalny, przesuwa środek obrazu o~wektor $\ptmshift$.
+  Opracowanie własne.}
+  \label{fig:tb02:bloch}
+\end{figure}
 
 \subsection{Podstawowe modele szumu}\label{subsec:tb:noise:models}
 
@@ -77,8 +102,8 @@ Błąd odczytu opisuje się klasycznie, jako losową zamianę etykiet wyników~\
 gdzie $\prob$ jest rozkładem przed odczytem, a~$q_{y|x}$ prawdopodobieństwem odczytania wyniku $y$ dla rejestru w~stanie $\ket{x}$; wyznaczanie i~odwracanie macierzy $\confmat$ opisano w~podrozdziale~\ref{subsec:tb:qec:mitigation}.
 
 \paragraph{Model warstwowy.}
-W~rozdziałach~\ref{chapter:learned_encoding} i~\ref{chapter:classification} używany jest fenomenologiczny model, w~którym po każdym bloku obwodu, czyli powtarzanym fragmencie (warstwie) ansatzu, na każdy kubit działają odstrojenie $R_z(\cohangle)$, tłumienie fazy o~parametrze $\qphase$ i~kanał depolaryzujący o~parametrze $\qdep$.
-Symulacje z~tym modelem nie zawierają błędu odczytu~\eqref{eq:tb:noise:readout} (zawiera go tylko model budowany z~danych kalibracyjnych, opisany niżej), a~w~części konfiguracji wyłączone jest tłumienie fazy albo odstrojenie.
+W~rozdziałach~\ref{chapter:learned_encoding} i~\ref{chapter:classification} używany jest uproszczony model, w~którym po każdym bloku obwodu, czyli powtarzanym fragmencie (warstwie) ansatzu, to jest obwodu o~uczonych parametrach (podrozdział~\ref{subsec:tb:ml:qml}), na każdy kubit działają odstrojenie $R_z(\cohangle)$, tłumienie fazy o~parametrze $\qphase$ i~kanał depolaryzujący o~parametrze $\qdep$.
+Symulacje z~tym modelem nie zawierają błędu odczytu ze wzoru~\eqref{eq:tb:noise:readout} (zawiera go model budowany w~Qiskit Aer z~danych kalibracyjnych, opisany niżej), a~w~części konfiguracji wyłączone jest tłumienie fazy albo odstrojenie.
 Te trzy odwzorowania są przemienne, więc ich kolejność w~obrębie bloku nie wpływa na wynik.
 W~eksperymencie interferencyjnym z~przykładu~\ref{ex:tb01:interference} taki szum, działający raz przed drugą bramką Hadamarda, daje
 \begin{equation}\label{eq:tb:noise:fringe}
@@ -87,31 +112,27 @@ W~eksperymencie interferencyjnym z~przykładu~\ref{ex:tb01:interference} taki sz
 czyli składowa koherentna przesuwa argument funkcji, a~składowe niekoherentne zmniejszają widzialność interferencji $v$ (podrozdział~\ref{subsec:tb:density}, rysunek~\ref{fig:tb01:interference}).
 
 \paragraph{Szum a~składowe błędu wyniku.}
-W~rozkładzie~\eqref{eq:tb01:errordecomp} błąd sprzętowy $\probnoisy-\prob_{\mathrm{id}}$ jest w~całości wyznaczony przez kanał obwodu i~macierz odczytu, a~wchodzą do niego zarówno błędy koherentne, jak i~niekoherentne: w~równaniu~\eqref{eq:tb:noise:fringe} przesunięcie $\cohangle$ i~widzialność $v$ łącznie określają deterministyczną funkcję fazy, powtarzalną, dopóki parametry urządzenia pozostają ustalone.
-Podział na błędy koherentne i~niekoherentne nie pokrywa się zatem z~podziałem na składową systematyczną i~statystyczną, która wynika wyłącznie ze skończonej liczby pomiarów.
-Rozróżnienie wyznacza granice klasycznej korekty wyniku (rozdziały~\ref{chapter:pdu}, \ref{chapter:pdu_images}, \ref{chapter:learned_encoding} i~\ref{chapter:classification}): korekta addytywna, czyli odjęcie oszacowania składowej systematycznej, nie zmienia wariancji składowej statystycznej poza niepewnością samego oszacowania, natomiast korekta odwracająca skurczenie~\eqref{eq:tb:noise:shrink} wymaga dzielenia przez $\distshrink<1$, a~zatem zwiększa odchylenie standardowe składowej statystycznej $1/\distshrink$ razy.
+Błąd sprzętowy $\probnoisy-\prob_{\mathrm{id}}$ ze wzoru~\eqref{eq:tb01:errordecomp} nie zależy od liczby powtórzeń obwodu, a~składają się na niego łącznie błędy koherentne i~niekoherentne: w~modelu~\eqref{eq:tb:noise:fringe} przesunięcie $\cohangle$ i~widzialność $v$ określają jedną funkcję fazy, taką samą w~każdej serii pomiarów, dopóki parametry urządzenia się nie zmieniają.
+Błąd niekoherentny działa losowo w~pojedynczym wykonaniu obwodu, lecz rozkład wyników zmienia w~sposób powtarzalny, więc także należy do składowej systematycznej; składowa statystyczna wynika wyłącznie ze skończonej liczby pomiarów.
+Od rodzaju zniekształcenia zależy natomiast koszt klasycznej korekty wyniku (rozdziały~\ref{chapter:pdu}, \ref{chapter:pdu_images}, \ref{chapter:learned_encoding} i~\ref{chapter:classification}): korekta addytywna odejmuje od wyniku oszacowanie składowej systematycznej, więc do rozrzutu statystycznego wyniku dodaje tylko niepewność tego oszacowania (przy równej liczbie powtórzeń w~kalibracji i~w~zadaniu wariancja się podwaja, podrozdział~\ref{sec:pdu:definition}).
+Korekta odwracająca skurczenie ze wzoru~\eqref{eq:tb:noise:shrink} dzieli natomiast odchylenia rozkładu od rozkładu jednostajnego przez $\distshrink<1$, a~wraz z~nimi szum próbkowania, więc odchylenie standardowe składowej statystycznej rośnie $1/\distshrink$ razy, a~do tej samej dokładności potrzeba $1/\distshrink^{2}$ razy więcej powtórzeń obwodu.
 
 \paragraph{Modele szumu w~symulatorach.}
-W~modelu budowanym w~Qiskit Aer z~danych kalibracyjnych urządzenia po każdej bramce działa kanał depolaryzujący, a~po nim relaksacja termiczna o~parametrach $\Tone$, $\Ttwo$ i~czasie trwania bramki, przy czym parametr depolaryzacji dobiera się tak, aby średni błąd złożenia był równy błędowi bramki z~kalibracji; odczyt opisują niezależne jednokubitowe macierze $\confmat$~\cite{qiskit_aer_noise_docs_2026}.
+Model warstwowy symuluje się w~bibliotece PennyLane~\cite{bergholm_pennylane_2018}, a~w~części eksperymentów rozdziału~\ref{chapter:learned_encoding} symulatorem macierzy gęstości napisanym w~bibliotece PyTorch (tabela~\ref{tab:app:env:simulators}); kanały wstawia się w~nich do obwodu jawnie.
+W~modelu budowanym w~Qiskit Aer z~danych kalibracyjnych urządzenia kanały dobiera biblioteka: po każdej bramce działa kanał depolaryzujący, a~po nim relaksacja termiczna o~parametrach $\Tone$, $\Ttwo$ i~czasie trwania bramki, przy czym parametr depolaryzacji dobiera się tak, aby średni błąd złożenia był równy błędowi bramki z~kalibracji; odczyt opisują niezależne jednokubitowe macierze $\confmat$~\cite{qiskit_aer_noise_docs_2026}.
 Model ten nie zawiera błędów koherentnych, przesłuchu, wycieku, korelacji błędów odczytu ani dryfu, a~parametry dopasowane do wyników urządzenia różnią się od kalibracyjnych~\cite{georgopoulos_modeling_2021}, dlatego zaszumiony symulator daje przybliżenie, a~nie zamiennik pomiaru na sprzęcie.
 
 \subsection{Charakteryzacja szumu}\label{subsec:tb:noise:characterisation}
 
-Tomografia procesu kwantowego (QPT) odtwarza kanał z~tomografii stanów wyjściowych, czyli z~pomiarów w~kilku bazach, dla zbioru stanów wejściowych rozpinającego przestrzeń macierzy gęstości~\cite{bib:quantum_tomography,ChuangNielsen1997,Poyatos1997}.
-Dla jednego kubitu wystarczają cztery stany wejściowe i~trzy bazy pomiarowe, czyli dwanaście obwodów, lecz liczba parametrów kanału rośnie jak $16^n$~\cite{NielsenChuang2010,MohseniQPTReview}.
-Wynik QPT przedstawia się jako \gls{ptm} (PTM)~\cite{greenbaum2015introduction}, która dla jednego kubitu działa na wektor $(1,r_x,r_y,r_z)^{\top}$ i~ma postać blokową:
-\begin{equation}\label{eq:tb:noise:ptm-blocks}
-R_{ab}=\frac{1}{2}\Tr\bigl[\sigma_a\,\channel(\sigma_b)\bigr],\quad a,b\in\{0,x,y,z\},\quad \sigma_0=\identity,
-\qquad
-\ptm=\begin{pmatrix} R_{00} & \ptmrow^{\top}\\ \ptmshift & \ptmblock \end{pmatrix},
-\end{equation}
-gdzie $\ptmblock$ i~$\ptmshift$ pochodzą z~równania~\eqref{eq:tb:noise:affine}.
-Macierz $\ptmblock$ nazywa się \emph{blokiem unitalnym} (dla bramki $\mathrm{X}$ jest równa $\operatorname{diag}(1,-1,-1)$), a~wektor $\ptmshift$ częścią nieunitalną kanału~\cite{greenbaum2015introduction,Wallman2015}.
-Dla kanału zachowującego ślad $R_{00}=1$ i~$\ptmrow=\mathbf{0}$; niezerowe elementy $\ptmrow$ są możliwe tylko w~rekonstrukcji bez narzuconego zachowania śladu~\cite{Wallman2015}.
+Tomografia stanu odtwarza macierz gęstości z~pomiarów w~kilku bazach~\cite{bib:quantum_tomography}; jej wynik jest tylko oszacowaniem tej macierzy ze skończonej liczby pomiarów, ale innego dostępu do stanu urządzenia nie ma.
+Tomografia procesu kwantowego (ang. \emph{quantum process tomography}, QPT) odtwarza w~ten sposób kanał, z~tomografii stanów wyjściowych dla zbioru stanów wejściowych rozpinającego przestrzeń macierzy gęstości~\cite{ChuangNielsen1997,Poyatos1997}.
+Kanał $n$ kubitów przekształca liniowo macierze gęstości o~$4^n$ elementach, więc opisuje go $16^n$ liczb, a~QPT wyznacza je wszystkie: dla jednego kubitu wystarczają cztery stany wejściowe i~trzy bazy pomiarowe, czyli dwanaście obwodów, lecz liczba obwodów rośnie wykładniczo z~liczbą kubitów~\cite{NielsenChuang2010,MohseniQPTReview}.
+Wynik QPT przedstawia się jako \gls{ptm} (PTM), czyli rzeczywistą macierz kanału w~bazie operatorów Pauliego; dla jednego kubitu zawiera ona macierz $\ptmblock$ i~wektor $\ptmshift$ ze wzoru~\eqref{eq:tb:noise:affine}, nazywane \emph{blokiem unitalnym} (dla bramki $\mathrm{X}$ równym $\operatorname{diag}(1,-1,-1)$) i~częścią nieunitalną kanału~\cite{greenbaum2015introduction,Wallman2015}.
 
-Błędy bramek w~danych kalibracyjnych wyznacza się testem z~losowymi sekwencjami bramek (ang. \emph{randomized benchmarking}, RB)~\cite{Magesan2011,magesan2012characterizing,ibm_calibration_docs_2026}.
-Przy błędzie niezależnym od bramki test ten uśrednia kanał błędu do kanału depolaryzującego o~tej samej średniej wierności, co uzasadnia użycie tego kanału w~modelach symulatorów.
+Błędy bramek w~danych kalibracyjnych wyznacza się~\cite{ibm_calibration_docs_2026} testem z~losowymi sekwencjami bramek (ang. \emph{randomized benchmarking}, RB)~\cite{Magesan2011,magesan2012characterizing}.
+Wykonuje się w~nim losowe ciągi bramek (z~grupy Clifforda) o~rosnącej długości, zakończone bramką, która na urządzeniu idealnym przywraca stan początkowy; prawdopodobieństwo zmierzenia tego stanu maleje wykładniczo z~długością ciągu, a~z~szybkości zaniku wyznacza się średni błąd bramki.
+Przy błędzie niezależnym od bramki test ten uśrednia kanał błędu do kanału depolaryzującego o~tej samej średniej wierności, dlatego tym kanałem modeluje się błąd bramki w~symulatorach: w~modelu z~danych kalibracyjnych wstawia go biblioteka Qiskit Aer, a~w~modelu warstwowym i~w~modelach o~zadanych parametrach z~rozdziałów~\ref{chapter:pdu} i~\ref{chapter:pdu_images} wstawiono go jawnie.
 
 \paragraph{Wykorzystanie w~pracy.}
 Modele z~podrozdziału~\ref{subsec:tb:noise:models} są podstawą symulacji w~rozdziałach~\ref{chapter:pdu}--\ref{chapter:classification}, a~model~\eqref{eq:tb:noise:fringe} opisuje postać funkcji PDU (podrozdział~\ref{sec:pdu:definition}).
-Przekształcenie~\eqref{eq:tb:noise:affine} opisuje szum w~odczycie klasyfikatora i~jego odwracanie (podrozdział~\ref{sec:cls:classifier}), a~charakteryzację i~zmienność szumu omawia podrozdział~\ref{sec:lr:noise}.
+Przekształcenie ze wzoru~\eqref{eq:tb:noise:affine} opisuje szum w~odczycie klasyfikatora i~jego odwracanie (podrozdział~\ref{sec:cls:classifier}), z~tomografii stanu korzysta eksperyment E1 (podrozdział~\ref{sec:pdu:methodology}), a~charakteryzację i~zmienność szumu, w~tym wyniki tomografii procesu, omawia podrozdział~\ref{sec:lr:noise}.

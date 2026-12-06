@@ -4,7 +4,7 @@
 \agentinfo{
 Stan: treść napisana w zadaniu PHD-TS-33 (2026-11-27), poprawiona po recenzji (PHD-TS-90) i skrócona w zadaniu PHD-TS-96 (lista cięć: \agentref{eksperymenty/recenzje/rozdzial-3-skracanie.md}); czeka na przegląd autora.
 Notatka źródłowa z kartami prac, zakresem wyszukiwania i pozycjami rezerwowymi: \agentref{eksperymenty/przeglad-literatury/sekcja-3.4-uczenie.md}; teksty źródeł, w których sprawdzono liczby: \agentref{eksperymenty/przeglad-literatury/_robocze/PHD-TS-33/txt}.
-Uzgodnienia: definicji sieci splotowych, GAN i pix2pix nie powtarzać (podrozdział 2.6); metody kalibrowane na obwodach o znanym wyniku omawia sekcja 3.3, tutaj są tylko punktem wyjścia; preprintu autora o sieciach GAN nie nazywać publikacją i nie przypisywać mu pierwszeństwa; wynik wyszukiwania prac o modelach obraz--obraz podawać z zakresem wyszukiwania, a nie jako lukę.
+Uzgodnienia: definicji sieci konwolucyjnych, GAN i pix2pix nie powtarzać (podrozdział 2.6); metody kalibrowane na obwodach o znanym wyniku omawia sekcja 3.3, tutaj są tylko punktem wyjścia; preprintu autora o sieciach GAN nie nazywać publikacją i nie przypisywać mu pierwszeństwa; wynik wyszukiwania prac o modelach obraz--obraz podawać z zakresem wyszukiwania, a nie jako lukę.
 Praca lin_quantum_2025 jest znana tylko ze streszczenia; wersji wydawców pozostałych prac nie czytano.
 Opis preprintu jadhav_image_2026 (poprawiony po recenzji): preprint zestawia wynik z urządzenia z symulacją bez szumu, a od potoku z rozdziału 6 różni go brak korekty kalibrowanej na zadaniu i brak informacji o uczeniu sieci na obrazach z urządzenia.
 Funkcję PDU opisano jako tablicę błędów w węzłach (w eksperymentach rozdziału 4 nie interpolowano); wniosek o niezbadanej trwałości korekty jest w sekcji 3.5.
@@ -37,7 +37,7 @@ W~tym ujęciu funkcja PDU (rozdział~\ref{chapter:pdu}) jest modelem o~bardzo ma
 \lrc{\cite{zhukov_quantum_2022}} & \lrc{sieć gęsta; wartości oczekiwane} & \lrc{wyłącznie H; 5 kubitów} & \lrc{n.p.} \tabularnewline
 \lrc{\cite{kim_quantum_2022}} & \lrc{sieć gęsta; rozkład wyników (błąd odczytu)} & \lrc{wyłącznie H, obwody kalibracyjne; 2--5 kubitów} & \lrc{inne urządzenie; po 2--4 tygodniach} \tabularnewline
 \lrc{\cite{liao_machine_2024}} & \lrc{regresja liniowa, las losowy, MLP, sieć grafowa; wartości oczekiwane} & \lrc{S i~H, etykiety z~symulacji albo z~wyniku ZNE; do 100 kubitów} & \lrc{tylko dwa symulowane modele szumu} \tabularnewline
-\lrc{\cite{zlokapa_deep_2020}} & \lrc{sieć splotowa przewidująca szum dla kompilatora (preprint)} & \lrc{wyłącznie H; 5 kubitów} & \lrc{inne urządzenie} \tabularnewline
+\lrc{\cite{zlokapa_deep_2020}} & \lrc{sieć konwolucyjna przewidująca szum dla kompilatora (preprint)} & \lrc{wyłącznie H; 5 kubitów} & \lrc{inne urządzenie} \tabularnewline
 \bottomrule
 \end{tabular}
 \end{table}
@@ -64,11 +64,11 @@ Ta sama praca zawiera jedyny znaleziony test po upływie czasu: sieć uczona na 
 Liao i~in. zaznaczają, że model uczony w~jednej chwili może nie działać w~innej, i~pokazują tylko dostrajanie między dwoma symulowanymi modelami szumu~\cite{liao_machine_2024}.
 % ŹRÓDŁO: liao_machine_2024, dodatek D i rys. 10 (FakeLima, FakeBelem), arXiv:2309.17368v2.
 
-Architektury opracowane dla obrazów (podrozdziały~\ref{subsec:tb:ml:cnn} i~\ref{subsec:tb:ml:gan}) stosowano do danych z~układów kwantowych głównie w~innych zadaniach niż korekta obrazu: warunkowej sieci GAN użyto w~tomografii stanu~\cite{ahmed_quantum_2021}, a~autoenkodera splotowego w~odszumianiu rozkładów wyników~\cite{lin_quantum_2025}.
+Architektury opracowane dla obrazów (podrozdziały~\ref{subsec:tb:ml:cnn} i~\ref{subsec:tb:ml:gan}) stosowano do danych z~układów kwantowych głównie w~innych zadaniach niż korekta obrazu: warunkowej sieci GAN użyto w~tomografii stanu~\cite{ahmed_quantum_2021}, a~autoenkodera konwolucyjnego w~odszumianiu rozkładów wyników~\cite{lin_quantum_2025}.
 % ŹRÓDŁO: ahmed_quantum_2021, wstęp i część o warunkowych sieciach GAN (,,inspired by the Patch GAN architecture''), arXiv:2008.03240v2; lin_quantum_2025, streszczenie (OpenAlex, DOI 10.1109/qccl65142.2025.11158291).
 Zhou i~in.~\cite{zhou_quantum_2024} proponują model poprawiający obrazy przetworzone kwantowo, lecz opisana sieć jest dwuklasowym klasyfikatorem, a~redukcja szumu progowaniem pikseli; szum symulowano klasycznie, a~wersja arXiv pracy nie zawiera wyników liczbowych.
 % ŹRÓDŁO: zhou_quantum_2024, sekcje 4.2, 5.1, 5.4 i 7, arXiv:2402.11645v2 (PDF, 9 stron); wersji SPIE nie czytano.
-W~preprincie~\cite{jadhav_image_2026} z~września 2026~r. klasyczna sieć SRGAN (model translacji obrazu na obraz do nadrozdzielczości) poprawia obraz po kwantowej dekompresji: na procesorze ibm\_fez, z~wbudowaną mitygacją błędów, PSNR wzrósł z~$27{,}01$ do $29{,}99$~dB, a~na symulatorze bez szumu z~$27{,}32$ do $30{,}07$~dB, więc sieć odtwarza głównie stratę kompresji (wniosek własny).
+W~preprincie~\cite{jadhav_image_2026} z~września 2026~r. klasyczna sieć SRGAN (model translacji obrazu na obraz do nadrozdzielczości) poprawia obraz po kwantowej dekompresji: na procesorze ibm\_fez, z~wbudowaną mitygacją błędów, PSNR wzrósł z~$27{,}01$ do $29{,}99$~dB, a~na symulatorze idealnym z~$27{,}32$ do $30{,}07$~dB, więc sieć odtwarza głównie stratę kompresji (wniosek własny).
 % ŹRÓDŁO: jadhav_image_2026, tabela 2 (symulator wektora stanu bez szumu: 27,3209 i 30,0667 dB; ibm_fez: 27,0143 i 29,994 dB), sekcja 3 (podział zbioru, 500 obrazów testowych; sieć SRGAN ,,pre-trained exclusively on the isolated training subset'') i sekcja 3.2 (shots=2048, resilience_level=2; liczby obrazów wykonanych na urządzeniu nie podano), arXiv:2609.28387v1, wersja HTML odczytana ponownie 2026-11-27 (eksperymenty/recenzje/_robocze/PHD-TS-90/net).
 Nie poprzedza jej korekta kalibrowana na zadaniu i~nie podano, by uczono ją na obrazach z~urządzenia.
 % ŹRÓDŁO: jadhav_image_2026, sekcja 3.2 (,,This baseline degradation directly reflects the two-qubit gate infidelities and residual readout errors''; ,,SRGAN generative refinement successfully bridged the hardware-induced structural gap'') i tabela 2; obliczenia własne: 27,3209 - 27,0143 = 0,3066; 30,0667 - 29,994 = 0,0727; 30,0667 - 27,3209 = 2,7458; 29,994 - 27,0143 = 2,9797 (PHD-TS-90).

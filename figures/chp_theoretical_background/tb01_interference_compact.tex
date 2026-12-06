@@ -7,6 +7,8 @@
 %     dla v = 1 i vartheta = 0 (bez szumu), v = 0,6 i vartheta = 0 (stłumione koherencje)
 %     oraz v = 0,6 i vartheta = pi/4 (dodatkowo błąd koherentny); wartości v i vartheta są poglądowe.
 % Wersja pełna, ze sferą Blocha, jest w pliku tb01_interference.tex (nieużywana).
+% PHD-TS-139 (2026-12-06, uwaga autora): legenda z tytułem „widzialność interferencji v” i dopiskiem „bez szumu”;
+% żeby się zmieściła w szerokości tekstu, wykres zwężono z 0.62 do 0.56 szerokości minipage, a legendę przysunięto (1.12 -> 1.1).
 \begin{minipage}[c]{0.315\textwidth}
   \centering
   \begin{quantikz}[column sep=0.2cm]
@@ -17,7 +19,7 @@
   \centering
   \begin{tikzpicture}
     \begin{axis}[
-        width=0.62\linewidth, height=2.9cm,
+        width=0.56\linewidth, height=2.9cm,
         xmin=0, xmax=6.2832, ymin=0, ymax=1.05,
         xtick={0,1.5708,3.1416,4.7124,6.2832},
         xticklabels={$0$,$\pi/2$,$\pi$,$3\pi/2$,$2\pi$},
@@ -25,13 +27,15 @@
         yticklabels={$0$,$0{,}5$,$1$},
         ylabel={$\prob(\ket{0})$},
         xlabel={$\varphi$}, xlabel style={at={(1,0)}, anchor=west, xshift=2pt},
-        legend style={font=\footnotesize, at={(1.12,1)}, anchor=north west, draw=none, fill=none},
+        legend style={font=\footnotesize, at={(1.1,1)}, anchor=north west, draw=none, fill=none},
         legend cell align=left,
         tick label style={font=\footnotesize}, label style={font=\small},
         samples=121, domain=0:6.2832,
       ]
+      \addlegendimage{empty legend}
+      \addlegendentry{\hspace{-2.2em}widzialność interferencji $v$:}
       \addplot[thick, black] {(1+cos(deg(x)))/2};
-      \addlegendentry{$v=1$}
+      \addlegendentry{$v=1$ (bez szumu)}
       \addplot[thick, black, densely dashed] {(1+0.6*cos(deg(x)))/2};
       \addlegendentry{$v=0{,}6$}
       \addplot[thick, gray] {(1+0.6*cos(deg(x)+45))/2};

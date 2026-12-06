@@ -8,7 +8,7 @@ Wykaz zmian, tabela liczb ze źródłami, rzeczy pominięte dla objętości i py
 Rozdział zrecenzowano niezależnie (eksperymenty/recenzje/wprowadzenie-1.2-1.4-i-rozdzial-9.md) i poprawiono 2026-12-04; decyzje orkiestratora wobec ustaleń recenzji i pytania do autora: \agentref{eksperymenty/_build/PHD-TS-136/ORKIESTRATOR.md}.
 Odpowiedzi na PB1--PB7 są w tabeli tab:summary:questions (zamiast listy), bo czytelnik zaczynający od podsumowania potrzebuje przy odpowiedzi skrótu pytania; rozdział ma 7 stron (budżet 5), przekroczenie zgłoszono autorowi.
 Rozdział nie wnosi nowych wyników: każda liczba jest w rozdziałach 4--8 albo w dodatku B, a po zdaniu z liczbami jest komentarz ŹRÓDŁO (kontrola: eksperymenty/_build/PHD-TS-136/p/kontrola_liczb.py).
-Weryfikacja tez człon po członie według tabel Pokrycie członów z BRZMIENIA.md; odpowiedzi na PB1--PB7 zgodne co do werdyktu z rozdziałami.
+Weryfikacja tez człon po członie według tabel Pokrycie członów z BRZMIENIA.md (od 2026-12-06, po skróceniu tez według uwag autora, zdanie po zdaniu: notatka przy podrozdziale 9.2); odpowiedzi na PB1--PB7 zgodne co do werdyktu z rozdziałami.
 Zmieniając wynik w rozdziale 4--8, poprawić też ten rozdział.
 Pierwszy wyróżnik PDU (decyzja autora z 2026-12-03, wariant W1): dane z urządzeń potwierdzają go tylko dla jednej pary funkcji o tym samym ciągu bramek (analiza przenoszenia), a eksperymenty E3 i E4 świadczą o powtarzalności błędu, nie o rodzinie obwodów.
 Dwie prace, których pierwszym autorem jest S. Raubitzek, nie są wkładem rozprawy; ich wyników nie zalicza się do wyników rozprawy.
@@ -92,12 +92,18 @@ Testy zaplanowane przed obliczeniami nie rozstrzygnęły, czy klasyfikator lepie
 % ŹRÓDŁO: sec:cls:summary (ostatnie zdania podsumowania rozdziału 8) i sec:cls:results (punkt odniesienia H1a: dokładność obrazów odtworzonych bez korekty 0,100--0,202)
 
 \section{Weryfikacja tez badawczych}\label{sec:summary:theses}
+\agentinfo{
+UWAGI AUTORA 2026-12-06 (PHD-TS-139; strony 3-4 wersji do uwag z 2026-12-04): tezy w sekcji 1.2 mają być zwięzłe, bez liczb i bez wyników, więc od 2026-12-06 są tam brzmienia skrócone (zatwierdzone przez autora 2026-12-06: eksperymenty/_build/PHD-TS-139/tezy.tex).
+Akapity Teza 1 i Teza 2 dostosowano do tych brzmień: rozliczenie idzie zdanie po zdaniu tezy (nie człon po członie), a to, co autor wykreślił z tez (funkcja dwóch zmiennych, tablica przeniesiona na obwód innej budowy, brak ustawienia z przewagą sieci zarazem nad obrazem średnim i nad siecią bez PDU), jest tu granicą wyniku albo rzeczą, której teza nie obejmuje, z tymi samymi liczbami co przedtem.
+Żadnej liczby ani wiersza ŹRÓDŁO nie zmieniono, nie dodano i nie usunięto (kontrola: eksperymenty/_build/PHD-TS-139/a/kontrola_92.py). Zmienione zdania tych dwóch akapitów są do wglądu autora: eksperymenty/_build/PHD-TS-139/a/zmiany.md.
+Jeśli autor zmieni brzmienia tez, te dwa akapity trzeba dostosować ponownie.
+}
 
 \paragraph{Teza 1.}
 Pierwsze zdanie tezy pokrywają eksperymenty z~ponownym wykonaniem obwodów, na których wyznaczono tablicę (podrozdział~\ref{sec:pdu:results}): w~zbiorze odtworzonym z~danych pracy~\cite{werner_experiment_driven_2022} MSE zmalał w~każdej serii, a~w~grupowaniu według okresów deklarowanych błędów odczytu iloraz MSE po korekcie do MSE bez niej przekroczył $1$ w~$2$ z~$332$ serii.
 % ŹRÓDŁO: sec:pdu:results; wykaz A (rozdzial-4-dane-a.md), sekcja 4, punkt 1 (s06_z4_wynik.txt: 332 serie, iloraz > 1 w 2); rozdzial-4-dane.md, punkt 8
 Tablicę wyznaczano jednak na korygowanych obwodach, więc wyniki świadczą o~powtarzalności błędu.
-Mediana ilorazu MSE wynosi $0{,}16$--$0{,}19$ do $12$~godzin i~$0{,}28$ później, bez istotnego trendu (rysunek~\ref{fig:pdu:time}), lecz po $12$~godzinach jest tylko $7$ serii z~trzech przebiegów.
+Słowa tezy o~wielu godzinach opierają się na zależności ilorazu MSE od czasu, który upłynął od wyznaczenia tablicy: jego mediana wynosi $0{,}16$--$0{,}19$ do $12$~godzin i~$0{,}28$ później, bez istotnego trendu (rysunek~\ref{fig:pdu:time}), lecz po $12$~godzinach jest tylko $7$ serii z~trzech przebiegów.
 % ŹRÓDŁO: sec:pdu:results, subsec:pdu:results:one, tab:pdu:app:time; b5_czas.tsv, klucze C2:<przedział>:mediana (0,190 / 0,187 / 0,160 / 0,165 / 0,275) i C2:grupy_po_12h (7 serii, 3 grupy); rozdzial-4-dane.md, punkt 8
 Wyniki te potwierdzają więc stabilność błędu w~postaci słabszej: korekta pozostawała korzystna w~badanych seriach, ale dane nie rozstrzygają, czy błąd jest stały w~całym okresie między kalibracjami.
 
@@ -105,36 +111,36 @@ Drugie zdanie opiera się na analizie przenoszenia (dodatek~\ref{app:results:pdu
 % ŹRÓDŁO: par:pdu:transfer; x12_serie.csv, mediana odstep_pn_h 0,022639 h (eksperymenty/_build/PHD-TS-130/a/liczby.md); rozdzial-4-dane.md (1024 powtórzenia w 2021 r.)
 Dolna granica $95$-procentowego przedziału ufności mediany odzyskanej części poprawy, $0{,}923$, z~małym zapasem przekracza próg $0{,}9$ przyjęty przed obliczeniami: przy serii referencyjnej tuż po własnej tablicy wynosi $0{,}870$, czyli mniej niż próg.
 % ŹRÓDŁO: par:pdu:transfer (pdu.tex: 0,923 wobec progu 0,9; 0,870 przy serii referencyjnej tuż po własnej tablicy); x12_werdykty.json, werdykty.F2; eksperymenty/_build/weryfikacja-x12/a/v15_f2_pw_alternatywy.txt
-Granicę tego członu wyznaczają eksperyment z~funkcją dwóch zmiennych, który sprawdza addytywność poprawek rejestrów, a~nie przenoszenie błędu, i~symulacja, w~której suma tablic rejestrów zwiększyła błąd we wszystkich $11$ modelach szumu (tabela~\ref{tab:pdu:sim}).
+Granicę tego zdania wyznacza funkcja dwóch zmiennych, której teza nie obejmuje: korekta złożona z~tablic dwóch rejestrów zwiększała błąd na urządzeniach, w~eksperymencie, który sprawdza addytywność poprawek rejestrów, a~nie przenoszenie błędu, i~w~symulacji, w~której suma tablic rejestrów zwiększyła błąd we wszystkich $11$ modelach szumu (tabela~\ref{tab:pdu:sim}).
 % ŹRÓDŁO: tab:pdu:sim, wiersz H2 suma poprawek rejestrów (szkodzi 11 z 11); pdu-qcosamp-symulator/wyniki/a_wyniki.csv, zadanie O4, wariant S
 
 Trzecie zdanie opiera się na symulacji: własna tablica zmniejszała MSE we wszystkich $60$ komórkach realistycznych obwodów z~transformatą Fouriera i~we wszystkich $192$ obwodów ze wzmacnianiem amplitudy (tabela~\ref{tab:pdu:alg}).
 Jest to skutek konstrukcji modelu szumu stałego w~czasie.
 % ŹRÓDŁO: tab:pdu:alg, wiersze A1 i C1; pdu-algorytmy/wyniki/a_wyniki.csv i c_wyniki.csv; weryfikacja-liczb/rozdzial-4-x10.csv
 Poniżej progu opłacalności, przy słabym szumie, własna tablica zwiększa błąd (podrozdział~\ref{subsec:pdu:results:alg} i~dodatek~\ref{app:results:pdu4}).
-Tablica z~obwodu innej budowy przenosi się według progu $90\%$ odzyskanej poprawy w~$76$ ze $120$ komórek, lecz zostawia $3{,}66$--$236$ razy więcej błędu niż własna kalibracja.
+Teza nie obejmuje tablicy przeniesionej z~obwodu innej budowy: przenosi się ona według progu $90\%$ odzyskanej poprawy w~$76$ ze $120$ komórek, lecz zostawia $3{,}66$--$236$ razy więcej błędu niż własna kalibracja.
 % ŹRÓDŁO: subsec:pdu:results:alg, tab:pdu:alg (A2); a_wyniki.csv, hipoteza A2b: klasa przenosi się 76 ze 120, strata 3,66218 i 236,381; weryfikacja-liczb/rozdzial-4-x10.csv
 W~wyszukiwaniu Grovera z~wieloma elementami zaznaczonymi tablica przeniesiona zwiększa błąd w~$58$ z~$96$ komórek, choć ten sprawdzian mierzy głównie niedopasowanie tła, a~o~obwodach innej budowy dane z~urządzeń nic nie mówią.
 % ŹRÓDŁO: subsec:pdu:results:alg, tab:pdu:alg (C2); c_wyniki.csv, C2 (58 z 96); weryfikacja-liczb/rozdzial-4-x10.csv
-Wyniki potwierdzają tezę~1 w~podanym zakresie: dla badanych urządzeń pięciokubitowych (w~członie o~funkcji dwóch zmiennych siedmiokubitowych), obwodów metody QCoSamp z~jednym kubitem odczytu i~argumentu znanego w~chwili korekty, a~jej trzecie zdanie dla symulacji z~szumem stałym w~czasie.
+Wyniki potwierdzają tezę~1 w~podanym zakresie: dla badanych urządzeń pięciokubitowych, obwodów metody QCoSamp z~jednym kubitem odczytu i~argumentu znanego w~chwili korekty, a~jej trzecie zdanie dla symulacji z~szumem stałym w~czasie; korektę funkcji dwóch zmiennych, której teza nie obejmuje, badano na urządzeniach siedmiokubitowych.
 
 \paragraph{Teza 2.}
-Pierwszy człon tezy pokrywa porównanie sieci z~samą PDU (mniejszy MSE we wszystkich $16$ komórkach realistycznych rozdziału~\ref{chapter:dl_error_reduction}, czyli ustawieniach z~tezy), z~zastrzeżeniem, że sama PDU jest gorsza od obrazu średniego zbioru uczącego w~$13$ z~$16$ komórek.
+Pierwsze zdanie tezy pokrywa porównanie sieci z~samą PDU (mniejszy MSE we wszystkich $16$ komórkach realistycznych rozdziału~\ref{chapter:dl_error_reduction}, czyli ustawieniach objaśnionych w~podrozdziale~\ref{sec:introduction:theses}), z~zastrzeżeniem, że sama PDU jest gorsza od obrazu średniego zbioru uczącego w~$13$ z~$16$ komórek.
 % ŹRÓDŁO: sec:dl:results, tab:dl:verdicts (H1); hypotheses.csv; weryfikacja-liczb/rozdzial-6.csv (PDU gorsza od obrazu średniego w 13 z 16)
-Człon o~braku ustawienia, w~którym sieć byłaby lepsza zarazem od obrazu średniego i~od sieci uczonej bez PDU, opiera się na dwóch porównaniach zaplanowanych osobno.
+Granicę tego zdania wyznacza wynik oparty na dwóch porównaniach zaplanowanych osobno: w~żadnym ustawieniu nie wykazano, by sieć była lepsza zarazem od obrazu średniego i~od sieci uczonej bez PDU.
 Komórki, w~których sieć jest lepsza od obrazu średniego ($9$), i~komórki, w~których korekta PDU przed siecią zmniejsza błąd ($7$), są rozłączne i~razem dają wszystkie $16$ (dodatek~\ref{app:results:dl}).
-We wszystkich $9$ komórkach, w~których sieć jest lepsza od obrazu średniego, sieć uczona na obrazach bez korekty PDU ma od niej mniejszy MSE, co pokrywa człon po dwukropku.
+We wszystkich $9$ komórkach, w~których sieć jest lepsza od obrazu średniego, sieć uczona na obrazach bez korekty PDU ma od niej mniejszy MSE, czyli korekta PDU przed siecią zwiększa tam błąd.
 % ŹRÓDŁO: subsec:dl:results:comparison; app:results:dl, akapit Hipotezy H1--H5 (komórki korzystne H2: 9, H4: 7, rozłączne, razem 16; kontrola w skrypcie rozdzial-6-skrypty/liczby.py); hypotheses.csv
 Zestawienie obu porównań wykonano po obliczeniach i~zależy ono od jednej komórki (obrazy $8\times8$, $8192$ pomiary, migawka urządzenia Nairobi), w~której korekta PDU przed siecią pomaga, a~iloraz MSE sieci do obrazu średniego wynosi $0{,}980$ $[0{,}965;\,0{,}996]$.
 Przedział leży poniżej $1$, lecz rozstrzygający według protokołu test Wilcoxona dla par obrazów z~poprawką Holma różnicy nie wykazał (tabele~\ref{tab:dl:app:hyp1} i~\ref{tab:dl:app:hyp2}).
 % ŹRÓDŁO: tab:dl:app:hyp1, wiersz 8x8, 8192, Nairobi, bezcz., kolumna N-PDU / R-SR: 0,980 [0,965; 0,996], nierozstrzygnięta; tab:dl:app:hyp2, ten sam wiersz, H4: korzystna; hypotheses.csv; rozdzial-6.csv
-Regresja grzbietowa jest od sieci lepsza o~$3$--$11\%$ we wszystkich sześciu komórkach $16\times16$ i~w~czterech $8\times8$.
+Drugie zdanie tezy pokrywają porównanie z~regresją grzbietową i~ocena na obrazach spoza rozkładu zbioru uczącego: regresja jest od sieci lepsza o~$3$--$11\%$ we wszystkich sześciu komórkach $16\times16$ i~w~czterech $8\times8$.
 % ŹRÓDŁO: subsec:dl:results:comparison (H3a); tab:dl:app:hyp1, kolumna N-PDU / L-PDU; hypotheses.csv, H3a; rozdzial-6.csv
-W~członie o~losowych pikselach i~figurach geometrycznych sieć jest gorsza od samej PDU w~$10$ z~$16$ komórek dla każdego z~tych rodzajów obrazów: w~$8$ z~$10$ komórek $8\times8$ i~w~$2$ z~$6$ komórek $16\times16$ (tabela~\ref{tab:dl:verdicts}).
+Na losowych pikselach i~figurach geometrycznych sieć jest gorsza od samej PDU w~$10$ z~$16$ komórek dla każdego z~tych rodzajów obrazów: w~$8$ z~$10$ komórek $8\times8$ i~w~$2$ z~$6$ komórek $16\times16$ (tabela~\ref{tab:dl:verdicts}).
 % ŹRÓDŁO: subsec:dl:results:generalization, tab:dl:verdicts (H8a 1/8/1 i 4/2/0, H8b 1/8/1 i 1/2/3: niekorzystne 8 z 10 i 2 z 6 dla obu rodzajów); hypotheses.csv, H8a, H8b; rozdzial-6.csv; część D zweryfikowana niezależnie 2026-12-04 (PHD-TS-138): eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md
-Wyniki potwierdzają tezę~2 w~podanym zakresie: dla obrazów cyfr (w~ostatnim członie losowych pikseli i~figur geometrycznych), skali fazy $1$, szumu stałego w~czasie i~jednej architektury sieci z~jednym zestawem hiperparametrów, bez strojenia.
+Wyniki potwierdzają tezę~2 w~podanym zakresie: dla obrazów cyfr (w~drugim zdaniu także losowych pikseli i~figur geometrycznych), skali fazy $1$, szumu stałego w~czasie i~jednej architektury sieci z~jednym zestawem hiperparametrów, bez strojenia.
 % ŹRÓDŁO: sec:dl:scope i sec:dl:summary (obrazy cyfr, skala fazy 1, szum stały w czasie); sec:dl:discussion (jedna architektura i jeden zestaw hiperparametrów, bez strojenia)
-Teza ta jest w~większości stwierdzeniem o~granicy połączenia PDU z~siecią, a~nie o~jego skuteczności.
+Pierwsze zdanie tezy stwierdza przy tym zysk względem samej PDU, a~nie względem obrazu średniego, do którego wyznaczenia pomiar nie jest potrzebny, ani względem tej samej sieci uczonej bez PDU.
 
 \paragraph{Pytania badawcze.}
 Odpowiedzi na pytania badawcze z~podrozdziału~\ref{sec:introduction:theses} zestawia tabela~\ref{tab:summary:questions}.

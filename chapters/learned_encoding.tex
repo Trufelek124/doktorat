@@ -79,7 +79,7 @@ Po zatwierdzeniu przez autora tez i pytań badawczych we wprowadzeniu (sekcja se
 }
 Autoenkoder jest więc obiektem pomiaru, a nie proponowaną metodą kompresji.
 Jego błąd podaje się na tle dwóch punktów odniesienia (podrozdział~\ref{sec:le:methodology}) i rozdziela na błąd samego modelu, obecny także bez szumu, \glslink{shot-noise}{szum próbkowania} oraz błąd wnoszony przez urządzenie (równanie~\eqref{eq:tb01:errordecomp}).
-Zakres obejmuje obrazy RGB o boku 8, 9 i 16 pikseli, symulator bezszumowy i zaszumiony, także przy skończonej liczbie pomiarów, oraz dwa przebiegi na 156-kubitowym procesorze ibm\_fez, oznaczane H1 i H2, trwające łącznie 203 sekundy czasu procesora.
+Zakres obejmuje obrazy RGB o boku 8, 9 i 16 pikseli, symulator idealny i zaszumiony, także przy skończonej liczbie pomiarów, oraz dwa przebiegi na 156-kubitowym procesorze ibm\_fez, oznaczane H1 i H2, trwające łącznie 203 sekundy czasu procesora.
 Podrozdziały~\ref{sec:le:architecture} i~\ref{sec:le:methodology} opisują model, przebiegi i badane korekty, a podrozdział~\ref{sec:le:results} zaczyna się od wyników korzystnych i ich zakresu.
 
 \section{Hybrydowy autoenkoder}\label{sec:le:architecture}
@@ -98,12 +98,12 @@ Model jest autoenkoderem hybrydowym opisanym w podrozdziale~\ref{subsec:tb:ml:qm
 \begin{figure}[tb]
 \centering
 \input{figures/chp_learned_encoding/le_architecture.tex}
-\caption[Hybrydowy autoenkoder z kodowaniem opartym na sieci neuronowej]{Hybrydowy autoenkoder z kodowaniem opartym na sieci neuronowej. Uczone są wagi tej sieci i splotu końcowego, a obwód ma stałą strukturę. Opracowanie własne.}
+\caption[Hybrydowy autoenkoder z kodowaniem opartym na sieci neuronowej]{Hybrydowy autoenkoder z kodowaniem opartym na sieci neuronowej. Uczone są wagi tej sieci i konwolucji końcowej, a obwód ma stałą strukturę. Opracowanie własne.}
 \label{fig:le:architecture}
 \end{figure}
 
 Wejściem jest obraz RGB o boku $W$ pikseli, czyli $N=3W^2$ intensywności $p_j\in[0,1]$.
-Część kodująca sieci $\Theta_{\mathbf{w}}$ składa się z opcjonalnych warstw splotowych o jądrze $4\times4$ i z perceptronu wielowarstwowego z funkcją ReLU, zakończonego warstwą nazywaną dalej wąskim gardłem.
+Część kodująca sieci $\Theta_{\mathbf{w}}$ składa się z opcjonalnych warstw konwolucyjnych o jądrze $4\times4$ i z perceptronu wielowarstwowego z funkcją ReLU, zakończonego warstwą nazywaną dalej wąskim gardłem.
 Część wyznaczająca kąty ma te same szerokości warstw w odwrotnej kolejności i $4nL$ wyjść, normalizowanych w obrębie warstwy~\cite{ba_layer_2016}, przekształcanych funkcją $\tanh$ i mnożonych przez $\pi$.
 
 Rejestr ma $n+1$ kubitów ułożonych w łańcuch i ponumerowanych $w=0,\dots,n$, gdzie $n$ jest najmniejszą liczbą spełniającą $2^n\ge N$, a kubit $0$ jest kubitem pomocniczym, oznaczanym $a$.
@@ -131,9 +131,9 @@ Mierzy się wszystkie kubity, a wartości pikseli odczytuje z tej połowy rozkł
 \begin{equation}\label{eq:le:readout}
 u_j=2^n\,\prob(\ket{1}_a\ket{j}),\qquad j=0,\dots,N-1,
 \end{equation}
-gdzie $\ket{j}$ jest stanem bazowym kubitów $1,\dots,n$, a indeks $j$ numeruje kolejno kanały barwne, wiersze i kolumny.
+gdzie $\ket{j}$ jest stanem bazowym kubitów $1,\dots,n$, a indeks $j$ numeruje kolejno kanały koloru, wiersze i kolumny.
 Rozkład jednostajny odpowiada szarości $u_j=\tfrac{1}{2}$, a prawdopodobieństwo wyniku $a=0$ jest dowolne, więc normalizacja rozkładu nie ustala jasności obrazu.
-Wartości $u_j$ przechodzą przez uczony splot $3\times3$, osobny dla każdego kanału (30 parametrów), dający odtworzone intensywności $\tilde{p}_j$; wyjścia się nie obcina.
+Wartości $u_j$ przechodzą przez uczoną konwolucję $3\times3$, osobną dla każdego kanału (30 parametrów), dającą odtworzone intensywności $\tilde{p}_j$; wyjścia się nie obcina.
 
 Odczyt jest liniowy względem prawdopodobieństw, więc oba składniki błędu z równania~\eqref{eq:tb01:errordecomp} przenoszą się na piksele wprost.
 Dla wartości $\tilde{u}_j=2^n\,\tilde{\prob}(\ket{1}_a\ket{j})$ odczytanej z $\nshots$ pomiarów z wariancji~\eqref{eq:tb01:estimator} wynika pierwszy, a z depolaryzacji całego rejestru~\eqref{eq:tb:noise:shrink} drugi z wzorów
@@ -172,7 +172,7 @@ W metadanych eksportu (plik data.yaml) licencja jest oznaczona jako Private, a p
 Po odpowiedzi dopisać jedno zdanie o pochodzeniu i licencji po pierwszym zdaniu akapitu.
 PHD-TS-126: zdanie o eksporcie z serwisu Roboflow (części 85, 21 i 16 kafli) przeniesiono do dodatku app:results:le, akapit Konfiguracje, dane i uczenie.
 }
-Drugim zbiorem jest KITTI~\cite{geiger_kitti_2012}: obrazy lewej kamery barwnej z zadania wykrywania obiektów (licencja CC BY-NC-SA 3.0).
+Drugim zbiorem jest KITTI~\cite{geiger_kitti_2012}: obrazy lewej kamery kolorowej z zadania wykrywania obiektów (licencja CC BY-NC-SA 3.0).
 Obrazy skaluje się interpolacją dwuliniową do $W\times W$ pikseli, a zbiory oceny złożone z kafli oznacza się K16 (A8), K12 (A16) i K10 (A9; podział: tabela~\ref{tab:le:data}).
 W podziale są trzy \glslink{data-leakage}{przecieki danych} (podrozdział~\ref{subsec:tb:ml:supervised}): cztery z 14 obrazów walidacyjnych A9 mają kopię w części uczącej, więc wyniki A9 podaje się tylko na dziesięciu obrazach bez kopii, czyli na zbiorze K10.
 % ŹRÓDŁO: liczby 14 i 4: eksperymenty/weryfikacja-liczb/rozdzial-7.md; skróty SHA-256 plików pakietu: dodatek app:results:le.
@@ -181,8 +181,8 @@ Zbiór oceny służył też do wyboru punktu kontrolnego i sterował harmonogram
 Sam wybór epoki zmienia MAE względem ostatniej epoki o najwyżej $0{,}00015$ dla kafli i $0{,}0011$ dla KITTI, a wpływu pozostałych czynników nie da się oszacować.
 
 \paragraph{Uczenie i symulatory.}\label{par:le:training}\label{par:le:simulators}
-Sieć klasyczną i splot końcowy uczono łącznie, ze stratą L1 (podrozdział~\ref{subsec:tb:ml:supervised}) i optymalizatorem Adam~\eqref{eq:tb:ml:adam}, różniczkując symulację obwodu w bibliotece PennyLane~\cite{bergholm_pennylane_2018}, z jednym ziarnem.
-\emph{Symulator bezszumowy} zwraca dokładny rozkład $\prob_{\mathrm{id}}$, a skończoną liczbę pomiarów odtwarza się, losując $\nshots$ wyników z rozkładu symulatora (tabela~\ref{tab:app:env:simulators}).
+Sieć klasyczną i konwolucję końcową uczono łącznie, ze stratą L1 (podrozdział~\ref{subsec:tb:ml:supervised}) i optymalizatorem Adam (podrozdział~\ref{subsec:tb:ml:cnn}), różniczkując symulację obwodu w bibliotece PennyLane~\cite{bergholm_pennylane_2018}, z jednym ziarnem.
+\emph{Symulator idealny} zwraca dokładny rozkład $\prob_{\mathrm{id}}$, a skończoną liczbę pomiarów odtwarza się, losując $\nshots$ wyników z rozkładu symulatora (tabela~\ref{tab:app:env:simulators}).
 \emph{Symulator poziomu 4}, nazwany od numeru zestawu parametrów w kodzie, to model warstwowy z podrozdziału~\ref{subsec:tb:noise:models} z odstrojeniem i depolaryzacją $\qdep\approx0{,}0030$ na kubit po każdym bloku, bez błędu odczytu i tłumienia fazy; z nim uczono A9.
 Jego parametry pochodzą z kalibracji sześciokubitowym stanem GHZ z rozdziału~\ref{chapter:classification}, gdzie opisują szum po jednej bramce CNOT, a nie po bloku obwodu (dodatek~\ref{app:results:le}).
 % ŹRÓDŁO pochodzenia (PHD-TS-113, pozycja A3 w eksperymenty/_indeks/PYTANIA-uporzadkowane.md): quantum-classifier/torus_classifier/config.py, w. 59--90 (poziom 4 = CALIBRATED_NOISE_LEVEL, kalibracja GHZ-6) i w. 110--128 (IBM_FEZ_GHZ6_CALIBRATION: 0.0029837 i 0.0012756, ,,Values copied from the calibration.json''); best_results_package/circuit.py, w. 8--11 i 21--24 (te same wartości zaokrąglone do siedmiu miejsc, nazwa poziom 4, ta sama kolejność kanałów); własne dopasowanie pakietu do zliczeń z urządzenia (output/hw_run1/analysis/combo_fit.json: p = 0,0181) daje inne wartości, więc nie jest ich źródłem; zaokrąglenie 0,0030 jak w podrozdziale 7.4.2 (run2_finetune.noise_level4).
@@ -210,7 +210,7 @@ Rozkłady idealne części kalibracyjnej są znane dzięki klasycznej symulowaln
 \emph{Korekta addytywna} odejmuje od częstości każdego stanu bazowego jego średni błąd z kalibracji, $\hat{\prob}(\ket{x})=\tilde{\prob}(\ket{x})-\pdu_x$.
 \emph{Odwrócenie krzywej błędu} wyznacza średnią częstość zmierzoną w funkcji wartości idealnej, $g(\prob_{\mathrm{id}})=\prob_{\mathrm{id}}+\pdu(\prob_{\mathrm{id}})$, i stosuje $\hat{\prob}=g^{-1}(\tilde{\prob})$, jak wariant~Z z definicji~\ref{def:pdui:correction}.
 \emph{Odwrócenie depolaryzacji} rozwiązuje względem $\prob_{\mathrm{id}}$ równanie~\eqref{eq:tb:noise:shrink} z jednym dopasowanym współczynnikiem $\distshrink$; wyniki tych wariantów rzutuje się na zbiór rozkładów.
-\emph{Korekta uczona}, badana tylko na symulatorze, to sieć splotowa o 11\,254 wagach, która z wartości odczytanych wyznacza poprawkę obrazu, ucząc się na rekonstrukcjach bezszumowych obrazów kalibracyjnych z nową serią pomiarów w każdej epoce.
+\emph{Korekta uczona}, badana tylko na symulatorze, to sieć konwolucyjna o 11\,254 wagach, która z wartości odczytanych wyznacza poprawkę obrazu, ucząc się na rekonstrukcjach bezszumowych obrazów kalibracyjnych z nową serią pomiarów w każdej epoce.
 % ŹRÓDŁO: krzywe-degradacji/autoenkoder/wyniki/korekta_uczona_meta.json, hiperparametry.liczba_parametrow i architektura; definicje wariantów: pdu-ibm-fez/autoenkoder/PROTOKOL.md, punkt 3, i krzywe-degradacji/autoenkoder/PROTOKOL.md, punkty 5 i 6.
 Kontrolami są \emph{kontrola bez pomiaru}, czyli średni rozkład idealny części kalibracyjnej, i \emph{kontrole z tasowaniem}, czyli ten sam wariant skalibrowany po przetasowaniu obrazów albo stanów bazowych.
 Funkcję PDU tablicuje się względem fazy kubitu odczytu (definicje~\ref{def:pdu:function} i~\ref{def:pdu:correction}), a tu obwód zależy od 256 kątów, znanych, lecz zależnych od obrazu, a błędu względem tylu wymiarów nie da się stablicować.
@@ -530,7 +530,7 @@ Wartości $\qdep$ od $0{,}015$ do $0{,}020$ z przebiegów odległych o ponad dwa
 Obrazy H1 leżą poza rozkładem uczącym A8 i dają podobne rozkłady idealne, co podnosi wynik kontroli bez pomiaru i korekty addytywnej.
 Symulator korekt ma tylko jednorodną depolaryzację, bez błędu odczytu, przesłuchu i różnic między łańcuchami, a analiz dodanych po obejrzeniu wyników i wariantów pomocniczych nie objęto poprawką na liczbę porównań.
 % ŹRÓDŁO: krzywe-degradacji/autoenkoder/PROTOKOL.md, punkt 9 (szum w symulatorze) i README, „Ograniczenia i czego nie zweryfikowano”.
-Obrazy są barwne, więc błędów nie należy porównywać liczbowo z wynikami rozdziałów~\ref{chapter:pdu_images}~i~\ref{chapter:dl_error_reduction}.
+Obrazy są kolorowe, więc błędów nie należy porównywać liczbowo z wynikami rozdziałów~\ref{chapter:pdu_images}~i~\ref{chapter:dl_error_reduction}.
 
 \paragraph{Perspektywy.}\label{par:le:perspectives}
 Dane wskazują dwa dalsze eksperymenty, które nie wymagają nowych przebiegów na urządzeniu.

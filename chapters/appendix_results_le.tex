@@ -28,7 +28,7 @@ Architekturę A16 wybrano po 278 próbach doboru hiperparametrów w bibliotece O
 
 \begin{table}[htbp]
 \centering
-\caption[Badane konfiguracje autoenkodera]{Badane konfiguracje autoenkodera (obrazy RGB). Głębokość w warstwach bramek H, U3 i CP oraz, po ukośniku, bramek CZ. Sieć klasyczna: liczby kanałów splotów i szerokości warstw ukrytych części kodującej, w nawiasie wymiar wąskiego gardła.}
+\caption[Badane konfiguracje autoenkodera]{Badane konfiguracje autoenkodera (obrazy RGB). Głębokość w warstwach bramek H, U3 i CP oraz, po ukośniku, bramek CZ. Sieć klasyczna: liczby kanałów konwolucji (konw.) i szerokości warstw ukrytych części kodującej, w nawiasie wymiar wąskiego gardła.}
 \label{tab:le:configs}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -39,8 +39,8 @@ Konf. & Obraz & $N$ & $n+1$ & $L$ & Kąty & CZ & Głębokość & Sieć klasyczna
 % ŹRÓDŁO tabeli (PHD-TS-126; tabela przeniesiona bez zmian z podrozdziału 7.2): liczby parametrów i bramek: pliki architecture.txt przebiegów, article/data/eval_results.json i output/hw_run1/experiment.json (rejestr A8 po translacji na bramki natywne: 128 CZ); głębokości policzone samodzielnie (harmonogram najwcześniejszego wykonania bramek; skrypt w komentarzu do zadania PHD-TS-76), dla 9 kubitów zgodne z manuskryptem roboczym; kąty 4nL i bramki CZ 2nL z równania eq:le:state.
 A8 & $8\times8$ & 192 & 9 & 8 & 256 & 128 & 39 / 44 & MLP 512 (23) & 911\,157 \\
 A9 & $9\times9$ & 243 & 9 & 8 & 256 & 128 & 39 / 44 & MLP 512 (256) & 1\,176\,094 \\
-A16 & $16\times16$ & 768 & 11 & 12 & 480 & 240 & 55 / 64 & splot 64; MLP 64 (64) & 1\,131\,326 \\
-A16K & $16\times16$ & 768 & 11 & 13 & 520 & 260 & 58 / 68 & sploty 16, 32; MLP 64, 128 (64) & 642\,982 \\
+A16 & $16\times16$ & 768 & 11 & 12 & 480 & 240 & 55 / 64 & konw. 64; MLP 64 (64) & 1\,131\,326 \\
+A16K & $16\times16$ & 768 & 11 & 13 & 520 & 260 & 58 / 68 & konw. 16, 32; MLP 64, 128 (64) & 642\,982 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -151,7 +151,7 @@ W próbie generalnej na symulatorze zmiana MAE po dostrojeniu wynosi $-0{,}0004$
 Źródło rozkładu wyników & MAE & MSE & PSNR & SSIM & $\hfid$ & TVD \\
 \midrule
 % ŹRÓDŁO: MAE, odchylenie, MSE, wierność, TVD: hw_run2_finetune/baseline/summary.csv i hw_run2_finetune/final_best/summary.csv; PSNR i SSIM (okno Gaussa 5x5): article/data/hw_results.json, run2_finetune.methods.*; bliźniak z próbkowaniem: run2_finetune.sim_fitted_sampled_mae (zestaw: wiersze 182-242, 277-317).
-symulator bezszumowy & $0{,}0795\pm0{,}026$ & 0,0119 & 20,06 & 0,302 & 1,000 & 0,000 \\
+symulator idealny & $0{,}0795\pm0{,}026$ & 0,0119 & 20,06 & 0,302 & 1,000 & 0,000 \\
 symulator poziomu 4 & $0{,}0787\pm0{,}028$ & 0,0117 & 20,22 & 0,315 & 0,991 & 0,054 \\
 symulator poziomu 4, próbkowanie & $0{,}0819\pm0{,}026$ & 0,0123 & 19,85 & 0,278 & 0,984 & 0,083 \\
 bliźniak ($\qdep=0{,}015$) & $0{,}0869\pm0{,}029$ & 0,0133 & 19,49 & 0,322 & 0,928 & 0,192 \\

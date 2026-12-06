@@ -76,7 +76,7 @@ Po odpowiedzi dopisać w tym akapicie zdanie o podziale wkładu; do tego czasu t
 
 Zakres obejmuje obrazy monochromatyczne $8\times8$ na symulatorze i na siedmiokubitowych urządzeniach nadprzewodzących IBM Quantum oraz $16\times16$ na symulatorze.
 % ŹRÓDŁO: KES k23-558.tex, sekcja Experimental protocol (8 x 8 images, 7-qubit devices; pierwszy eksperyment na symulatorze statevector); CoDIT root.tex, sekcja Experimental protocol (7-qubit devices; larger images with the use of statevector simulator) i sekcja The parameters and dataset (16 x 16).
-Rozdział nie obejmuje przetwarzania zakodowanego stanu między kodowaniem a odczytem, obrazów barwnych, przesyłania stanu między układami ani platform fotonicznych, z myślą o których reprezentację LPIQE opracowano~\cite{werner_data_loss_2023,werner_error_reduction_2025}.
+Rozdział nie obejmuje przetwarzania zakodowanego stanu między kodowaniem a odczytem, obrazów kolorowych, przesyłania stanu między układami ani platform fotonicznych, z myślą o których reprezentację LPIQE opracowano~\cite{werner_data_loss_2023,werner_error_reduction_2025}.
 % ŹRÓDŁO: KES k23-558.tex, wstęp (LPIQE ... as the method of image representation best suited for photonic quantum computers); CoDIT root.tex, Introduction (This method is developed for image encoding and processing in photonic quantum processors).
 Dalszą redukcję błędu modelem translacji obrazu na obraz opisuje rozdział~\ref{chapter:dl_error_reduction}, a kodowanie oparte na sieci neuronowej rozdział~\ref{chapter:learned_encoding}.
 Reprezentacje FRQI i LPIQE porównuje na urządzeniach także późniejsza praca z udziałem autora rozprawy~\cite{kordasz_image_encoding_2025}, znana tu tylko ze streszczenia; przywołano ją w podrozdziale~\ref{sec:lr:qimg} i nie omawia się jej w tym rozdziale.
@@ -108,8 +108,8 @@ Opracowanie własne.}
 \end{figure}
 
 Operator rekonstrukcji~\eqref{eq:tb:qimg:recon-op} zawiera operator kodowania i jest wykonywany w jednym obwodzie z przygotowaniem stanu, więc stan LPIQE nie występuje w tym schemacie jako osobny etap.
-Od obrazu zależy jednak tylko czynnik $\Theta(\img)$, który zapisuje fazy w gałęzi $a=0$ i nie zmienia gałęzi odniesienia; bramki $\mathrm{H}$ i $\mathrm{X}$ kubitu pomocniczego oraz pomiar są takie same dla każdego obrazu.
-Na granicy tych części stan można by przekazać innemu układowi, razem z kubitem pomocniczym, bo bez gałęzi odniesienia faz nie da się odczytać (podrozdział~\ref{subsec:tb:qimg:lpiqe}).
+Od obrazu zależy jednak tylko czynnik $\Theta(\img)$, który zapisuje fazy w składowej stanu z kubitem pomocniczym w stanie $\ket{0}$ i nie zmienia składowej odniesienia; bramki $\mathrm{H}$ i $\mathrm{X}$ kubitu pomocniczego oraz pomiar są takie same dla każdego obrazu.
+Na granicy tych części stan można by przekazać innemu układowi, razem z kubitem pomocniczym, bo bez składowej odniesienia faz nie da się odczytać (podrozdział~\ref{subsec:tb:qimg:lpiqe}).
 
 Schemat jest hybrydowy: na urządzeniu kwantowym wykonuje się wyłącznie etapy (3) i (4), a wektoryzacja, wyznaczenie operatora, odtworzenie intensywności i korekta są obliczeniami klasycznymi~\cite{werner_error_reduction_2025}.
 Korekta działa na obrazie już odtworzonym i nie zmienia obwodu, jest więc \glslink{error-reduction}{redukcją błędów} w sensie definicji~\ref{def:tb03:reduction}, a do jej kalibracji służy ten sam potok wykonany dla obrazów o znanej, jednakowej intensywności wszystkich pikseli.

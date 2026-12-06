@@ -8,10 +8,18 @@ Konwencja (za pracą źródłową i kodem z pracy magisterskiej \agentref{artyku
 Rozbieżności źródeł niewidoczne po skróceniu: warunek lambda^2 + gamma^2 <= 2 w pracy źródłowej (z tożsamości trygonometrycznej wynika <= 4) i wzór odtwarzania szeregu Fouriera dotyczyły usuniętego akapitu o funkcji FCoSamp; dziedzina [-1, 1] funkcji referencyjnej w artykule ICCS \agentref{artykuły/Quantum_Errors_ICCS/main.tex} należy do rozdziału 4.
 Etykiety używane przez rozdział 4 (nie usuwać): subsec:tb:qsamp:sampling, subsec:tb:qsamp:qcosamp, def:tb:qsamp:sampling, def:tb:qsamp:component, def:tb:qsamp:argument, def:tb:qsamp:circuit, thm:tb:qsamp:readout, fig:tb:qsamp:component, eq:tb:qsamp:two-variables.
 PHD-TS-127 (2026-12-03, przyjęte przez autora i przeniesione do rozprawy tego samego dnia): zdanie intuicji na początku; w 2.4.2 obwód z przykładu ex:tb01:interference (przykład przewodni) przed formalizmem, w miejsce dawnego zdania w środku definicji i przeniesionego tu zdania o pojedynczej bramce P(nx+r), ze zdaniem o tym, jak bramki fazowe składają fazę (po recenzji, D7); wzory składnika, kodowania argumentu i odczytu wpisane w zdania (etykiety eq:tb:qsamp:component, :argument, :readout usunięte, bez odwołań spoza podrozdziału), E(D) z wzoru obwodu przeniesione do zdania z gdzie; zdanie o funkcji i obwodzie referencyjnym PDU przeniesione do podpisu rysunku i akapitu Wykorzystanie w pracy; ogólna konstrukcja szeregu (stan z amplitudami pierwiastek z w_c) zastąpiona jednym zdaniem, bo rozdział 4 używa tylko szeregu dwuskładnikowego; zamiast zdania o fazie x+y+pi w danych pierwotnych krótsza wzmianka (głównie inna faza) z odesłaniem do 4.6, który podaje liczby; podpis rysunku poprawiony (obwód (a) ma kąty ogólne, nie dla n=1 i r=0). Wykaz: eksperymenty/_build/PHD-TS-127/b/zmiany.md.
+UWAGI AUTORA 2026-12-06 (PHD-TS-139; strony i wiersze wersji do uwag z 2026-12-04):
+str. 22 w. 682-683: z pierwszego zdania usunięto słowa o tym, że rozkład poprawia redukcja błędów, a w drugim podano numery podrozdziałów;
+str. 23 definicja 5 (to nie italikiem, przy dwóch fragmentach): odczyt niejednoznaczny, bez zmian, pytanie do autora;
+str. 24 podpis rys. 2.4 (czy pisać, że grafikę przygotowano z pomocą AI): bez zmian, odpowiedź w raporcie;
+str. 25 w. 760: w akapicie Wykorzystanie w pracy objaśniono symbole składnika kappa o indeksach 2,0 i obwodu Gamma o indeksach 1,0;
+uwaga ze str. 25 w. 764-766 (nośniki i metody w jednym zdaniu) jest zaznaczona przy wstępie podrozdziału 2.5 (plik theoretical_background_05_QIMG.tex), nie przy tym akapicie, więc tu jej nie wprowadzano.
+Reguła R5 (słowo przed numerem wzoru).
+Wykaz zmian i odpowiedzi na pytania autora: \agentref{eksperymenty/_build/PHD-TS-139/c/zmiany.md}.
 }
 
-Wynik obliczenia kwantowego można odczytywać na różne sposoby; w pracy jest nim rozkład prawdopodobieństwa wyników pomiaru, a ten rozkład albo wielkości z niego odtworzone poprawia redukcja błędów.
-Podrozdział definiuje ten sposób prowadzenia obliczeń i metodę QCoSamp, na której obwodach opracowano metodę PDU (rozdział~\ref{chapter:pdu}); metoda ta i kodowanie danych w fazie pochodzą z pracy Wereszczyńskiego i~in.~\cite{wereszczynski_cosine_2020}, dostępnej jako preprint, i nie są wkładem autora rozprawy.
+Wynik obliczenia kwantowego można odczytywać na różne sposoby; w pracy jest nim rozkład prawdopodobieństwa wyników pomiaru.
+Podrozdział~\ref{subsec:tb:qsamp:sampling} definiuje ten sposób prowadzenia obliczeń, a~podrozdział~\ref{subsec:tb:qsamp:qcosamp} metodę QCoSamp, na której obwodach opracowano metodę PDU (rozdział~\ref{chapter:pdu}); metoda ta i kodowanie danych w fazie pochodzą z pracy Wereszczyńskiego i~in.~\cite{wereszczynski_cosine_2020}, dostępnej jako preprint, i nie są wkładem autora rozprawy.
 
 \subsection{Obliczenia oparte na próbkowaniu}\label{subsec:tb:qsamp:sampling}
 
@@ -19,7 +27,7 @@ Pojedyncze wykonanie obwodu kończy się pomiarem dającym jeden stan bazowy (po
 
 \begin{Definition}[Eksperyment próbkowania i znormalizowany histogram]\label{def:tb:qsamp:sampling}
 Niech $U$ będzie operatorem ewolucji obwodu, a $\mathbb{E}$ bazą pomiarową złożoną ze stanów bazowych mierzonych kubitów.
-\emph{Eksperymentem próbkowania} o liczbie powtórzeń $\nshots$ nazywa się $\nshots$-krotne przygotowanie stanu $U\ket{0\dots0}$ i jego pomiar w bazie $\mathbb{E}$, a \emph{znormalizowanym histogramem} eksperymentu funkcję $\tilde{\prob}(\ket{k})$ określoną na $\mathbb{E}$, której wartościami są częstości względne~\eqref{eq:tb01:estimator} wyników.
+\emph{Eksperymentem próbkowania} o liczbie powtórzeń $\nshots$ nazywa się $\nshots$-krotne przygotowanie stanu $U\ket{0\dots0}$ i jego pomiar w bazie $\mathbb{E}$, a \emph{znormalizowanym histogramem} eksperymentu funkcję $\tilde{\prob}(\ket{k})$ określoną na $\mathbb{E}$, której wartościami są częstości względne wyników ze wzoru~\eqref{eq:tb01:estimator}.
 \end{Definition}
 
 Oprócz obwodu i eksperymentu próbkowania obliczenie wymaga słownika, który stanom bazowym przypisuje znaczenie w dziedzinie problemu (wartość funkcji w zadanym punkcie, intensywność piksela, prawdopodobieństwo przynależności obiektu do klasy), oraz rekonstrukcji tych wielkości z histogramu~\cite{wereszczynski_cosine_2020}.
@@ -61,7 +69,7 @@ gdzie $E(D)=\bigotimes_{j=0}^{m-1}\mathrm{X}^{d_j}$, a $\mathrm{CP}_{j\to a}(\th
 Po ewolucji $\compcirc_{n,r}(D)\ket{0}^{\otimes(m+1)}$ prawdopodobieństwa wyników pomiaru kubitu odczytu wynoszą $\prob(\ket{0}_a)=\coscomp_{n,r}(x_D)$ i $\prob(\ket{1}_a)=1-\coscomp_{n,r}(x_D)$.
 \end{Theorem}
 \begin{proof}
-Operator $E(D)$ przeprowadza rejestr argumentu w stan $\ket{D}$, a diagonalny blok $\compphase^{(a)}_{n,r}$ nie zmienia składowej $\ket{D}\ket{0}_a$ i zwiększa fazę składowej $\ket{D}\ket{1}_a$ o $r-n\pi+\sum_{j}n\pi d_j/2^{j}$, czyli o $nx_D+r$, więc teza wynika z~\eqref{eq:tb01:interference} dla $\varphi=nx_D+r$.
+Operator $E(D)$ przeprowadza rejestr argumentu w stan $\ket{D}$, a diagonalny blok $\compphase^{(a)}_{n,r}$ nie zmienia składowej $\ket{D}\ket{0}_a$ i zwiększa fazę składowej $\ket{D}\ket{1}_a$ o $r-n\pi+\sum_{j}n\pi d_j/2^{j}$, czyli o $nx_D+r$, więc teza wynika ze wzoru~\eqref{eq:tb01:interference} dla $\varphi=nx_D+r$.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -103,6 +111,6 @@ Pytanie do autora (recenzja 2.4-I3): po skróceniu rozprawa nie używa nazwy ope
 }
 
 \paragraph{Wykorzystanie w pracy.}
-Z całego podrozdziału korzysta rozdział~\ref{chapter:pdu}, w którym $\compcirc_{1,0}$ jest obwodem referencyjnym PDU (podrozdział~\ref{sec:pdu:reference}).
-Korektę $\coscomp_{2,0}$, szeregu z rysunku~\ref{fig:tb:qsamp:two-components} i funkcji~\eqref{eq:tb:qsamp:two-variables} badają podrozdziały~\ref{subsec:pdu:results:one} i~\ref{subsec:pdu:results:two}, a~przenoszenie korekty z~obwodu referencyjnego na $\coscomp_{2,0}$ --- początek podrozdziału~\ref{sec:pdu:results}.
+Z całego podrozdziału korzysta rozdział~\ref{chapter:pdu}, w którym obwód $\compcirc_{1,0}$ składnika $\coscomp_{1,0}(x)=\tfrac{1}{2}(1+\cos x)$ jest obwodem referencyjnym PDU (podrozdział~\ref{sec:pdu:reference}).
+Korektę składnika $\coscomp_{2,0}(x)=\tfrac{1}{2}(1+\cos 2x)$ z~definicji~\ref{def:tb:qsamp:component}, szeregu z rysunku~\ref{fig:tb:qsamp:two-components} i funkcji ze wzoru~\eqref{eq:tb:qsamp:two-variables} badają podrozdziały~\ref{subsec:pdu:results:one} i~\ref{subsec:pdu:results:two}, a~przenoszenie korekty z~obwodu referencyjnego na $\coscomp_{2,0}$ --- początek podrozdziału~\ref{sec:pdu:results}.
 % PHD-TS-131 (recenzja dopisków eksperymenty/recenzje/rozdzial-4-x12-dopiski.md, D5): dopisano myślnik w miejscu opuszczonego orzeczenia (bada); łamanie stron bez zmian (test eksperymenty/_build/PHD-TS-131/test131.py, wariant q_a).
