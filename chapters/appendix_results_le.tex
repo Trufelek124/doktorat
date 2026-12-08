@@ -87,7 +87,7 @@ W dostrajaniu sieć uczy się na rozkładzie bliźniaka dopasowanego do zliczeń
 
 \paragraph{Miary.}
 MSE jest w plikach wynikowych pakietu tylko dla A9.
-SSIM~\eqref{eq:tb:qimg:ssim} ma okno gaussowskie $5\times5$ o odchyleniu standardowym 1, bo okno $11\times11$ z pracy~\cite{wang_image_2004} nie mieści się w obrazie o boku 8 pikseli, i stałe $C_1=0{,}01^2$, $C_2=0{,}03^2$.
+SSIM (wzór~\eqref{eq:tb:qimg:ssim}) ma okno gaussowskie $5\times5$ o odchyleniu standardowym 1, bo okno $11\times11$ z pracy~\cite{wang_image_2004} nie mieści się w obrazie o boku 8 pikseli, i stałe $C_1=0{,}01^2$, $C_2=0{,}03^2$.
 % ŹRÓDŁO: article/scripts/eval_article.py i eval_hardware.py (jak w agentinfo rozdziału, punkt 6).
 Przedziały ufności metodą bootstrap są przy 10 obrazach optymistyczne: przedziały t-Studenta dla porównań z tabeli~\ref{tab:le:paired} są szersze o 15--30\%, lecz żaden wniosek się nie zmienia.
 % ŹRÓDŁO: przeliczenie przedziałów t-Studenta dla wierszy tabeli tab:le:paired z wartości na obraz (eksperymenty/recenzje/_robocze/PHD-TS-85/03_t_przedzialy.py, uruchomione ponownie w PHD-TS-92): przedziały percentylowe są węższe o 15--30 procent.
@@ -194,6 +194,9 @@ urządzenie, sieć dostrojona $-$ obraz jednolity & $+0{,}0161$ & $[+0{,}0081;\,
 \end{table}
 
 \paragraph{Korekty wyniku na zliczeniach z urządzenia.}
+W przebiegu H1 korekty kalibrowano i oceniano w powtarzanej walidacji krzyżowej z podziałem według obwodów: $24$ obwody po dziewięć rejestrów (rejestr wykonany pojedynczo dołączano do obwodu, który niesie ten sam obraz na tym samym łańcuchu) dzielono losowo na sześć części po cztery obwody, korektę wyznaczano na $20$ obwodach i stosowano do rejestrów czterech pozostałych, a podział powtarzano $50$ razy.
+Żaden obraz ani obwód nie występuje więc jednocześnie w części kalibracyjnej i testowej, a wynikiem rejestru jest średnia z powtórzeń.
+% ŹRÓDŁO: eksperymenty/pdu-ibm-fez/autoenkoder/run.py (N_FOLDS = 6, N_REPS = 50; make_folds: losowa permutacja 24 grup dzielona na 6 części; run_cv: kalibracja na grupach spoza części, ocena na części, średnia po powtórzeniach; load_h1: grupa j to 9 rejestrów obwodu upakowanego j i rejestr pojedynczy j); PROTOKOL.md, punkt 2 (jednostka podziału i jej uzasadnienie); wyniki/wyniki.json, parametry (n_folds 6, n_reps 50) i dane_h1 (grupy_podzialu 24, rejestry 228).
 W przebiegu H1 przedziały ufności wyznaczono metodą bootstrap po 228 rejestrach.
 % ŹRÓDŁO: pdu-ibm-fez/autoenkoder/wyniki/wyniki.json, parametry (n_folds, n_reps, n_boot) i dane_h1 (rejestry, grupy_podzialu).
 Dolna granica MAE obrazu w przebiegu H1, wyznaczona z próbkowania rozkładu idealnego przy tych samych liczbach pomiarów, wynosi $0{,}154$.

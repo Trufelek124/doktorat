@@ -22,8 +22,8 @@ Sekcja porównuje utratę danych w reprezentacjach FRQI, NEQR i LPIQE (podrozdzi
 \paragraph{Warunki porównania.}
 Użyto 269 obrazów testowych $8\times8$ i poziomów szumu z podrozdziału~\ref{subsec:pdui:results:variants}, $\nshots=8192$ i $100\,000$ pomiarów na obraz, granicy nieskończonej liczby pomiarów oraz 20 powtórzeń losowania pomiarów i kalibracji; \glslink{realistic-cell}{komórek realistycznych} jest, jak dla obrazów $8\times8$ w tamtym podrozdziale, $10$, a dla NEQR, której obwód o $10$ kubitach nie mieści się w procesorze Nairobi, $8$.
 % ŹRÓDŁO: wyniki/miary_obrazy.csv, liczba różnych obrazów (klucz n:obrazy); wyniki/miary.csv, kolumna powtorzenia (klucz n:powt); poziomy i komórki realistyczne: OPIS.md X6b, punkty 3, 5.4 i 6; obwody.csv, kubity_logiczne neqr4 = 10.
-Miarami są MSE~\eqref{eq:tb:qimg:errors} i współczynnik $r$ po rzutowaniu rekonstrukcji na $[0,1]$, uśrednione po powtórzeniach i obrazach.
-Obwody FRQI, NEQR i LPIQE zbudowano z obrotów kontrolowanych jednolicie rejestrem pozycji, po $M=64$ bramki CNOT na obrót~\cite{shende_synthesis_2006}, i transpilowano raz, z kątami jako parametrami, więc szum nie zależy od obrazu; bez szumu i w granicy nieskończonej liczby pomiarów MSE FRQI i LPIQE wynosi najwyżej $1{,}2\cdot10^{-31}$, a MSE NEQR jest równy błędowi kwantyzacji.
+Miarami są MSE (wzór~\eqref{eq:tb:qimg:errors}) i współczynnik $r$ po rzutowaniu rekonstrukcji na $[0,1]$, uśrednione po powtórzeniach i obrazach (tabele~\ref{tab:pdui:app:repr:mse} i~\ref{tab:pdui:app:repr:r}).
+Obwody FRQI, NEQR i LPIQE zbudowano z obrotów kontrolowanych jednolicie rejestrem pozycji, po $M=64$ bramki CNOT na obrót~\cite{shende_synthesis_2006}, i transpilowano raz, z kątami jako parametrami (tabela~\ref{tab:pdui:app:repr:circuits}), więc szum nie zależy od obrazu; bez szumu i w granicy nieskończonej liczby pomiarów MSE FRQI i LPIQE wynosi najwyżej $1{,}2\cdot10^{-31}$, a MSE NEQR jest równy błędowi kwantyzacji.
 % ŹRÓDŁO: OPIS.md X6b, punkty 5.1 i 6; obwody.csv, bramki_2q_logiczne (64 dla FRQI i LPIQE, 256 dla NEQR q = 4); miary.csv, poziom ideal, S exact, frqi i lpiqe* (klucz k:exact).
 
 \paragraph{Warianty.}

@@ -26,13 +26,15 @@
 
 % ===== źródło: artykuły/CoDIT_2025_final_paper/ms.bib =====
 
-@article{wereszczynski_cosine_2020,
+@misc{wereszczynski_cosine_2020,
   title        = {Cosine series quantum sampling method with applications in signal and image processing},
-  url          = {http://arxiv.org/abs/2011.12738},
-  journal      = {arXiv:2011.12738},
+  url          = {https://arxiv.org/abs/2011.12738},
   author       = {Wereszczyński, Kamil and Michalczuk, Agnieszka and Pęszor, Damian and Paszkuta, Marcin and Cyran, Krzysztof and Polański, Andrzej},
   month        = nov,
-  year         = {2020}
+  year         = {2020},
+  eprinttype   = {arxiv},
+  eprint       = {2011.12738},
+  note         = {Preprint arXiv:2011.12738}
 }
 
 @article{zurek_decoherence_2003,
@@ -556,16 +558,19 @@
   title        = {Deep learning},
   author       = {Goodfellow, Ian and Bengio, Yoshua and Courville, Aaron},
   year         = {2016},
-  publisher    = {MIT press}
+  publisher    = {MIT Press},
+  url          = {https://www.deeplearningbook.org}
 }
 
-@article{goodfellow2014generative,
+@inproceedings{goodfellow2014generative,
   title        = {Generative adversarial nets},
   author       = {Goodfellow, Ian and Pouget-Abadie, Jean and Mirza, Mehdi and Xu, Bing and Warde-Farley, David and Ozair, Sherjil and Courville, Aaron and Bengio, Yoshua},
-  journal      = {Advances in neural information processing systems},
+  booktitle    = {Advances in Neural Information Processing Systems},
   volume       = {27},
+  pages        = {2672--2680},
+  publisher    = {Curran Associates, Inc.},
   year         = {2014},
-  url          = {https://papers.nips.cc/paper/5423-generative-adversarial-nets}
+  url          = {https://papers.nips.cc/paper_files/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html}
 }
 
 @misc{tensorflow2015-whitepaper,
@@ -624,11 +629,14 @@
   url          = {https://github.com/fchollet/keras}
 }
 
-@article{mirza2014conditional,
+@misc{mirza2014conditional,
   title        = {Conditional generative adversarial nets},
   author       = {Mirza, Mehdi and Osindero, Simon},
-  journal      = {arXiv preprint arXiv:1411.1784},
-  year         = {2014}
+  year         = {2014},
+  eprinttype   = {arxiv},
+  eprint       = {1411.1784},
+  url          = {https://arxiv.org/abs/1411.1784},
+  note         = {Preprint arXiv:1411.1784}
 }
 
 @article{pal2021torchgan,
@@ -644,11 +652,15 @@
   journal      = {Journal of Open Source Software}
 }
 
-@article{kingma2014adam,
+@inproceedings{kingma2014adam,
   title        = {Adam: A method for stochastic optimization},
   author       = {Kingma, Diederik P and Ba, Jimmy},
-  journal      = {arXiv preprint arXiv:1412.6980},
-  year         = {2014}
+  booktitle    = {3rd International Conference on Learning Representations (ICLR 2015)},
+  location     = {San Diego},
+  year         = {2015},
+  eprinttype   = {arxiv},
+  eprint       = {1412.6980},
+  url          = {https://arxiv.org/abs/1412.6980}
 }
 
 
@@ -1291,6 +1303,7 @@
 @misc{qiskit-optimization-level,
   title        = "Set transpiler optimization level",
   author       = {{Qiskit Development Team}},
+  year         = {2025},
   url          = {https://quantum.cloud.ibm.com/docs/en/guides/set-optimization},
   note         = {Accessed: 2025-11-09}
 }
@@ -1682,15 +1695,16 @@
   doi          = {10.1109/5.726791}
 }
 
-@article{bronstein2021geometric,
+@misc{bronstein2021geometric,
   title        = {Geometric Deep Learning: {G}rids, {G}roups, {G}raphs,
              {G}eodesics, and {G}auges},
   author       = {Bronstein, Michael M. and Bruna, Joan and Cohen, Taco and
              Veli{\v{c}}kovi{\'c}, Petar},
-  journal      = {arXiv preprint arXiv:2104.13478},
   year         = {2021},
-  doi          = {10.48550/arXiv.2104.13478},
-  url          = {https://arxiv.org/abs/2104.13478}
+  eprinttype   = {arxiv},
+  eprint       = {2104.13478},
+  url          = {https://arxiv.org/abs/2104.13478},
+  note         = {Preprint arXiv:2104.13478}
 }
 
 @inproceedings{cohen2016gcnn,
@@ -2794,6 +2808,7 @@
 
 @misc{qiskit_ibm_runtime_2026,
   title        = {qiskit-ibm-runtime: {IBM} {Quantum} client for {IBM} {Quantum} {Compute}, wersja 0.49.0},
+  author       = {{Qiskit Development Team}},
   year         = {2026},
   howpublished = {Python Package Index},
   url          = {https://pypi.org/project/qiskit-ibm-runtime/0.49.0/},
@@ -3742,6 +3757,17 @@
   doi          = {10.1214/aos/1176344552}
 }
 
+% PHD-TS-142 (h), 2026-12-07: praca bez DOI (brak w Crossref i w doi.org); autor, tytuł, czasopismo, tom, strony i rok potwierdzone w zbMATH Open (API, rekord Zbl 0402.62058); numeru zeszytu zbMATH nie podaje, a strony JSTOR i zbMATH odrzuciły klienta automatycznego, więc pole number pominięto
+@article{holm_simple_1979,
+  author       = {Holm, Sture},
+  title        = {A simple sequentially rejective multiple test procedure},
+  journal      = {Scandinavian Journal of Statistics},
+  year         = {1979},
+  volume       = {6},
+  pages        = {65--70},
+  url          = {https://zbmath.org/3624650}
+}
+
 % [LR-3.6] Kwantowe przetwarzanie obrazów w obecności szumu (PHD-TS-22)
 
 % Dodane przez orkiestratora 2026-11-27 (sekcja 3.8, zadanie PHD-TS-56); metadane z Crossref po DOI.
@@ -4128,4 +4154,29 @@
   pages        = {1600},
   year         = {2025},
   doi          = {10.22331/q-2025-01-20-1600}
+}
+
+% PHD-TS-142 (h), 2026-12-07: prace źródłowe twierdzenia Eastina-Knilla i randomizacji obwodu, do późniejszego zacytowania przez orkiestratora (miejsca: eksperymenty/_build/PHD-TS-142/h/zmiany.md); tytuł, autorzy, czasopismo, tom, numer, numer artykułu i data potwierdzone w Crossref po DOI, DOI rozwiązuje się w doi.org
+@article{eastin_restrictions_2009,
+  author       = {Eastin, Bryan and Knill, Emanuel},
+  title        = {Restrictions on transversal encoded quantum gate sets},
+  journal      = {Physical Review Letters},
+  year         = {2009},
+  month        = mar,
+  volume       = {102},
+  number       = {11},
+  pages        = {110502},
+  doi          = {10.1103/PhysRevLett.102.110502}
+}
+
+@article{wallman_noise_2016,
+  author       = {Wallman, Joel J. and Emerson, Joseph},
+  title        = {Noise tailoring for scalable quantum computation via randomized compiling},
+  journal      = {Physical Review A},
+  year         = {2016},
+  month        = nov,
+  volume       = {94},
+  number       = {5},
+  pages        = {052325},
+  doi          = {10.1103/PhysRevA.94.052325}
 }

@@ -167,7 +167,7 @@ Każda metoda dostaje na replikę tyle powtórzeń co PDU, a budżet kalibracji 
 % ŹRÓDŁO: OPIS.md, punkt 3.4 (tabela metod A4, równy budżet); README.md, sekcja Ograniczenia (macierz odpowiedzi kalibrowana na fazach z siatki).
 \begin{table}[!tb]
 \centering
-\caption[Symulacja PDU: metody pokrewne w obwodzie z transformatą Fouriera]{Obwód $F(n)$, fazy między węzłami, równy budżet pomiarów (komórki realistyczne): obwody kalibracyjne (Kal.) i iloraz MSE po PDU do MSE po metodzie, a w nawiasie, gdy PDU nie wygrywa we wszystkich $12$ komórkach, liczba komórek z PDU lepszą, gorszą i bez rozstrzygnięcia; w pierwszym wierszu iloraz MSE po PDU do MSE przed korektą.
+\caption[Symulacja PDU: metody pokrewne w obwodzie z transformatą Fouriera]{Obwód $F(n)$, fazy między węzłami, równy budżet pomiarów (komórki realistyczne): obwody kalibracyjne (Kal.) i iloraz MSE po PDU do MSE po metodzie, a w nawiasie, gdy PDU nie jest lepsza we wszystkich $12$ komórkach, liczba komórek z PDU lepszą, gorszą i bez rozstrzygnięcia; w pierwszym wierszu iloraz MSE po PDU do MSE przed korektą.
 Opracowanie własne.}
 \label{tab:pdu:app:alg:a4}
 \footnotesize
@@ -189,7 +189,7 @@ przybliżona QFT, $d=2$, z PDU & $2N$ & -- & -- & 1,0--1,06 (0/6/6) & 1,02--1,13
 \end{tabular}
 \end{table}
 % ŹRÓDŁO tabeli: wyniki/a_wyniki.csv, zadanie A4_miedzy, komórki realistyczne: wariant PDU (hipoteza A4_odniesienie, kolumna iloraz) i warianty MR, MT, MO, Q1, Q2, Q1+PDU, Q2+PDU (kolumny pdu_do_metody, werdykt_pdu); numery wierszy: rozdzial-4-x10.csv, klucze a4:*.
-Macierz odpowiedzi jest jedyną metodą bliską PDU: dla $n=2$ jest lepsza w $10$ z $12$ komórek, dla $n=3$ gorsza w $10$ z $12$, a dla $n=4$ i $5$ we wszystkich, choć i dla $n=5$ usuwa od $97{,}3\%$ do $99{,}6\%$ błędu.
+Macierz odpowiedzi jest jedyną metodą bliską PDU (tabela~\ref{tab:pdu:app:alg:a4}): dla $n=2$ jest lepsza w $10$ z $12$ komórek, dla $n=3$ gorsza w $10$ z $12$, a dla $n=4$ i $5$ we wszystkich, choć i dla $n=5$ usuwa od $97{,}3\%$ do $99{,}6\%$ błędu.
 Hipoteza A4 jest więc potwierdzona dla $n=3$ i $5$, czyli w zakresie kryterium, a dla $n=2$ wynik jest odwrotny; dla faz z siatki przy $n=2$ porównanie z macierzą odpowiedzi jest w $8$ z $12$ komórek nierozstrzygnięte.
 % ŹRÓDŁO: wyniki/a_wyniki.csv, zadania A4_miedzy i A4_siatka, wariant MR (klucze m:a4:*, t:a4:mr5:usuwa:*, a4:siatka:MR2:n).
 Samo tło i sama korekta odczytu macierzą usuwają mało, bo błąd nie jest ani tłem, ani błędem odczytu.
@@ -222,7 +222,7 @@ $1$ estymata & 0,056--0,17 & 7/0/0 & 0,52--5,92 & 2/3/2 & 0,068--0,83 & 7/0/0 \\
 \end{tabular}
 \end{table}
 % ŹRÓDŁO tabeli: wyniki/a_estymacja.csv (n = 5; wartości dla n = 2 są w zestawie liczb, klucze e:A5:2:*) i wyniki/c_estymacja.csv (n = 2 i 3), estymator bp, migawki, kolumny mse_c_do_mse_estymatora i werdykt_c dla każdego poziomu w kolumnie uzycia; numery wierszy: rozdzial-4-x10.csv, klucze e:*.
-Dla $n=5$ tablica daje na migawkach pierwiastek MSE fazy 0,0099--0,015~rad wobec 0,025--0,047~rad, czyli MSE 6--18 razy mniejsze, niezależnie od poziomu rozliczenia, a w rodzinie parametrycznej iloraz wynosi 0,025--0,081; dla $n=3$ i $4$ tablica jest lepsza w $13$ i $13$ z $13$ modeli z szumem, a dla $n=2$ w $8$.
+Dla $n=5$ tablica daje na migawkach pierwiastek MSE fazy 0,0099--0,015~rad wobec 0,025--0,047~rad, czyli MSE 6--18 razy mniejsze, niezależnie od poziomu rozliczenia (tabela~\ref{tab:pdu:app:alg:est}), a w rodzinie parametrycznej iloraz wynosi 0,025--0,081; dla $n=3$ i $4$ tablica jest lepsza w $13$ i $13$ z $13$ modeli z szumem, a dla $n=2$ w $8$.
 % ŹRÓDŁO: wyniki/a_estymacja.csv, 15 serii, estymatory c i bp, kolumna rmse_rad (klucze e:rmse:A5:*); hipoteza A5 dla n = 2, 3, 4 (klucze t:a5:*).
 Przewaga jest tak duża, bo tablica opisuje szum modelu dokładnie, z dokładnością do szumu jednej serii kalibracyjnej, a błąd modelu porównawczego jest obciążeniem, którego dodatkowe pomiary nie zmniejszają (bogatszych modeli ani zmiany szumu po kalibracji nie badano); bez szumu tablica szkodzi (iloraz $4{,}86$ dla $n=5$).
 % ŹRÓDŁO: README.md, sekcja Ograniczenia (A5) i kontrola niezależna od losowania (a/RAPORT.md, punkt 6: błąd modelu porównawczego prawie równy granicy przy nieskończonej liczbie pomiarów); wyniki/a_estymacja.csv, param_s0, n = 5, 15 serii, bp (klucz e:A5:5:s0).

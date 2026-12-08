@@ -117,7 +117,7 @@ Funkcję PDU wyznacza się dla konkretnej rodziny obwodów, urządzenia i układ
 \item\label{itm:pdu:Z3} \emph{Znane wartości oczekiwane.}
 Istnieje zbiór argumentów, dla których wartości oczekiwane wyniku są znane, na przykład wyznaczone klasycznie; na tym zbiorze przeprowadza się kalibrację.
 \item\label{itm:pdu:Z4} \emph{Stabilność błędu.}
-Składowa systematyczna błędu wyniku nie zmienia się istotnie między kolejnymi kalibracjami fizycznymi urządzenia (podrozdział~\ref{subsec:tb:noise:sources}).
+Składowa systematyczna błędu wyniku zmienia się mało w~okresie między kalibracjami fizycznymi (warunek~\eqref{eq:pdu:stability}; podrozdział~\ref{subsec:tb:noise:sources}).
 \item\label{itm:pdu:Z5} \emph{Ten sam układ kubitów.}
 Obliczenie korygowane wykonuje się na tych samych kubitach fizycznych i przy tym samym przypisaniu ról kubitom co obwody kalibracyjne.
 \item\label{itm:pdu:Z6} \emph{Brak dodatkowych zasobów kwantowych.}
@@ -454,7 +454,7 @@ Wynik dotyczy jednej pary funkcji o tym samym ciągu bramek, siedmiu urządzeń 
 Na zaszumionym symulatorze, przy szumie z zapisanych kalibracji urządzeń albo o poziomie $s\ge0{,}1$ rodziny parametrycznej (podrozdział~\ref{subsec:pdu:results:sim}), korekta własną tablicą zmniejszała MSE względem wyniku bez korekty we wszystkich $34$ testach.
 Tablica funkcji referencyjnej zmniejszała MSE obwodów o tej samej budowie we wszystkich $56$ testach (tabela~\ref{tab:pdu:sim}).
 % ŹRÓDŁO: 34 z 34 i 56 z 56: wiersze H1 i H2 tabeli tab:pdu:sim (komentarz ŹRÓDŁO tabeli). PHD-TS-128, runda 2 (recenzja, A3 i D9): słowo przenosiła się zastąpiono słowami zmniejszała MSE (werdykt H2 w tabeli to pomaga, a w 4.7.6 przenosi się znaczy odzyskanie co najmniej 90 procent poprawy); słowo migawek usunięto, bo definiuje je podrozdział 4.7.5; zdanie o progu 0,48 wróciło do podrozdziału 4.7.5.
-Przy szumie urządzeń tablica typu PDU jako model odpowiedzi miała mniejszy błąd niż ekstrapolacja do zerowego szumu z korektą błędu odczytu macierzą kalibracyjną w $30$ z $30$ par, ale regresja liniowa z rzutowaniem była od niej lepsza w $8$ z $10$ komórek (podrozdział~\ref{sec:pdu:compare}).
+Przy szumie urządzeń tablica typu PDU jako model odpowiedzi miała mniejszy błąd niż ekstrapolacja do zerowego szumu z korektą błędu odczytu macierzą kalibracyjną w $30$ z $30$ par, ale regresja liniowa z rzutowaniem była od niej lepsza w $8$ z $10$ \glslink{realistic-cell}{komórek} (podrozdział~\ref{sec:pdu:compare}).
 Wyniki symulacji opisują modele szumu, a nie urządzenia.
 % ŹRÓDŁO: A1 60 z 60, C1 192 ze 192: tabela tab:pdu:alg (a_wyniki.csv, c_wyniki.csv); X11: a_werdykty.json, H4: pary 30, ii_R-N_lepsza_od_ZNE+MO 30; c_oczekiwany.csv, normalizacja wykonania, n = 8192, r = 2, s = 1: R-L-rzut mniejszy niż R-N w 8 z 10 komórek (komentarz ŹRÓDŁO w podrozdziale 4.9). PHD-TS-128: zastrzeżenie, że modele z migawek zaniżają błąd urządzeń, jest w ostatnim zdaniu podrozdziału 4.7.5 i w akapicie ograniczeń w 4.9.
 

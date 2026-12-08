@@ -45,7 +45,7 @@ Ustalenia nazewnicze z sekcji 7.1--7.3, obowiązujące w wynikach:
 }
 
 Architektura autoenkodera, kod jego uczenia i oba przebiegi na procesorze ibm\_fez pochodzą z badań prowadzonych przez autora rozprawy wspólnie ze współautorami nieopublikowanego manuskryptu roboczego.
-Z tych badań pochodzi też podstawowa analiza wyników przebiegów: punkty odniesienia, porównania parami, bliźniak i rozkład różnicy.
+Z tych badań pochodzi też podstawowa analiza wyników przebiegów: punkty odniesienia, porównania parami, bliźniak urządzenia (model szumu dopasowany do jego zliczeń) i rozkład różnicy.
 W rozprawie liczby odczytano ponownie z plików wynikowych, bez nowych przebiegów na urządzeniu, a nowe są analiza nakładania się kafli i wyboru punktu kontrolnego oraz dwa eksperymenty z korektą wyniku po pomiarze, których manuskrypt nie obejmuje.
 
 Na symulatorze model ma we wszystkich czterech badanych konfiguracjach MAE o $41$--$51\%$ mniejszy niż obraz średni zbioru uczącego.
@@ -118,7 +118,7 @@ G_{\ell,w}=\mathrm{CP}_{w,w+1}(\theta_{\ell,w,4})\,\mathrm{U3}_{w}(\theta_{\ell,
 \end{gathered}
 \end{equation}
 gdzie $\mathrm{U3}(\theta_1,\theta_2,\theta_3)=\mathrm{e}^{\mathrm{i}(\theta_2+\theta_3)/2}R_z(\theta_2)R_y(\theta_1)R_z(\theta_3)$ jest ogólną bramką jednokubitową, a $\mathrm{CP}$ kontrolowanym przesunięciem fazy (podrozdział~\ref{subsec:tb:gates}).
-Obwód ma $4nL$ kątów i $nL$ bramek $\mathrm{CP}$, z których każda wymaga dwóch natywnych bramek CZ (rys.~\ref{fig:tb01:techniques:transpile}), i nie potrzebuje bramek $\mathrm{SWAP}$ na żadnym łańcuchu połączonych kubitów, jak w ansatzach dopasowanych do sprzętu~\cite{kandala_hardware-efficient_2017}.
+Obwód ma $4nL$ kątów i $nL$ bramek $\mathrm{CP}$, z których każda wymaga dwóch natywnych bramek CZ (rys.~\ref{fig:tb01:techniques:transpile}), i nie potrzebuje bramek $\mathrm{SWAP}$, bo, podobnie jak ansatz dopasowany do sprzętu~\cite{kandala_hardware-efficient_2017}, ma bramki splątujące tylko między kubitami połączonymi w urządzeniu.
 
 \begin{figure}[tb]
 \centering
@@ -136,7 +136,7 @@ Rozkład jednostajny odpowiada szarości $u_j=\tfrac{1}{2}$, a prawdopodobieńst
 Wartości $u_j$ przechodzą przez uczoną konwolucję $3\times3$, osobną dla każdego kanału (30 parametrów), dającą odtworzone intensywności $\tilde{p}_j$; wyjścia się nie obcina.
 
 Odczyt jest liniowy względem prawdopodobieństw, więc oba składniki błędu z równania~\eqref{eq:tb01:errordecomp} przenoszą się na piksele wprost.
-Dla wartości $\tilde{u}_j=2^n\,\tilde{\prob}(\ket{1}_a\ket{j})$ odczytanej z $\nshots$ pomiarów z wariancji~\eqref{eq:tb01:estimator} wynika pierwszy, a z depolaryzacji całego rejestru~\eqref{eq:tb:noise:shrink} drugi z wzorów
+Dla wartości $\tilde{u}_j=2^n\,\tilde{\prob}(\ket{1}_a\ket{j})$ odczytanej z $\nshots$ pomiarów z wariancji (wzór~\eqref{eq:tb01:estimator}) wynika pierwszy, a z depolaryzacji całego rejestru (wzór~\eqref{eq:tb:noise:shrink}) drugi ze wzorów
 \begin{equation}\label{eq:le:noise}
 \sigma(\tilde{u}_j)\approx\sqrt{2^n u_j/\nshots},
 \qquad
@@ -225,7 +225,7 @@ Protokoły obu eksperymentów zapisano przed policzeniem wyników: wariantem gł
 % ŹRÓDŁO: pdu-ibm-fez/autoenkoder/PROTOKOL.md, punkty 3 (metoda główna PDU-V), 4 (miary główne F, TVD, MAE obrazu) i 5 (kryteria i--iii); krzywe-degradacji/autoenkoder/PROTOKOL.md, punkt 8 (te same kryteria, punkt główny PDU-V w konfiguracji B).
 
 \paragraph{Miary, punkty odniesienia i wnioskowanie.}\label{par:le:metrics}\label{par:le:baselines}
-Miarą główną jest MAE~\eqref{eq:tb:qimg:errors}, liczony, tak jak MSE i strata w treningu, na nieobciętym wyjściu modelu; PSNR i SSIM~\eqref{eq:tb:qimg:ssim} liczy się na wyjściu obciętym do $[0,1]$ dla każdego obrazu i uśrednia (szczegóły: dodatek~\ref{app:results:le}).
+Miarą główną jest MAE (wzór~\eqref{eq:tb:qimg:errors}), liczony, tak jak MSE i strata w treningu, na nieobciętym wyjściu modelu; PSNR i SSIM (wzór~\eqref{eq:tb:qimg:ssim}) liczy się na wyjściu obciętym do $[0,1]$ dla każdego obrazu i uśrednia (szczegóły: dodatek~\ref{app:results:le}).
 Zgodność rozkładu zmierzonego $\tilde{\prob}$ z idealnym $\prob_{\mathrm{id}}$ mierzą \gls{hellinger-fidelity} i odległość całkowitego wahania,
 \begin{equation}\label{eq:le:hellinger}
 \hfid=\Bigl(\sum_{x}\sqrt{\tilde{\prob}(\ket{x})\,\prob_{\mathrm{id}}(\ket{x})}\Bigr)^{2},
@@ -275,7 +275,7 @@ Wyniki dotyczą rozkładu dokładnego, a dla A8 i A16 zbiorów oceny z dwóch zd
 Na procesorze ibm\_fez wynik A9 nadal zależy od obrazu ocenianego: od obrazu średniego jest lepszy średnio o $0{,}0320$ ($24\%$, przedział ufności $[-0{,}0569;\,-0{,}0129]$, przedział t-Studenta $[-0{,}0592;\,-0{,}0048]$).
 Lepszy jest jednak tylko na 7 z 10 obrazów (test znaków: $p=0{,}34$), a od obrazu jednolitego jest gorszy na wszystkich 10 (podrozdział~\ref{subsec:le:results:hardware}).
 % ŹRÓDŁO: wyliczone z article/data/hw_results.json, run2_finetune.methods.hw_baseline_job.mae_per_image i mean_train_image.mae_per_image (zestaw: wiersz 246 i rozdzial-7.md, tabela porównań sparowanych H2); przedział t-Studenta z tych samych wartości (t 0,975 dla 9 stopni swobody 2,262; s/liczby_s3.py, punkt 2; trzy różnice dodatnie: +0,0004, +0,0005, +0,0028); tabela tab:le:paired w dodatku; obraz jednolity: run2_finetune.paired.hw_vs_flat_own_colour (n_higher 10).
-W przebiegu H1 średnia wierność Hellingera~\eqref{eq:le:hellinger} 228 zmierzonych rozkładów wynosi $0{,}832$, wobec $0{,}964$ dla obwodu bezszumowego próbkowanego tak samo i $0{,}683$ dla rozkładu jednostajnego.
+W przebiegu H1 średnia wierność Hellingera 228 zmierzonych rozkładów (wzór~\eqref{eq:le:hellinger}) wynosi $0{,}832$, wobec $0{,}964$ dla obwodu bezszumowego próbkowanego tak samo i $0{,}683$ dla rozkładu jednostajnego.
 % ŹRÓDŁO: article/data/hw_results.json, run1_fidelity.fidelity_all (mean, sd, uniform_output_mean) i run1_fidelity.fidelity_noiseless_same_shots (zestaw: wiersze 117, 122, 123, 125, 127); odchylenie standardowe i strata wierności: dodatek app:results:le.
 Wierność znormalizowana $0{,}478$ oznacza, że zmierzony rozkład leży mniej więcej w połowie drogi między jednostajnym a idealnym.
 Na siedmiu z dziewięciu łańcuchów średnia wierność wynosi od $0{,}853$ do $0{,}879$, a na dwóch pozostałych $0{,}776$ i $0{,}656$, w drugim przypadku mniej niż dla rozkładu jednostajnego.
@@ -373,7 +373,7 @@ Do czasu decyzji nie publikować pliku le_gallery.png.
 Modele warstwowe dopasowane do zliczeń mają $\qdep=0{,}0202$ na blok i kubit (H1, sam kanał depolaryzujący), $0{,}0181$ (H1, depolaryzacja dopasowana łącznie z odwróceniem fazy i odstrojeniem) i $0{,}015$ (bliźniak H2).
 Symulator poziomu 4, z którym uczono A9, zakłada $\qdep=0{,}0030$, czyli depolaryzację od 5 do 7 razy słabszą.
 % ŹRÓDŁO: output/hw_run1/analysis/report.json, depol_p_star_distance_match; output/hw_run1/analysis/combo_fit.json, fitted_params; hw_run2_finetune/baseline/twin_fit.json, depolarizing_p (zestaw: wiersze 143, 157-159, 247); pozostałe parametry dopasowania łącznego: dodatek app:results:le; ilorazy wyliczone z tych wartości i z article/data/hw_results.json, run2_finetune.noise_level4 (zestaw: wiersze 165-167).
-Możliwym wyjaśnieniem jest pochodzenie tych wartości: opisują szum po jednej bramce CNOT (podrozdział~\ref{par:le:simulators}), a w jednym bloku obwodu~\eqref{eq:le:state} każdy wewnętrzny kubit uczestniczy w czterech bramkach CZ; tego wyjaśnienia nie sprawdzono, więc pozostaje hipotezą.
+Możliwym wyjaśnieniem jest pochodzenie tych wartości: opisują szum po jednej bramce CNOT (podrozdział~\ref{par:le:simulators}), a w jednym bloku obwodu (wzór~\eqref{eq:le:state}) każdy wewnętrzny kubit uczestniczy w czterech bramkach CZ; tego wyjaśnienia nie sprawdzono, więc pozostaje hipotezą.
 Żaden z modeli, także kalibracyjny z błędami pomnożonymi przez $c_{\mathrm{kal}}$ od $1{,}33$ do $1{,}76$, nie odtwarza zliczeń w granicach szumu próbkowania.
 Odległość Hellingera między zliczeniami a próbą z modelu wynosi od $0{,}219$ do $0{,}231$ wobec $0{,}185$ dla dwóch prób z tego samego modelu.
 % ŹRÓDŁO: output/hw_run1/analysis/report.json, lambda_star_distance_match, lambda_fidelity_crossing, echo.lambda_crossing; output/hw_run1/analysis/combo_fit.json, evaluation_all_registers (combo, depol_only, dephase_only, lambda_model(1.25), combo.floor) (zestaw: wiersze 141, 142, 155, 160-164).

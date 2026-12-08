@@ -205,7 +205,7 @@
   name={funkcja PDU},
   sort={funkcja PDU},
   description={
-    Funkcja odwracania zniekształceń fazy (ang. \emph{Phase Distortion Unraveling}): interpolacja błędów wyznaczonych eksperymentalnie jako różnice między zmierzonymi a oczekiwanymi wartościami funkcji referencyjnej; odejmuje się ją od wyników późniejszych obliczeń wykonywanych na tym samym urządzeniu i układzie kubitów.
+    Funkcja odwracania zniekształceń fazy (ang. \emph{Phase Distortion Unraveling}): interpolacja błędów wyznaczonych eksperymentalnie jako różnice między zmierzonymi a oczekiwanymi wartościami funkcji referencyjnej; odejmuje się ją od wyników późniejszych obliczeń wykonywanych na tym samym urządzeniu i układzie kubitów. Mimo nazwy kanał szumu nie jest odwracany: korekta działa na klasycznym wyniku pomiaru, usuwa powtarzalną część jego błędu i nie odtwarza informacji utraconej w stanie kwantowym.
   }
 }
 
@@ -327,6 +327,22 @@
   sort={przeciek danych},
   description={
     (ang. \emph{data leakage}) Wpływ informacji ze zbioru, na którym ocenia się model, na jego uczenie lub wybór, prowadzący do zawyżonej oceny jakości modelu.
+  }
+}
+
+\newglossaryentry{cross-validation}{
+  name={walidacja krzyżowa},
+  sort={walidacja krzyzowa},
+  description={
+    (ang. \emph{cross-validation}) Sposób oceny modelu albo wyboru jego parametrów: zbiór dzieli się na części, model dopasowuje się kolejno na wszystkich częściach poza jedną i ocenia na części pominiętej, a wyniki uśrednia się.
+  }
+}
+
+\newglossaryentry{ridge-regression}{
+  name={regresja grzbietowa},
+  sort={regresja grzbietowa},
+  description={
+    (ang. \emph{ridge regression}) Regresja liniowa, w której do sumy kwadratów błędów dodaje się karę proporcjonalną do sumy kwadratów współczynników; kara zmniejsza współczynniki i ogranicza przeuczenie.
   }
 }
 

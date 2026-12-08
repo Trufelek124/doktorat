@@ -13,7 +13,13 @@ Kandydaci z rozdziału 8 zapisani w jego konspekcie \agentref{chapters/classific
 Przy przenoszeniu tabeli zmienić w rozdziale odwołania na postać stosowaną w rozdziale 4 (słowo dodatek i numer tabeli albo strona) i zachować komentarze źródłowe przy liczbach.
 Parametry urządzeń i symulatorów, wersje bibliotek i dostępność danych należą do dodatku o środowisku \agentref{chapters/appendix_experiments.tex}, a nie tutaj.
 Numeracja: do czasu poprawki włączenia dodatków w pliku main.tex (opis w komentarzu do zadania PHD-TS-52) sekcja tego dodatku ma numer .1, a jego tabele i rysunki numery bez litery dodatku.
+Zadanie PHD-TS-142 (2026-12-07): dodano tekst wprowadzający do dodatku (zawartość, przyporządkowanie sekcji rozdziałom, odczyt werdyktów i zapisu z ukośnikami); opis układu w wierszach wyżej jest nieaktualny, obowiązuje kolejność wierszy input w tym pliku.
 }
+
+Dodatek zawiera tabele i rysunki uzupełniające rozdziały~\ref{chapter:theoretical_background} i~\ref{chapter:pdu}--\ref{chapter:classification}: wyniki szczegółowe, opis danych pierwotnych i rozbieżności między źródłami, a dla eksperymentów symulacyjnych także kryteria hipotez, kontrole i ograniczenia.
+Sekcje następują w kolejności rozdziałów: sekcja~\ref{app:results:tb} dotyczy rozdziału~\ref{chapter:theoretical_background}, sekcje \ref{app:results:pdu}--\ref{app:results:x11} rozdziału~\ref{chapter:pdu}, sekcje \ref{app:results:pdui:src}--\ref{app:results:repr} rozdziału~\ref{chapter:pdu_images}, sekcja~\ref{app:results:dl} rozdziału~\ref{chapter:dl_error_reduction}, sekcja~\ref{app:results:le} rozdziału~\ref{chapter:learned_encoding}, a sekcje \ref{app:results:cls} i~\ref{app:results:cls:x3} rozdziału~\ref{chapter:classification}.
+Werdykty pojedynczych porównań (na przykład \emph{pomaga} albo \emph{szkodzi}) i hipotez (potwierdzona, częściowo potwierdzona, obalona albo nierozstrzygnięta) wynikają z reguł podanych w danej sekcji albo w opisie protokołu we właściwym rozdziale; werdykt hipotezy zależy zwykle od liczby komórek, czyli zestawów warunków eksperymentu, w których porównanie wypadło korzystnie, niekorzystnie albo bez rozstrzygnięcia.
+Zapis z ukośnikami w tabelach, na przykład k/n/nr, podaje te liczby (albo liczby wierszy lub migawek) w kolejności kategorii wymienionych w podpisie tabeli.
 
 \input{chapters/appendix_results_tb.tex}    % rozdział 2: tabela kanałów szumu (PHD-TS-95)
 \clearpage
@@ -50,6 +56,7 @@ Zapis $0$ oznacza wartość mniejszą od najmniejszej dodatniej liczby reprezent
 Opracowanie własne na podstawie danych zbioru z~pracy~\cite{werner_magisterka_2022}.}
 \label{tab:pdu:app:pvalues}
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrcccccc@{}}
 \toprule
  & & \multicolumn{2}{c}{Pearson} & \multicolumn{2}{c}{Kendall} & \multicolumn{2}{c}{Spearman} \\

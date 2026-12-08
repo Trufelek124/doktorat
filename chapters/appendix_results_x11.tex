@@ -34,7 +34,7 @@ W~zestawie median zachodzi to tylko przy $\ncyc=8$ i~$s=3$ oraz $5$ (amplituda 0
 
 \begin{table}[!htb]
 \centering
-\caption[Warianty i~wymagane zasoby]{Warianty, ich rodziny (definicje~\ref{def:tb03:qec}--\ref{def:tb03:reduction}; kor.: korekcja, mit.: mitygacja, red.: redukcja, wykr.: wykrywanie, w~porównaniu ujęte w~mitygacji, odn.: odniesienie) i~wymagane zasoby: kubity, bramki CX na cykl (CX/cykl; kod wykonuje $\max(\ncyc,1)$ cykli), obwody kalibracyjne i~na wynik, wykonania na $\nshots$ wyników przy kalibracji użytej w~$15$ seriach i~w~jednej ($s=1$, $\ncyc=2$; koszt wyników, nie budżet porównania, równy dla wszystkich) oraz czas jednego wykonania obwodu (dla ZNE średnia trzech skal).
+\caption[Warianty i~wymagane zasoby]{Warianty, ich rodziny (definicje~\ref{def:tb03:qec}--\ref{def:tb03:reduction}; kor.: korekcja, mit.: mitygacja, red.: redukcja, wykr.: wykrywanie, w~porównaniu ujęte w~mitygacji, odn.: odniesienie) i~wymagane zasoby: kubity, bramki CNOT na cykl (CNOT/cykl; kod wykonuje $\max(\ncyc,1)$ cykli), obwody kalibracyjne i~na wynik, wykonania na $\nshots$ wyników przy kalibracji użytej w~$15$ seriach i~w~jednej ($s=1$, $\ncyc=2$; koszt wyników, nie budżet porównania, równy dla wszystkich) oraz czas jednego wykonania obwodu (dla ZNE średnia trzech skal).
 $^{a}$Wykrywanie: odwrotność odsetka przyjętych wykonań.
 Opracowanie własne.}
 \label{tab:pdu:x11:app:zasoby}
@@ -44,7 +44,7 @@ Opracowanie własne.}
 \toprule
 & & & & \multicolumn{2}{c}{\textbf{Obwody}} & \multicolumn{2}{c}{\textbf{Wykonania}} & \multicolumn{3}{c}{\textbf{Czas [$\mu\mathrm{s}$], $\ncyc$}} \\
 \cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-11}
-\textbf{Wariant} & \textbf{Rodzina} & \textbf{Kubity} & \textbf{CX/cykl} & \textbf{kalibr.} & \textbf{na wynik} & \textbf{15 serii} & \textbf{1 seria} & $0$ & $2$ & $8$ \\
+\textbf{Wariant} & \textbf{Rodzina} & \textbf{Kubity} & \begin{tabular}[b]{@{}c@{}}\textbf{CNOT/}\\\textbf{cykl}\end{tabular} & \textbf{kalibr.} & \textbf{na wynik} & \textbf{15 serii} & \textbf{1 seria} & $0$ & $2$ & $8$ \\
 \midrule
 B & brak & 1 & 0 & 0 & 1 & 1 & 1 & 5,42 & 30,5 & 106 \\
 MO & red. & 1 & 0 & 2 & 1 & 1,07 & 2 & 5,42 & 30,5 & 106 \\

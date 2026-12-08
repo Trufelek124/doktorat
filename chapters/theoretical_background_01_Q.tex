@@ -70,7 +70,8 @@ Od głębokości zależy czas wykonania obwodu, a przez cały ten czas stan podl
 \end{figure}
 
 Urządzenie wykonuje tylko bramki natywne, a bramki dwukubitowe tylko między kubitami połączonymi fizycznie; \glsdisp{transpilation}{transpilacja} przekształca obwód logiczny w równoważny obwód spełniający te ograniczenia i obejmuje w bibliotece Qiskit wybór kubitów fizycznych, trasowanie (wstawianie bramek $\mathrm{SWAP}$), tłumaczenie na bramki natywne i optymalizację~\cite{javadi-abhari_quantum_2024,qiskit-optimization-level}.
-W procesorach IBM natywne bramki jednokubitowe to $R_z(\theta)$, $\mathrm{SX}=\sqrt{\mathrm{X}}$ i $\mathrm{X}$~\cite{raubitzek_quantum_noise}, a natywną bramką dwukubitową jest, zależnie od procesora, $\mathrm{CNOT}$, $\mathrm{CZ}$ albo ECR~\cite{qiskit_ibm_runtime_2026} (ang. \emph{echoed cross-resonance}; bramka splątująca równoważna $\mathrm{CNOT}$ z dokładnością do bramek jednokubitowych).
+W procesorach IBM natywne bramki jednokubitowe to $R_z(\theta)$, $\mathrm{SX}=\sqrt{\mathrm{X}}$ i $\mathrm{X}$, a natywną bramką dwukubitową jest, zależnie od procesora, $\mathrm{CNOT}$, $\mathrm{CZ}$ albo ECR~\cite{qiskit_ibm_runtime_2026} (ang. \emph{echoed cross-resonance}; bramka splątująca równoważna $\mathrm{CNOT}$ z dokładnością do bramek jednokubitowych).
+% ŹRÓDŁO (PHD-TS-142): pakiet qiskit-ibm-runtime 0.49.0, pliki fake_provider/backends/<urządzenie>/conf_<urządzenie>.json, pole basis_gates: fez i torino [cz, id, rz, sx, x], brisbane [ecr, id, rz, sx, x], lima, belem, quito i manila [cx, id, rz, sx, x, ...] (kopia pakietu w eksperymenty/klasyfikacja-obrazow/.venv); dawne cytowanie raubitzek_quantum_noise zastąpione dokumentacją urządzeń (audyt eksperymenty/_build/PHD-TS-142/c/bibliografia.md, grupa 2, p. 4).
 Pozostałe bramki rozkłada się na natywne, jak $\mathrm{CP}(\varphi)$ na rys.~\ref{fig:tb01:techniques:transpile}, a operator zadany macierzą, jak operatory kodowania obrazu w rozdziale~\ref{chapter:pdu_images}, jest rozkładany automatycznie, przy czym liczba bramek dwukubitowych w rozkładzie ogólnego operatora na $n$ kubitach rośnie wykładniczo z $n$~\cite{shende_synthesis_2006}.
 Transpilacja wpływa więc na błąd wyniku, ponieważ zmienia liczbę bramek dwukubitowych, zwykle najistotniejszego źródła błędów, a jej rezultat zależy od poziomu optymalizacji, wyboru kubitów fizycznych i losowych heurystyk trasowania~\cite{qiskit-optimization-level,javadi-abhari_quantum_2024}.
 Korekta wyniku wyznaczana eksperymentalnie, jak w metodzie PDU (rozdział~\ref{chapter:pdu}), wymaga zatem, aby kalibracja i obliczenia korzystały z tych samych kubitów fizycznych i tej samej struktury obwodu po transpilacji.
@@ -90,7 +91,8 @@ Obwód złożony z bramek $\mathrm{H}$, $\mathrm{P}(\varphi)$ i $\mathrm{H}$ prz
   \prob(\ket{0})=\frac{1+\cos\varphi}{2},\quad
   \prob(\ket{1})=\frac{1-\cos\varphi}{2}.
 \end{equation}
-Do wyniku 0 prowadzą dwie ścieżki o amplitudach $1/2$ i $\mathrm{e}^{\mathrm{i}\varphi}/2$, więc faza lokalna przekłada się na prawdopodobieństwo wyniku; obwód jest kubitowym odpowiednikiem interferometru Macha--Zehndera z bramkami $\mathrm{H}$ w roli dzielników wiązki~\cite{wereszczynski_cosine_2020}.
+Do wyniku 0 prowadzą dwie ścieżki o amplitudach $1/2$ i $\mathrm{e}^{\mathrm{i}\varphi}/2$, więc faza lokalna przekłada się na prawdopodobieństwo wyniku; obwód jest kubitowym odpowiednikiem interferometru Macha--Zehndera z bramkami $\mathrm{H}$ w roli dzielników wiązki~\cite{cleve_quantum_1998}.
+% ŹRÓDŁO (PHD-TS-142): cleve_quantum_1998, rozdz. 1 i rys. 1 (półprzepuszczalne zwierciadła utożsamione z bramką Hadamarda, przesuwnik fazy jako bramka jednokubitowa, sieć odpowiadająca interferometrowi Macha-Zehndera), arXiv:quant-ph/9708016 (ar5iv); dawniej cytowano tu wereszczynski_cosine_2020.
 \end{Example}
 
 \begin{figure}[tb]

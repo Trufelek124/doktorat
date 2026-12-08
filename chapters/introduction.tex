@@ -78,9 +78,10 @@ Rozprawa rozróżnia trzy drogi przeciwdziałania błędom, nazywane zgodnie z~d
 Kwantowa korekcja błędów (QEC) korzysta z~dodatkowych kubitów: stan kubitu logicznego zapisuje w~stanie wielu kubitów fizycznych tak, aby dało się go odzyskać także wtedy, gdy część z~nich ulegnie dekoherencji albo innemu błędowi (podrozdział~\ref{subsec:tb:qec:codes}).
 Pozwala więc zachować stan kwantowy przez całe obliczenie, lecz jej ceną są dodatkowe kubity i~bramki, a~pomaga dopiero wtedy, gdy prawdopodobieństwo błędu pojedynczej operacji jest mniejsze od wartości progowej właściwej dla kodu; powyżej tej wartości dodatkowe kubity i~bramki wnoszą więcej błędów, niż kod usuwa.
 Działanie poniżej wartości progowej wykazano już eksperymentalnie~\cite{google_quantum_2025}, ale na urządzeniach nadprzewodzących liczących około stu kubitów pełna korekcja zużywa cały rejestr na jeden lub kilka kubitów logicznych (podrozdział~\ref{sec:lr:qec}), więc zadaniu, które samo potrzebuje całego rejestru, nie zostawia miejsca.
-Mitygacja błędów (QEM) nie naprawia stanu w~trakcie obliczeń, lecz ingeruje przed pomiarem: zmienia obwód zadania lub sposób jego wykonania albo wykonuje dodatkowo zmienione warianty obwodu, a~z~wyników tych wykonań można potem obliczyć klasycznie oszacowanie mniej zniekształcone przez szum~\cite{cai2023quantum}.
+Mitygacja błędów (QEM) nie naprawia stanu w~trakcie obliczeń, lecz ingeruje przed pomiarem: zmienia obwód zadania lub sposób jego wykonania albo wykonuje dodatkowo zmienione warianty obwodu, a~z~wyników tych wykonań można potem obliczyć klasycznie oszacowanie mniej zniekształcone przez szum.
 Jej ceną są, zależnie od metody, zmienione obwody, aktualny model szumu, obliczenia na komputerze klasycznym albo dodatkowe wykonania obwodów, których liczba rośnie wykładniczo ze średnią liczbą błędów w~jednym wykonaniu obwodu~\cite{cai2023quantum}, co potwierdzają dolne ograniczenia narzutu~\cite{takagi_fundamental_2022,quek_exponentially_2024}.
 Trzecią drogą, nazywaną w~pracy redukcją błędów, a~w~literaturze zaliczaną do mitygacji, jest korekta wyniku wyłącznie po pomiarze: obwód zadania wykonuje się bez zmian, a~zmierzony wynik koryguje się po stronie klasycznej modelem wyznaczonym z~pomiarów kalibracyjnych albo z~danych uczących.
+% PHD-TS-142 (h, 2026-12-07): z definicji mitygacji dwa zdania wyżej usunięto cytowanie cai2023quantum, bo przegląd obejmuje mitygacją także metody działające po pomiarze (korekta pomiaru, podrozdz. III.3; metody uczone, III.8); to, że literatura zalicza je do mitygacji, cytuje podrozdział 2.3.1 (theoretical_background_03_QEC.tex, cai2023quantum). Cytowanie dopisane w tym zdaniu wydłużało akapit o wiersz, a rozdział 1 o stronę.
 Poza obwodami kalibracyjnymi nie zużywa ona zasobów kwantowych (koszt metod: tabela~\ref{tab:tb03:cost}).
 Korekta samego błędu odczytu nadaje się do dowolnego obwodu, lecz obejmuje tylko ten błąd, a~korekta wyznaczona dla wyniku zadania obejmuje łącznie skutki błędów bramek, dekoherencji i~odczytu, ale dotyczy tylko zadania, urządzenia i~kubitów, dla których ją wyznaczono.
 Ta druga nie zakłada przy tym modelu szumu: korzysta z~tego, że w~próbkowaniu kwantowym błąd sprzętowy ma tendencję do uśredniania się, czyli po wielu pomiarach pozostaje odchylenie wyniku, które powtarza się w~kolejnych seriach (rozdział~\ref{chapter:pdu}).
@@ -123,7 +124,7 @@ Rozprawa stawia dwie tezy.
 Tablica jednej funkcji, odczytana dla tej samej fazy, zmniejsza także błąd innej funkcji o~tym samym ciągu bramek.
 W~symulacji z~szumem stałym w~czasie, o~natężeniu jak na urządzeniach, korekta tablicą wyznaczoną dla korygowanego obwodu zmniejsza błąd także w~obwodach z~kwantową transformatą Fouriera i~ze wzmacnianiem amplitudy.
 \item[Teza 2] W~symulacji klasyczna sieć pix2pix, czyli model translacji obrazu na obraz, która na wejściu otrzymuje obraz skorygowany funkcją PDU, zmniejsza błąd rekonstrukcji obrazów cyfr względem samej PDU.
-Dla obrazów $16\times16$ mniejszy błąd niż sieć daje regresja grzbietowa uczona na tych samych danych, a~na losowych pikselach i~figurach geometrycznych sieć jest w~większości zbadanych ustawień gorsza od samej PDU.
+Dla obrazów $16\times16$ mniejszy błąd niż sieć daje \glslink{ridge-regression}{regresja grzbietowa} uczona na tych samych danych, a~na losowych pikselach i~figurach geometrycznych sieć jest w~większości zbadanych ustawień gorsza od samej PDU.
 \end{description}
 \endgroup
 % ŹRÓDŁO: brzmienia tez: eksperymenty/_build/PHD-TS-139/tezy.tex (zatwierdzone przez autora 2026-12-06; poprzednie, zatwierdzone 2026-12-04: eksperymenty/_build/PHD-TS-136/tezy.tex). Obrazy 16x16 w tezie 2: tab:dl:verdicts (eksperymenty/pix2pix-po-pdu/results/hypotheses.csv).
@@ -138,13 +139,13 @@ W~żadnym z~$16$ ustawień, czyli połączeń rozmiaru obrazu, liczby pomiarów 
 
 Pytania badawcze i~rozdziały, które na nie odpowiadają, są następujące.
 \begin{description}
-\item[PB1] Czy błąd obliczeń opartych na próbkowaniu kwantowym jest stabilny między kalibracjami urządzenia w~stopniu pozwalającym wyznaczyć jego korektę eksperymentalnie? (rozdział~\ref{chapter:pdu})
-\item[PB2] Czy korekta wyznaczona dla funkcji referencyjnej poprawia wyniki innych obliczeń wykonywanych na tym samym układzie kubitów? (rozdział~\ref{chapter:pdu})
-\item[PB3] Jak duża jest utrata danych w~reprezentacjach FRQI, NEQR i~LPIQE na symulatorze i~na rzeczywistych urządzeniach oraz w~jakiej postaci i~w~jakim stopniu ogranicza ją funkcja PDU? (rozdział~\ref{chapter:pdu_images})
-\item[PB4] Czy klasyczna sieć generatywna może usunąć błąd pozostały po PDU i~jakim kosztem? (rozdział~\ref{chapter:dl_error_reduction})
-\item[PB5] Jak szum obwodu i~skończona liczba pomiarów wpływają na skuteczność klasyfikacji prowadzonej na wynikach obliczeń kwantowych i~czy przywraca ją redukcja błędów, w~tym korekta wyniku kalibrowana na wzór funkcji PDU? (rozdział~\ref{chapter:classification})
-\item[PB6] Jak odporne na szum rzeczywistego urządzenia jest kodowanie obrazów oparte na sieci neuronowej, jakie składniki ma różnica między wynikiem z~symulatora a~z~urządzenia i~którą jej część może usunąć klasyczna korekta wyniku wyznaczona z~pomiarów? (rozdział~\ref{chapter:learned_encoding})
-\item[PB7] Czy błąd średniokwadratowy obrazu po korekcie PDU osiąga poziom standardowej kompresji stratnej i~ile dają zmiany korekty i~kodowania? (rozdział~\ref{chapter:pdu_images})
+\item[PB1] Czy błąd obliczeń opartych na próbkowaniu kwantowym jest stabilny między kalibracjami urządzenia w~stopniu pozwalającym wyznaczyć jego korektę eksperymentalnie? (rozdział~\ref{chapter:pdu}).
+\item[PB2] Czy korekta wyznaczona dla funkcji referencyjnej poprawia wyniki innych obliczeń wykonywanych na tym samym układzie kubitów? (rozdział~\ref{chapter:pdu}).
+\item[PB3] Jak duża jest utrata danych w~reprezentacjach FRQI, NEQR i~LPIQE na symulatorze i~na rzeczywistych urządzeniach oraz w~jakiej postaci i~w~jakim stopniu ogranicza ją funkcja PDU? (rozdział~\ref{chapter:pdu_images}).
+\item[PB4] Czy klasyczna sieć generatywna może usunąć błąd pozostały po PDU i~jakim kosztem? (rozdział~\ref{chapter:dl_error_reduction}).
+\item[PB5] Jak szum obwodu i~skończona liczba pomiarów wpływają na skuteczność klasyfikacji prowadzonej na wynikach obliczeń kwantowych i~czy przywraca ją redukcja błędów, w~tym korekta wyniku kalibrowana na wzór funkcji PDU? (rozdział~\ref{chapter:classification}).
+\item[PB6] Jak odporne na szum rzeczywistego urządzenia jest kodowanie obrazów oparte na sieci neuronowej, jakie składniki ma różnica między wynikiem z~symulatora a~z~urządzenia i~którą jej część może usunąć klasyczna korekta wyniku wyznaczona z~pomiarów? (rozdział~\ref{chapter:learned_encoding}).
+\item[PB7] Czy błąd średniokwadratowy obrazu po korekcie PDU osiąga poziom standardowej kompresji stratnej i~ile dają zmiany korekty i~kodowania? (rozdział~\ref{chapter:pdu_images}).
 \end{description}
 Tezie~1 odpowiadają pytania PB1 i~PB2, a~tezie~2 pytanie PB4; na pytania PB3, PB5, PB6 i~PB7 rozprawa odpowiada bez tez (podrozdział~\ref{sec:summary:theses}).
 

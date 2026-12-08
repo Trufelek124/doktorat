@@ -15,7 +15,8 @@ Kubit po bramce $\mathrm{H}$ otrzymuje fazę $x$ bramką $R_z(x)$, czeka przez c
 Miarą jest iloraz MSE, po $16$ fazach testowych, do MSE wariantu bez działań (B); poniżej $1$ wariant się opłaca.
 
 Korekcję reprezentują kod powtórzeniowy KP ($5$ kubitów) i~kod powierzchniowy KS3 ($17$ kubitów~\cite{krinner2022realizing}) o~odległości $3$ oraz, w~rodzinie parametrycznej, KS5 o~odległości $5$ ($49$ kubitów), z~dekoderem opartym na skojarzeniu doskonałym o~minimalnej wadze~\cite{higgott_sparse_2025} i~wagami z~dokładnego modelu szumu.
-Obrotu o~dowolny kąt nie da się wykonać na kubicie logicznym bramkami działającymi osobno na kubity kodu~\cite{Faist_2020}, więc fazę wpisuje się na kubicie fizycznym i~koduje (wstrzykuje) jego stan, a~błąd tego kroku nie maleje z~odległością kodu.
+Obrotu logicznego o~dowolny kąt nie da się wykonać bramkami działającymi osobno na kubity kodu (dla KS3 i~KS5:~\cite{eastin_restrictions_2009}), więc fazę wpisuje się na kubicie fizycznym i~koduje (wstrzykuje) jego stan, a~błąd tego kroku nie maleje z~odległością kodu.
+% ŹRÓDŁO (PHD-TS-142): eastin_restrictions_2009, praca oryginalna twierdzenia Eastina-Knilla (kod wykrywający dowolny błąd jednego podukładu nie ma uniwersalnego zbioru bramek transwersalnych; DOI 10.1103/PhysRevLett.102.110502, metadane potwierdzone w Crossref 2026-12-07); dawniej cytowano tu Faist_2020, czyli uogólnienie na korekcję przybliżoną. PHD-TS-144 (2026-12-08): twierdzenie obejmuje KS3 i KS5; KP nie wykrywa błędów X, więc dla niego obowiązuje argument elementarny z eksperymenty/korekcja-mitygacja-redukcja/OPIS.md, w. 117 (iloczyn bramek jednokubitowych przeprowadza stan iloczynowy w iloczynowy, a obrót zadania wymaga stanu splątanego typu GHZ); stąd dopisek w nawiasie.
 KP chroni tylko przed błędami $\mathrm{Z}$ i~$\mathrm{Y}$, jak klasyczny kod powtórzeniowy, a~nie przed dowolnym błędem, ale tu to wystarcza, bo po jedynym obrocie tylko one zmieniają wynik.
 Mitygację reprezentuje ekstrapolacja wykładnicza do zerowego szumu (ZNE, oczekiwanie wydłużane $1$, $3$ i~$5$ razy), a~redukcję korekta błędu odczytu macierzą kalibracyjną (MO), regresja liniowa z~rzutowaniem wyniku na $[0,1]$ (R-L-rzut~\cite{czarnik_error_2021}) i~R-N, czyli tablica typu PDU użyta jako model odpowiedzi przy nieznanym argumencie.
 Wykrywanie kodem KP z~odrzucaniem wykonań, w~których syndrom zmienił się między cyklami (KP-W), koduje stan jak korekcja, lecz wykrytych błędów nie odwraca; w~porównaniu ujęto je w~mitygacji.
@@ -28,14 +29,16 @@ Werdykty hipotez P1--P5 (kryteria sprzed obliczeń: dodatek~\ref{app:results:x11
 \begin{table}[tb]
 \centering
 \caption[Korekcja, mitygacja i~redukcja na jednym zadaniu: zasoby i~iloraz MSE]{Zasoby i~iloraz MSE do B przy $s=1$, $\ncyc=2$, $\nshots=8192$ (symulacja).
-CX: bramki na wykonanie; wykonania: koszt $\nshots$ wyników (w~jednostkach $\nshots$; kalibracja na $15$ serii albo na jedną), nie budżet porównania, równy dla wszystkich; iloraz: mediana i~zakres oczekiwanego ilorazu w~$10$ komórkach realistycznych; wariancja (względem B) i~okno ($s$ z~ilorazem poniżej $1$): dla zestawu median.
+CNOT: bramki na wykonanie; wykonania: koszt $\nshots$ wyników (w~jednostkach $\nshots$; kalibracja na $15$ serii albo na jedną), nie budżet porównania, równy dla wszystkich; iloraz: mediana i~zakres oczekiwanego ilorazu w~$10$ komórkach realistycznych; wariancja (względem B) i~okno ($s$ z~ilorazem poniżej $1$): dla zestawu median.
 Opracowanie własne.}
 \label{tab:pdu:compare}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
+% PHD-TS-142: po zamianie nagłówka CX na CNOT tabela była o 11,9 pt szersza od kolumny tekstu, więc jest skalowana do szerokości tekstu (współczynnik około 0,975).
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrlrllll@{}}
 \toprule
-\textbf{Wariant} & \textbf{Rodzina} & \textbf{Kubity} & \textbf{CX} & \textbf{Wykonania} & \textbf{Wariancja} & \textbf{Iloraz} & \textbf{Zakres} & \textbf{Okno: od} & \textbf{do} \\
+\textbf{Wariant} & \textbf{Rodzina} & \textbf{Kubity} & \textbf{CNOT} & \textbf{Wykonania} & \textbf{Wariancja} & \textbf{Iloraz} & \textbf{Zakres} & \textbf{Okno: od} & \textbf{do} \\
 \midrule
 MO & redukcja & 1 & 0 & 1,07; 2 & 1,20 & 0,77 & 0,63--0,89 & 0,015 & $>5$ \\
 ZNE+MO & połączenie & 1 & 0 & 1,07; 2 & 18,6 & 0,064 & 0,038--0,76 & 0,069 & $>5$ \\
@@ -47,14 +50,15 @@ R-N & redukcja & 1 & 0 & 1,07; 2 & 2,32 & 0,0052 & 0,0038--0,0099 & 0,017 & $>5$
 KP+R-N & połączenie & 5 & 8 & 1,07; 2 & 1,52 & 0,0033 & 0,0020--0,0073 & 0,015 & $>5$ \\
 R-Z & odniesienie & 1 & 0 & 1,07; 2 & 1,27 & 0,0027 & 0,00064--0,0072 & 0,016 & $>5$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 % ŹRÓDŁO tabeli: wyniki/c_tabela_rozprawy.csv, kolumny K1_kubity, K2_cx_na_wykonanie_r2, K3_wykonania_na_N_uzytecznych_wynikow_S15 i _S1, K3_wzrost_wariancji_wzgl_B_s1_r2, iloraz_do_B_s1_r2_mediana_komorek, _min, _max (oczekiwany MSE), okno_dolny_r2, okno_gorny_r2 (zestaw median); wartości zaokrąglone, np. KS3 2,9874 (1,9948--4,4360), okno <0,003--0,1739; ZNE+MO-wykl 0,06377 (0,03821--0,75879); KP-W wykonania 1,4751 = 1/odsetek przyjętych przy s = 1, r = 2 (c_koszty.csv: 0,677915).
 % ŹRÓDŁO wiersza R-L-rzut (nie ma go w c_tabela_rozprawy.csv; policzony tym samym sposobem, sprawdzonym na wierszach R-N, MO i KP+R-N): kubity, CX i wykonania jak R-N (te same 4 węzły kalibracji; OPIS.md, punkt 3.4); c_oczekiwany.csv, normalizacja wykonania, n = 8192, s = 1, r = 2: iloraz_do_B w 10 komórkach (7 migawek i mediany theta = 0,05, 0,15 z wierszy realistyczna, mediany theta = 0 z wierszy siatka): mediana 0,004792, min 0,003521, max 0,26276 (mediany, theta = 0,15); war R-L-rzut / war B przy medianach, theta = 0: 2,1477; c_progi.csv, wykonania, n = 8192, r = 2, R-L-rzut: dolny 0,011617, gorny > 5.
 
 Przy szumie urządzeń (tabela~\ref{tab:pdu:compare}) KS3 zwiększa MSE, a~najmniejszy bez znajomości argumentu daje KP+R-N, przed R-L-rzut i~R-N.
 % ŹRÓDŁO: c_oczekiwany.csv, wykonania, n = 8192, s = 1, r = 2, mediany 10 komórek: KP+R-N 0,003338, R-L-rzut 0,004792, R-N 0,005153 (R-L-rzut lepsza od R-N w 8 z 10 komórek, wszystkich bez przesunięcia fazy; przy theta = 0,15 R-L-rzut 0,26276 wobec R-N 0,00630, co pokazuje zakres w tabeli; zdanie o tym usunięte dla objętości).
-Przy $\ncyc=2$ i~$8$ (rysunek~\ref{fig:pdu:compare}) do $s=0{,}03$--$0{,}05$ wygrywa KP, potem KP-W, a~od $s=0{,}3$ albo $0{,}15$ do $3$ KP+R-N; kody powierzchniowe nie wygrywają w~żadnym punkcie siatki, także przy $\nshots=1024$.
+Przy $\ncyc=2$ i~$8$ (rysunek~\ref{fig:pdu:compare}) do $s=0{,}03$--$0{,}05$ najlepszy jest KP, potem KP-W, a~od $s=0{,}3$ albo $0{,}15$ do $3$ KP+R-N; kody powierzchniowe nie są najlepsze w~żadnym punkcie siatki, także przy $\nshots=1024$.
 % ŹRÓDŁO: c_mapa.csv, kolumna ogółem: wariant (wykonania, n = 8192: r = 2: KP przy s = 0,003--0,03, KP-W 0,05--0,2, KP+R-N 0,3--3, R-L-rzut przy 5; r = 8: KP 0,003--0,05, KP-W 0,07--0,1, KP+R-N 0,15--3, ZNE+MO-rich przy 5; KS3 ani KS5 w kolumnach ogółem: wariant i ogółem: remis przy s > 0 w żadnym wierszu obu normalizacji i obu n); przewaga KP nad KP-W: c_rysunek.csv (poniżej 1% przy r = 2, 0,7--5,4% przy r = 8).
 
 \begin{figure}[tb]
@@ -85,5 +89,5 @@ Hipoteza P5 potwierdziła się: KP+R-N jest lepsze od R-N, lepszej ze składowyc
 % ŹRÓDŁO: c_werdykty.json, H5: pary 20, przedzial_ponizej_1 20, odniesienie R-N, iloraz 0,16179 (Manila, r = 8) -- 0,55946 (Athens, r = 4); c_oczekiwany.csv, wykonania, n = 8192, s = 1, mse: KS3+R-N / R-N w 50 parach (10 komórek, r = 0, 1, 2, 4, 8): 1,1943 (Santiago, r = 1) -- 152,9 (Quito, r = 4); KP+R-N / R-N przy r = 0 w 10 komórkach: 1,035--2,498 (README: 1,04--2,5), przy r = 1--8 w 40 parach: 0,16--0,83.
 
 Wnioski dotyczą tylko zbadanego zakresu: modelu Pauliego bez przesłuchu, wycieku i~dryfu, parametrów urządzeń przeniesionych na $17$ i~$49$ kubitów, mapy połączeń kubitów i~dekodera o~dokładnych wagach, korzystnych dla korekcji, odległości $3$ ($5$ tylko w~rodzinie parametrycznej) i~zadania z~jednym obrotem; wyników kodów nie przenosi się na obwody QCoSamp, w~których faza jest wpisywana w~czasie oczekiwania kubitu odczytu.
-Budżet jest równy co do liczby wykonań, nie czasu (kod przy $\ncyc=0$ trwa $3{,}3$ raza dłużej niż B, ZNE przy $\ncyc=2$ średnio $2{,}6$ raza), a~gdy procesor $49$-kubitowy wykonuje równolegle $49$ kopii wariantu jednokubitowego, prawie wszędzie wygrywa redukcja.
+Budżet jest równy co do liczby wykonań, nie czasu (kod przy $\ncyc=0$ trwa $3{,}3$ raza dłużej niż B, ZNE przy $\ncyc=2$ średnio $2{,}6$ raza), a~gdy procesor $49$-kubitowy wykonuje równolegle $49$ kopii wariantu jednokubitowego, prawie wszędzie najlepsza jest redukcja.
 % ŹRÓDŁO: c_koszty.csv, n = 8192, czas_wykonania_us: r = 0: KP i KS3 17,931, B 5,422 (3,31); r = 2: ZNE 80,686, B 30,510 (2,64); c_parametry.json, q_ref_druga_normalizacja = 49; c_mapa.csv, normalizacja kubity, n = 8192: ogółem MO, R-L albo R-L-rzut we wszystkich punktach s > 0 poza r = 0, s = 0,003 (B).
