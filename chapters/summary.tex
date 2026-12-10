@@ -12,11 +12,13 @@ Weryfikacja tez człon po członie według tabel Pokrycie członów z BRZMIENIA.
 Zmieniając wynik w rozdziale 4--8, poprawić też ten rozdział.
 Pierwszy wyróżnik PDU (decyzja autora z 2026-12-03, wariant W1): dane z urządzeń potwierdzają go tylko dla jednej pary funkcji o tym samym ciągu bramek (analiza przenoszenia), a eksperymenty E3 i E4 świadczą o powtarzalności błędu, nie o rodzinie obwodów.
 Dwie prace, których pierwszym autorem jest S. Raubitzek, nie są wkładem rozprawy; ich wyników nie zalicza się do wyników rozprawy.
-PHD-TS-142 (2026-12-07; wykaz eksperymenty/_build/PHD-TS-142/e/zmiany.md): w tabeli tab:summary:questions (PB5) liczba 11--32 procent zamiast określenia bez liczby; w 9.3 dopowiedzenie o granicy sieci pix2pix (tylko zadanie kodowania i rekonstrukcji, oryginał jako obraz docelowy, obwodów przetwarzających zakodowany obraz nie badano; zgodne ze zdaniami w sec:dl:scope i w akapicie o ograniczeniach w sec:dl:discussion); w 9.4 dwa zdania o zapowiedziach z prac autora połączone w jedno z dopowiedzeniem, co wykonano.
+PHD-TS-142 (2026-12-07; wykaz eksperymenty/_build/PHD-TS-142/e/zmiany.md): w tabeli tab:summary:questions (PB5) liczba 11--32 procent zamiast określenia bez liczby; w 9.3 dopowiedzenie o granicy sieci pix2pix (tylko zadanie kodowania i rekonstrukcji, oryginał jako obraz docelowy, obwodów przetwarzających zakodowany obraz nie badano; zgodne ze zdaniami w sec:dl:scope i w akapicie o ograniczeniach w sec:dl:discussion).
+PHD-TS-150 (2026-12-09): skrócono 9.1 o zdania powtarzające tabelę tab:summary:questions i podsumowania rozdziałów (widmo obrazu, koszt danych uczących sieci; dwa zdania o wyróżnikach PDU orkiestrator przywrócił, ich usunięcie to pytanie do autora, a dwa zdania o korekcie uczonej i addytywnej w rozdziale 7 przywrócono po recenzji PHD-TS-151, bo tabela nie podaje ich zastrzeżeń) i usunięto z 9.4 zdanie o zapowiedziach z prac autora; wykaz w eksperymenty/_build/PHD-TS-150/g/zmiany.md.
+PHD-TS-155 (2026-12-10): skrócono wstęp rozdziału (bez zdania o braku nowych wyników, odsyłacz do tabeli tab:summary:questions z usuniętego akapitu Pytania badawcze w 9.2) i 9.1 (zakres porównania z 4.8 w pierwszym zdaniu akapitu, bez zdania o NEQR, FRQI i LPIQE, które podaje wiersz PB3 tabeli, bez objaśnienia komórek realistycznych i pix2pix, krótsze pierwsze zdanie o rozdziale 8 i dopisek o symulatorze przy przeglądzie szumu); wykaz w eksperymenty/_build/PHD-TS-155/e/zmiany.md.
 }
 
-Rozdział zestawia najważniejsze wyniki rozdziałów~\ref{chapter:pdu}--\ref{chapter:classification}, odnosi je do tez i~pytań badawczych z~podrozdziału~\ref{sec:introduction:theses}, zbiera ograniczenia i~wskazuje kierunki dalszych badań.
-Nie wnosi nowych wyników, a~wyniki symulacji opisują w~nim, jak w~rozdziałach, modele szumu, a~nie urządzenia.
+Rozdział zestawia najważniejsze wyniki rozdziałów~\ref{chapter:pdu}--\ref{chapter:classification}, odnosi je do tez i~pytań badawczych z~podrozdziału~\ref{sec:introduction:theses} (tabela~\ref{tab:summary:questions}), zbiera ograniczenia i~wskazuje kierunki dalszych badań.
+Wyniki symulacji opisują w~nim modele szumu, a~nie urządzenia.
 
 \section{Najważniejsze wyniki}\label{sec:summary:results}
 
@@ -35,36 +37,30 @@ Obalono dwie, w~tym hipotezę, że PDU nie ustępuje żadnej metodzie pokrewnej 
 Dla funkcji przenoszonej przy szumie bez błędów koherentnych regresja liniowa dorównuje PDU albo jest od niej lepsza na $4$ z~$7$ migawek.
 % ŹRÓDŁO: sec:pdu:results (bilans: 14 z 17; H2, A4, C3 w części zakresu; A1, A3, C1 z konstrukcji) i subsec:pdu:results:sim (pdu.tex, zdanie o regresji liniowej: 4 z 7 migawek); pdu-qcosamp-symulator/wyniki/c_wyniki.csv, zadanie O2b, metoda M4a; weryfikacja-liczb/rozdzial-4-x8.csv
 
-Podrozdział~\ref{sec:pdu:compare} porównał w~symulacji korekcję, mitygację i~redukcję błędów na jednym zadaniu, przy modelu szumu Pauliego z~parametrami urządzeń pięciokubitowych.
+Podrozdział~\ref{sec:pdu:compare} porównał w~symulacji korekcję, mitygację i~redukcję błędów na jednym zadaniu, przy budżecie równym co do liczby wykonań, a~nie czasu, i~przy modelu szumu Pauliego z~parametrami urządzeń pięciokubitowych, bez przesłuchu, wycieku i~dryfu.
 Przy natężeniu szumu urządzeń kod powierzchniowy o~odległości $3$ zwiększał MSE w~$40$ z~$40$ par, a~kod powtórzeniowy, który chroni tylko przed błędami zmieniającymi wynik tego zadania, zmniejszał go przy co najmniej jednym cyklu pomiaru syndromu prawie w~całym badanym zakresie natężenia szumu.
 % ŹRÓDŁO: sec:pdu:compare (hipoteza P2: kod powtórzeniowy opłaca się przy 1, 4 i 8 cyklach do końca siatki, przy 2 cyklach do s = 4,85); korekcja-mitygacja-redukcja/wyniki/c_werdykty.json, H2.s_gorny_KP
 % ŹRÓDŁO: sec:pdu:compare (hipoteza P1); korekcja-mitygacja-redukcja/wyniki/c_werdykty.json, H1.pary 40, H1.szkodzi 40; weryfikacja-liczb/rozdzial-4-x11.md, klucze h1:pary, h1:szkodzi
-Tablica typu PDU, użyta bez znajomości argumentu jako model odpowiedzi, miała mniejszy MSE niż ekstrapolacja do zerowego szumu z~korektą błędu odczytu macierzą kalibracyjną w~$30$ z~$30$ par.
+Tablica typu PDU, użyta bez znajomości argumentu jako model odpowiedzi, miała mniejszy MSE niż ekstrapolacja do zerowego szumu z~korektą błędu odczytu macierzą kalibracyjną w~$30$ z~$30$ par, lecz od tablicy lepsze były regresja liniowa z~rzutowaniem ($8$ z~$10$ komórek) i~połączenie kodu powtórzeniowego z~tablicą przy czterech i~ośmiu cyklach ($20$ z~$20$ par).
 % ŹRÓDŁO: sec:pdu:compare (hipoteza P4); wyniki/a_werdykty.json, H4.ii_R-N_lepsza_od_ZNE+MO 30; weryfikacja-liczb/rozdzial-4-x11.csv
-Regresja liniowa z~rzutowaniem była jednak od tej tablicy lepsza w~$8$ z~$10$ komórek, a~połączenie kodu powtórzeniowego z~tablicą, przy czterech i~ośmiu cyklach, było lepsze od samej tablicy w~$20$ z~$20$ par.
 % ŹRÓDŁO: sec:pdu:compare (hipoteza P5: 20 z 20 par); c_werdykty.json, H5.przedzial_ponizej_1
 % ŹRÓDŁO: sec:pdu:compare, tab:pdu:compare; c_oczekiwany.csv, normalizacja wykonania, n = 8192, s = 1, r = 2: R-L-rzut mniejszy niż R-N w 8 z 10 komórek; weryfikacja-liczb/rozdzial-4-x11.md
-Wnioski dotyczą modelu Pauliego bez przesłuchu, wycieku i~dryfu oraz budżetu równego co do liczby wykonań, a~nie czasu.
 
 Rozdział~\ref{chapter:pdu_images} przeniósł PDU na kodowanie i~rekonstrukcję obrazów w~reprezentacji LPIQE, w~której argumentem korekty piksela jest jego intensywność, czyli wielkość odtwarzana.
-W~implementacjach z~pracy~\cite{werner_data_loss_2023} NEQR odtwarzała obrazy na symulatorze bez błędu kosztem $14$ kubitów zamiast $7$, a~FRQI traciła mniej danych niż LPIQE; na urządzeniach obrazy odtworzone z~FRQI i~LPIQE praktycznie nie korelowały z~oryginałem.
-% ŹRÓDŁO: sec:pdui:discussion (odpowiedź na pierwszą część PB3: 14 kubitów zamiast 7; FRQI wobec LPIQE; brak korelacji na urządzeniach), tab:pdui:loss; werner_data_loss_2023; weryfikacja-liczb/rozdzial-5-artykuly.md
 Opublikowane spadki MSE po korekcie, na urządzeniach z~$0{,}321$ do $0{,}026$, mierzą, jeżeli korektę liczono według podanego wzoru z~argumentem oczekiwanym, powtarzalność błędu przy znanym obrazie (podrozdział~\ref{sec:pdui:discussion}).
 % ŹRÓDŁO: tab:pdui:corr, sec:pdui:discussion (akapit Postać korekty); werner_error_reduction_2025 i werner_data_loss_2023; weryfikacja-liczb/rozdzial-5-artykuly.md
 W~symulacji korekta bez znajomości oryginału zmniejszyła MSE $1{,}8$--$16$ razy we wszystkich $16$ komórkach realistycznych, czyli połączeniach rozmiaru obrazu, liczby pomiarów i~modelu szumu o~realistycznym natężeniu.
 % ŹRÓDŁO: subsec:pdui:results:variants, tab:pdui:variants; lpiqe-pdu-pix2pix/results/metrics.csv; weryfikacja-liczb/rozdzial-5.md i .csv (X2a, wariant pdu, komórki realistyczne)
 Współczynnik korelacji z~oryginałem podniosła jednak istotnie tylko w~$9$ z~nich, a~w~$6$ obniżyła (liczby z~jednego losowania kalibracji).
 % ŹRÓDŁO: subsec:pdui:results:variants, sec:pdui:discussion; lpiqe-pdu-pix2pix/results/metrics.csv; weryfikacja-liczb/rozdzial-5.md (X2a: 9 wzrostów, 6 spadków)
-Błąd po tej korekcie był $7{,}8$--$188$ razy większy niż błąd kodeka JPEG o~jakości $50$, a~zmiany korekty i~kodowania zmniejszyły go razem $1{,}5$--$75$ razy, lecz nawet po nich odpowiadał błędowi kodeka JPEG o~jakości najwyżej $31$.
+Błąd po tej korekcie był $7{,}8$--$188$ razy większy niż błąd kodeka JPEG o~jakości $50$, a~zmiany korekty i~kodowania z~tabeli~\ref{tab:pdui:compression} zmniejszyły go razem $1{,}5$--$75$ razy, lecz nawet po nich odpowiadał błędowi kodeka JPEG o~jakości najwyżej $31$.
 % ŹRÓDŁO: subsec:pdui:results:compression, tab:pdui:compression; kompresja-t2/wyniki (X7) i pdu-adaptacje/wyniki (X9); weryfikacja-liczb/rozdzial-5.md i .csv
-Tablica indeksowana częstotliwością wzorca zmniejszała bez znajomości obrazu błąd widma obrazu fazowego, lecz przy skali fazy $1$ widmo skorygowane było lepsze od widma średniego zbioru uczącego tylko w~$4$ z~$10$ komórek realistycznych.
-% ŹRÓDŁO: sec:pdui:summary (ostatnie zdanie podsumowania rozdziału 5: 4 z 10 komórek realistycznych przy skali fazy 1); pdu-algorytmy (X10, część B); weryfikacja-liczb/rozdzial-5.md
 
-Rozdział~\ref{chapter:dl_error_reduction} ocenił w~symulacji sieć pix2pix, klasyczny model translacji obrazu na obraz, zastosowaną po PDU.
+Rozdział~\ref{chapter:dl_error_reduction} ocenił w~symulacji sieć pix2pix zastosowaną po PDU.
 Sieć ma MSE $2{,}5$--$7{,}4$ razy mniejszy niż PDU we wszystkich $16$ komórkach, lecz od obrazu średniego zbioru uczącego jest lepsza w~$8$ z~$10$ komórek obrazów $8\times8$ i~tylko w~$1$ z~$6$ komórek $16\times16$.
 % ŹRÓDŁO: sec:dl:results, sec:dl:discussion, tab:dl:verdicts (H1 10/0/0 i 6/0/0; H2: 8/1/1 i 1/4/1); pix2pix-po-pdu/results/hypotheses.csv; weryfikacja-liczb/rozdzial-6.csv i .md
-Jej MSE jest $1{,}8$--$26$ razy większy niż kodeka JPEG o~jakości $50$, a~dane uczące wymagają $210$--$233$ razy więcej obwodów niż kalibracja PDU.
-% ŹRÓDŁO: sec:dl:discussion (dl_error_reduction.tex, akapit o PB4), subsec:dl:results:cost; metrics.csv, koszt.csv; weryfikacja-liczb/rozdzial-6.csv i .md
+Jej MSE jest $1{,}8$--$26$ razy większy niż kodeka JPEG o~jakości $50$.
+% ŹRÓDŁO: sec:dl:discussion (dl_error_reduction.tex, akapit o PB4); metrics.csv; weryfikacja-liczb/rozdzial-6.csv i .md
 
 Rozdział~\ref{chapter:learned_encoding} zbadał kodowanie obrazów oparte na sieci neuronowej na symulatorze i~w~dwóch przebiegach na $156$-kubitowym procesorze ibm\_fez, w~badaniach prowadzonych ze współautorami nieopublikowanego manuskryptu roboczego.
 Na symulatorze model ma MAE o~$41$--$51\%$ mniejszy niż obraz średni zbioru uczącego, lecz na kaflach lotniczych o~$29$--$38\%$ lepszy od obrazu średniego jest też obraz jednolity, którego piksele mają średnią barwę ocenianego obrazu.
@@ -77,18 +73,19 @@ Korekta uczona zmniejszyła na symulatorze MAE z~$0{,}098$ do $0{,}086$, lecz po
 % ŹRÓDŁO: sec:le:results (0,0984 -> 0,0859; obraz jednolity 0,0833); notka otwierająca rozdziału 7; weryfikacja-liczb/rozdzial-7.csv i .md
 Korekta addytywna, najbliższy odpowiednik PDU, poprawiła na tych zliczeniach zgodność rozkładu z~idealnym, lecz w~pierwszym przebiegu nie bardziej niż sama znajomość typowego rozkładu modelu, a~warianty odwracające zniekształcenie ją pogorszyły.
 % ŹRÓDŁO: sec:le:results (bilans korekt: korekta addytywna wynik warunkowy) i sec:le:discussion (w przebiegu H1 nie bardziej niż sama znajomość typowego rozkładu modelu)
+% PHD-TS-151 (2026-12-09, recenzja skrótów, ustalenie R1-1): dwa zdania o korektach wyniku, usunięte w PHD-TS-150, przywrócono bez zmian, bo tabela tab:summary:questions podaje tylko część korzystną (bez zastrzeżenia o obrazie jednolitym, wyniku warunkowego korekty addytywnej i pogorszenia przez warianty odwracające).
 Uczenie na zaszumionym symulatorze i~dostrajanie na urządzeniu dały wyniki nierozstrzygnięte.
 
-Rozdział~\ref{chapter:classification} zbadał klasyfikator z~odczytem fazowym, opisany w~nieopublikowanym manuskrypcie roboczym, na zaszumionym symulatorze i~na zapisanych pomiarach z~procesora ibm\_fez, a~w~symulacji także klasyfikację cyfr odtworzonych z~pomiarów.
-Odczyt fazowy jest odporny na szum, który skraca wektor Blocha bez zmiany jego kierunku (dla dokładnych prawdopodobieństw wykazali to wcześniej LaRose i~Coyle~\cite{larose_robust_2020}): w~przeglądzie szumu dokładność wynosi od $0{,}758$ do $0{,}815$, choć średni promień maleje od $0{,}99$ do $0{,}25$.
+Rozdział~\ref{chapter:classification} zbadał klasyfikator z~odczytem fazowym, opisany w~nieopublikowanym manuskrypcie roboczym, a~w~symulacji także klasyfikację cyfr odtworzonych z~pomiarów.
+Odczyt fazowy jest odporny na szum, który skraca wektor Blocha bez zmiany jego kierunku (dla dokładnych prawdopodobieństw wykazali to wcześniej LaRose i~Coyle~\cite{larose_robust_2020}): w~przeglądzie szumu na symulatorze dokładność wynosi od $0{,}758$ do $0{,}815$, choć średni promień maleje od $0{,}99$ do $0{,}25$.
 % ŹRÓDŁO: sec:cls:results, fig:cls:noise-results; weryfikacja-liczb/rozdzial-8.csv i .md (przegląd szumu)
 W~symulacji regresja całego wektora Blocha odzyskuje w~trzech modelach wieloblokowych od $75$ do $100\%$ dokładności utraconej przy najsłabszym odstrojeniu obniżającym ją o~co najmniej $0{,}05$, a~funkcja błędu fazy, najbliższa funkcji PDU, od $11$ do $32\%$.
 % ŹRÓDŁO: sec:cls:results, fig:cls:recovery, tab:cls:pdu-recovery; weryfikacja-liczb/rozdzial-8.csv i .md
 Depolaryzacji żadna z~korekt nie odwraca, a~na zapisanych pomiarach z~urządzenia poprawy dokładności nie wykazano.
-W~klasyfikacji obrazów korekta PDU podniosła dokładność klasyfikatora uczonego na oryginałach w~$11$ z~$16$ komórek, a~sieć po PDU podniosła ją dalej w~$6$ z~$16$.
+W~klasyfikacji obrazów korekta PDU podniosła dokładność klasyfikatora konwolucyjnego uczonego na oryginałach w~$11$ z~$16$ komórek, a~sieć po PDU podniosła ją dalej w~$6$ z~$16$.
 Punktem odniesienia były jednak obrazy odtworzone bez korekty, o~dokładności bliskiej wyboru losowego, a~dla obrazów $8\times8$ większą część zysku PDU dawało samo przeskalowanie.
 % ŹRÓDŁO: sec:cls:results, subsec:cls:results:images, tab:cls:images; klasyfikacja-obrazow/results/hypotheses.csv, H1a 11/0/5, H2 6/0/10; weryfikacja-liczb/rozdzial-8-x3.csv i .md
-Dla klasyfikatora uczonego na obrazach odtworzonych korzyści z~redukcji nie wykazano.
+Dla klasyfikatora konwolucyjnego uczonego na obrazach odtworzonych korzyści z~redukcji nie wykazano.
 Testy zaplanowane przed obliczeniami nie rozstrzygnęły, czy klasyfikator lepiej chroni korekta, czy uczenie na zaszumionym symulatorze, a~sam klasyfikator, prawie zawsze słabszy od sieci MLP, służył jako układ badawczy.
 % ŹRÓDŁO: sec:cls:summary (ostatnie zdania podsumowania rozdziału 8) i sec:cls:results (punkt odniesienia H1a: dokładność obrazów odtworzonych bez korekty 0,100--0,202)
 
@@ -99,6 +96,8 @@ Akapity Teza 1 i Teza 2 dostosowano do tych brzmień: rozliczenie idzie zdanie p
 Żadnej liczby ani wiersza ŹRÓDŁO nie zmieniono, nie dodano i nie usunięto (kontrola: eksperymenty/_build/PHD-TS-139/a/kontrola_92.py). Zmienione zdania tych dwóch akapitów są do wglądu autora: eksperymenty/_build/PHD-TS-139/a/zmiany.md.
 Jeśli autor zmieni brzmienia tez, te dwa akapity trzeba dostosować ponownie.
 PHD-TS-145 (2026-12-08, decyzja autora: zdanie zastrzeżenia): w akapicie Teza 2 zdanie o przedziale komórki Nairobi złagodzono (przedział leży poniżej 1 tylko z pierwszym losowaniem, w którym kalibracja PDU jest ta sama co dla obrazów uczących; bez niego sięga 1); liczby 0,980 [0,965; 0,996] bez zmian; wykaz eksperymenty/_build/PHD-TS-145/a/zmiany.md.
+PHD-TS-147 (2026-12-09, decyzja autora: Tak, opisz; bez niezależnej recenzji): w akapicie Teza 1 po zdaniu o wielu godzinach dopisano zdanie o tablicy z ostatniej serii przed zmianą deklarowanych błędów odczytu (199 z 201 par, mediana odstępu 28 h, 60 par po ponad 72 h; zakres i zastrzeżenie o kalibracji fizycznej jak w 4.7), przeliczone niezależnie od danych pierwotnych; zdanie-ocena o postaci słabszej bez zmian; wykaz eksperymenty/_build/PHD-TS-147/a/zmiany.md.
+PHD-TS-155 (2026-12-10): skrócono 9.2 o akapit Pytania badawcze (odsyłacz do tabeli tab:summary:questions jest we wstępie rozdziału; tabela stoi w tym samym miejscu źródła), a w wierszu PB5 tabeli dopisano, że wynik klasyfikacji obrazów pochodzi z symulacji (jak w sec:cls:summary); akapity Teza 1 i Teza 2 bez zmian; wykaz w eksperymenty/_build/PHD-TS-155/e/zmiany.md.
 }
 
 \paragraph{Teza 1.}
@@ -107,6 +106,8 @@ Pierwsze zdanie tezy pokrywają eksperymenty z~ponownym wykonaniem obwodów, na 
 Tablicę wyznaczano jednak na korygowanych obwodach, więc wyniki świadczą o~powtarzalności błędu.
 Słowa tezy o~wielu godzinach opierają się na zależności ilorazu MSE od czasu, który upłynął od wyznaczenia tablicy: jego mediana wynosi $0{,}16$--$0{,}19$ do $12$~godzin i~$0{,}28$ później, bez istotnego trendu (rysunek~\ref{fig:pdu:time}), lecz po $12$~godzinach jest tylko $7$ serii z~trzech przebiegów.
 % ŹRÓDŁO: sec:pdu:results, subsec:pdu:results:one, tab:pdu:app:time; b5_czas.tsv, klucze C2:<przedział>:mediana (0,190 / 0,187 / 0,160 / 0,165 / 0,275) i C2:grupy_po_12h (7 serii, 3 grupy); rozdzial-4-dane.md, punkt 8
+Szersze oparcie daje im tablica z~ostatniej serii przed zmianą deklarowanych błędów odczytu, która zmniejszyła MSE pierwszej serii po tej zmianie w~$199$ z~$201$ par, po odstępie w~medianie $28$~h, w~$60$ parach ponad $72$~h (te same obwody i~urządzenia), choć zmiana tych błędów nie musi oznaczać kalibracji fizycznej.
+% ŹRÓDŁO (PHD-TS-147, 2026-12-09): sec:pdu:results (akapit po bilansie); eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/a/s06_z4_wynik.txt, część 2, w. 30--35 (201 par, iloraz > 1 w 2, mediana odstępu 28,3 h, 60 par przy odstępie ponad 72 h); niezależne przeliczenie od danych pierwotnych: eksperymenty/_build/PHD-TS-147/a/przelicz.out, części 2 i 3 (iloraz < 1 w 199 z 201 par; mediana odstępu między początkami serii 28,35 h; pary na siedmiu urządzeniach pięciokubitowych, od 23.05.2021 do 10.01.2022; result0 + result1 = 1024 we wszystkich wierszach); zastrzeżenie o kalibracji fizycznej: podrozdział sec:pdu:discussion.
 Wyniki te potwierdzają więc stabilność błędu w~postaci słabszej: korekta pozostawała korzystna w~badanych seriach, ale dane nie rozstrzygają, czy błąd jest stały w~całym okresie między kalibracjami.
 
 Drugie zdanie opiera się na analizie przenoszenia (dodatek~\ref{app:results:pdu5}), która dotyczy jednej pary funkcji, siedmiu urządzeń z~2021~r. i~$1024$ powtórzeń obwodu, z~tablicą z~serii zakończonej w~medianie $1{,}4$~min przed korygowaną.
@@ -145,9 +146,6 @@ Wyniki potwierdzają tezę~2 w~podanym zakresie: dla obrazów cyfr (w~drugim zda
 % ŹRÓDŁO: sec:dl:scope i sec:dl:summary (obrazy cyfr, skala fazy 1, szum stały w czasie); sec:dl:discussion (jedna architektura i jeden zestaw hiperparametrów, bez strojenia)
 Pierwsze zdanie tezy stwierdza przy tym zysk względem samej PDU, a~nie względem obrazu średniego, do którego wyznaczenia pomiar nie jest potrzebny, ani względem tej samej sieci uczonej bez PDU.
 
-\paragraph{Pytania badawcze.}
-Odpowiedzi na pytania badawcze z~podrozdziału~\ref{sec:introduction:theses} zestawia tabela~\ref{tab:summary:questions}.
-
 \begin{table}[!tb]
 \centering
 \caption[Odpowiedzi na pytania badawcze]{Odpowiedzi na pytania badawcze z~podrozdziału~\ref{sec:introduction:theses}.
@@ -158,7 +156,7 @@ Opracowanie własne.}
 \toprule
 & \textbf{Pytanie w~skrócie} & \textbf{Odpowiedź} & \textbf{Gdzie} \\
 \midrule
-PB1 & Czy błąd jest stabilny między kalibracjami na tyle, by wyznaczyć korektę eksperymentalnie? & Twierdząca w~postaci słabszej: tablica wyznaczona raz zmniejszała MSE w~badanych seriach do $21{,}8$~godziny, lecz dane nie rozstrzygają, czy błąd jest stały w~całym okresie między kalibracjami. & \ref{sec:pdu:discussion} \\
+PB1 & Czy błąd jest stabilny między kalibracjami na tyle, by wyznaczyć korektę eksperymentalnie? & Twierdząca w~postaci słabszej: tablica wyznaczona raz zmniejszała MSE w~badanych seriach do $21{,}8$~godziny i~w~$199$ z~$201$ par po zmianie deklarowanych błędów odczytu, lecz dane nie rozstrzygają, czy błąd jest stały w~całym okresie między kalibracjami. & \ref{sec:pdu:discussion} \\
 \addlinespace
 PB2 & Czy korekta funkcji referencyjnej poprawia inne obliczenia na tym samym układzie kubitów? & Warunkowa: na urządzeniach tak dla jednej pary funkcji o~tym samym ciągu bramek, z~tablicą sprzed minut lub godzin; suma tablic dwóch rejestrów zwiększała błąd, a~w~symulacji przy innej budowie obwodu przenoszenie słabnie. & \ref{sec:pdu:discussion} \\
 \addlinespace
@@ -166,11 +164,11 @@ PB3 & Jaka jest utrata danych w~FRQI, NEQR i~LPIQE i~w~jakim stopniu ogranicza j
 \addlinespace
 PB4 & Czy sieć generatywna usuwa błąd pozostały po PDU i~jakim kosztem? & Z~dwunastu hipotez trzy potwierdzono, dwie częściowo, a~siedem obalono: sieć zmniejsza błąd PDU, lecz w~żadnej komórce nie wykazano jej przewagi zarazem nad obrazem średnim i~nad siecią bez PDU, a~dane uczące wymagają $210$--$233$ razy więcej obwodów niż kalibracja PDU. & \ref{sec:dl:discussion} \\
 \addlinespace
-PB5 & Jak szum i~skończona liczba pomiarów wpływają na klasyfikację i~czy przywraca ją redukcja błędów? & Warunkowa: szum zmienia decyzję, gdy zmienia kierunek wektora Blocha albo skraca go do wielkości niepewności statystycznej. W~symulacji zmianę kierunku usuwa w~dużej części regresja całego wektora, a~funkcja błędu fazy, najbliższa PDU, odzyskuje przy odstrojeniu na poziomie progowym $11$--$32\%$ utraconej dokładności; utraty czystości stanu nie odwraca żadna korekta, a~na urządzeniu poprawy nie wykazano. Redukcja błędów obrazów podnosiła dokładność klasyfikatora uczonego na oryginałach, a~dla uczonego na obrazach odtworzonych korzyści nie wykazano. & \ref{sec:cls:discussion} \\
+PB5 & Jak szum i~skończona liczba pomiarów wpływają na klasyfikację i~czy przywraca ją redukcja błędów? & Warunkowa: szum zmienia decyzję, gdy zmienia kierunek wektora Blocha albo skraca go do wielkości niepewności statystycznej. W~symulacji zmianę kierunku usuwa w~dużej części regresja całego wektora, a~funkcja błędu fazy, najbliższa PDU, odzyskuje przy odstrojeniu na poziomie progowym $11$--$32\%$ utraconej dokładności; utraty czystości stanu nie odwraca żadna korekta, a~na urządzeniu poprawy nie wykazano. W~symulacji redukcja błędów obrazów podnosiła dokładność klasyfikatora konwolucyjnego uczonego na oryginałach, a~dla uczonego na obrazach odtworzonych korzyści nie wykazano. & \ref{sec:cls:discussion} \\
 \addlinespace
 PB6 & Jak odporne na szum urządzenia jest kodowanie oparte na sieci neuronowej, z~czego składa się różnica względem symulatora i~co usuwa korekta wyniku? & Mało odporne: na urządzeniu MAE rośnie o~$28\%$ i~na wszystkich $10$ obrazach przekracza błąd obrazu jednolitego. Z~tego błędu $78\%$ to błąd modelu w~warunkach uczenia, $3\%$ szum próbkowania, a~$19\%$ szum urządzenia. Na symulatorze błąd zmniejszyła tylko korekta uczona (na zliczeniach z~urządzenia niesprawdzona). & \ref{sec:le:discussion} \\
 \addlinespace
-PB7 & Czy MSE po PDU osiąga poziom kompresji stratnej i~ile dają zmiany korekty i~kodowania? & Negatywna (symulator): MSE po PDU jest $7{,}8$--$188$ razy większy niż kodeka JPEG o~jakości $50$, a~po zmianach korekty i~kodowania, które zmniejszają go $1{,}5$--$75$ razy, odpowiada kodekowi JPEG o~jakości najwyżej $31$. & \ref{subsec:pdui:results:compression} \\
+PB7 & Czy MSE po PDU osiąga poziom kompresji stratnej i~ile dają zmiany korekty i~kodowania? & Negatywna (symulator): MSE po PDU jest $7{,}8$--$188$ razy większy niż kodeka JPEG o~jakości $50$, a~po zmianach korekty i~kodowania z~tabeli~\ref{tab:pdui:compression}, które zmniejszają go $1{,}5$--$75$ razy, odpowiada kodekowi JPEG o~jakości najwyżej $31$. & \ref{subsec:pdui:results:compression} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -194,31 +192,24 @@ Symulacje z~podrozdziałów~\ref{subsec:pdu:results:sim} i~\ref{subsec:pdu:resul
 \paragraph{Obrazy i~modele uczone.}
 Badano małe obrazy: cyfry $8\times8$ i~$16\times16$, te drugie tylko w~symulacji, a~w~rozdziale~\ref{chapter:learned_encoding} kafle lotnicze, oceniane na zbiorach od $10$ do $16$ kafli z~dwóch scen.
 % ŹRÓDŁO: sec:pdui:discussion (akapit Ograniczenia); par:le:validity (od 10 do 16 kafli z dwóch scen)
-Dane uczące pochodziły z~jednego losowania pomiarów i~jednego podziału, a~sieć pix2pix badano w~jednej architekturze, bez strojenia, wyłącznie w~zadaniu kodowania i~rekonstrukcji (bez obwodu przetwarzającego zakodowany obraz), z~oryginałem jako obrazem docelowym.
+Dane uczące pochodziły z~jednego losowania pomiarów i~jednego podziału, a~sieć pix2pix badano w~jednej architekturze, bez strojenia, z~oryginałem jako obrazem docelowym, w~zadaniu kodowania i~rekonstrukcji, także po kilku prostych operacjach na obrazie $8\times8$ (podrozdział~\ref{par:dl:operation}).
+% PHD-TS-148 (2026-12-09; wykaz eksperymenty/_build/PHD-TS-148/a/zmiany.md): dawniej „..., bez strojenia, wyłącznie w~zadaniu kodowania i~rekonstrukcji (bez obwodu przetwarzającego zakodowany obraz), z~oryginałem jako obrazem docelowym.”; zakres zawężony po opisaniu eksperymentu X15 w akapicie par:dl:operation i dodatku app:results:x15 (symulacja; sześć operacji o wyniku znanym klasycznie, dołączanych po barierze tuż przed pomiarem i cofanych klasycznie, najwyżej 28 dodanych bramek dwukubitowych w hipotezach; rozdzial-6-x15.csv, klucze n:ops, n:maxdod).
 % PHD-TS-142 (2026-12-07): dopowiedzenie o granicy metody, bez liczb; sec:dl:scope (tylko zadanie kodowania i rekonstrukcji, bez przetwarzania zakodowanego obrazu), akapit o ograniczeniach w sec:dl:discussion (dla obwodu przetwarzającego zakodowany obraz sieci nie badano) i sec:dl:protocol (obrazem docelowym jest zawsze oryginał).
 Oba przebiegi kodowania opartego na sieci neuronowej wykonano jednokrotnie, na jednym urządzeniu i~z~jednym ziarnem uczenia.
 W~rozdziale~\ref{chapter:classification} budowę modeli wybierano na zbiorze testowym, a~wyniki z~urządzenia obejmują sto próbek i~jeden przebieg kalibracyjny na model.
 % ŹRÓDŁO: par:le:validity (jedno ziarno treningu, jednokrotne wykonanie obu przebiegów na jednym urządzeniu); sec:cls:discussion, akapit o ograniczeniach (sto próbek, jeden przebieg kalibracyjny na model, budowa modeli wybierana na zbiorze testowym)
 
 \paragraph{Znajomość argumentu.}
-PDU wymaga argumentu znanego w~chwili korekty (założenie~\ref{itm:pdu:Z7}), więc przy kodowaniu obrazu korekta bez znajomości oryginału traci indeksowanie znanym argumentem.
-Opublikowane wyniki korekty obrazów na urządzeniach (rozdział~\ref{chapter:pdu_images}) mierzą, jeżeli korektę liczono według podanego wzoru, powtarzalność błędu przy znanym obrazie, a~wnioski o~skuteczności korekty obrazów opierają się na symulacji.
+PDU wymaga argumentu znanego w~chwili korekty (założenie~\ref{itm:pdu:Z7}), więc przy kodowaniu obrazu korekta bez znajomości oryginału traci indeksowanie znanym argumentem, a~wnioski o~skuteczności korekty obrazów opierają się na symulacji.
 
 \section{Kierunki dalszych badań}\label{sec:summary:future}
 
 \agentinfo{
 Kierunki z pracy raubitzek_quantum_noise (rozszerzenie modelu szumu na układy wielokubitowe, wbudowanie diagnostyki łamania symetrii w schematy odporne na błędy) celowo pominięto (PHD-TS-137): praca nie jest wkładem rozprawy i jest omawiana tylko w sekcji 3.5. DO DECYZJI AUTORA, czy mają się tu znaleźć.
 Eksperymenty wymienione niżej są propozycjami z akapitów Perspektywy rozdziałów 4 i 6--8; każdy wymaga akceptacji autora (etap 1: opis w OPIS.md).
+PHD-TS-148 (2026-12-09): w ograniczeniach 9.3 zawężono zdanie o sieci pix2pix; 9.1 i 9.2 bez zmian.
+PHD-TS-150 (2026-12-09): usunięto zdanie o zapowiedziach z prac autora (platformy fotoniczne, przetwarzanie obrazu w stanie zakodowanym, inne urządzenia i większe obrazy), bo zakres pracy wobec nich podają 1.3 i 5.1; wykaz w eksperymenty/_build/PHD-TS-150/g/zmiany.md.
+PHD-TS-155 (2026-12-10): skrócono 9.3 (w akapicie Znajomość argumentu bez powtórzonego z 9.1 zastrzeżenia o opublikowanych wynikach korekty obrazów; dwa zdania połączono) i 9.4 (lista propozycji jako jeden akapit, wszystkie propozycje zostają); wykaz w eksperymenty/_build/PHD-TS-155/e/zmiany.md.
 }
 
-Rozdziały~\ref{chapter:pdu} i~\ref{chapter:dl_error_reduction}--\ref{chapter:classification} proponują eksperymenty na symulatorze i~na zachowanych danych:
-\begin{itemize}
-\item dla PDU: korektę składnika o~podwojonej częstotliwości tablicą funkcji referencyjnej z~poprzedniego okresu deklarowanych błędów odczytu, wygładzanie tablicy oraz symulację powolnego dryfu i~zmian szumu różnych dla kubitów (podrozdział~\ref{sec:pdu:discussion});
-\item dla sieci po PDU: połączenie sieci i~regresji ze zmianami kodowania z~rozdziału~\ref{chapter:pdu_images} oraz sprawdzenie modeli uczonych raz przy szumie zmieniającym się w~czasie (podrozdział~\ref{sec:dl:discussion});
-\item dla kodowania opartego na sieci neuronowej: korektę uczoną zastosowaną do zapisanych zliczeń z~procesora ibm\_fez i~kontrolne uczenie konfiguracji badanej na urządzeniu bez szumu i~przy depolaryzacji bliskiej zmierzonej (podrozdział~\ref{sec:le:discussion});
-\item dla klasyfikacji: porównanie korekty całego wektora Blocha z~uczeniem na zaszumionym symulatorze przy samej depolaryzacji (podrozdział~\ref{sec:cls:discussion}).
-\end{itemize}
-
-Prace autora zapowiadały ponadto uruchomienie kodowania LPIQE i~korekty na fotonicznych komputerach kwantowych, przetwarzanie obrazu w~stanie zakodowanym~\cite{werner_data_loss_2023,werner_error_reduction_2025} oraz sprawdzenie korekty na innych urządzeniach i~dla większych obrazów~\cite{werner_error_reduction_2025}; z~tych zapowiedzi rozprawa wykonała tylko ostatnią, i~to wyłącznie dla obrazów $16\times16$ w~symulacji z~szumem.
-% PHD-TS-142 (2026-12-07): dwa zdania o zapowiedziach połączono w jedno z dopowiedzeniem, co z nich wykonano; treść i cytowania bez zmian (sprawdzenie korekty na innych urządzeniach i dla większych obrazów zapowiada praca werner_error_reduction_2025).
-% ŹRÓDŁO: artykuły/PROCS_KES2023_LATEX_Template/k23-558.tex, w. 213 i 592; artykuły/CoDIT_2025_final_paper/root.tex, w. 75, 90, 134, 424
+Rozdziały~\ref{chapter:pdu} i~\ref{chapter:dl_error_reduction}--\ref{chapter:classification} proponują eksperymenty na symulatorze i~na zachowanych danych: dla PDU korektę składnika o~podwojonej częstotliwości tablicą funkcji referencyjnej z~poprzedniego okresu deklarowanych błędów odczytu, wygładzanie tablicy oraz symulację powolnego dryfu i~zmian szumu różnych dla kubitów (podrozdział~\ref{sec:pdu:discussion}); dla sieci po PDU połączenie sieci i~regresji ze zmianami kodowania z~rozdziału~\ref{chapter:pdu_images} oraz sprawdzenie modeli uczonych raz przy szumie zmieniającym się w~czasie (podrozdział~\ref{sec:dl:discussion}); dla kodowania opartego na sieci neuronowej korektę uczoną zastosowaną do zapisanych zliczeń z~procesora ibm\_fez i~kontrolne uczenie konfiguracji badanej na urządzeniu bez szumu i~przy depolaryzacji bliskiej zmierzonej (podrozdział~\ref{sec:le:discussion}); dla klasyfikacji porównanie korekty całego wektora Blocha z~uczeniem na zaszumionym symulatorze przy samej depolaryzacji (podrozdział~\ref{sec:cls:discussion}).
