@@ -1,90 +1,276 @@
 % !TeX root = ./../main.tex
 
-\section{Rozbieżności źródeł do rozdziału~\ref{chapter:pdu_images}}\label{app:results:pdui:src}
+\section{Prace źródłowe, zachowany kod i symulacja protokołu (do rozdziału~\ref{chapter:pdu_images})}\label{app:results:pdui:src}
 \agentinfo{
-Sekcja utworzona w zadaniu PHD-TS-44 (2026-11-29) dla rozdziału 5 (sekcja 5.4 i podrozdziały 5.5.1--5.5.4); wiersz input dla tego pliku dopisuje orkiestrator w pliku chapters/appendix_results.tex, w kolejności rozdziałów.
-Liczby ze wskazaniem miejsca w źródle: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-5-artykuly.md}.
-Zmiana orkiestratora (2026-11-29): z tabeli tab:pdui:app:discrepancies usunięto ocenę, że p-wartość r_S w pracy KES (równa współczynnikowi) to prawdopodobnie błąd przepisania; to hipoteza do potwierdzenia przez autora i współautorów, a tekst drukowany podaje tylko fakt. Dopóki autor nie zdecyduje inaczej, nie pisać w tekście drukowanym, że opublikowane prace zawierają błąd; rozbieżności opisywać jako różnice między źródłami.
-Poprawki po recenzji \agentref{eksperymenty/recenzje/rozdzial-5-sekcje-5.1-5.5.4.md} (zadanie PHD-TS-107, 2026-11-29): uśrednianie p-wartości oznaczone jako interpretacja własna (praca CoDIT o nim nie pisze); interpretacja o wspólnym zbiorze pomiarów U2 i U3 oznaczona w tekście z danymi przeciwnymi; w tabeli rozbieżności dodano wiersze o korelacjach przed korektą w U3, o tabeli korelacji 16x16, o rozmiarze tablicy PDU i uzupełniono wiersze o węzłach, odchyleniu i symulatorze; wykaz zmian \agentref{eksperymenty/_build/PHD-TS-107/a/zmiany.md}.
-Liczności zgodne z p-wartościami: obliczenie własne skryptem \agentref{eksperymenty/_build/PHD-TS-44/robocze/liczebnosc_z_p.py} (wynik w pliku liczebnosc_z_p.txt w tym samym katalogu); test dwustronny dla r Pearsona i r_S Spearmana z rozkładu t, dla tau Kendalla przybliżenie normalne.
+Sekcja utworzona w zadaniu PHD-TS-44 (2026-11-29) dla rozdziału 5 (sekcja 5.4 i podrozdziały 5.5.1--5.5.5); wiersz input dla tego pliku jest w pliku chapters/appendix_results.tex.
+Decyzja autora 2026-12-14: wariant C (PHD-TS-167) z notatki decyzyjnej \agentref{eksperymenty/przeglad-previous-experiments/notatka-obwod-lpiqe/notatka-decyzyjna-lpiqe.pdf}: sekcja podaje rozbieżności między pracami KES i CoDIT, z rozstrzygnięciem z zachowanego kodu prac (repozytorium previous_experiments/LPIQE-and-PDU, commit 81bcc49 z 2023-03-03) i zapisanych danych tam, gdzie je rozstrzygają, tabelę tab:pdui:app:corr przeniesioną z rozdziału 5 (dawna tab:pdui:corr, kod według eksperymenty/_build/PHD-TS-167/p/DLA-POZOSTALYCH.md, punkt 3) oraz werdykty i średnie symulacji protokołu prac (eksperyment X17, \agentref{eksperymenty/lpiqe-protokol-prac/OPIS.md}; zasady pisania w \agentref{eksperymenty/_indeks/WYNIKI.md}, część X17, punkty (a)--(h)); wykaz zmian, usunięte zdania i pytania: \agentref{eksperymenty/_build/PHD-TS-167/d/zmiany.md}; tytuł sekcji zmieniony z Rozbieżności źródeł do rozdziału 5 (do wglądu autora).
+Liczby: z prac według \agentref{eksperymenty/weryfikacja-liczb/rozdzial-5-artykuly.md}; z zapisanych danych skryptami eksperymenty/_build/PHD-TS-167/d/inwentarz_d.py i d/srednie_d.py (wyniki inwentarz_d.out i srednie_d.out w tym samym katalogu), z pliku x17_odniesienie.json i ze zrzutu arkusza statistics.xlsx (eksperymenty/przeglad-previous-experiments/robocze-LPIQE-and-PDU/statistics_xlsx_dump.txt).
+Zmiana orkiestratora (2026-11-29), nadal obowiązuje: nie pisać w tekście drukowanym, że opublikowane prace zawierają błąd; rozbieżności opisywać jako różnice między źródłami, a ustalenia z kodu i danych jako opis tego, co kod buduje i co dane zawierają, bez ocen (słowa wykluczone: ZLECENIE PHD-TS-167, punkt 4.2); w druku bez etykiety X17 i bez liter K i Z obwodów symulacji.
+Wcześniejsze zmiany: PHD-TS-107 (\agentref{eksperymenty/_build/PHD-TS-107/a/zmiany.md}), PHD-TS-160 (wzorzec krótki; eksperymenty/_build/PHD-TS-160/c/zmiany.md i poprawki/r2/zmiany.md).
+Liczności zgodne z p-wartościami: obliczenie własne skryptem \agentref{eksperymenty/_build/PHD-TS-44/robocze/liczebnosc_z_p.py} (wynik liczebnosc_z_p.txt w tym samym katalogu); test dwustronny dla r Pearsona i r_S Spearmana z rozkładu t, dla tau Kendalla przybliżenie normalne.
+}
+\agenttaskDONE{
+Pytania do autora (PHD-TS-44), rozbieżności źródeł rozdziału 5: (1) przypisanie MSE 0,188 i sigma 0,278 oraz zestawu r 0,948853, r_S 0,811244, tau 0,699095 do eksperymentu; (2) sposób agregacji współczynników i p-wartości; (3) liczba i pochodzenie obrazów 8x8 i 16x16; (4) urządzenie Oslo i wspólny zbiór pomiarów U2 i U3; (5) model szumu, próbkowanie i liczba pomiarów symulatora; (6) początek osi czasu na wykresie MSE z urządzenia Nairobi.
+Rozstrzygnięte 2026-12-14 (PHD-TS-167) z zachowanego kodu prac i zapisanych danych: (1) obie wielkości pochodzą z obrazów 16x16 z symulatora (660 i 630 wyników); (2) średnie arytmetyczne współczynników i p-wartości pojedynczych wyników (formuły AVERAGE w zrzucie arkusza); (3) cztery obrazy 8x8 i trzy 16x16 (pochodzenie i licencja grafik 16x16 zostają otwarte, zadanie niżej); (4) Oslo: 2 wyniki z 15.02.2023; MSE 0,321 i sigma 0,533 w obu pracach to średnie tych samych 330 wyników z urządzeń; (5) symulator w chmurze bez modelu szumu, z próbkowaniem, 32 000 pomiarów w wynikach ze zliczeniami (z raportu z przeglądu, P5); (6) od kalibracji funkcji PDU (34,3--62,2 min; p/nairobi_czas.out).
 }
 \agenttask{
-Pytania do autora (PHD-TS-44), rozbieżności źródeł rozdziału 5; odpowiedzi zmieniają tabelę tab:pdui:app:discrepancies, tabelę tab:pdui:corr i podrozdziały 5.5.2--5.5.4.
-(1) Którego eksperymentu dotyczą wartości MSE 0,188 i sigma 0,278 (KES: obrazy 8x8 na symulatorze; CoDIT: obrazy 16x16 na symulatorze) oraz zestaw współczynników r 0,948853, r_S 0,811244, tau 0,699095 z wartościami przed korektą rzędu 1e-4 (KES: obrazy 8x8 na urządzeniach; CoDIT: obrazy 16x16 na symulatorze)?
-Materiał do pytania (1) z recenzji PHD-TS-63 (rozdzial-5-sekcje-5.1-5.5.4, D12 i I3): odczyt wykresów CoDIT imgs/stats/mse_simulator.png i stdde_simulator.png (przybliżony, skrypt eksperymenty/_build/PHD-TS-63/a/odczyt_symulator.py) daje przed korektą MSE 0,189--0,204 (średnia po kolumnach 0,197) i odchylenie 0,283--0,305 (0,294), po korekcie 0,006--0,010 i 0,071--0,093; podana średnia odchylenia przed korektą (0,278) leży poniżej najmniejszej wartości na wykresie, choć CoDIT pisze o jednym eksperymencie ze 100 przebiegami, a maksima wykresów (0,204 i 0,305) pokrywają się z maksimami LPIQE w U1 według KES (0,205 i 0,305); ponadto tekst CoDIT opisuje tabelę korelacji dla symulatora z trzema parami kolumn (w tym odtworzony--skorygowany: r około 0,19, tau 0,25, r_S 0,33), a grafika 16x16.PNG ma dwie pary, identyczne we wszystkich trzech wersjach artykułu.
-(2) Jak agregowano współczynniki korelacji i p-wartości w tabelach: średnie wyników dla pojedynczych obrazów czy jeden test dla pikseli wszystkich obrazów łącznie? (Podpis tabeli 8x8 w CoDIT mówi divided by images tested, ale tabela nie jest podzielona na obrazy; o uśrednianiu praca nie pisze.)
-(3) Ile obrazów 8x8 użyto w pracy KES i czy były to te same cztery obrazy co w pracy CoDIT; ile było obrazów 16x16 i skąd pochodzą grafiki twarzy postaci z gier (licencja; rysunków obrazów 16x16 nie przeniesiono do rozprawy)?
-(4) Czy urządzenie Oslo było używane w eksperymencie z korektą i czy korygowano te same pomiary LPIQE, z których pochodzą statystyki eksperymentu U2 (równe średnie MSE 0,321)?
-(5) Czy symulator wektora stanu działał z modelem szumu albo z próbkowaniem i z jaką liczbą pomiarów?
-(6) Od jakiej chwili liczono czas na wykresie MSE z urządzenia Nairobi (rysunek fig:pdui:nairobi, panel d): od kalibracji funkcji PDU czy od początku sesji?
+Pytania do autora otwarte po PHD-TS-167 (rozdział 5 i ta sekcja): (a) skąd pochodzą grafiki twarzy postaci z gier użyte jako obrazy 16x16 i na jakiej licencji (rysunków tych obrazów nie przeniesiono do rozprawy); (b) czy po 2 marca 2023 r. wykonywano jeszcze przebiegi (KES podaje okres do kwietnia 2023 r. i ponad 400 wyników, zapisane dane kończą się 2 marca na 330 wynikach z urządzeń); (c) czy przebiegi sprzed 1 marca 2023 r. wykonano tą samą wersją kodu co zachowana (z 3 marca 2023 r.); (d) z jakich przebiegów pochodzi liczba 10 000 pomiarów podana w KES dla eksperymentu U2 (w danych każdy zapis zliczeń ma 32 000 pomiarów); (e) czy tytuł sekcji ma zostać w nowym brzmieniu.
 }
 
-Wyniki eksperymentów U1--U4 z podrozdziału~\ref{sec:pdui:methodology} pochodzą z dwóch prac, oznaczonych w tej sekcji skrótami nazw konferencji: KES~\cite{werner_data_loss_2023} i CoDIT~\cite{werner_error_reduction_2025}.
-Ich protokoły zestawia tabela~\ref{tab:pdui:app:protocols}, a rozbieżności między nimi tabela~\ref{tab:pdui:app:discrepancies}; dane pierwotne nie są dostępne, więc rozbieżności można tylko opisać, a nie rozstrzygnąć.
-Średni MSE przed korektą w U3 jest równy średniemu MSE reprezentacji LPIQE w U2 ($0{,}321$, tak samo $\sigma_e$ $0{,}533$), co według interpretacji autora rozprawy może wskazywać na wspólny zbiór pomiarów, opisany w obu pracach różnymi urządzeniami, okresami i liczbami wyników; przeciw temu przemawiają różne w obu pracach współczynniki korelacji przed korektą w U3 (tabela~\ref{tab:pdui:app:discrepancies}).
-% ŹRÓDŁO: KES k23-558.tex, tabela tab:mse_stdev_quan (LPIQE 0.321 i 0.533) i zdania pod tabelą tab:Table_after_corr (dropped from 0.321 to 0.026; 0.533 to 0.143); CoDIT root.tex, koniec sekcji real-comp (drop from 0.321 on average, to 0.026; 0.533 to 0.143); wniosek o wspólnym zbiorze: interpretacja własna; dane przeciwne: CoDIT imgs/stats/Agnieszka/8x8.png (przed korektą 0,047; 0,008; 0,012) wobec KES tab:Table_after_corr (-4.44765e-5; 0.0001523; 0.0001533); recenzja rozdzial-5-sekcje-5.1-5.5.4, I2.
-Ten sam przykład obrazu $8\times8$ z urządzenia Nairobi występuje w obu pracach (rysunek~\ref{fig:pdui:nairobi}), ale czy pozostałe obrazy były wspólne, źródła nie mówią.
-% ŹRÓDŁO: pliki KES imgs/correction/gr6*.png i CoDIT imgs/real_quantum/new/4_original_small_*_03_02_2023_14_21_09_ibm_nairobi.png mają identyczne sumy MD5 (sprawdzenie własne 2026-11-29).
+Sekcja zestawia źródła wyników eksperymentów U1--U4 z podrozdziału~\ref{sec:pdui:methodology}: dwie prace, oznaczone tu skrótami nazw konferencji, KES~\cite{werner_data_loss_2023} i CoDIT~\cite{werner_error_reduction_2025}, oraz zachowany kod prac w wersji z 3~marca 2023~r. i zapisane dane, czyli 990 wyników z okresu od 13~lutego do 2~marca 2023~r., w tym 759 z zapisanymi zliczeniami (akapit~\ref{par:pdui:code}).
+% ŹRÓDŁO: previous_experiments/LPIQE-and-PDU, 81bcc49:experiment_results.csv (git show, tylko odczyt), skrypt eksperymenty/_build/PHD-TS-167/d/inwentarz_d.py, wynik d/inwentarz_d.out: wyników 990; daty od 2023-02-13 (symulator) do 2023-03-02; ze zliczeniami łącznie 759 (zgodne z p/inwentarz.out).
+Kod i dane rozstrzygają część rozbieżności między pracami; nierozstrzygnięte zostają wyniki FRQI i NEQR, których kodu ani danych nie zachowano, oraz to, czy przebiegi sprzed 1~marca 2023~r. wykonano tą samą wersją kodu.
+% ŹRÓDŁO: raport eksperymenty/przeglad-previous-experiments/LPIQE-and-PDU.md, P7 (brak kodu FRQI i NEQR) i punkt 4 (kod tylko w wersji z 2023-03-03); wyniki ze zliczeniami dopiero od 2023-03-01 (d/inwentarz_d.out).
+Druga część sekcji podaje werdykty i średnie miar symulacji protokołu prac z podrozdziału~\ref{subsec:pdui:results:variants} (rysunek~\ref{fig:pdui:protocol}).
+Są to wyniki symulacji w bibliotece Qiskit 2.5.2 z modelami szumu z migawek kalibracyjnych procesorów Nairobi, Perth i Oslo, dla czterech obrazów $8\times8$ i trzech $16\times16$ z prac przy $32\,000$ pomiarów, a nie pomiary na urządzeniach ani powtórzenie przebiegów z 2023~r.
+% ŹRÓDŁO: eksperymenty/lpiqe-protokol-prac/wyniki/x17_werdykty.json, pole wersje (qiskit 2.5.2, qiskit-aer 0.17.2, qiskit-ibm-runtime 0.49.0); OPIS.md, punkty 2--4 (obrazy prac, 32 000 powtórzeń, modele FakeNairobiV2, FakePerth, FakeOslo); WYNIKI.md, X17, zasada (f).
 
-\begin{table}[htbp]
+\paragraph{Werdykty.}
+Symulacja powtarza protokół prac z konwencjami zachowanego kodu (fazy z przedziału $[\pi/4,3\pi/4]$; intensywność odczytywana z wyników z kubitem pomocniczym w stanie $\ket{0}$, pierwszym wariantem wzoru~\eqref{eq:tb:qimg:lpiqe-pixel} przeskalowanym na ten przedział, więc obraz odtworzony ma wartości od $-0{,}5$ do $1{,}5$): w każdym z 20 powtórzeń protokołu, czyli replik, kalibracja funkcji PDU w pięciu węzłach na obrazach jednorodnych i 10 serii kodowania i odczytu każdego obrazu (na symulatorze idealnym dla obrazów $16\times16$: 100 serii), przy operatorze zadanym macierzą, dla obwodu budowanego przez zachowany kod i dla obwodu z podrozdziału~\ref{sec:pdui:scheme}.
+% ŹRÓDŁO: eksperymenty/lpiqe-protokol-prac/OPIS.md, punkt 3.4 (tabela konfiguracji: 20 x 10, I16 20 x 100) i punkt 2 (K = 5 węzłów, operator unitary); x17_werdykty.json, L0.warunki.a.n = 6000 (20 replik x 3 obrazy x 100 serii).
+Tabela~\ref{tab:pdui:app:protocol:verdicts} podaje hipotezy z kryteriami ustalonymi przed obliczeniami i werdykty: hipoteza kontrolna L0 dotyczy obwodu budowanego przez zachowany kod na symulatorze idealnym, a hipotezy L1--L3 obwodu z podrozdziału~\ref{sec:pdui:scheme} na trzech modelach szumu; werdykt wynika z 95-procentowego przedziału ufności średniej po replikach (z rozkładu t-Studenta; przedział bootstrapowy daje we wszystkich przypadkach ten sam werdykt), osobno dla każdego modelu, a dla protokołu hipotezę uznaje się za potwierdzoną albo obaloną tylko przy tym samym werdykcie na trzech modelach.
+% ŹRÓDŁO: OPIS.md, punkt 1 (hipotezy L0--L3, kryteria, werdykt dla protokołu) i punkt 7 (przedziały ufności po replikach); x17_werdykty.json (werdykty z przedziału t-Studenta i bootstrapowego, zgodne).
+Werdykty podano przy poziomie optymalizacji transpilacji~1, przy którym obwody kalibracyjne i obwody obrazów mają podobne liczby bramek dwukubitowych; poziom ten zapisano w opisie eksperymentu przed obliczeniami, lecz wybór nie był ślepy, bo liczby bramek przy obu poziomach były wtedy znane.
+% ŹRÓDŁO: OPIS.md, punkt 12, decyzja 4 (zmiana Z2 z 2026-12-13, wpisana o 20:49, przebieg 20:51--22:53); README.md eksperymentu, część Werdykty a zmiana Z2; WYNIKI.md, X17, zasada (c).
+Przy poziomie domyślnym te same kryteria dałyby inne werdykty hipotez L1, L2a i L3a (ostatnie wiersze tabeli).
+
+\begin{table}[!htbp]
 \centering
-\caption[Eksperymenty z kodowaniem i rekonstrukcją obrazów w pracach źródłowych]{Eksperymenty z kodowaniem i rekonstrukcją obrazów opisane w pracach źródłowych rozdziału~\ref{chapter:pdu_images}; oznaczenia U1--U4 wprowadzono w rozprawie, a kreska oznacza, że źródło danej wielkości nie podaje.
-Opracowanie własne na podstawie~\cite{werner_data_loss_2023,werner_error_reduction_2025}.}
-\label{tab:pdui:app:protocols}
-\footnotesize
-\begin{tabular}{@{}p{0.45cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\caption[Symulacja protokołu prac źródłowych: hipotezy i werdykty]{Symulacja protokołu prac źródłowych rozdziału~\ref{chapter:pdu_images}: hipotezy z kryteriami ustalonymi przed obliczeniami, wyniki i werdykty.
+PU: 95-procentowy przedział ufności średniej po 20 replikach (rozkład t-Studenta); wyniki dla modeli Nairobi; Perth; Oslo (obrazy $8\times8$); obraz bez korekty rzutowany na przedział $[0,1]$; ilorazy MSE: średnie geometryczne ilorazów dla obrazów; korekta bez znajomości oryginału (wariant~Z); obraz 0,5: obraz o stałej intensywności $0{,}5$.
+Opracowanie własne.}
+\label{tab:pdui:app:protocol:verdicts}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
 \toprule
- & \textbf{Cel} & \textbf{Reprezentacje i obrazy} & \textbf{Wykonanie} & \textbf{Liczba pomiarów} & \textbf{Źródło} \\
+\textbf{Hipoteza albo wynik} & \textbf{Kryterium} & \textbf{Wynik} & \textbf{Werdykt} \\
 \midrule
-U1 & utrata danych na symulatorze & FRQI, NEQR, LPIQE; obrazy $8\times8$ & symulator wektora stanu & -- & \cite{werner_data_loss_2023} \\
-U2 & utrata danych na urządzeniach & FRQI, LPIQE; obrazy $8\times8$ & Nairobi, Oslo, Perth, Lagos; 02.2023--04.2023 & $10\,000$ & \cite{werner_data_loss_2023} \\
-U3 & korekta funkcją PDU (według wzoru CoDIT: wariant~O) & LPIQE; obrazy $8\times8$, według CoDIT cztery & Nairobi, Perth, Lagos; 02.2023--03.2023; kalibracja ($K=6$ albo $7$) i 10~cykli; partie po 40 obrazów &-- & \cite{werner_data_loss_2023,werner_error_reduction_2025} \\
-U4 & korekta funkcją PDU (według wzoru CoDIT: wariant~O) & LPIQE; obrazy $16\times16$, liczba -- & symulator wektora stanu; kalibracja i 100~przebiegów & -- & \cite{werner_error_reduction_2025} \\
+L0: obwód budowany przez zachowany kod odtwarza zapisane dane prac z symulatora (obrazy $16\times16$, 630 wyników) & wszystkie warunki: udział $p<0{,}05$ w teście $\chi^2$ jednostajności zliczeń od 0,03 do 0,07; MSE przed korektą każdego obrazu w granicach $\pm0{,}002$, $\sigma_e$ w granicach $\pm0{,}003$; w wariancie~O MSE w granicach $\pm0{,}0015$, $r$ w granicach $\pm0{,}01$, $r_{\mathrm{S}}$ i $\tau$ w granicach $\pm0{,}02$; $r$ przed korektą w $[-0{,}02;\,0{,}02]$ & udział 0,051 (w danych 0,057); MSE przed korektą łącznie 0,18831 wobec 0,18834, różnice dla obrazów od $-0{,}00024$ do $0{,}00020$; $\sigma_e$ różni się o najwyżej 0,00032; w wariancie~O MSE o najwyżej 0,00023, a $r$, $r_{\mathrm{S}}$ i $\tau$ łącznie o $-0{,}0007$, $-0{,}0016$ i $-0{,}0054$; $r$ przed korektą $-0{,}0012$ & potwierdzona \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Obwód z podrozdziału~\ref{sec:pdui:scheme}, poziom optymalizacji transpilacji~1}} \\
+L1: obraz bez korekty niesie informację o oryginale & dolna granica PU średniego $r$ powyżej 0,3 (obalona: górna poniżej 0,3) & $r$ 0,079 [0,078; 0,081]; 0,081 [0,079; 0,082]; 0,100 [0,098; 0,101] & obalona na trzech modelach \\
+L2a: korekta zmniejsza MSE & iloraz MSE po korekcie do MSE bez korekty: górna granica PU poniżej 1 (obalona: dolna powyżej 1) & 1,31 [1,28; 1,35]; 1,23 [1,20; 1,26]; 1,60 [1,57; 1,63] & obalona na trzech modelach \\
+L2b: korekta podnosi $r$ & różnica $r$ po korekcie i bez niej: dolna granica PU powyżej 0,05 (obalona: górna poniżej 0,05) & $-0{,}078$ [$-0{,}088$; $-0{,}068$]; $-0{,}045$ [$-0{,}057$; $-0{,}033$]; $-0{,}049$ [$-0{,}063$; $-0{,}035$] & obalona na trzech modelach \\
+L3a: po korekcie MSE mniejszy niż obrazu 0,5 & iloraz MSE po korekcie do MSE obrazu 0,5: górna granica PU poniżej 1 (obalona: dolna powyżej 1) & 2,15 [2,09; 2,21]; 1,93 [1,88; 1,98]; 1,92 [1,89; 1,96] & obalona na trzech modelach \\
+L3b: po korekcie wynik na poziomie liczb z prac dla obrazów $8\times8$ z urządzeń & dolna granica PU $r$ co najmniej 0,85 i górna granica PU MSE najwyżej 0,04 (obalona: górna granica $r$ poniżej 0,85 albo dolna MSE powyżej 0,04) & $r$ 0,001; 0,035; 0,051; MSE 0,360; 0,321; 0,319 & obalona na trzech modelach \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Obwód z podrozdziału~\ref{sec:pdui:scheme}, poziom domyślny (opisowo, te same kryteria)}} \\
+L1 & jak wyżej & $r$ 0,415 [0,413; 0,417]; 0,442 [0,440; 0,444]; 0,638 [0,635; 0,640] & (byłaby potwierdzona) \\
+L2a & jak wyżej & 1,013 [1,006; 1,021]; 1,004 [0,994; 1,013]; 1,005 [0,998; 1,012] & (obalona na Nairobi, nierozstrzygnięta na Perth i Oslo) \\
+L2b & jak wyżej & $-0{,}004$ [$-0{,}010$; $0{,}002$]; $-0{,}004$ [$-0{,}011$; $0{,}003$]; $-0{,}021$ [$-0{,}027$; $-0{,}015$] & (byłaby obalona) \\
+L3a & jak wyżej & 0,844 [0,837; 0,851]; 0,712 [0,706; 0,718]; 0,598 [0,593; 0,602] & (byłaby potwierdzona) \\
+L3b & jak wyżej & $r$ 0,411; 0,438; 0,617; MSE 0,141; 0,118; 0,099 & (byłaby obalona) \\
 \bottomrule
 \end{tabular}
 \end{table}
-% ŹRÓDŁO tabeli: KES k23-558.tex, sekcja Experimental protocol (first experiment: statevector simulator, FRQI, NEQR, LPIQE; second experiment: physical quantum computer, only FRQI and LPIQE; Number of shots ... 10 000; third experiment: LPIQE and PDU, granularity 6) i sekcja ,,8x8 monochrome images encoding on real quantum devices'' (IBM Nairobi, IBM Oslo, IBM Perth, IBM Lagos; 02.2023--04.2023); CoDIT root.tex, sekcja Experimental protocol (IBM Nairobi, IBM Perth and IBM Lagos; larger images with statevector simulator), sekcja The parameters and dataset (four 8x8 images; 16x16; granularity 6; 40 at a time), sekcja real-comp (02.2023--03.2023; one calibration of PDU method and 10 cycles) i sekcja simulator (100 runs after one calibration).
+% ŹRÓDŁO tabeli: eksperymenty/lpiqe-protokol-prac/wyniki/x17_werdykty.json: L0 (werdykt ,,K odtwarza dane'', niespelnione []; warunki.a.udzial_p_ponizej_0_05 = 0,051, n = 6000; warunki.b.obrazy: roznica -4,38e-5, 1,98e-4, -2,43e-4, lacznie x17 0,18831 i dane 0,18834; warunki.c.obrazy: roznica 2,08e-4, 2,07e-4, -3,20e-4; warunki.d.obrazy: mse_po_roznica 2,29e-4, -1,37e-4, -9,6e-5, all: r_po_roznica -0,00071, rho_po_roznica -0,00159, tau_po_roznica -0,00538; warunki.e.r_przed = -0,00122); udział w danych: x17_odniesienie.json, symulator_630.chi2_udzial_p_0_05 = 0,0571; hipotezy L1, L2a, L2b, L3a, L3b dla NAI, PER, OSL (pu.srednia i granice PU t; wszystkie ,,obalona'', protokol: ,,obalona dla protokołu''), przeliczone z x17_repliki.csv skryptem eksperymenty/_build/PHD-TS-167/d/srednie_d.py (wynik d/srednie_d.out: S01_r, q_N_S01, dr_N_S01, q_N_B0, N_r, N_mse z PU t). Poziom domyślny: konfiguracje opisowe NAI-P2, PER-P2, OSL-P2, obwód Z, te same kolumny w d/srednie_d.out (S01_r 0,4151 [0,4131; 0,4171], 0,4420 [0,4401; 0,4439], 0,6375 [0,6351; 0,6400]; q_N_S01 1,013 [1,006; 1,021], 1,004 [0,994; 1,013], 1,005 [0,998; 1,012]; dr_N_S01 -0,0039 [-0,0097; 0,0019], -0,0039 [-0,0107; 0,0028], -0,0208 [-0,0267; -0,0150]; q_N_B0 0,844 [0,837; 0,851], 0,712 [0,706; 0,718], 0,598 [0,593; 0,602]; N_r 0,4112, 0,4381, 0,6167; N_mse 0,1406, 0,1177, 0,0988); werdykty przy poziomie domyślnym zgodne z README.md eksperymentu, część Werdykty a zmiana Z2, i z raportem eksperymenty/_build/weryfikacja-x17/RAPORT-B.md, B5 (tam iloraz L2a dla Nairobi 1,014; średnia geometryczna z x17_repliki.csv: 1,01346). Kryteria: OPIS.md, punkt 1 (L0: warunki a--e; L1: próg 0,3 dla obrazu przyciętego; L2a, L2b; L3a, L3b).
 
-\begin{table}[htbp]
+\paragraph{Zestawienia.}
+Protokoły obu prac zestawia tabela~\ref{tab:pdui:app:protocols}, a różnice między nimi tabele~\ref{tab:pdui:app:discrepancies} (protokół i korekta) i~\ref{tab:pdui:app:discrepancies:numbers} (przypisanie liczb), we wszystkich trzech razem z tym, co o danej wielkości mówią zachowany kod prac i zapisane dane.
+Kod i dane rozstrzygają przypisanie liczb do eksperymentów, liczbę węzłów kalibracji, argument korekty, sposób liczenia odchylenia standardowego i współczynników korelacji oraz źródło odchylenia od oryginału na symulatorze; różnice dotyczące FRQI i NEQR (eksperymenty U1 i U2) zostają opisane według prac.
+
+\begin{table}[!htbp]
 \centering
-\caption[Rozbieżności między źródłami rozdziału o redukcji błędów obrazów]{Rozbieżności między źródłami rozdziału~\ref{chapter:pdu_images}: pracami~\cite{werner_data_loss_2023} (KES) i~\cite{werner_error_reduction_2025} (CoDIT) oraz wersja przyjęta w rozprawie.
+\caption[Eksperymenty z kodowaniem i rekonstrukcją obrazów w pracach źródłowych]{Eksperymenty z kodowaniem i rekonstrukcją obrazów opisane w pracach źródłowych rozdziału~\ref{chapter:pdu_images}, według prac i według zachowanego kodu i zapisanych danych; oznaczenia U1--U4 wprowadzono w rozprawie, a kreska oznacza, że źródło danej wielkości nie podaje.
+Opracowanie własne na podstawie~\cite{werner_data_loss_2023,werner_error_reduction_2025} i zapisanych danych.}
+\label{tab:pdui:app:protocols}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.45cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\toprule
+ & \textbf{Cel} & \textbf{Reprezentacje i obrazy} & \textbf{Wykonanie według prac} & \textbf{Według zachowanego kodu i zapisanych danych} & \textbf{Źródło} \\
+\midrule
+U1 & utrata danych na symulatorze & FRQI, NEQR, LPIQE; obrazy $8\times8$ & symulator wektora stanu; liczba pomiarów -- & kodu i danych FRQI i NEQR brak; wyników LPIQE dla obrazów $8\times8$ z symulatora brak & \cite{werner_data_loss_2023} \\
+U2 & utrata danych na urządzeniach & FRQI, LPIQE; obrazy $8\times8$ & Nairobi, Oslo, Perth, Lagos; 02.2023--04.2023; $10\,000$ pomiarów; NEQR nie uruchomiono, bo jej macierzy unitarnej nie udało się skompilować nawet dla urządzenia Rigetti Aspen M-3 & LPIQE: 330 wyników z okresu od 15.02 do 2.03.2023 (Oslo 2, Perth 97, Lagos 100, Nairobi 131), cztery obrazy; zliczenia tylko dla 129 wyników z urządzenia Nairobi, po $32\,000$ pomiarów; FRQI: kodu i danych brak & \cite{werner_data_loss_2023} \\
+U3 & korekta funkcją PDU & LPIQE; obrazy $8\times8$, według CoDIT cztery, od czarno-białego po coraz bardziej złożone & Nairobi, Perth, Lagos; 02.2023--03.2023; kalibracja (ziarnistość~6) i 10~cykli; partie po 40 obrazów; liczba pomiarów -- & te same 330 wyników co w U2; $K=5$ węzłów; kalibracja po $32\,000$ pomiarów; korekta w wariancie~O, obraz skorygowany rzutowany na $[0,1]$ & \cite{werner_data_loss_2023,werner_error_reduction_2025} \\
+U4 & korekta funkcją PDU & LPIQE; obrazy $16\times16$, liczba -- & symulator wektora stanu; kalibracja i 100~przebiegów; liczba pomiarów -- & 660 wyników, trzy obrazy: 30 z 13.02.2023 (50 węzłów) i 630 z 2.03.2023 (5 węzłów, trzy kalibracje: 10, 100 i 100 wyników na obraz, zliczenia po $32\,000$ pomiarów); symulator w chmurze bez modelu szumu, z próbkowaniem & \cite{werner_error_reduction_2025} \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli, kolumny według prac: KES k23-558.tex, sekcja Experimental protocol (first experiment: statevector simulator, FRQI, NEQR, LPIQE; second experiment: physical quantum computer, only FRQI and LPIQE; Number of shots ... 10 000; third experiment: LPIQE and PDU, granularity 6) i sekcja ,,8x8 monochrome images encoding on real quantum devices'' (IBM Nairobi, IBM Oslo, IBM Perth, IBM Lagos; 02.2023--04.2023); CoDIT root.tex, sekcja Experimental protocol (IBM Nairobi, IBM Perth and IBM Lagos; larger images with statevector simulator), sekcja The parameters and dataset (four 8x8 images; 16x16; granularity 6; 40 at a time), sekcja real-comp (02.2023--03.2023; one calibration of PDU method and 10 cycles) i sekcja simulator (100 runs after one calibration).
+% ŹRÓDŁO kolumny według kodu i danych (PHD-TS-167): 81bcc49:experiment_results.csv, skrypt d/inwentarz_d.py, wynik d/inwentarz_d.out: ibm_oslo 2 (2023-02-15), ibm_perth 97 (2023-02-16..02-20), ibm_lagos 100 (2023-02-20..02-22), ibm_nairobi 131 (2023-02-27..03-02; 129 ze zliczeniami od 2023-03-01, w każdym zapisie 32 000 pomiarów), urządzenia razem 330, obrazy 1--4_original_small; simulator_statevector 660 (obrazy 1--3_original, 16x16; kolumna calibration_granularity 51 w 30 wynikach z 2023-02-13 i 6 w pozostałych 630), przebiegi z 2023-03-02 z kalibracją o 16:16 (30 wyników), 16:31 (300) i 18:52 (300), czyli 10, 100 i 100 na obraz; 630 ze zliczeniami po 32 000 pomiarów; K = 5 i 50 węzłów: 81bcc49:PDU/src/PDU_function_creator.py, w. 52--53 (step = -255/(granularity-1), np.arange(255, step, step)) i parametr równy ziarnistości minus jeden (raport LPIQE-and-PDU.md, P2; z raportu z przeglądu); 32 000 pomiarów kalibracji: PDUFunctionCreator(..., 32000) w notatniku (raport, P2; z raportu z przeglądu, notatnika nie czytano); wariant O i rzutowanie: PDU_function_creator.py, w. 134--140 (git show, PHD-TS-167); symulator bez modelu szumu z próbkowaniem: raport, P5 (z raportu z przeglądu); brak wyników LPIQE 8x8 z symulatora: symulator ma w danych tylko obrazy 16x16 (d/inwentarz_d.out); brak kodu FRQI i NEQR: raport, P7.
+
+\begin{table}[!htbp]
+\centering
+\caption[Rozbieżności między źródłami rozdziału o redukcji błędów obrazów: protokół i korekta]{Rozbieżności między źródłami rozdziału~\ref{chapter:pdu_images} w opisie protokołu i korekty: pracami~\cite{werner_data_loss_2023} (KES) i~\cite{werner_error_reduction_2025} (CoDIT) oraz zachowanym kodem prac i zapisanymi danymi; ostatnia kolumna podaje też wersję przyjętą w rozprawie tam, gdzie kod i dane danej wielkości nie rozstrzygają.
 Kreska oznacza, że źródło danej wielkości nie podaje.
 Opracowanie własne.}
 \label{tab:pdui:app:discrepancies}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
 \toprule
-\textbf{Wielkość} & \textbf{KES} & \textbf{CoDIT} & \textbf{W rozprawie} \\
+\textbf{Wielkość} & \textbf{KES} & \textbf{CoDIT} & \textbf{Zachowany kod i zapisane dane; w rozprawie} \\
 \midrule
-urządzenia & Nairobi, Oslo, Perth, Lagos & Nairobi, Perth, Lagos & U2 według KES, U3 według CoDIT \\
-okres zbierania danych na urządzeniach & 02.2023--04.2023 & 02.2023--03.2023 & jak wyżej \\
-liczba wyników & ponad 400 (U2) & ponad 300 (U3) & obie wersje \\
-liczba pomiarów & $10\,000$ (U2) & -- & $10\,000$ tylko dla U2 \\
-liczba węzłów kalibracji przy ziarnistości~6 & sześć wartości & sześć wartości w opisie i w kroku~1 algorytmu (podział na $g$ wartości), siedem według kroku~4 & $K=6$ albo $7$, nierozstrzygnięte \\
-argument korekty & intensywność piksela, bez wzoru & wartość piksela oryginału & wariant~O \\
-znak poprawki & -- & poprawka dodawana, choć błąd to wartość zmierzona minus oczekiwana & odjęcie (definicja~\ref{def:pdu:correction}) \\
-rozmiar tablicy PDU & -- & równy rozmiarowi obrazu (dyskusja), $K$ warstw po $M$ wartości (algorytm) & $KM$ błędów (akapit~\ref{par:pdui:procedure}) \\
-odchylenie standardowe & błędu & błędu bezwzględnego (protokół), obrazu różnicowego albo błędu (inne miejsca) & $\sigma_e$ z zastrzeżeniem (podrozdział~\ref{sec:pdui:methodology}) \\
-MSE $0{,}188$ i $\sigma_e$ $0{,}278$ LPIQE przed korektą & obrazy $8\times8$, symulator (U1) & obrazy $16\times16$, symulator (U4) & obie wersje, przypisanie nierozstrzygnięte \\
-zestaw $r=0{,}949$, $r_{\mathrm{S}}=0{,}811$, $\tau=0{,}699$ po korekcie, przed korektą rzędu $10^{-4}$ & obrazy $8\times8$, urządzenia (U3; przed korektą także U2) & obrazy $16\times16$, symulator (U4) & obie wersje, przypisanie nierozstrzygnięte \\
-korelacje przed korektą w U3 & $r=-4{,}45\cdot10^{-5}$, $r_{\mathrm{S}}=1{,}52\cdot10^{-4}$, $\tau=1{,}53\cdot10^{-4}$ & $r=0{,}047$, $r_{\mathrm{S}}=0{,}008$, $\tau=0{,}012$ & obie wersje \\
-korelacje po korekcie w U3 & $r=0{,}949$, $r_{\mathrm{S}}=0{,}811$, $\tau=0{,}699$ & $r=0{,}907$, $r_{\mathrm{S}}=0{,}811$, $\tau=0{,}710$ & obie wersje \\
-tabela korelacji dla obrazów $16\times16$ & -- & tekst: trzy pary kolumn, w tym odtworzony--skorygowany ($r\approx0{,}19$, $\tau\approx0{,}25$, $r_{\mathrm{S}}\approx0{,}33$); grafika: dwie pary & wartości z grafiki, przypisanie nierozstrzygnięte \\
-$r$ przed korektą i p-wartość $r$ po korekcie w zestawie wspólnym & $-4{,}44765\cdot10^{-5}$; $3{,}1593\cdot10^{-108}$ & $-4{,}47765\cdot10^{-5}$; $3{,}1595\cdot10^{-108}$ & wartości każdego źródła \\
-p-wartość $r_{\mathrm{S}}$ po korekcie w zestawie wspólnym & $0{,}8112443$, równa współczynnikowi & $1{,}02643\cdot10^{-51}$ & wartość CoDIT; wartość KES z oznaczeniem \\
-$\tau$ dla FRQI na urządzeniach (U2) & $0{,}0234986$ ($p=0{,}4723168$), tak samo jak $r$ & -- & jak w źródle, z oznaczeniem \\
-p-wartości przy współczynnikach bliskich zera & około $0{,}5$ & około $0{,}5$ & opisowe (akapit pod tabelą) \\
-źródło błędu na symulatorze & symulator obliczający wektory stanu, bez opisu szumu & przypuszczalnie deterministyczny szum symulatora, bez modelu & nieustalone (podrozdział~\ref{subsec:pdui:results:sim}) \\
+urządzenia & Nairobi, Oslo, Perth, Lagos & Nairobi, Perth, Lagos & wszystkie cztery, Oslo z 2 wynikami \\
+okres zbierania danych na urządzeniach & 02.2023--04.2023 & 02.2023--03.2023 & od 15.02 do 2.03.2023; późniejszych wyników dane nie zawierają \\
+liczba wyników & ponad 400 (U2) & ponad 300 (U3) & 330 z urządzeń, wspólne dla U2 i U3; 660 z symulatora (U4) \\
+liczba pomiarów & $10\,000$ (U2) & -- & $32\,000$ we wszystkich 759 wynikach ze zliczeniami i w kalibracji; w pozostałych 231 nieznana \\
+liczba węzłów kalibracji przy ziarnistości~6 & sześć wartości & sześć wartości w opisie i w kroku~1 algorytmu (podział na $g$ wartości), siedem według kroku~4 & $K=5$ węzłów ($0$; $0{,}25$; $0{,}5$; $0{,}75$; $1$): ziarnistość to parametr kodu powiększony o jeden \\
+argument korekty & intensywność piksela, bez wzoru & wartość piksela oryginału & wartość piksela oryginału (wariant~O) \\
+znak poprawki & -- & poprawka dodawana, choć błąd to wartość zmierzona minus oczekiwana & kod zapisuje w kalibracji wartość oczekiwaną minus zmierzoną i dodaje ją, co odpowiada odjęciu błędu z definicji~\ref{def:pdu:correction} \\
+rozmiar tablicy PDU & -- & równy rozmiarowi obrazu (dyskusja), $K$ warstw po $M$ wartości (algorytm) & dla każdego z $M$ pikseli wartości w $K$ węzłach, czyli $KM$ błędów (akapit~\ref{par:pdui:procedure}); tablic nie zapisano \\
+odchylenie standardowe & błędu & błędu bezwzględnego (protokół), obrazu różnicowego albo błędu (inne miejsca) & odchylenie standardowe błędu ze znakiem po pikselach obrazu ($\sigma_e$) \\
+źródło odchylenia od oryginału na symulatorze & symulator obliczający wektory stanu, bez opisu szumu & przypuszczalnie deterministyczny szum symulatora, bez modelu & bez modelu szumu; szum próbkowania przy rozkładzie jednostajnym z obwodu budowanego przez zachowany kod (akapit~\ref{par:pdui:code}) \\
+wyjaśnienia wyników w pracach & utrata danych na urządzeniach z wrażliwości urządzeń na wpływ otoczenia; bezbłędność NEQR z zapisu intensywności w stanie bazowym kubitów & korelacja po korekcie dowodzi, że obraz odtworzony zawiera informację o oryginale & według zachowanego kodu obraz odtworzony prawie nie zależy od oryginału (w wynikach z zapisanymi zliczeniami), a w wariancie~O podobieństwo obrazu skorygowanego do oryginału wynika z konstrukcji korekty (akapity~\ref{par:pdui:code} i~\ref{par:pdui:argument}); kodu i danych NEQR brak \\
 \bottomrule
 \end{tabular}
 \end{table}
-% ŹRÓDŁO tabeli: KES artykuły/PROCS_KES2023_LATEX_Template/k23-558.tex: Experimental protocol, sekcja o urządzeniach, tabele tab:mse_stdev_dim, tab:mse_stdev_quan, tab:vals_quan, tab:Table_after_corr; CoDIT artykuły/CoDIT_2025_final_paper/root.tex: Experimental protocol, The parameters and dataset, sekcje real-comp i simulator, pliki imgs/stats/Agnieszka/8x8.png i 16x16.PNG; szczegóły i cytaty w pliku eksperymenty/weryfikacja-liczb/rozdzial-5-artykuly.md.
-% ŹRÓDŁO wierszy dodanych w zadaniu PHD-TS-107 (recenzja rozdzial-5-sekcje-5.1-5.5.4, I2, I3, D11): korelacje przed korektą w U3: KES tab:Table_after_corr (-4.44765e-5; 0.0001523; 0.0001533), CoDIT 8x8.png (0,047121408; 0,007733873; 0,011878687); tabela 16x16: CoDIT root.tex, sekcja simulator (Columns are organized in pairs ...; The middle one, present for the statevector only; The Pearson's correlation is on the level of 0.19 and Kendall's 0.25 ... Spearman's is weak (0.33)) i grafika 16x16.PNG (dwie pary; te same pliki we wszystkich trzech wersjach artykułu według recenzji); węzły: CoDIT algorytm, krok 1 (division of the range [0,1] into g values) i krok 4 (v z listy 0, 1/g, ..., r/g); tablica PDU: CoDIT, Discussion (the size of the table is the same as the size of the image); odchylenie: CoDIT, Experimental protocol (absolute error), lista kroków ER (difference image) i sekcje Results (standard deviation of error); symulator: KES, Experimental protocol (a simulator that calculates state vectors of qubits), CoDIT, sekcja simulator (We suspect ... deterministic); znak poprawki (wiersz przeniesiony z podrozdziału 5.3 dla objętości): CoDIT, Experimental protocol, wzór I_corrected = I_reconstructed + C R(...) oraz definicja General PDU function (błąd jako różnica wartości wyznaczonej i oczekiwanej).
+\begin{table}[!htbp]
+\centering
+\caption[Rozbieżności między źródłami rozdziału o redukcji błędów obrazów: przypisanie liczb]{Rozbieżności między źródłami rozdziału~\ref{chapter:pdu_images} w przypisaniu liczb do eksperymentów: pracami~\cite{werner_data_loss_2023} (KES) i~\cite{werner_error_reduction_2025} (CoDIT) oraz zachowanym kodem prac i zapisanymi danymi; ostatnia kolumna podaje też wersję przyjętą w rozprawie.
+Kreska oznacza, że źródło danej wielkości nie podaje; arkusz: arkusz wyników z zapisanych danych (dla obrazów $8\times8$: 61 wyników z urządzenia Nairobi z 2~marca 2023~r., dla obrazów $16\times16$: 630 wyników z symulatora z tego dnia).
+Opracowanie własne.}
+\label{tab:pdui:app:discrepancies:numbers}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+\textbf{Wielkość} & \textbf{KES} & \textbf{CoDIT} & \textbf{Zachowany kod i zapisane dane; w rozprawie} \\
+\midrule
+MSE $0{,}188$ i $\sigma_e$ $0{,}278$ LPIQE przed korektą & obrazy $8\times8$, symulator (U1) & obrazy $16\times16$, symulator (U4) & 660 wyników z symulatora, obrazy $16\times16$ (U4); obrazów $8\times8$ z symulatora dane nie zawierają \\
+zestaw $r=0{,}949$, $r_{\mathrm{S}}=0{,}811$, $\tau=0{,}699$ po korekcie, przed korektą rzędu $10^{-4}$ & obrazy $8\times8$, urządzenia (U3; przed korektą także U2) & obrazy $16\times16$, symulator (U4) & arkusz dla obrazów $16\times16$ z symulatora (U4) \\
+korelacje przed korektą w U3 & $r=-4{,}45\cdot10^{-5}$, $r_{\mathrm{S}}=1{,}52\cdot10^{-4}$, $\tau=1{,}53\cdot10^{-4}$ & $r=0{,}047$, $r_{\mathrm{S}}=0{,}008$, $\tau=0{,}012$ & KES: arkusz dla obrazów $16\times16$; CoDIT: arkusz dla obrazów $8\times8$ \\
+korelacje po korekcie w U3 & $r=0{,}949$, $r_{\mathrm{S}}=0{,}811$, $\tau=0{,}699$ & $r=0{,}907$, $r_{\mathrm{S}}=0{,}811$, $\tau=0{,}710$ & KES: arkusz dla obrazów $16\times16$; CoDIT: arkusz dla obrazów $8\times8$ \\
+tabela korelacji dla obrazów $16\times16$ & -- & tekst: trzy pary kolumn, w tym odtworzony--skorygowany ($r\approx0{,}19$, $\tau\approx0{,}25$, $r_{\mathrm{S}}\approx0{,}33$); grafika: dwie pary & arkusz ma trzy pary; para odtworzony--skorygowany: $r=0{,}197$, $r_{\mathrm{S}}=0{,}338$, $\tau=0{,}251$; grafika pokazuje dwie pozostałe \\
+$r$ przed korektą i p-wartość $r$ po korekcie w zestawie wspólnym & $-4{,}44765\cdot10^{-5}$; $3{,}1593\cdot10^{-108}$ & $-4{,}47765\cdot10^{-5}$; $3{,}1595\cdot10^{-108}$ & w arkuszu jak w CoDIT; w rozprawie wartości każdego źródła \\
+p-wartość $r_{\mathrm{S}}$ po korekcie w zestawie wspólnym & $0{,}8112443$, równa współczynnikowi & $1{,}02643\cdot10^{-51}$ & w arkuszu jak w CoDIT; w rozprawie wartość KES z oznaczeniem \\
+$\tau$ dla FRQI na urządzeniach (U2) & $0{,}0234986$ ($p=0{,}4723168$), tak samo jak $r$ & -- & danych FRQI brak; w rozprawie jak w źródle, z oznaczeniem \\
+p-wartości przy współczynnikach bliskich zera & około $0{,}5$ & około $0{,}5$ & średnie p-wartości pojedynczych wyników z arkusza; opisowe (zastrzeżenia) \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabel tab:pdui:app:discrepancies i tab:pdui:app:discrepancies:numbers (do PHD-TS-167 jedna tabela; podzielona, bo nie mieściła się na stronie), kolumny KES i CoDIT: KES artykuły/PROCS_KES2023_LATEX_Template/k23-558.tex: Experimental protocol, sekcja o urządzeniach, tabele tab:mse_stdev_dim, tab:mse_stdev_quan, tab:vals_quan, tab:Table_after_corr; CoDIT artykuły/CoDIT_2025_final_paper/root.tex: Experimental protocol, The parameters and dataset, sekcje real-comp i simulator, pliki imgs/stats/Agnieszka/8x8.png i 16x16.PNG; szczegóły i cytaty w pliku eksperymenty/weryfikacja-liczb/rozdzial-5-artykuly.md.
+% ŹRÓDŁO wierszy dodanych w zadaniu PHD-TS-107 (recenzja rozdzial-5-sekcje-5.1-5.5.4, I2, I3, D11): korelacje przed korektą w U3: KES tab:Table_after_corr (-4.44765e-5; 0.0001523; 0.0001533), CoDIT 8x8.png (0,047121408; 0,007733873; 0,011878687); tabela 16x16: CoDIT root.tex, sekcja simulator (Columns are organized in pairs ...; The middle one, present for the statevector only; The Pearson's correlation is on the level of 0.19 and Kendall's 0.25 ... Spearman's is weak (0.33)) i grafika 16x16.PNG (dwie pary); węzły: CoDIT algorytm, krok 1 i krok 4; tablica PDU: CoDIT, Discussion; odchylenie: CoDIT, Experimental protocol (absolute error), lista kroków ER (difference image) i sekcje Results; symulator: KES, Experimental protocol, CoDIT, sekcja simulator (We suspect ... deterministic); znak poprawki: CoDIT, Experimental protocol, wzór I_corrected = I_reconstructed + C R(...) oraz definicja General PDU function.
+% ŹRÓDŁO wiersza o wyjaśnieniach (PHD-TS-167; zdania usunięte z rozdziału 5, pełne brzmienia w eksperymenty/_build/PHD-TS-167/p/zmiany.md): KES k23-558.tex, zdanie pod tabelą tab:vals_quan (the physical implementations of quantum computers are very susceptible to environmental particle influence) i przypuszczenie o NEQR w sekcji o symulatorze; CoDIT root.tex, sekcja Results (Moreover it proves indirectly, that the reconstructed images are not just random noise, but holds the information about the original image).
+% ŹRÓDŁO kolumny ostatniej (PHD-TS-167): liczności, okresy, liczby pomiarów: d/inwentarz_d.out (990 wyników, 759 ze zliczeniami po 32 000, 231 bez zliczeń; urządzenia od 2023-02-15 do 2023-03-02); węzły: 81bcc49:PDU/src/PDU_function_creator.py, w. 52--53; znak: tamże, w. 84 (value = key - im_recon) i w. 134--135 (result_image + correction_value), git show (PHD-TS-167); tablica: tamże, w. 28--41 (słownik dla każdego piksela) i w. 75--85; tablic nie zapisano: raport LPIQE-and-PDU.md, punkt 4 (z raportu z przeglądu); odchylenie: 81bcc49:PDU/src/PDU_statistics_helper.py, w. 12--20 (MSE jako średnia kwadratów różnic, np.std(original_image - reconstructed_image)), git show (PHD-TS-167); przypisanie MSE 0,188 i sigma 0,278: d/inwentarz_d.out (symulator 660: MSE 0,18813, odchylenie 0,27852); zestaw 0,949 i korelacje przed i po: eksperymenty/lpiqe-protokol-prac/wyniki/x17_odniesienie.json, xlsx_16x16.all (r_przed -4,47765e-5, p_r_po 3,15951e-108, rho_po 0,81124, p_rho_po 1,02643e-51, tau_po 0,69909) i xlsx_8x8.all (r_przed 0,04712, rho_przed 0,00773, tau_przed 0,01188; r_po 0,90691, rho_po 0,81149, tau_po 0,70955); liczby wyników arkuszy i średnie: zrzut eksperymenty/przeglad-previous-experiments/robocze-LPIQE-and-PDU/statistics_xlsx_dump.txt, arkusz korelacja 16x16, komórki E8 = AVERAGE(C21:C650) i F8 = AVERAGE(D21:D650) (630 wyników), arkusz korelacja 8x8, komórka E8 = AVERAGE(C25:C85) (61 wyników; nazwy plików w kolumnie B z 03_02_2023 i ibm_nairobi); para odtworzony--skorygowany: arkusz korelacja 16x16, komórki G8 = 0,19690, G12 = 0,33804, G16 = 0,25080 (kolumna in_progres_data vs after_data); źródło odchylenia na symulatorze: akapit par:pdui:code (x17_odniesienie.json, symulator_630.chi2_udzial_p_0_05 = 0,0571).
 
-P-wartości przy współczynnikach bliskich zera wynoszą w obu pracach około $0{,}5$, podczas gdy dwustronny test istotności współczynnika Pearsona daje przy $r$ rzędu $10^{-5}$ p-wartość bliską jedności, na przykład $0{,}9994$ dla 256 par i ponad $0{,}96$ jeszcze dla $10^6$ par.
+\paragraph{Wyniki szczegółowe.}
+Tabela~\ref{tab:pdui:loss} podaje MSE i $\sigma_e$ reprezentacji FRQI, NEQR i LPIQE w eksperymentach U1 i U2 według pracy~\cite{werner_data_loss_2023}.
+% PHD-TS-170: powód nieuruchomienia NEQR na urządzeniach (KES k23-558.tex; usunięty z akapitu Obrazy i środowisko podrozdziału 5.4) podaje wiersz U2 tabeli tab:pdui:app:protocols.
+Tabela~\ref{tab:pdui:app:corr} podaje średnie MSE, $\sigma_e$ i współczynniki korelacji z oryginałem z eksperymentów U2--U4 według obu prac, z przypisaniem do zapisanych wyników.
+Tabela~\ref{tab:pdui:app:protocol:means} podaje średnie miar symulacji protokołu prac, w tym wartości z rysunku~\ref{fig:pdui:protocol}, oraz liczby bramek dwukubitowych po transpilacji.
+Obwód budowany przez zachowany kod daje na modelach szumu przy poziomie~1 średni MSE i $\sigma_e$ obrazu bez korekty i bez rzutowania $0{,}337$ i $0{,}550$, $0{,}331$ i $0{,}545$ oraz $0{,}244$ i $0{,}459$ (Nairobi, Perth, Oslo), a w 129 wynikach z urządzenia Nairobi z zapisanymi zliczeniami $0{,}315$ i $0{,}528$; to zestawienie opisowe, bez kryterium.
+% ŹRÓDŁO: x17_repliki.csv, konfiguracje NAI, PER, OSL, obwód K, kolumny S_mse i S_sd, średnie po replikach (d/srednie_d.out: 0,3366 i 0,5502; 0,3311 i 0,5448; 0,2444 i 0,4589); x17_odniesienie.json, nairobi_129.mse_przed = 0,31508, sd_przed = 0,528475 (zaokrąglenie 0,528, nie 0,529; odczyt eksperymenty/recenzje/wariant-c-liczby.md, B2), n = 129; WYNIKI.md, X17, zasada (h).
+% PHD-TS-170: udział 5,7 procent rozkładów z p<0,05 w teście chi-kwadrat (usunięty z akapitu par:pdui:code) podaje wiersz L0 tabeli werdyktów (w danych 0,057).
+Według odczytu z wykresu~(d) rysunku~\ref{fig:pdui:nairobi} MSE po korekcie stanowił w dziesięciu cyklach, od około 34. do 62.~minuty po kalibracji, od $5\%$ do $14\%$ wartości przed korektą.
+% ŹRÓDŁO: jak przy tym zdaniu w podrozdziale 5.5.3 przed PHD-TS-170 (odczyt z wykresu pracy CoDIT; eksperymenty/weryfikacja-liczb/rozdzial-5-artykuly.md); zdanie przeniesione z rozdziału 5 (V8).
+
+\begin{table}[!htbp]
+\centering
+\caption[Utrata danych w reprezentacjach FRQI, NEQR i LPIQE według pracy źródłowej]{MSE i $\sigma_e$ obrazów odtworzonych z reprezentacji FRQI, NEQR i LPIQE na symulatorze wektora stanu (U1) i na urządzeniach (U2) według pracy~\cite{werner_data_loss_2023}, opisane w niej jako wyniki dla obrazów $8\times8$: średnia po wynikach, w nawiasie wartości skrajne; według zapisanych danych wartości LPIQE pochodzą z 660 wyników z symulatora (obrazy $16\times16$) i 330 z urządzeń (obrazy $8\times8$), bez rzutowania na przedział $[0,1]$.
+Dane z~pracy~\cite{werner_data_loss_2023}.}
+\label{tab:pdui:loss}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Symulator (U1)} & \multicolumn{2}{c}{Urządzenia (U2)} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+\textbf{Miara} & FRQI & NEQR & LPIQE & FRQI & LPIQE \\
+\midrule
+MSE & 0,0871 (0,0277--0,135) & 0 & 0,188 (0,161--0,205) & 0,153 (0,112--0,247) & 0,321 (0,185--0,501) \\
+$\sigma_e$ & 0,196 (0,156--0,216) & 0 & 0,278 (0,241--0,305) & 0,350 (0,316--0,383) & 0,533 (0,408--0,653) \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: KES k23-558.tex, tabele tab:mse_stdev_dim (symulator; NEQR: 0.0) i tab:mse_stdev_quan (urządzenia); ponad 400: sekcja ,,8x8 monochrome images encoding on real quantum devices'' (Over 400 distinct results were recorded during that time). Przypisanie do danych: 81bcc49:experiment_results.csv (p/inwentarz.out): urządzenia 330 wyników, MSE 0,32111, odchylenie 0,53346; symulator 660 wyników, MSE 0,18813, odchylenie 0,27852; wartości skrajne: raport LPIQE-and-PDU.md, P3 (z raportu z przeglądu). Z podpisu usunięto ,,liczby wyników (dla U2 tylko ponad 400) ani rzutowania na przedział [0,1] źródło nie podaje'' (PHD-TS-167).
+% PHD-TS-170: tabela przeniesiona z podrozdziału 5.5.1 (bez zmiany liczb i podpisu).
+
+\begin{table}[!htbp]
+\centering
+\caption[Błąd i korelacja z oryginałem obrazów odtworzonych i skorygowanych według prac źródłowych]{Średnie MSE i $\sigma_e$ oraz współczynniki korelacji z oryginałem ($r$, $r_{\mathrm{S}}$, $\tau$; w nawiasach p-wartości) obrazów odtworzonych i skorygowanych w wariancie~O w eksperymentach U2--U4 według obu prac.
+Według zapisanych danych MSE i $\sigma_e$ w dwóch pierwszych blokach pochodzą z 330 wyników z czterech urządzeń, a w trzecim z 660 wyników z symulatora; współczynniki w pierwszym bloku pochodzą z 61 wyników z urządzenia Nairobi z 2~marca 2023~r., a w drugim i trzecim z 630 wyników z symulatora dla obrazów $16\times16$; wartości w tabelach prac są średnimi współczynników i p-wartości pojedynczych wyników; obrazu odtworzonego nie rzutowano na przedział $[0,1]$, a skorygowany tak; $^{\mathrm{a}}$~w źródle p-wartość równa współczynnikowi.
+Dane z~prac~\cite{werner_data_loss_2023,werner_error_reduction_2025}.}
+\label{tab:pdui:app:corr}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Obraz} & MSE & $\sigma_e$ & $r$ & $r_{\mathrm{S}}$ & $\tau$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Obrazy $8\times8$, urządzenia (U3), według~\cite{werner_error_reduction_2025}}} \\
+odtworzony & 0,321 & 0,533 & 0,047 (0,57) & 0,008 (0,50) & 0,012 (0,50) \\
+skorygowany & 0,026 & 0,143 & 0,907 ($1{,}6\cdot10^{-17}$) & 0,811 ($3{,}2\cdot10^{-8}$) & 0,710 ($3{,}6\cdot10^{-7}$) \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Obrazy $8\times8$, urządzenia (U2, U3), według~\cite{werner_data_loss_2023}}} \\
+odtworzony & 0,321 & 0,533 & $-4{,}45\cdot10^{-5}$ (0,51) & $1{,}52\cdot10^{-4}$ (0,51) & $1{,}53\cdot10^{-4}$ (0,51) \\
+skorygowany & 0,026 & 0,143 & 0,949 ($3{,}2\cdot10^{-108}$) & 0,811 (0,81$^{\mathrm{a}}$) & 0,699 ($4{,}9\cdot10^{-41}$) \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Obrazy $16\times16$, symulator wektora stanu (U4), według~\cite{werner_error_reduction_2025}}} \\
+odtworzony & 0,188 & 0,278 & $-4{,}48\cdot10^{-5}$ (0,51) & $1{,}52\cdot10^{-4}$ (0,51) & $1{,}53\cdot10^{-4}$ (0,51) \\
+skorygowany & 0,008 & 0,082 & 0,949 ($3{,}2\cdot10^{-108}$) & 0,811 ($1{,}0\cdot10^{-51}$) & 0,699 ($4{,}9\cdot10^{-41}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli, blok 1: CoDIT root.tex, plik imgs/stats/Agnieszka/8x8.png (rysunek fig:corelations_table): przed 0,047121408 (p 0,566920517), 0,007733873 (0,49602996), 0,011878687 (0,503352637); po 0,906914938 (1,6445E-17), 0,811492623 (3,20442E-08), 0,709547163 (3,62586E-07); MSE i sigma: koniec sekcji real-comp.
+% ŹRÓDŁO tabeli, blok 2: KES k23-558.tex, tabele tab:vals_quan i tab:Table_after_corr (LPIQE przed: -4.44765e-5 (0.507413), 0.0001523 (0.5084793), 0.0001533 (0.5067458); FRQI: 0.0234986 (0.4723168), 0.02834619 (0.4775918), 0.0234986 (0.4723168); po: 0.948853 (3.1593e-108), 0.8112443 (0.8112443), 0.6990945 (4.91351e-41)), tabela tab:mse_stdev_quan (MSE i sigma przed korektą) i zdania pod tab:Table_after_corr (po korekcie).
+% ŹRÓDŁO tabeli, blok 3: CoDIT root.tex, plik imgs/stats/Agnieszka/16x16.PNG (rysunek fig:corelations_table_16): przed -4,47765E-05 (0,507413538), 0,000152314 (0,508479362), 0,000153346 (0,506745832); po 0,948853662 (3,1595E-108), 0,811244306 (1,02643E-51), 0,699094521 (4,91351E-41); MSE i sigma: sekcja simulator (0.188 -> 0.008; 0.278 -> 0.082).
+% ŹRÓDŁO przypisania do danych (PHD-TS-167): previous_experiments/LPIQE-and-PDU, 81bcc49:experiment_results.csv, skrypt eksperymenty/_build/PHD-TS-167/p/inwentarz.py, wynik p/inwentarz.out, przeliczone niezależnie skryptem d/inwentarz_d.py (d/inwentarz_d.out; urządzenia: 330 wyników, MSE 0,32111 i 0,02564, odchylenie 0,53346 i 0,14293; symulator: 660 wyników, MSE 0,18813 i 0,00789, odchylenie 0,27852 i 0,08251); eksperymenty/lpiqe-protokol-prac/wyniki/x17_odniesienie.json, xlsx_8x8.all (r_przed 0,04712; r_po 0,90691, rho_po 0,81149, tau_po 0,70955) i xlsx_16x16.all (r_przed -4,4776e-5; r_po 0,94885, rho_po 0,81124, tau_po 0,69909); liczba 61 wyników arkusza korelacja 8x8, 630 wyników arkusza korelacja 16x16 i formuła AVERAGE w komórkach all: zrzut eksperymenty/przeglad-previous-experiments/robocze-LPIQE-and-PDU/statistics_xlsx_dump.txt (zakresy C25:C85 i C21:C650; zgodnie z raportem LPIQE-and-PDU.md, P3 i P4); rzutowanie: 81bcc49:PDU/src/PDU_statistics_helper.py, w. 12--20 (statystyki bez rzutowania; git show, PHD-TS-167), 81bcc49:PDU/src/PDU_function_creator.py, w. 134--140 (obraz skorygowany przycięty do [0,1]) i zgodność odtworzenia ze zliczeń z zapisanymi MSE z dokładnością 1e-16 (x17_odniesienie.json, diagnostyka_przed_ze_zliczen, max_roznica_mse_przed_wobec_csv).
+
+\begin{table}[!htbp]
+\centering
+\caption[Symulacja protokołu prac źródłowych: średnie miar]{Symulacja protokołu prac źródłowych: średnie po obrazach i 20 replikach miar obrazu w pojedynczej serii dla obwodu budowanego przez zachowany kod i obwodu z podrozdziału~\ref{sec:pdui:scheme}; na symulatorze idealnym obrazy $8\times8$ i $16\times16$, w pozostałych kolumnach obrazy $8\times8$ i modele szumu procesorów Nairobi, Perth i Oslo, po prawej operator złożony z obrotów $R_z$ kontrolowanych rejestrem pozycji (model Nairobi, poziom optymalizacji~1).
+Obraz bez korekty rzutowano na przedział $[0,1]$, z wyjątkiem wiersza ,,bez rzutowania''; korekta: korekta bez znajomości oryginału (wariant~Z); wariant~O służy tylko porównaniu z pracami; ilorazy MSE to średnie geometryczne ilorazów dla obrazów; liczby bramek dwukubitowych obejmują oba obwody (w ostatniej kolumnie tylko obwód z operatorem z obrotów $R_z$).
+Opracowanie własne.}
+\label{tab:pdui:app:protocol:means}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\centering\arraybackslash}p{1.9cm}>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{1.8cm}@{}}
+\toprule
+\textbf{Miara} & \textbf{Symulator idealny: $8\times8$; $16\times16$} & \textbf{Poziom 1: Nairobi / Perth / Oslo} & \textbf{Poziom domyślny: Nairobi / Perth / Oslo} & \textbf{Obroty $R_z$, Nairobi} \\
+\midrule
+bramki dwukubitowe po transpilacji: kalibracja; obrazy & -- & 599--729; 571--736 & 0; 115--226 & 100--130; 112--130 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Obwód budowany przez zachowany kod}} \\
+$r$ bez korekty & $-0{,}006$; $-0{,}001$ & 0,022 / 0,033 / 0,059 & 0,052 / 0,035 / 0,039 & -- \\
+$r$ po korekcie & $-0{,}019$; $-0{,}001$ & 0,002 / $-0{,}002$ / $-0{,}010$ & 0,010 / $-0{,}050$ / $-0{,}015$ & -- \\
+$r$ w wariancie~O & 0,992; 0,948 & 0,962 / 0,957 / 0,981 & 0,854 / 0,901 / 0,966 & -- \\
+MSE bez korekty, bez rzutowania & 0,172; 0,188 & 0,337 / 0,331 / 0,244 & 0,245 / 0,229 / 0,176 & -- \\
+MSE w wariancie~O & 0,0022; 0,0081 & 0,011 / 0,012 / 0,005 & 0,039 / 0,037 / 0,009 & -- \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Obwód z podrozdziału~\ref{sec:pdui:scheme}}} \\
+$r$ bez korekty & 0,994; 0,954 & 0,079 / 0,081 / 0,100 & 0,415 / 0,442 / 0,638 & 0,524 \\
+$r$ po korekcie & 0,989; 0,920 & 0,001 / 0,035 / 0,051 & 0,411 / 0,438 / 0,617 & 0,714 \\
+$r$ w wariancie~O & 0,985; 0,860 & 0,976 / 0,965 / 0,979 & 0,449 / 0,499 / 0,611 & 0,857 \\
+MSE bez korekty & 0,0017; 0,0078 & 0,280 / 0,266 / 0,204 & 0,139 / 0,117 / 0,098 & 0,108 \\
+MSE po korekcie & 0,0033; 0,0131 & 0,360 / 0,321 / 0,319 & 0,141 / 0,118 / 0,099 & 0,067 \\
+MSE w wariancie~O & 0,0042; 0,0236 & 0,007 / 0,009 / 0,006 & 0,132 / 0,108 / 0,099 & 0,036 \\
+iloraz MSE po korekcie do MSE bez korekty & 1,89; 1,68 & 1,31 / 1,23 / 1,60 & 1,01 / 1,00 / 1,01 & 0,61 \\
+iloraz MSE po korekcie do MSE obrazu o stałej intensywności $0{,}5$ & 0,020; 0,072 & 2,15 / 1,93 / 1,92 & 0,84 / 0,71 / 0,60 & 0,40 \\
+\midrule
+MSE obrazu o stałej intensywności $0{,}5$ & 0,171; 0,182 & 0,171 & 0,171 & 0,171 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: eksperymenty/lpiqe-protokol-prac/wyniki/x17_repliki.csv, średnie po replikach skryptem eksperymenty/_build/PHD-TS-167/d/srednie_d.py (wynik d/srednie_d.out, część z sześcioma miejscami po przecinku): kolumny S01_r (bez korekty), N_r (po korekcie), O_r (wariant O), S_mse (bez rzutowania), S01_mse, N_mse, O_mse, B0_mse; ilorazy exp(średniej log_q_N_S01) i exp(średniej log_q_N_B0); konfiguracje I8 i I16 (symulator idealny), NAI, PER, OSL (poziom 1), NAI-P2, PER-P2, OSL-P2 (poziom domyślny), NAI-RZ (obwód Z-RZ); obwód K = zachowany kod, obwód Z = obwód z podrozdziału sec:pdui:scheme. Wartości r zgodne z rysunkiem fig:pdui:protocol (figures/chp_pdu_images/pdui_c_protokol.tex). Liczby bramek dwukubitowych: x17_zestawienie.md, w. 178--181, 236--239, 294--297 (poziom 1: kalibracja K 607--718, Z 599--729; obrazy K 571--735, Z 585--736, łącznie 599--729 i 571--736), w. 557--560, 615--618, 673--676 (poziom domyślny: kalibracja 0, obrazy 115--226 w obu obwodach) i w. 452--453 (Z-RZ: kalibracja 100--130, obrazy 112--130); na symulatorze idealnym bez transpilacji (OPIS.md, punkt 3.4).
+
+\paragraph{Zastrzeżenia.}
+\begin{itemize}
+\item Średni MSE przed korektą w U3 jest równy średniemu MSE reprezentacji LPIQE w U2 ($0{,}321$, tak samo $\sigma_e$ $0{,}533$), bo w zapisanych danych obie wartości są średnimi tych samych 330 wyników z urządzeń; różne w obu pracach współczynniki korelacji przed korektą w U3 pochodzą z różnych arkuszy wyników (tabela~\ref{tab:pdui:app:discrepancies:numbers}).
+% ŹRÓDŁO: KES k23-558.tex, tabela tab:mse_stdev_quan (LPIQE 0.321 i 0.533) i zdania pod tabelą tab:Table_after_corr; CoDIT root.tex, koniec sekcji real-comp (0.321 do 0.026; 0.533 do 0.143); dane: d/inwentarz_d.out (urządzenia 330: MSE przed 0,32111, sd przed 0,53346); arkusze: x17_odniesienie.json, xlsx_16x16.all.r_przed = -4,4776e-5 (KES) i xlsx_8x8.all.r_przed = 0,04712 (CoDIT). Dawna interpretacja własna o wspólnym zbiorze pomiarów (z danymi przeciwnymi) dane potwierdziły; pełne brzmienie sprzed zmiany w d/zmiany.md.
+Ten sam przykład obrazu $8\times8$ z urządzenia Nairobi występuje w obu pracach (rysunek~\ref{fig:pdui:nairobi}), a zapisane wyniki LPIQE z urządzeń dotyczą tych samych czterech obrazów $8\times8$.
+% ŹRÓDŁO: pliki KES imgs/correction/gr6*.png i CoDIT imgs/real_quantum/new/4_original_small_*_03_02_2023_14_21_09_ibm_nairobi.png mają identyczne sumy MD5 (sprawdzenie własne 2026-11-29); obrazy w danych: d/inwentarz_d.out i p/inwentarz.out (urządzenia: 1--4_original_small).
+\item P-wartości przy współczynnikach bliskich zera wynoszą w obu pracach około $0{,}5$, podczas gdy dwustronny test istotności współczynnika Pearsona daje przy $r$ rzędu $10^{-5}$ p-wartość bliską jedności, na przykład $0{,}9994$ dla 256 par i ponad $0{,}96$ jeszcze dla $10^6$ par.
 Także po korekcie p-wartości trzech współczynników nie odpowiadają wspólnej liczbie par: są zgodne z testami na około 26--44 parach dla obrazów $8\times8$ i na 167--216 parach dla obrazów $16\times16$, a nie na 64 albo 256 pikselach jednego obrazu ani na pikselach wszystkich obrazów łącznie.
 % ŹRÓDŁO: obliczenie własne, eksperymenty/_build/PHD-TS-44/robocze/liczebnosc_z_p.py i liczebnosc_z_p.txt: 8x8 po korekcie: Pearson n = 44, Spearman 31, Kendall 26; 16x16 (zestaw wspólny): Pearson 214, Spearman 216, Kendall 167; dla n = 64 test dwustronny Pearsona daje p = 5,9e-25 (8x8), dla n = 256 p = 3,5e-129 (16x16).
-Wartości te byłyby zgodne z uśrednieniem współczynników i p-wartości obliczonych dla pojedynczych obrazów, bo przy braku korelacji p-wartość ma rozkład jednostajny o średniej $0{,}5$; jest to interpretacja autora rozprawy, bo praca CoDIT pisze o współczynnikach liczonych dla każdej trójki obrazów osobno i łącznie dla pikseli wszystkich obrazów, ale nie o uśrednianiu.
-Gdyby tak było, średnia p-wartości nie byłaby p-wartością żadnego testu, dlatego rozdział~\ref{chapter:pdu_images} traktuje p-wartości ze źródeł jako opisowe.
-% ŹRÓDŁO: CoDIT root.tex, koniec sekcji Experimental protocol (we used Spearman, Pearson and Kendall correlation coefficient for each triple of images separately. We also computed the aggregated results determined on the sets of pixels of all images put together); słowa average w pracy dotyczą tylko MSE i odchylenia (sekcje real-comp i simulator); recenzja rozdzial-5-sekcje-5.1-5.5.4, B1; p-wartość dla r = -4,45e-5: 0,9997 dla 64 par, 0,9886 dla 102 400 i 0,9645 dla 10^6 (skrypt eksperymenty/_build/PHD-TS-63/a/sprawdz_p.py, recenzja, D14; dąży do zera dopiero przy liczbie par rzędu 10^8).
+\item Wartości te są średnimi arytmetycznymi współczynników i p-wartości obliczonych dla pojedynczych wyników: komórki arkuszy wyników z wartościami dla wszystkich obrazów to średnie z 61 i z 630 wyników (przy braku korelacji p-wartość ma rozkład jednostajny o średniej $0{,}5$), choć praca CoDIT pisze o współczynnikach liczonych dla każdej trójki obrazów osobno i łącznie dla pikseli wszystkich obrazów, a nie o uśrednianiu; średnia p-wartości nie jest p-wartością żadnego testu, dlatego rozdział~\ref{chapter:pdu_images} traktuje p-wartości ze źródeł jako opisowe.
+% ŹRÓDŁO: zrzut eksperymenty/przeglad-previous-experiments/robocze-LPIQE-and-PDU/statistics_xlsx_dump.txt: arkusz korelacja 16x16, E8 = AVERAGE(C21:C650), F8 = AVERAGE(D21:D650) = 0,50741 (p-wartości), E12, F12, E16, F16 analogicznie; arkusz korelacja 8x8, E8 = AVERAGE(C25:C85); zgodne z raportem LPIQE-and-PDU.md, P4; CoDIT root.tex, koniec sekcji Experimental protocol (we used Spearman, Pearson and Kendall correlation coefficient for each triple of images separately. We also computed the aggregated results determined on the sets of pixels of all images put together); p-wartość dla r = -4,45e-5: 0,9997 dla 64 par, 0,9886 dla 102 400 i 0,9645 dla 10^6 (skrypt eksperymenty/_build/PHD-TS-63/a/sprawdz_p.py). Dawna interpretacja własna (,,byłyby zgodne z uśrednieniem'') zastąpiona stwierdzeniem z arkusza (PHD-TS-167).
+\item Symulacja protokołu prac dotyczy biblioteki Qiskit 2.5.2 i modeli szumu z migawek kalibracyjnych z 27~maja 2024~r. (Nairobi, Perth) i 17~lipca 2022~r. (Oslo), czterech obrazów $8\times8$ i trzech $16\times16$ i $32\,000$ pomiarów, a nie przebiegów z 2023~r.; modele nie mają przesłuchu, błędów koherentnych, wycieku poza podprzestrzeń obliczeniową ani korelacji błędów odczytu, a relaksacji w czasie bezczynności nie mają poza jedną konfiguracją opisową, więc wynik dla trzech modeli jest optymistyczny.
+% ŹRÓDŁO: x17_werdykty.json, pole wersje; OPIS.md, punkt 4 (tabela modeli: migawki FakeNairobiV2 2024-05-27, FakePerth 2024-05-27, FakeOslo 2022-07-17; ,,Brak przesłuchów, błędów koherentnych, wycieku poza podprzestrzeń obliczeniową i korelacji błędów odczytu; bez NAI-H brak dekoherencji w czasie bezczynności, więc wynik na NAI, PER i OSL jest optymistyczny''); WYNIKI.md, X17, zasada (f).
+\item Werdykty hipotez L1--L3 zależą od poziomu optymalizacji transpilacji, a wybór poziomu~1, zapisany przed obliczeniami, nie był ślepy, bo liczby bramek przy obu poziomach były wtedy znane: przy poziomie domyślnym obwody kalibracyjne nie mają po transpilacji bramek dwukubitowych, a obwody obrazów mają ich 115--226, obraz bez korekty ma z oryginałem $r=0{,}42$--$0{,}64$ i hipotezy L1 i L3a byłyby potwierdzone, lecz korekta prawie nie zmienia MSE (iloraz $1{,}00$--$1{,}01$).
+% ŹRÓDŁO: tabele tab:pdui:app:protocol:verdicts i tab:pdui:app:protocol:means; OPIS.md, punkt 12, decyzja 4 i zmiana Z2; README.md eksperymentu, część Werdykty a zmiana Z2; WYNIKI.md, X17, zasada (c).
+\item Wzrost MSE po korekcie bez znajomości oryginału dotyczy pojedynczej serii przy poziomie~1, czyli jednostki z opisu eksperymentu i z prac; na obrazie uśrednionym po 10 seriach repliki ta sama korekta zmniejszała MSE (iloraz $0{,}807$, $0{,}754$ i $0{,}928$ na modelach Nairobi, Perth i Oslo), według analizy wykonanej po poznaniu wyników, poza zaplanowanym protokołem, bez kryterium i bez wzrostu $r$.
+% ŹRÓDŁO: eksperymenty/_build/weryfikacja-x17/RAPORT-B.md, B4 (a) (q 0,807 (0,775…0,841), 0,754 (0,723…0,786), 0,928 (0,902…0,954)); WYNIKI.md, X17, analizy weryfikatorów (c) i zasada (e); z raportu weryfikacji niezależnej, nie przeliczono (x17_repliki.csv nie zawiera obrazów uśrednionych).
+\item Korelacja $r=0{,}08$--$0{,}10$ obrazu bez korekty z oryginałem przy poziomie~1 wynika w większości nie z zależności od kodowanego obrazu, lecz z podobieństwa stałego wzoru szumu do oryginałów: średnie obrazy odtworzone różnych obrazów korelują przy tym poziomie między sobą $r=1{,}000$ w obu obwodach; dla obwodu z podrozdziału~\ref{sec:pdui:scheme} ustalono to w analizie wykonanej po poznaniu wyników, poza zaplanowanym protokołem.
+% ŹRÓDŁO: x17_zestawienie.md, w. 182, 240, 298 (NAI, PER, OSL, obwód K, K-S: korelacje średnich obrazów odtworzonych różnych obrazów 1.000--1.000); dla obwodu Z te same korelacje 1,000 podaje README.md eksperymentu, część Co znaczą werdykty, punkt 1 (,,Ta korelacja nie wynika jednak w większości z zależności od kodowanego obrazu''), i WYNIKI.md, X17, analizy weryfikatorów (a); w plikach wyników ich nie ma (z README i raportu weryfikacji, nie przeliczono).
+\item W wariancie~O korelacja przy poziomie~1 wynosi $0{,}96$--$0{,}98$ dla obu obwodów, także dla obwodu, którego wynik nie zależy od obrazu, bo korekta znająca oryginał zwraca oryginał z dodaną różnicą wyników pomiaru i kalibracji (akapit~\ref{par:pdui:argument}); wariant ten służy tylko porównaniu z pracami.
+% ŹRÓDŁO: tabela tab:pdui:app:protocol:means (O_r: K 0,957--0,981, Z 0,965--0,979 przy poziomie 1); WYNIKI.md, X17, punkt o wariancie O i zasada (g); analiza weryfikatora z argumentem z innego obrazu (r 0,96--0,98 z podanym argumentem, 0,01--0,03 z oryginałem) tylko w WYNIKI.md, w druku pominięta.
+\item Zestawienie obwodu budowanego przez zachowany kod na modelach z danymi z urządzenia Nairobi jest opisowe: MSE i $\sigma_e$ są zbliżone na modelach Nairobi i Perth (na modelu Oslo mniejsze), a nachylenie zależności intensywności odtworzonej od intensywności oryginału po odjęciu wzoru wspólnego dla wszystkich obrazów mieści się w replikach w zakresie od $-0{,}017$ do $0{,}028$, w danych od $-0{,}021$ do $0{,}044$; średnie obrazy odtworzone różnych obrazów korelują jednak na modelach ze sobą $1{,}000$, a w danych $0{,}86$--$0{,}995$.
+% ŹRÓDŁO: x17_zestawienie.md, w. 182, 240, 298 (b w replikach: NAI -0,0125…0,0166, PER -0,0171…0,0282, OSL -0,0092…0,0062; korelacje średnich 1.000) i w. 682 (dane z Nairobi: b -0,021…0,044); x17_odniesienie.json, nairobi_129.b_przebiegi (-0,0207; 0,0141; 0,0347; 0,0439) i korelacje_srednich_przebiegi (0,862--0,995); WYNIKI.md, X17, zasada (h).
+\item Obwód z podrozdziału~\ref{sec:pdui:scheme} odtwarza obraz na symulatorze idealnym ($r=0{,}994$ i $0{,}954$), a na modelach szumu wynik zależy od liczby bramek dwukubitowych po transpilacji i od tego, czy obwody kalibracyjne mają tę samą budowę co obwody obrazów; oba czynniki zmieniają się tu razem ze sposobem rozkładu operatora, a przy operatorze złożonym z obrotów $R_z$ (100--130 bramek w obu grupach obwodów) korekta podniosła $r$ z $0{,}52$ do $0{,}71$, bez osiągnięcia progów hipotezy L3b.
+% ŹRÓDŁO: tabela tab:pdui:app:protocol:means (I8, I16, obwód Z: S01_r 0,9942 i 0,9536; NAI-RZ: S01_r 0,5237, N_r 0,7135, N_mse 0,0666); x17_zestawienie.md, w. 452--453; WYNIKI.md, X17, zasada (d).
+\item Kod i dane prac nie rozstrzygają wyników FRQI i NEQR (eksperymenty U1 i U2), których kodu ani danych nie zachowano, ani tego, czy przebiegi sprzed 1~marca 2023~r., bez zapisanych zliczeń, wykonano tą samą wersją kodu; tablic kalibracyjnych funkcji PDU nie zapisano.
+% ŹRÓDŁO: raport eksperymenty/przeglad-previous-experiments/LPIQE-and-PDU.md, P7 i punkt 4 (z raportu z przeglądu); wyniki ze zliczeniami od 2023-03-01: d/inwentarz_d.out; akapit par:pdui:code (ostatnie zdanie).
+\end{itemize}

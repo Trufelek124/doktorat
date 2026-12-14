@@ -1,0 +1,20 @@
+# Rysunek fig:dl:verdicts (PHD-TS-169, c6): werdykty hipotez rozdziału 6.
+# Źródło: eksperymenty/pix2pix-po-pdu/results/hypotheses.csv, kolumny kategoria_jednostki i iloraz
+#   porównania rozstrzygającego (H2: n_pdu~r_sr, H7: n_pdu_c04~r_sr04, pozostałe jak w źródle tabeli
+#   tab:dl:verdicts); werdykt z hypotheses.json, pole werdykt.werdykt; skrypt eksperymenty/_build/PHD-TS-169/c6/dane_rysunkow.py.
+# k, n, r: liczby jednostek korzystnych, niekorzystnych i nierozstrzygniętych (komórki, w H6a i H6b pary);
+# pk, pr, pn: te same liczby w procentach jednostek; liczby: napis k/n/r; iloraz: zakres ilorazu średnich MSE;
+# w: werdykt (P potwierdzona, C częściowo potwierdzona, O obalona).
+wiersz k n r pk pr pn liczby iloraz w
+1 16 0 0 100.000 0.000 0.000 16/0/0 0,13--0,39 P
+2 9 5 2 56.250 12.500 31.250 9/5/2 0,09--1,07 O
+3 5 10 1 31.250 6.250 62.500 5/10/1 0,72--1,11 O
+4 15 1 0 93.750 0.000 6.250 15/1/0 0,48--1,03 C
+5 7 9 0 43.750 0.000 56.250 7/9/0 0,92--1,68 O
+6 1 7 8 6.250 50.000 43.750 1/7/8 0,98--1,06 O
+7 65 1 2 95.588 2.941 1.471 65/1/2 0,13--1,35 P
+8 58 8 2 85.294 2.941 11.765 58/8/2 0,04--1,62 C
+9 8 7 1 50.000 6.250 43.750 8/7/1 0,13--1,09 O
+10 5 10 1 31.250 6.250 62.500 5/10/1 0,75--8,66 O
+11 2 10 4 12.500 25.000 62.500 2/10/4 0,78--10,2 O
+12 16 0 0 100.000 0.000 0.000 16/0/0 0,33--0,77 P

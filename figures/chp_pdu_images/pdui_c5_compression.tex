@@ -1,0 +1,58 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:pdui:compression (podrozdział 5.5.6, PHD-TS-169, 2026-12-14; zastępuje tabelę tab:pdui:compression):
+% zakres ilorazu MSE do MSE kodeka JPEG o jakości 50 w komórkach realistycznych (oś logarytmiczna, linia 1 = JPEG 50)
+% dla sześciu wierszy dawnej tabeli, osobno dla obrazów 8x8 (górny odcinek wiersza) i 16x16 (dolny), z zakresami ilorazu
+% i równoważnej jakości Q_JPEG w kolumnach po prawej (nagłówki: rozmiar obrazu i „iloraz”, pod nim Q_JPEG) (te same liczby i zaokrąglenia co w dawnej tabeli; ilorazów wierszy 2--6
+% i jakości z jednego losowania dodatek nie podaje, więc kolumn nie usuwać bez przywrócenia tabeli).
+% ŹRÓDŁO: wiersz 1: eksperymenty/kompresja-t2/results/comparison.csv (variant=pdu, subset=test, rola=realistyczna; mse, q_eq);
+%   wiersze 2--6: eksperymenty/pdu-adaptacje/results/part_a.csv (variant=pdu i bayes_g), part_b.csv (variant=pdu i bayes_g),
+%   part_d.csv (variant=bayes_g, skala_fazy=pi), rola=realistyczna, kolumny mse i q_eq (średnie z 5 losowań);
+%   MSE kodeka JPEG o jakości 50: eksperymenty/kompresja-t2/results/jpeg_curve.csv, subset=test, q=50 (8x8 w.51, 16x16 w.251).
+%   Dane: figures/chp_pdu_images/pdui_c5_compression.dat, wygenerowane skryptem eksperymenty/_build/PHD-TS-169/c5/rysunki_c5.py
+%   (wydruk kontrolny c5/rysunki_c5.out: wiersze skrajne zgodne z komentarzem źródłowym dawnej tabeli tab:pdui:compression w rozdziale).
+% Wariantu O (znającego oryginał) nie rysuje się (decyzja autora z 2026-11-29).
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\def\pduiccdat{figures/chp_pdu_images/pdui_c5_compression.dat}
+\begin{tikzpicture}
+\pgfplotsset{
+  pduiccbar/.style={only marks, mark size=1.4pt, error bars/x dir=plus, error bars/x explicit, error bars/error mark=none},
+  pduiccblok/.style={restrict expr to domain={\thisrow{blok}}{#1:#1}},
+  pduicccol/.style={hide axis, scale only axis, xmin=0, xmax=1, ymin=0.5, ymax=6.5, height=2.5cm, clip=false,
+    title style={font=\scriptsize, align=center, yshift=-1.5mm}},
+  pduicctxt/.style={only marks, mark=none, nodes near coords, point meta=explicit symbolic,
+    nodes near coords style={font=\scriptsize, anchor=east, inner sep=0pt}},
+}
+\begin{groupplot}[
+  group style={group size=5 by 1, horizontal sep=0.14cm},
+  unbounded coords=discard,
+]
+% ---------- zakresy ilorazu ----------
+\nextgroupplot[xmode=log, scale only axis, width=6.0cm, height=2.5cm, clip=false,
+  xmin=0.7, xmax=300, ymin=0.5, ymax=6.5,
+  xtick={1,2,5,10,20,50,100,200}, xticklabels={$1$,$2$,$5$,$10$,$20$,$50$,$100$,$200$}, minor tick length=0pt,
+  ytick={1,2,3,4,5,6}, ytick pos=left, xtick pos=bottom, tick align=outside, major tick length=1.5pt,
+  yticklabels={{korekta ważona$^{a}$, skala $\pi^{b}$, fragmenty$^{b}$}, {korekta ważona$^{a}$, skala $\pi^{b}$}, {PDU, skala $\pi^{b}$}, {korekta ważona$^{a}$, skala $1$}, {PDU, skala $1$}, {PDU, skala $1$, jedno losowanie}},
+  yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize},
+  xmajorgrids, grid style={black!15},
+  xlabel={MSE\,/\,MSE kodeka JPEG o jakości $50$ (skala logarytmiczna)}, label style={font=\footnotesize}, xlabel style={yshift=0.8mm},
+  legend style={font=\scriptsize, draw=black!40, fill=white, inner sep=1pt, at={(0.995,0.03)}, anchor=south east, row sep=-1pt},
+  legend cell align=left]
+\draw[black, dashed, thin] (axis cs:1,0.5) -- (axis cs:1,6.5);
+\node[font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:1,6.5) {JPEG $50$};
+\addplot[pduiccbar, mark=*, mark options={draw=black, fill=black}, error bars/error bar style={black, line width=0.9pt}, pduiccblok=8] table[x=il_min, y=y, x error expr={\thisrow{il_max}-\thisrow{il_min}}] {\pduiccdat};
+\addlegendentry{$8\times8$}
+\addplot[pduiccbar, mark=square*, mark options={draw=black, fill=white}, error bars/error bar style={black!55, line width=0.9pt}, pduiccblok=16] table[x=il_min, y=y, x error expr={\thisrow{il_max}-\thisrow{il_min}}] {\pduiccdat};
+\addlegendentry{$16\times16$}
+\addplot[only marks, mark=*, mark size=1.4pt, mark options={draw=black, fill=black}, pduiccblok=8, forget plot] table[x=il_max, y=y] {\pduiccdat};
+\addplot[only marks, mark=square*, mark size=1.4pt, mark options={draw=black, fill=white}, pduiccblok=16, forget plot] table[x=il_max, y=y] {\pduiccdat};
+% ---------- kolumny: zakresy ilorazu i Q_JPEG dla 8x8 i 16x16 ----------
+\nextgroupplot[pduicccol, width=0.95cm, title={$8\times8$\\iloraz}]
+\addplot[pduicctxt, pduiccblok=8] table[x expr=1, y=yc, meta=tekst_il] {\pduiccdat};
+\nextgroupplot[pduicccol, width=0.9cm, title={\mbox{}\\$\jpegq$}]
+\addplot[pduicctxt, pduiccblok=8] table[x expr=1, y=yc, meta=tekst_q] {\pduiccdat};
+\nextgroupplot[pduicccol, width=1.15cm, title={$16\times16$\\iloraz}]
+\addplot[pduicctxt, pduiccblok=16] table[x expr=1, y=yc, meta=tekst_il] {\pduiccdat};
+\nextgroupplot[pduicccol, width=0.9cm, title={\mbox{}\\$\jpegq$}]
+\addplot[pduicctxt, pduiccblok=16] table[x expr=1, y=yc, meta=tekst_q] {\pduiccdat};
+\end{groupplot}
+\end{tikzpicture}

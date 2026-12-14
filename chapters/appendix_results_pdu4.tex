@@ -9,57 +9,76 @@ Plik jest składany skryptem \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4
 Oznaczenia eksperymentu a nazwy w tekście: F(n) to obwód podstawowy części A, M(n) mieszanina dwóch faz (warianty P2 i F2), Q(n,d) przybliżona QFT, R wariant z argumentem w rejestrze; metody A4: MR macierz odpowiedzi, MT samo tło, MO korekta odczytu macierzą; estymatory: (c) tablica PDU jako model odpowiedzi, (b') model z tłem albo zanikiem i macierzą odczytu; błędy koherentne K2 i K3 opisano słownie, bez symboli (K1--K6 to kryteria z podrozdziału 2.3).
 Zdania oznaczone jako rachunek weryfikatora (tło przy wyszukiwaniu Grovera, chronologia wyboru poziomu rozliczenia) pochodzą z raportów weryfikacji, a nie z plików wynikowych.
 Wiersz input dla tego pliku dopisuje orkiestrator w pliku chapters/appendix_results.tex po wierszu z appendix_results_pdu3.tex.
-Etykiety: app:results:pdu4, tab:pdu:app:alg:a, tab:pdu:app:alg:c, tab:pdu:app:alg:przen, tab:pdu:app:alg:a4, tab:pdu:app:alg:est, eq:pdu:app:fejer, eq:pdu:app:nodes.
+Etykiety: app:results:pdu4, tab:pdu:app:alg:hipotezy (werdykty), tab:pdu:app:alg:a, tab:pdu:app:alg:przen, tab:pdu:app:alg:a4, tab:pdu:app:alg:est, tab:pdu:app:alg:c; etykiety równań eq:pdu:app:fejer i eq:pdu:app:nodes usunięto w PHD-TS-160 razem z równaniami (wzoru na rozkład idealny F(n) i wzoru na liczby węzłów K_F, K_G w dodatku już nie ma; od poprawek po recenzji r2 liczby węzłów 2N i 2n(2k+1)+2 i ich uzasadnienie podaje jedno zdanie nagłówka, bez wzoru wystawionego).
 Zadanie PHD-TS-114 (2026-11-30, recenzja \agentref{eksperymenty/recenzje/rozdzial-4-po-danych-b.md}): zakres straty tablicy o 2N węzłach liczony tylko dla n od 2 (D7), słowo zwykle w dwóch zdaniach o usuwaniu większości błędu przy innej budowie (D8), jedno zdanie o estymatorze (e), modelu skalibrowanym na znanych argumentach, bez cytowania prac Herberta i in. ani Ciminiego i in., których nie ma w bibliografii (D15; porównanie z pracą conlon_approaching_2023 w sekcji 4.8 to decyzja autora, audyt spójności D16).
+PHD-TS-160 (2026-12-13): sekcja we wzorcu krótkim; wykaz usunięć w eksperymenty/_build/PHD-TS-160/b/zmiany.md; poprawki po recenzji \agentref{eksperymenty/recenzje/dodatek-b-wzorzec-krotki-r2.md} (kryterium A4, zdanie o liczbie węzłów, wiersze kontroli części A i C, zastrzeżenia) w eksperymenty/_build/PHD-TS-160/poprawki/r2/zmiany.md.
 }
 
-Sekcja uzupełnia podrozdział~\ref{subsec:pdu:results:alg}: opisuje układ symulacji metody PDU dla dwóch rodzin obwodów spoza metody QCoSamp i podaje wyniki szczegółowe dla hipotez A1--A5 (próbkowanie fourierowskie znanej fazy) i C1--C3 (wzmacnianie amplitudy).
-Wszystkie liczby pochodzą z symulacji przy podanych modelach szumu, stałych w czasie i niezależnych od argumentu, a nie z urządzeń.
-
-\paragraph{Obwody i tablica.}
-Niech $n$ będzie liczbą kubitów rejestru, $N=2^n$ liczbą wyników jego pomiaru, a $x$ znanym argumentem.
-Obwód $F(n)$ składa się z bramek $\mathrm{H}$ na wszystkich kubitach, bramek fazy $\mathrm{P}(2^jx)$ na kubitach $j=0,\dots,n-1$, odwrotnej kwantowej transformaty Fouriera~\cite{cleve_quantum_1998,NielsenChuang2010} i pomiaru rejestru; na urządzeniu idealnym prawdopodobieństwo wyniku $m\in\{0,\dots,N-1\}$ wynosi
-\begin{equation}\label{eq:pdu:app:fejer}
-\prob(m\mid x)=\frac{\sin^2(N\delta_m/2)}{N^2\sin^2(\delta_m/2)},\qquad \delta_m=x-\frac{2\pi m}{N},
-\end{equation}
-gdzie $\delta_m$ jest odległością argumentu od fazy przypisanej wynikowi $m$; dla $x=2\pi m_0/N$ rozkład skupia się w wyniku $m_0$, a dla $n=1$ wzór daje funkcję referencyjną~\eqref{eq:pdu:reffun}.
-% ŹRÓDŁO: eksperymenty/pdu-algorytmy/OPIS.md, punkt 3.1 (wyprowadzenie z sumy ciągu geometrycznego); zgodność z symulacją wektora stanu do 6,6e-15 dla n = 1..5: eksperymenty/_build/weryfikacja-x10/a/RAPORT.md, punkt 3.
-Obwodami o innej budowie są: mieszanina dwóch faz na $n+1$ kubitach ($n=3$ i $4$) o wyniku idealnym $\tfrac12\prob(m\mid x_1)+\tfrac12\prob(m\mid x_2)$, odpowiednik szeregu dwuskładnikowego z eksperymentu E4; przybliżona transformata bez kontrolowanych bramek fazy o kątach mniejszych niż $\pi/2^d$, $d=1$ i $2$ ($n=4$ i $5$); wariant z argumentem w rejestrze trzech kubitów, jak w rozdziale~\ref{chapter:pdu} ($n=2$).
-% ŹRÓDŁO: OPIS.md, punkty 3.2 i 3.3 (obwody M, Q, R i warianty korekty).
-Obwód $G(n,k)$ przygotowuje stan bramkami $R_y(2\alpha)$ na $n$ kubitach i wykonuje $k$ iteracji wzmacniania amplitudy~\cite{brassard_quantum_2002}; amplituda stanu $\ket{1\dots1}$ wynosi $\sin\theta=\sin^n\alpha$, prawdopodobieństwo sukcesu po $k$ iteracjach $\sin^2\bigl((2k+1)\theta\bigr)$, a dla $\alpha=\pi/4$ obwód jest algorytmem Grovera z jednym zaznaczonym elementem~\cite{bib:grovers_alg}.
-Zbadano $n=2$ z $k\in\{0, 1, 2, 4, 8, 16\}$ i $n=3$ z $k\in\{0, 1, 2, 4\}$, w węzłach i w $16$ kątach spoza siatki (wśród nich $\pi/4$, które dla $n=3$ jest węzłem); obwodami o innej budowie są tu wyszukiwanie Grovera z $M>1$ zaznaczonymi elementami ($M\in\{2, 3\}$ dla $n=2$, $M\in\{2,\dots,7\}$ dla $n=3$; $\sin^2\theta=M/N$) i dwukubitowy obwód z obrotem znacznika kontrolowanym rejestrem indeksu, korygowane tablicą rodziny $G$ odczytaną dla tego samego $\theta$.
-Każdą rodzinę transpilowano raz, z ustalonym układem kubitów.
-% ŹRÓDŁO: OPIS.md, punkty 4.1 i 3.3; wyniki/c_parametry.json, pola glebokosci, alfy_testowe, M_grovera i glebokosci_S1; zgodność wzoru z wektorem stanu do 1,7e-14 i uwaga o kącie pi/4 dla n = 3: c/RAPORT.md, punkt 3.
-Tablica PDU ma wiersz na węzeł argumentu i kolumnę na wynik (definicja~\ref{def:pdu:general}); wyznacza się ją z jednej serii kalibracyjnej, a od rozkładu zmierzonego odejmuje wiersz odczytany albo zinterpolowany dla znanego argumentu, bez rzutowania na przedział $[0,1]$.
-Argument występuje tylko w kątach bramek wirtualnych, w modelu bezszumowych, więc szum od niego nie zależy, a prawdopodobieństwo każdego wyniku jest wielomianem trygonometrycznym stopnia $N-1$ zmiennej $x$ dla $F(n)$ i stopnia $n(2k+1)$ zmiennej $2\alpha$ dla $G(n,k)$, w którym bramka $R_y(2\alpha)$ występuje na każdym kubicie $2k+1$ razy.
-Liczba węzłów równoodległych, która z interpolacją trygonometryczną wyznacza odpowiedź dla każdego argumentu dokładnie, wynosi zatem
-\begin{equation}\label{eq:pdu:app:nodes}
-K_F=2N,\qquad K_G=2n(2k+1)+2,
-\end{equation}
-gdzie $K_F$ dotyczy okresu $2\pi$ zmiennej $x$, a $K_G$ przedziału $[0,\pi)$ kąta $\alpha$; przenoszenie tablicy na inne argumenty tej samej rodziny jest więc tylko interpolacją, a sprawdzianem przenoszenia są obwody o innej budowie.
-Kalibracja wszystkich głębokości wymaga $284$ obwodów dla $n=2$ i $116$ dla $n=3$.
-% ŹRÓDŁO: OPIS.md, punkty 3.2 i 4.2 (rachunek stopnia); interpolacja z węzłów odtwarza błąd do 6,4e-15 (a/RAPORT.md, punkt 2) i do 2,8e-14, a z połowy węzłów nie (c/RAPORT.md, punkt 3); wyniki/c_parametry.json, pole liczba_wezlow (suma po głębokościach).
-
-\paragraph{Szum, protokół i kryteria.}
-Modele szumu i protokół są takie jak w sekcji~\ref{app:results:pdu3}; błąd koherentny dodaje się przy $s=1$ po każdej bramce CNOT jako obrót $\exp(-\mathrm{i}\epsilon Z\otimes X/2)$ o $\epsilon\in\{0{,}05; 0{,}1\}$~rad albo obrót $R_z(\epsilon)$ obu kubitów o $\epsilon\in\{0{,}02; 0{,}05\}$~rad.
-Komórki realistyczne to siedem migawek i pięć modeli o $s=1$ (dla $n=1$ obwód nie ma bramek CNOT, więc pięć modeli daje ten sam rozkład); replika to seria kalibracyjna i $15$ serii testowych po $8192$ powtórzeń, a wariant liczono w $30$ replikach.
-% ŹRÓDŁO: OPIS.md, punkty 2.2 i 2.3; wyniki/a_parametry.json i c_parametry.json, pola poziomy, repliki, serie_na_replike, n_strzalow; uwaga o n = 1: a/RAPORT.md, punkt 3.
-Korekta \emph{pomaga wyraźnie}, gdy przedział ufności ilorazu leży poniżej $0{,}5$, \emph{pomaga słabo}, gdy poniżej $1$, i \emph{szkodzi}, gdy powyżej $1$.
-Strata to iloraz MSE po danej korekcie do MSE po kalibracji na obwodach zadania, a odzysk to część poprawy tej kalibracji, którą osiąga dana korekta; tablica \emph{przenosi się} przy odzysku co najmniej $0{,}9$, a \emph{częściowo}, gdy pomaga, lecz odzyskuje mniej; klasa ścisła wymaga dodatkowo straty najwyżej $2$.
-Wartości $p$ testu Wilcoxona z poprawką Holma są na dolnej granicy testu, bo jedyną losowością jest próbkowanie, więc wnioski opierają się na wielkości efektu.
+Sekcja podaje wyniki szczegółowe symulacji z~podrozdziału~\ref{subsec:pdu:results:alg} dla obwodu $F(n)$ z~odwrotną kwantową transformatą Fouriera~\cite{cleve_quantum_1998,NielsenChuang2010} (część A; $n$ kubitów rejestru, $N=2^n$ wyników, znany argument $x$) i~obwodu $G(n,k)$ z~$k$ iteracjami wzmacniania amplitudy~\cite{brassard_quantum_2002} stanu przygotowanego bramkami $R_y(2\alpha)$ (część C; amplituda stanu $\ket{1\dots1}$ wynosi $\sin\theta=\sin^n\alpha$, a~dla $\alpha=\pi/4$ obwód jest algorytmem Grovera z~jednym zaznaczonym elementem~\cite{bib:grovers_alg}).
+Wszystkie liczby są wynikami symulacji, a~modele szumu i~protokół są jak w~sekcji~\ref{app:results:pdu3}: komórki realistyczne to siedem migawek i~pięć modeli o~$s=1$, w~tym z~błędem koherentnym po każdej bramce CNOT (obrót $\exp(-\mathrm{i}\epsilon Z\otimes X/2)$ o~$\epsilon\in\{0{,}05; 0{,}1\}$~rad albo obroty $R_z(\epsilon)$ obu kubitów o~$\epsilon\in\{0{,}02; 0{,}05\}$~rad; dla $n=1$ obwód nie ma bramek CNOT, więc pięć modeli daje ten sam rozkład), a~replika to seria kalibracyjna i~$15$ serii testowych po $8192$ powtórzenia ($30$ replik).
+Szum nie zależy od argumentu, a~prawdopodobieństwo każdego wyniku jest wielomianem trygonometrycznym stopnia $N-1$ zmiennej $x$ dla $F(n)$ i~stopnia $n(2k+1)$ zmiennej $2\alpha$ dla $G(n,k)$, więc tablica ma $2N$ albo $2n(2k+1)+2$ węzłów, przenoszenie jej na inne argumenty tej samej rodziny jest interpolacją, a~sprawdzianem przenoszenia są obwody o~innej budowie.
+Obwodami o~innej budowie są w~części A mieszanina dwóch faz na $n+1$ kubitach, przybliżona QFT bez kontrolowanych bramek fazy o~kątach mniejszych niż $\pi/2^d$ i~argument w~rejestrze trzech kubitów, a~w~części C wyszukiwanie Grovera z~$M>1$ zaznaczonymi elementami ($M\in\{2, 3\}$ dla $n=2$, $M\in\{2,\dots,7\}$ dla $n=3$) i~dwukubitowy obwód z~obrotem znacznika kontrolowanym rejestrem indeksu.
+Korekta \emph{pomaga wyraźnie}, gdy przedział ufności ilorazu MSE po korekcie do MSE przed nią leży poniżej $0{,}5$, \emph{pomaga słabo}, gdy poniżej $1$, i~\emph{szkodzi}, gdy powyżej $1$.
+Strata to iloraz MSE po danej korekcie do MSE po kalibracji na obwodach zadania, a~odzysk to część poprawy tej kalibracji, którą osiąga dana korekta; tablica \emph{przenosi się} przy odzysku co najmniej $0{,}9$, a~\emph{częściowo}, gdy pomaga, lecz odzyskuje mniej, a~klasa ścisła wymaga dodatkowo straty najwyżej $2$.
+% ŹRÓDŁO: OPIS.md, punkty 3.1--3.3 i 4.1 (obwody F, M, Q, R, G, wyszukiwanie Grovera, S1); wyniki/c_parametry.json, pola M_grovera i glebokosci_S1 (klucze prot:M2, prot:M3); OPIS.md, punkty 2.2 i 2.3; wyniki/a_parametry.json i c_parametry.json, pola poziomy, repliki, serie_na_replike, n_strzalow (klucze prot:K2, prot:K3, prot:serie, prot:powtorzenia, prot:repliki).
 % ŹRÓDŁO: OPIS.md, punkt 2.3 (werdykty i klasa przenoszenia); klasa ścisła: README.md, część A2b.
-Hipotezy zapisano przed obliczeniami.
-W A1 i C1 własna tablica ma pomagać wyraźnie we wszystkich komórkach realistycznych ($n\ge2$, $k\ge1$), w A2 i C2 przenoszenie ma być pełne przy tej samej budowie obwodu, a przy innej najwyżej częściowe w większości komórek, a w A3 korekta ma pomagać dla każdego $n\le5$ przy stałym budżecie kalibracji $131\,072$ powtórzeń.
-W A4 PDU ma przy równym budżecie pomiarów nie ustępować w większości komórek macierzy odpowiedzi ani samemu tłu jednostajnemu, a te trzy korekty mają być lepsze od korekty odczytu macierzą i od przybliżonej transformaty bez korekty ($n=3$ i $5$, fazy między węzłami).
-W A5 i C3 tablica użyta jako model odpowiedzi ma dawać mniejszy błąd estymaty nieznanego argumentu niż model porównawczy na co najmniej $5$ z $7$ migawek (A5: $n=5$; C3: $n=2$, także wobec próbkowania bez wzmacniania; koszt kalibracji rozliczony na $15$ serii).
-% ŹRÓDŁO: OPIS.md, punkty 3.4 i 4.3 (hipotezy i kryteria; niezmienione od zapisu z 2026-11-28, a/RAPORT.md, punkt 4, i c/RAPORT.md, punkt 4.1).
+% ŹRÓDŁO (PHD-TS-160, poprawki po recenzji r2, B5-D4 i B5-I2; zdania ze starej wersji, w. 34--39 i 45): uwaga o n = 1: a/RAPORT.md, punkt 3; stopień wielomianu i liczby węzłów: OPIS.md, punkty 3.2 i 4.2 (rachunek stopnia); interpolacja z węzłów odtwarza błąd do 6,4e-15 (a/RAPORT.md, punkt 2) i do 2,8e-14, a z połowy węzłów nie (c/RAPORT.md, punkt 3); wyniki/c_parametry.json, pole liczba_wezlow (suma po głębokościach).
 
-\paragraph{Część A: korekta w obwodzie z transformatą Fouriera.}
-Własna tablica pomaga wyraźnie we wszystkich komórkach (tabela~\ref{tab:pdu:app:alg:a}), na migawkach dla $n=2,\dots,5$ zmniejsza MSE od $16$ do $1900$ razy, a po korekcie zostaje około dwukrotność wariancji próbkowania, jak przewiduje wzór~\eqref{eq:pdu:residual} bez dryfu.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, hipoteza A1, migawki, n = 2..5: 1 / iloraz (klucze t:a1:krotnosc_mig:*); krotność granicy: kolumna krotnosc_granicy.
-\begin{table}[!tb]
+\paragraph{Werdykty.}
+Hipotezy A1--A5 i~C1--C3 oceniono według kryteriów sprzed obliczeń w~tabeli~\ref{tab:pdu:app:alg:hipotezy}.
+
+\begin{table}[!htbp]
 \centering
-\caption[Symulacja PDU: obwód z transformatą Fouriera]{Obwód $F(n)$ w komórkach realistycznych: bramki CNOT po transpilacji na migawkach, MSE przed korektą, iloraz MSE po korekcie własną tablicą do MSE przed nią (A1), MSE po korekcie w wariancjach próbkowania (po/war.), przybliżony próg opłacalności $s^{*}$ oraz iloraz dla faz między węzłami (A2) i przy stałym budżecie kalibracji (A3).
+\caption[Symulacja PDU w dwóch algorytmach: werdykty hipotez]{Hipotezy A1--A5 i~C1--C3 (zestawienie w~tabeli~\ref{tab:pdu:alg}): kryteria przyjęte przed obliczeniami (skrótowo), wyniki w~komórkach realistycznych albo na migawkach i~werdykty.
+$^{a}$Z~konstrukcji modelu szumu.
+$^{b}$Według progu odzysku $0{,}9$, w~stronę korzystną dla metody.
+$^{c}$Inaczej niż w~sekcji~\ref{app:results:pdu3}.
+Opracowanie własne.}
+\label{tab:pdu:app:alg:hipotezy}
+% PHD-TS-160, poprawki po recenzji r2: \scriptsize zamiast \footnotesize, bo z wierszami kontroli (B5-I3), kryterium A4 (B5-I1) i nagłówkiem pierwszej kolumny (decyzja 1) tabela przy \footnotesize była za duża na stronę o 45--117 pt przy każdym sprawdzonym podziale szerokości kolumn (wykaz poprawki/r2/zmiany.md); \scriptsize mają też tabele werdyktów w sekcji app:results:x11.
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{Hipoteza albo wynik} & \textbf{Kryterium} & \textbf{Wynik} & \textbf{Werdykt} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Część A: obwód $F(n)$ z~transformatą Fouriera}} \\
+A1 & własna tablica pomaga wyraźnie we wszystkich komórkach ($n\ge2$) & pomaga wyraźnie we wszystkich komórkach; na migawkach ($n\ge2$) MSE mniejsze $16$--$1900$ razy; po korekcie około dwukrotność wariancji próbkowania & \textbf{potwierdzona}$^{a}$ \\
+Kontrole indeksowania argumentem & opisowo & tablica o~losowo przestawionych wierszach: iloraz 1,3--2,1; odjęcie stałej równej średniej tablicy: 0,86--1,0 dla $n\ge2$ (0,56--0,73 dla $n=1$); bez szumu korekta podwaja wariancję (1,7--2,1) & błąd prawie w~całości zależy od argumentu \\
+A2 & ta sama budowa obwodu: tablica przenosi się; inna: najwyżej częściowo w~większości komórek & ta sama budowa: strata 0,90--1,03 ($n\ge2$); inna: przenosi się w~$76$ ze $120$ komórek, zostawiając $3{,}66$--$236$ razy więcej błędu niż własna kalibracja & \textbf{obalona}$^{b}$ \\
+A3 & pomaga dla każdego $n\le5$ przy budżecie kalibracji $131\,072$ powtórzeń & pomaga we wszystkich komórkach, iloraz 0,0011--0,13 & \textbf{potwierdzona}$^{a}$ \\
+A4 & równy budżet pomiarów, $n=3$ i~$5$, fazy między węzłami: PDU w~większości komórek nie gorsza od macierzy odpowiedzi i~samego tła, a~te trzy lepsze od korekty odczytu macierzą i~przybliżonej QFT bez korekty & macierz odpowiedzi lepsza od PDU dla $n=2$ w~$10$ z~$12$ komórek, gorsza dla $n=3$ w~$10$ z~$12$, a~dla $n=4$, $5$ we wszystkich; fazy z~siatki, $n=2$: $8$ z~$12$ nierozstrzygniętych & \textbf{potwierdzona} dla $n=3$, $5$; dla $n=2$ wynik odwrotny \\
+A5 & tablica lepsza od modelu porównawczego na co najmniej $5$ z~$7$ migawek ($n=5$, $15$ serii) & lepsza na $7$ z~$7$ migawek na każdym poziomie rozliczenia, MSE 6--18 razy mniejsze; dla $n=3$, $4$ i~$2$ w~$13$, $13$ i~$8$ z~$13$ modeli z~szumem & \textbf{potwierdzona} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Część C: obwód $G(n,k)$ ze wzmacnianiem amplitudy}} \\
+C1 & własna tablica pomaga wyraźnie we wszystkich komórkach ($k\ge1$) & pomaga wyraźnie w~węzłach i~między nimi; MSE mniejsze $27$--$15\,000$ razy, po korekcie 1,6--2,2 wariancji próbkowania & \textbf{potwierdzona}$^{a}$ \\
+Kontrole & opisowo & tablica o~losowo przestawionych wierszach: iloraz 1,0--1,4; interpolacja liniowa między węzłami ($k\ge1$): 0,0085--0,066, wyraźnie więcej niż trygonometryczna; bez szumu iloraz 1,9--2,1 & -- \\
+C2 & ta sama budowa obwodu: tablica przenosi się; inna: najwyżej częściowo w~większości komórek & inna głębokość: przenosi się w~$55$ ze $120$ ($n=2$) i~$25$ z~$72$ wierszy ($n=3$); wyszukiwanie Grovera i~rejestr indeksu: w~żadnym; szkodzi w~$69$ z~$324$ & \textbf{potwierdzona} \\
+ & opisowo & C2: regresja liniowa na tych samych danych kalibracyjnych ma większe MSE niż tablica w~$318$ z~$324$ wierszy (porównanie średnich, bez testu) & regresja tablicy nie dorównuje$^{c}$ \\
+C3 & $n=2$: tablice lepsze od modelu porównawczego i~od próbkowania bez wzmacniania na co najmniej $5$ z~$7$ migawek ($15$ serii) & lepsze od modelu porównawczego na dokładnie $5$ z~$7$ migawek, od próbkowania bez wzmacniania na $7$ z~$7$ & \textbf{potwierdzona} w~części zakresu (zależy od rozliczenia) \\
+ & opisowo & $n=3$: lepsze od modelu porównawczego na $7$ z~$7$ migawek na każdym poziomie rozliczenia: $1{,}8$--$15$ razy przy $15$ seriach, od $1{,}2$ razy przy jednej estymacie & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: kryteria: OPIS.md, punkty 3.4 i 4.3 (hipotezy i kryteria; niezmienione od zapisu z 2026-11-28, a/RAPORT.md, punkt 4, i c/RAPORT.md, punkt 4.1; dla C3 kryterium tylko dla n = 2, wynik dla n = 3 osobno); werdykty: pdu.tex, bilans na początku podrozdziału 4.7 i podrozdział 4.7.6 (A1, A3 i C1 z konstrukcji modelu szumu; A2 obalona według progu 90 procent; A4 i C3 w części zakresu).
+% ŹRÓDŁO (A1): wyniki/a_wyniki.csv, hipoteza A1, migawki, n = 2..5: 1 / iloraz (klucze t:a1:krotnosc_mig:*); po korekcie około dwukrotność wariancji próbkowania: kolumna krotnosc_granicy (tabela tab:pdu:app:alg:a, kolumna po/war.).
+% ŹRÓDŁO (kontrole części A; PHD-TS-160, poprawki po recenzji r2, B5-I3; zdanie starej wersji, w. 83): wyniki/a_wyniki.csv, hipoteza kontrola_brak_szumu (wariant W) oraz kontrola, zadanie wezly, warianty K_przetasowana i K_stala, komórki realistyczne (klucze a:k:*).
+% ŹRÓDŁO (A2): wyniki/a_wyniki.csv, hipoteza A2a (strata, n >= 2; klucz a:a2a:strata) i A2b, warianty P2, P_zF, P_zQ1, P_zQ2, komórki realistyczne (klucze m:a2b:*).
+% ŹRÓDŁO (A3): wyniki/a_wyniki.csv, hipoteza A3, kolumna iloraz (klucz m:a3); wyniki/a_parametry.json, pole budzet_kalibracji_A3 (klucz prot:budzet_A3).
+% ŹRÓDŁO (A4): wyniki/a_wyniki.csv, zadania A4_miedzy i A4_siatka, wariant MR (klucze m:a4:*, a4:siatka:MR2:n).
+% ŹRÓDŁO (A5): wyniki/a_estymacja.csv, 15 serii, estymator bp, migawki (klucze m:a5:lepsza, t:a5:krotnosc); hipoteza A5 dla n = 2, 3, 4 (klucze t:a5:*).
+% ŹRÓDŁO (C1): wyniki/c_wyniki.csv, hipoteza C1, komórki realistyczne (1 / iloraz, krotnosc_granicy; klucze t:c1:*).
+% ŹRÓDŁO (kontrole części C; PHD-TS-160, poprawki po recenzji r2, B5-I3; zdanie starej wersji, w. 121): wyniki/c_wyniki.csv, hipoteza kontrola_brak_szumu oraz kontrola, warianty K_przetasowana i I_liniowa (k >= 1), komórki realistyczne (klucze c:k:*).
+% ŹRÓDŁO (C2): wyniki/c_wyniki.csv, hipoteza C2, rodziny G2, G3, Grover2, Grover3, S1 (klucze p:G2:przen, p:G3:przen, p:Gr*:przen, p:S1:przen, t:c2:szk, t:c2:n); regresja: pary wierszy hipotez C2 i C2_regresja o tej samej konfiguracji, n, zadaniu i głębokości źródła, kolumna mse_po (klucz t:c2:reg:lepsza).
+% ŹRÓDŁO (C3): wyniki/c_estymacja.csv, estymator bp na każdym poziomie (klucze m:c3:*, t:c3:3:krotnosc:*), estymator d (klucz t:c3:2:d:lepsza).
+
+\paragraph{Wyniki szczegółowe.}
+Tabela~\ref{tab:pdu:app:alg:a} podaje wyniki dla obwodu $F(n)$ według rozmiaru rejestru (A1--A3), a~tabela~\ref{tab:pdu:app:alg:przen} przenoszenie tablicy na obwody o~innej budowie (A2, C2).
+
+\begin{table}[!htbp]
+\centering
+\caption[Symulacja PDU: obwód z transformatą Fouriera]{Obwód $F(n)$ w~komórkach realistycznych: bramki CNOT po transpilacji na migawkach, MSE przed korektą, iloraz MSE po korekcie własną tablicą do MSE przed nią (A1), MSE po korekcie w~wariancjach próbkowania (po/war.), przybliżony próg opłacalności $s^{*}$ oraz iloraz dla faz między węzłami (A2) i~przy stałym budżecie kalibracji (A3).
+Poniżej progu $s^{*}$ korekta zwiększa MSE; próg jest przybliżony, bo kolejne poziomy $s$ różnią się mniej więcej trzykrotnie.
 Opracowanie własne.}
 \label{tab:pdu:app:alg:a}
 \footnotesize
@@ -78,21 +97,110 @@ $n$ & $N$ & \textbf{CNOT} & \textbf{MSE przed} & \textbf{iloraz} & \textbf{po/wa
 \bottomrule
 \end{tabular}
 \end{table}
-% ŹRÓDŁO tabeli: wyniki/a_obwody.json, pola F<n>.bramki_2q siedmiu urządzeń; wyniki/a_wyniki.csv, komórki realistyczne: hipoteza A1 (kolumny mse_przed, iloraz, krotnosc_granicy), A2a (iloraz), A3 (iloraz); s*: interpolacja liniowa logarytmów ilorazu i s między sąsiednimi poziomami rodziny parametrycznej bez błędu koherentnego (warianty W i W_budzet); numery wierszy: rozdzial-4-x10.csv, klucze a:*, cx:F*, t:a1:prog:*, t:a3:prog:*.
-Próg $s^{*}$, poniżej którego korekta zwiększa MSE, maleje z rozmiarem rejestru, bo błąd systematyczny rośnie z liczbą bramek szybciej niż szum tablicy; jest przybliżony, bo kolejne poziomy $s$ różnią się mniej więcej trzykrotnie.
-Bez szumu iloraz wynosi 1,7--2,1, czyli korekta podwaja wariancję, tablica o losowo przestawionych wierszach daje 1,3--2,1, a odjęcie stałej równej średniej tablicy 0,56--0,73 dla $n=1$ i 0,86--1,0 dla $n\ge2$: błąd prawie w całości zależy od argumentu.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, hipoteza kontrola_brak_szumu (wariant W) oraz kontrola, zadanie wezly, warianty K_przetasowana i K_stala, komórki realistyczne (klucze a:k:*); siatka s: wyniki/a_parametry.json, pole poziomy.s.
-Dla faz między węzłami tablica o $2N$ węzłach z interpolacją trygonometryczną daje to samo co kalibracja wykonana wprost w fazach testowych (strata 0,90--1,03), z interpolacją liniową iloraz 0,022--0,068, a tablica o $N$ węzłach, czyli z samych faz o wyniku jednopunktowym, zostawia 0,036--0,30 błędu ($n\ge2$).
-% ŹRÓDŁO: wyniki/a_wyniki.csv, hipoteza A2a (strata) i A2a_dodatkowe (warianty I_2N_liniowa, I_N_liniowa, I_N_trygonometryczna), komórki realistyczne, n >= 2 (klucze a:a2a:*).
-Ograniczeniem jest koszt: liczba obwodów kalibracyjnych $2N$ podwaja się z każdym kubitem.
+% ŹRÓDŁO tabeli: wyniki/a_obwody.json, pola F<n>.bramki_2q siedmiu urządzeń; wyniki/a_wyniki.csv, komórki realistyczne: hipoteza A1 (kolumny mse_przed, iloraz, krotnosc_granicy), A2a (iloraz), A3 (iloraz); s*: interpolacja liniowa logarytmów ilorazu i s między sąsiednimi poziomami rodziny parametrycznej bez błędu koherentnego (warianty W i W_budzet); numery wierszy: rozdzial-4-x10.csv, klucze a:*, cx:F*, t:a1:prog:*, t:a3:prog:*; siatka s: wyniki/a_parametry.json, pole poziomy.s.
 
-\paragraph{Część C: korekta przy wzmacnianiu amplitudy.}
-Własna tablica pomaga wyraźnie przy każdej głębokości $k\ge1$, w węzłach i między nimi (tabela~\ref{tab:pdu:app:alg:c}); zmniejsza MSE od $27$ do $15\,000$ razy i zostawia 1,6--2,2 wariancji próbkowania.
-Im większa głębokość obwodu, tym większy błąd przed korektą i tym słabszy szum wystarcza, by korekta się opłacała: dla dwóch kubitów przy $s=0{,}03$ korekta szkodzi dla $k\le2$, a pomaga dla $k=8$ i $16$, dla trzech kubitów przy $s=0{,}01$ szkodzi dla $k=1$, a pomaga dla $k=2$ i $4$.
-% ŹRÓDŁO: wyniki/c_wyniki.csv, hipoteza C1, komórki realistyczne (1 / iloraz, krotnosc_granicy; klucze t:c1:*); progi: konfiguracje param_s0.03 (n = 2) i param_s0.01 (n = 3), wariant W w węzłach (klucze t:c1:s0.03:*, t:c1:s0.01:*).
-\begin{table}[!tb]
+\begin{table}[!htbp]
 \centering
-\caption[Symulacja PDU: wzmacnianie amplitudy]{Obwód $G(n,k)$ w komórkach realistycznych: węzły kalibracji, bramki CNOT po transpilacji na migawkach, MSE prawdopodobieństwa sukcesu przed korektą i iloraz MSE po korekcie własną tablicą do MSE przed nią w węzłach i między nimi, MSE po korekcie w wariancjach próbkowania (po/war.) oraz iloraz przy $s=0{,}03$ ($n=2$) albo $s=0{,}01$ ($n=3$).
+\caption[Symulacja PDU: przenoszenie tablicy na obwody o innej budowie]{Przenoszenie tablicy na obwody o~innej budowie (komórki realistyczne): iloraz MSE, strata, odzysk, liczba wierszy w~klasach \emph{przenosi się}, \emph{częściowo} i~\emph{nie przenosi się} (p/c/n) i~w~klasie ścisłej oraz liczba wierszy, w~których korekta szkodzi; własna kalibracja wyszukiwania Grovera i~obwodu z~rejestrem indeksu daje iloraz 0,00025--0,067 (bez wyniku równego tłu).
+$^{a}$Przeniesienie z~$k=1$ na $k=0$ szkodzi w~$11$ z~$12$ komórek.
+$^{b}$Wynik idealny równy tłu, MSE przed korektą 0,00004--0,0006, więc bez odzysku.
+$^{c}$Tablica odczytana dla konfiguracji wejścia, a~nie dla fazy łącznej, szkodzi w~$30$ z~$36$ komórek.
+Opracowanie własne.}
+\label{tab:pdu:app:alg:przen}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.5cm}cccccr@{}}
+\toprule
+\textbf{Zadanie} & \textbf{Korekta} & \textbf{Iloraz} & \textbf{Strata} & \textbf{Odzysk} & \textbf{p/c/n} & \textbf{Ścisła} & \textbf{Szkodzi} \\
+\midrule
+mieszanina dwóch faz & średnia wierszy tablicy z $F(n)$ & 0,026--0,13 & 6,08--47,9 & 0,87--0,98 & 20/4/0 & 0 & 0 z 24 \\
+ & tablica z obwodów mieszaniny przy $x_1=x_2$ & 0,00089--0,022 & 0,80--5,24 & 0,98--1,0 & 24/0/0 & 18 & 0 z 24 \\
+przybliżona QFT, $d=2$ & tablica z pełnej QFT i odwrotnie & 0,0083--0,088 & 3,66--69,7 & 0,91--0,99 & 48/0/0 & 0 & 0 z 48 \\
+przybliżona QFT, $d=1$ & tablica z pełnej QFT i odwrotnie & 0,051--0,98 & 94,4--236 & 0,018--0,95 & 8/40/0 & 0 & 0 z 48 \\
+argument w rejestrze$^{c}$ & tablica odczytana dla fazy łącznej & 0,0011--0,077 & 0,98--34,2 & 0,93--1,0 & 36/0/0 & 8 & 0 z 36 \\
+\addlinespace[2pt]
+$G(2,k)$ & tablica z innej głębokości $k'$ & 0,024--0,56 & 2,71--224 & 0,46--0,98 & 55/65/0 & 0 & 0 z 120 \\
+$G(3,k)$ & tablica z innej głębokości $k'$ & 0,0050--19,4 & 54,7--1489 & $-19$--1,0 & 25/36/11 & 0 & 11 z 72$^{a}$ \\
+Grover, $n=2$, $k=1,4,16$ & tablica $G(2,k)$ dla tego samego $\theta$ & 0,43--0,84 & 7,73--1092 & 0,15--0,57 & 0/36/0 & 0 & 0 z 36 \\
+Grover, $n=2$, $k=2,8$ & tablica $G(2,k)$ dla tego samego $\theta$ & 11,7--219 & 22,9--645 & --$^{b}$ & 0/0/24 & 0 & 24 z 24 \\
+Grover, $n=3$ & tablica $G(3,k)$ dla tego samego $\theta$ & 0,81--2,01 & 316--4195 & $-1{,}0$--0,19 & 0/2/34 & 0 & 34 z 36 \\
+rejestr indeksu & tablica $G(2,k)$ dla tego samego $\theta$ & 0,11--0,58 & 7,15--244 & 0,43--0,89 & 0/36/0 & 0 & 0 z 36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: wyniki/a_wyniki.csv (hipoteza A2b, zadania M, Q1_wezly, Q2_wezly, wezly, R_c1, R_c2, R_c4) i wyniki/c_wyniki.csv (hipoteza C2, rodziny G2, G3, Grover2, Grover3, S1), kolumny iloraz, strata, odzysk, klasa, klasa_scisla, werdykt; numery wierszy: rozdzial-4-x10.csv, klucze p:*.
+% ŹRÓDŁO podpisu: własna kalibracja: wyniki/c_wyniki.csv, hipoteza odniesienie, wariant W, rodziny Grover2, Grover3 i S1 bez 2 kubitów przy k = 2 i 8 (klucz p:Gr:odn); przypis a: hipoteza C2, rodzina G3, k = 0 (klucz t:c2:g3k0:szk); przypis b: rodzina Grover2, k = 2 i 8, kolumna mse_przed (klucz t:c2gr2b:przed); przypis c: hipoteza kontrola, zadania R_c1, R_c2, R_c4, wariant D (klucz a:rD:szk).
+
+Tabela~\ref{tab:pdu:app:alg:a4} porównuje PDU z~metodami pokrewnymi (A4), a~tabela~\ref{tab:pdu:app:alg:est} podaje estymację nieznanego argumentu (A5, C3).
+
+\begin{table}[!htbp]
+\centering
+\caption[Symulacja PDU: metody pokrewne w obwodzie z transformatą Fouriera]{Obwód $F(n)$, fazy między węzłami, równy budżet pomiarów (komórki realistyczne): obwody kalibracyjne (Kal.) i~iloraz MSE po PDU do MSE po metodzie, a~w~nawiasie, gdy PDU nie jest lepsza we wszystkich $12$ komórkach, liczba komórek z~PDU lepszą, gorszą i~bez rozstrzygnięcia; w~pierwszym wierszu iloraz MSE po PDU do MSE przed korektą.
+Przy $n=5$ macierz odpowiedzi usuwa od $97{,}3\%$ do $99{,}6\%$ błędu.
+Opracowanie własne.}
+\label{tab:pdu:app:alg:a4}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}ccccc@{}}
+\toprule
+\textbf{Metoda} & \textbf{Kal.} & $n=2$ & $n=3$ & $n=4$ & $n=5$ \\
+\midrule
+PDU (iloraz po/przed) & $2N$ & 0,0083--0,052 & 0,0015--0,013 & 0,00071--0,0043 & 0,00053--0,0023 \\
+\addlinespace[2pt]
+macierz odpowiedzi & $N$ & 0,22--1,52 (2/10/0) & 0,054--1,26 (10/2/0) & 0,081--0,87 & 0,020--0,61 \\
+samo tło jednostajne & $2N$ & 0,024--0,21 & 0,0062--0,060 & 0,0013--0,019 & 0,00056--0,0081 \\
+korekta odczytu macierzą~\cite{maciejewski_mitigation_2020} & $2$ & 0,079--0,57 & 0,0022--0,038 & 0,00094--0,0074 & 0,00059--0,0031 \\
+przybliżona QFT, $d=1$ & -- & -- & -- & 0,00093--0,0014 & 0,00068--0,0011 \\
+przybliżona QFT, $d=2$ & -- & -- & -- & 0,00084--0,0043 & 0,00061--0,0028 \\
+przybliżona QFT, $d=1$, z PDU & $2N$ & -- & -- & 0,91--1,13 (2/3/7) & 0,95--1,12 (1/7/4) \\
+przybliżona QFT, $d=2$, z PDU & $2N$ & -- & -- & 1,0--1,06 (0/6/6) & 1,02--1,13 (0/12/0) \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: wyniki/a_wyniki.csv, zadanie A4_miedzy, komórki realistyczne: wariant PDU (hipoteza A4_odniesienie, kolumna iloraz) i warianty MR, MT, MO, Q1, Q2, Q1+PDU, Q2+PDU (kolumny pdu_do_metody, werdykt_pdu); numery wierszy: rozdzial-4-x10.csv, klucze a4:*; usuwany błąd macierzy odpowiedzi przy n = 5: 100 (1 - iloraz), klucze t:a4:mr5:usuwa:*.
+
+\begin{table}[!htbp]
+\centering
+\caption[Symulacja PDU: estymacja nieznanej fazy i amplitudy]{Estymacja nieznanego argumentu metodą największej wiarygodności z~tablicą PDU jako modelem odpowiedzi urządzenia (nie jako korektą w~sensie definicji~\ref{def:pdu:correction}) na siedmiu migawkach: iloraz MSE estymaty przy tablicy do MSE przy modelu porównawczym (tło jednostajne w~A5, wykładniczy zanik kontrastu w~C3, oba z~macierzą odczytu) i~liczba migawek z~tablicą lepszą, gorszą i~bez rozstrzygnięcia (l/g/n).
+Koszt kalibracji tablic pominięto albo rozłożono na $15$ serii (poziom werdyktu, wybrany przed obliczeniami), jedną serię, $15$ estymat albo jedną, a~pozostałe estymatory dostają odpowiednio więcej powtórzeń; dolne wiersze dotyczą rozliczenia na $15$ serii (w~nawiasie l: liczba migawek z~tablicą lepszą), a~model skalibrowany na znanym argumencie to stała poprawka estymaty fazy (A5) albo zanik i~przesunięcie kąta (C3).
+Opracowanie własne.}
+\label{tab:pdu:app:alg:est}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.4cm}cccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{A5}, $n=5$} & \multicolumn{2}{c}{\textbf{C3}, $n=2$} & \multicolumn{2}{c}{\textbf{C3}, $n=3$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+\textbf{Rozliczenie kalibracji} & iloraz & l/g/n & iloraz & l/g/n & iloraz & l/g/n \\
+\midrule
+koszt pominięty & 0,056--0,17 & 7/0/0 & 0,38--1,34 & 5/1/1 & 0,064--0,54 & 7/0/0 \\
+$15$ serii (werdykt) & 0,056--0,17 & 7/0/0 & 0,39--1,40 & 5/1/1 & 0,066--0,56 & 7/0/0 \\
+$1$ seria & 0,056--0,17 & 7/0/0 & 0,44--2,13 & 4/2/1 & 0,067--0,65 & 7/0/0 \\
+$15$ estymat & 0,056--0,17 & 7/0/0 & 0,48--3,21 & 3/3/1 & 0,068--0,71 & 7/0/0 \\
+$1$ estymata & 0,056--0,17 & 7/0/0 & 0,52--5,92 & 2/3/2 & 0,068--0,83 & 7/0/0 \\
+\midrule
+pierwiastek MSE: tablica & \multicolumn{2}{c}{0,0099--0,015~rad} & \multicolumn{2}{c}{0,00025--0,00042} & \multicolumn{2}{c}{0,0012--0,0044} \\
+pierwiastek MSE: model porównawczy & \multicolumn{2}{c}{0,025--0,047~rad} & \multicolumn{2}{c}{0,00026--0,00054} & \multicolumn{2}{c}{0,0016--0,0078} \\
+iloraz: model skalibrowany na znanym argumencie (l) & \multicolumn{2}{c}{0,065--0,18 ($7$)} & \multicolumn{2}{c}{0,33--1,40 ($6$)} & \multicolumn{2}{c}{0,067--0,30 ($7$)} \\
+model z~zanikiem bez macierzy odczytu i~kalibracji: ile razy większe MSE & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{$7$--$25$} & \multicolumn{2}{c}{--} \\
+iloraz w~rodzinie parametrycznej z~szumem & \multicolumn{2}{c}{0,025--0,081} & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{--} \\
+iloraz przy obrocie o~$0{,}1$~rad po CNOT (największy zysk) & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{0,13} & \multicolumn{2}{c}{0,0035} \\
+iloraz bez szumu (tablica szkodzi) & \multicolumn{2}{c}{4,86} & \multicolumn{2}{c}{2,83} & \multicolumn{2}{c}{1,59} \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: wyniki/a_estymacja.csv (n = 5; wartości dla n = 2 są w zestawie liczb, klucze e:A5:2:*) i wyniki/c_estymacja.csv (n = 2 i 3), estymator bp, migawki, kolumny mse_c_do_mse_estymatora i werdykt_c dla każdego poziomu w kolumnie uzycia; numery wierszy: rozdzial-4-x10.csv, klucze e:*.
+% ŹRÓDŁO podpisu: OPIS.md, punkty 2.1, 3.4 (A5) i 4.3 (C3); README.md, części A5 i C3 (definicja serii); wybór poziomu: c/RAPORT.md, punkt 4.3.
+% ŹRÓDŁO dolnej części tabeli: wyniki/a_estymacja.csv, 15 serii, estymatory c i bp, kolumna rmse_rad (klucze e:rmse:A5:*); wyniki/c_estymacja.csv, 15 serii, estymatory c i bp, kolumna rmse_a (klucze e:rmse:C3:*).
+% ŹRÓDŁO (PHD-TS-114; recenzja rozdzial-4-po-danych-b.md, D15): wyniki/a_estymacja.csv i c_estymacja.csv, 15 serii, estymator e, migawki, kolumny mse_c_do_mse_estymatora i werdykt_c (klucze e:A5:5:e*, e:C3:2:e*, e:C3:3:e*); definicja estymatora (e): OPIS.md, punkty 3.4 (A5) i 4.3 (C3).
+% ŹRÓDŁO: estymator b, n = 2, migawki (klucze e:C3:2:b:krotnosc:*); wyniki/a_estymacja.csv, rodzina parametryczna bez s = 0, n = 5, 15 serii, bp (klucz e:A5:5:param); wyniki/c_estymacja.csv, 15 serii, estymator bp: param_s1_K2_0.1, param_s0 (klucze e:C3:*); wyniki/a_estymacja.csv, param_s0, n = 5, 15 serii, bp (klucz e:A5:5:s0).
+
+Tabela~\ref{tab:pdu:app:alg:c} podaje wyniki dla obwodu $G(n,k)$ według liczby kubitów i~głębokości (C1).
+
+\begin{table}[!htbp]
+\centering
+\caption[Symulacja PDU: wzmacnianie amplitudy]{Obwód $G(n,k)$ w~komórkach realistycznych: węzły kalibracji, bramki CNOT po transpilacji na migawkach, MSE prawdopodobieństwa sukcesu przed korektą i~iloraz MSE po korekcie własną tablicą do MSE przed nią w~węzłach i~w~$16$ kątach spoza siatki (między), MSE po korekcie w~wariancjach próbkowania (po/war.) oraz iloraz przy słabym szumie ($s=0{,}03$ dla $n=2$, $s=0{,}01$ dla $n=3$).
+Przy słabym szumie korekta szkodzi dla $n=2$, $k\le2$ i~dla $n=3$, $k=1$, a~pomaga dla $n=2$, $k=8$ i~$16$ oraz dla $n=3$, $k=2$ i~$4$.
 Opracowanie własne.}
 \label{tab:pdu:app:alg:c}
 \footnotesize
@@ -117,127 +225,27 @@ $n$ & $k$ & \textbf{Węzły} & \textbf{CNOT} & \textbf{MSE przed} & \textbf{węz
 \bottomrule
 \end{tabular}
 \end{table}
-% ŹRÓDŁO tabeli: wyniki/c_parametry.json, pole liczba_wezlow; wyniki/c_obwody.json, pola G<n>_k<k>.bramki_2q; wyniki/c_wyniki.csv, komórki realistyczne: hipoteza C1 albo C1_k0, warianty W (węzły) i I_trygonometryczna (między węzłami); słaby szum: konfiguracje param_s0.03 i param_s0.01; numery wierszy: rozdzial-4-x10.csv, klucze c:*, cx:G*, t:c1:s0.*.
-Bez szumu iloraz wynosi 1,9--2,1, tablica przestawiona daje 1,0--1,4, a interpolacja liniowa między węzłami (dla $k\ge1$) 0,0085--0,066, czyli wyraźnie więcej niż interpolacja trygonometryczna.
-% ŹRÓDŁO: wyniki/c_wyniki.csv, hipoteza kontrola_brak_szumu oraz kontrola, warianty K_przetasowana i I_liniowa (k >= 1), komórki realistyczne (klucze c:k:*).
+% ŹRÓDŁO tabeli: wyniki/c_parametry.json, pola liczba_wezlow i alfy_testowe (klucz prot:alfy); wyniki/c_obwody.json, pola G<n>_k<k>.bramki_2q; wyniki/c_wyniki.csv, komórki realistyczne: hipoteza C1 albo C1_k0, warianty W (węzły) i I_trygonometryczna (między węzłami); słaby szum: konfiguracje param_s0.03 i param_s0.01; numery wierszy: rozdzial-4-x10.csv, klucze c:*, cx:G*, t:c1:s0.*.
+% ŹRÓDŁO zdania w podpisie: wyniki/c_wyniki.csv, hipoteza C1, konfiguracje param_s0.03 (n = 2) i param_s0.01 (n = 3), wariant W w węzłach (klucze t:c1:s0.03:*, t:c1:s0.01:*).
 
-\paragraph{Przenoszenie na obwody o innej budowie (A2, C2).}
-Według kryterium przyjętego przed obliczeniami (tabela~\ref{tab:pdu:app:alg:przen}) tablica z obwodu $F(n)$ przenosi się na mieszaninę dwóch faz i na przybliżoną transformatę w $76$ ze $120$ komórek, więc hipoteza A2 jest w tym brzmieniu obalona, i to w stronę korzystną dla metody; zostawia jednak od $3{,}66$ do $236$ razy więcej błędu niż własna kalibracja.
-Przy progu odzysku $0{,}95$ przenosi się w $54$ komórkach, a w klasie ścisłej w żadnej, więc werdykt zależy od progu; co do treści wynik powtarza wniosek z sekcji~\ref{app:results:pdu3}: przy innej budowie korekta zwykle usuwa większość błędu, lecz własnej kalibracji nie zastępuje.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, hipoteza A2b, warianty P2, P_zF, P_zQ1, P_zQ2, komórki realistyczne (klucze m:a2b:*, t:a2b:odz95); zależność werdyktu od progu: a/RAPORT.md, punkt 4.
-Kalibracja na obwodach mieszaniny przy $x_1=x_2$, zawierających wszystkie bramki zadania, daje stratę 0,80--5,24, a przy argumencie w rejestrze tablica odczytana dla fazy łącznej pomaga we wszystkich komórkach, natomiast odczytana dla konfiguracji wejścia szkodzi w $30$ z $36$.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, hipoteza A2b, zadanie M, wariant F2 (klucze p:F2:*); zadania R_c1, R_c2, R_c4: wariant P (hipoteza A2b) i wariant D (kontrola), komórki realistyczne (klucze p:R:*, a:rD:szk).
-\begin{table}[!tb]
-\centering
-\caption[Symulacja PDU: przenoszenie tablicy na obwody o innej budowie]{Przenoszenie tablicy na obwody o innej budowie (komórki realistyczne): iloraz MSE, strata, odzysk, liczba wierszy w klasach \emph{przenosi się}, \emph{częściowo} i \emph{nie przenosi się} (p/c/n) i w klasie ścisłej oraz liczba wierszy, w których korekta szkodzi; bez odzysku tam, gdzie MSE przed korektą jest bliskie zera.
-Opracowanie własne.}
-\label{tab:pdu:app:alg:przen}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.9cm}cccccr@{}}
-\toprule
-\textbf{Zadanie} & \textbf{Korekta} & \textbf{Iloraz} & \textbf{Strata} & \textbf{Odzysk} & \textbf{p/c/n} & \textbf{Ścisła} & \textbf{Szkodzi} \\
-\midrule
-mieszanina dwóch faz & średnia wierszy tablicy z $F(n)$ & 0,026--0,13 & 6,08--47,9 & 0,87--0,98 & 20/4/0 & 0 & 0 z 24 \\
- & tablica z obwodów mieszaniny przy $x_1=x_2$ & 0,00089--0,022 & 0,80--5,24 & 0,98--1,0 & 24/0/0 & 18 & 0 z 24 \\
-przybliżona QFT, $d=2$ & tablica z pełnej QFT i odwrotnie & 0,0083--0,088 & 3,66--69,7 & 0,91--0,99 & 48/0/0 & 0 & 0 z 48 \\
-przybliżona QFT, $d=1$ & tablica z pełnej QFT i odwrotnie & 0,051--0,98 & 94,4--236 & 0,018--0,95 & 8/40/0 & 0 & 0 z 48 \\
-argument w rejestrze & tablica odczytana dla fazy łącznej & 0,0011--0,077 & 0,98--34,2 & 0,93--1,0 & 36/0/0 & 8 & 0 z 36 \\
-\addlinespace[2pt]
-$G(2,k)$ & tablica z innej głębokości $k'$ & 0,024--0,56 & 2,71--224 & 0,46--0,98 & 55/65/0 & 0 & 0 z 120 \\
-$G(3,k)$ & tablica z innej głębokości $k'$ & 0,0050--19,4 & 54,7--1489 & $-19$--1,0 & 25/36/11 & 0 & 11 z 72 \\
-Grover, $n=2$, $k=1,4,16$ & tablica $G(2,k)$ dla tego samego $\theta$ & 0,43--0,84 & 7,73--1092 & 0,15--0,57 & 0/36/0 & 0 & 0 z 36 \\
-Grover, $n=2$, $k=2,8$ & tablica $G(2,k)$ dla tego samego $\theta$ & 11,7--219 & 22,9--645 & -- & 0/0/24 & 0 & 24 z 24 \\
-Grover, $n=3$ & tablica $G(3,k)$ dla tego samego $\theta$ & 0,81--2,01 & 316--4195 & $-1{,}0$--0,19 & 0/2/34 & 0 & 34 z 36 \\
-rejestr indeksu & tablica $G(2,k)$ dla tego samego $\theta$ & 0,11--0,58 & 7,15--244 & 0,43--0,89 & 0/36/0 & 0 & 0 z 36 \\
-\bottomrule
-\end{tabular}
-\end{table}
-% ŹRÓDŁO tabeli: wyniki/a_wyniki.csv (hipoteza A2b, zadania M, Q1_wezly, Q2_wezly, wezly, R_c1, R_c2, R_c4) i wyniki/c_wyniki.csv (hipoteza C2, rodziny G2, G3, Grover2, Grover3, S1), kolumny iloraz, strata, odzysk, klasa, klasa_scisla, werdykt; numery wierszy: rozdzial-4-x10.csv, klucze p:*.
-Przy innej głębokości wzmacniania tablica dla dwóch kubitów zwykle usuwa większość błędu (iloraz 0,024--0,56), ale strata wynosi 2,71--224, a dla trzech kubitów 54,7--1489; przeniesienie z $k=1$ na $k=0$ szkodzi tam w $11$ z $12$ komórek (iloraz do $19{,}4$).
-% ŹRÓDŁO: wyniki/c_wyniki.csv, hipoteza C2, rodziny G2 i G3 (klucze t:c2:g2*, t:c2:g3*).
-Tablica rodziny $G$ opisuje wynik o tle $1/N$, a wyszukiwanie Grovera z $M>1$ ma tło $M/N$ (obwód z rejestrem indeksu $\tfrac12$), więc według rachunku weryfikatora sprawdzian mierzy głównie niedopasowanie tła; dla dwóch kubitów przy $k=2$ i $8$ wynik idealny równa się tłu, MSE przed korektą wynosi 0,00004--0,0006, a obca tablica zwiększa je 11,7--219 razy.
-W całej hipotezie C2 tablica szkodzi w $69$ z $324$ wierszy, a własna kalibracja tych obwodów daje (poza wynikiem równym tłu) iloraz 0,00025--0,067; w $2$ wierszach wyszukiwania nie pomaga, więc kryterium je pomija.
-% ŹRÓDŁO: wyniki/c_wyniki.csv, rodziny Grover2 i Grover3 (klucze t:c2gr*, p:Gr:*); hipoteza odniesienie, wariant W; rachunek tła: c/RAPORT.md, punkt 6.
-Regresja liniowa na tych samych danych kalibracyjnych ma większe MSE niż tablica w $318$ z $324$ wierszy (porównanie średnich, bez testu), więc inaczej niż w sekcji~\ref{app:results:pdu3} tablicy nie dorównuje.
-% ŹRÓDŁO: wyniki/c_wyniki.csv, pary wierszy hipotez C2 i C2_regresja o tej samej konfiguracji, n, zadaniu i głębokości źródła, kolumna mse_po (klucz t:c2:reg:lepsza).
-
-\paragraph{Metody pokrewne przy równym budżecie (A4).}
-Każda metoda dostaje na replikę tyle powtórzeń co PDU, a budżet kalibracji dzieli równo między swoje obwody kalibracyjne; warianty są uproszczone: macierz odpowiedzi całego obwodu kalibruje się na $N$ fazach z siatki, a nie na stanach bazy obliczeniowej jak w pracy~\cite{shen_circuit_2025}, samo tło ma jedną wagę z danych kalibracyjnych PDU, a w korekcie odczytu macierzą odwraca się iloczyn macierzy $2\times2$ z dwóch obwodów.
-% ŹRÓDŁO: OPIS.md, punkt 3.4 (tabela metod A4, równy budżet); README.md, sekcja Ograniczenia (macierz odpowiedzi kalibrowana na fazach z siatki).
-\begin{table}[!tb]
-\centering
-\caption[Symulacja PDU: metody pokrewne w obwodzie z transformatą Fouriera]{Obwód $F(n)$, fazy między węzłami, równy budżet pomiarów (komórki realistyczne): obwody kalibracyjne (Kal.) i iloraz MSE po PDU do MSE po metodzie, a w nawiasie, gdy PDU nie jest lepsza we wszystkich $12$ komórkach, liczba komórek z PDU lepszą, gorszą i bez rozstrzygnięcia; w pierwszym wierszu iloraz MSE po PDU do MSE przed korektą.
-Opracowanie własne.}
-\label{tab:pdu:app:alg:a4}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}ccccc@{}}
-\toprule
-\textbf{Metoda} & \textbf{Kal.} & $n=2$ & $n=3$ & $n=4$ & $n=5$ \\
-\midrule
-PDU (iloraz po/przed) & $2N$ & 0,0083--0,052 & 0,0015--0,013 & 0,00071--0,0043 & 0,00053--0,0023 \\
-\addlinespace[2pt]
-macierz odpowiedzi & $N$ & 0,22--1,52 (2/10/0) & 0,054--1,26 (10/2/0) & 0,081--0,87 & 0,020--0,61 \\
-samo tło jednostajne & $2N$ & 0,024--0,21 & 0,0062--0,060 & 0,0013--0,019 & 0,00056--0,0081 \\
-korekta odczytu macierzą~\cite{maciejewski_mitigation_2020} & $2$ & 0,079--0,57 & 0,0022--0,038 & 0,00094--0,0074 & 0,00059--0,0031 \\
-przybliżona QFT, $d=1$ & -- & -- & -- & 0,00093--0,0014 & 0,00068--0,0011 \\
-przybliżona QFT, $d=2$ & -- & -- & -- & 0,00084--0,0043 & 0,00061--0,0028 \\
-przybliżona QFT, $d=1$, z PDU & $2N$ & -- & -- & 0,91--1,13 (2/3/7) & 0,95--1,12 (1/7/4) \\
-przybliżona QFT, $d=2$, z PDU & $2N$ & -- & -- & 1,0--1,06 (0/6/6) & 1,02--1,13 (0/12/0) \\
-\bottomrule
-\end{tabular}
-\end{table}
-% ŹRÓDŁO tabeli: wyniki/a_wyniki.csv, zadanie A4_miedzy, komórki realistyczne: wariant PDU (hipoteza A4_odniesienie, kolumna iloraz) i warianty MR, MT, MO, Q1, Q2, Q1+PDU, Q2+PDU (kolumny pdu_do_metody, werdykt_pdu); numery wierszy: rozdzial-4-x10.csv, klucze a4:*.
-Macierz odpowiedzi jest jedyną metodą bliską PDU (tabela~\ref{tab:pdu:app:alg:a4}): dla $n=2$ jest lepsza w $10$ z $12$ komórek, dla $n=3$ gorsza w $10$ z $12$, a dla $n=4$ i $5$ we wszystkich, choć i dla $n=5$ usuwa od $97{,}3\%$ do $99{,}6\%$ błędu.
-Hipoteza A4 jest więc potwierdzona dla $n=3$ i $5$, czyli w zakresie kryterium, a dla $n=2$ wynik jest odwrotny; dla faz z siatki przy $n=2$ porównanie z macierzą odpowiedzi jest w $8$ z $12$ komórek nierozstrzygnięte.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, zadania A4_miedzy i A4_siatka, wariant MR (klucze m:a4:*, t:a4:mr5:usuwa:*, a4:siatka:MR2:n).
-Samo tło i sama korekta odczytu macierzą usuwają mało, bo błąd nie jest ani tłem, ani błędem odczytu.
-
-\paragraph{Estymacja nieznanego argumentu (A5, C3).}
-Tablica dodana do wyniku idealnego jest tu modelem odpowiedzi urządzenia, a nieznany argument (fazę z histogramu obwodu $F(n)$, amplitudę $a=\sin^2\theta$ z liczb sukcesów na wszystkich głębokościach) wyznacza się metodą największej wiarygodności; jest to użycie tablicy PDU jako modelu odpowiedzi, a nie korekta w sensie definicji~\ref{def:pdu:correction}.
-Modele porównawcze mają najwyżej dwa parametry: tło jednostajne (A5) albo wykładniczy zanik kontrastu (C3), dopasowywane razem z argumentem, oraz macierz odczytu z dwóch obwodów kalibracyjnych.
-% ŹRÓDŁO: OPIS.md, punkty 2.1, 3.4 (A5) i 4.3 (C3); README.md, sekcja Ograniczenia (estymator bez wzmacniania nie koryguje odczytu).
-Koszt kalibracji tablic pomija się albo rozkłada na $15$ serii, jedną serię (tyle estymat, ile kosztuje kalibracja), $15$ estymat albo jedną, a pozostałe estymatory dostają odpowiednio więcej powtórzeń, na przykład model porównawczy przy jednej estymacie na kalibrację $516\,096$ powtórzeń w części A ($n=5$) i $379\,563$ na głębokość w części C ($n=2$); poziom $15$ serii wybrano przed obliczeniami.
-% ŹRÓDŁO: wyniki/a_estymacja.csv i c_estymacja.csv, kolumny uzycia, strzaly_estymacji i strzaly_na_glebokosc (klucze e:*:strzaly); README.md, części A5 i C3 (definicja serii); wybór poziomu: c/RAPORT.md, punkt 4.3.
-\begin{table}[!tb]
-\centering
-\caption[Symulacja PDU: estymacja nieznanej fazy i amplitudy]{Estymacja nieznanego argumentu na siedmiu migawkach: iloraz MSE estymaty przy tablicy PDU jako modelu odpowiedzi do MSE przy modelu porównawczym i liczba migawek z tablicą lepszą, gorszą i bez rozstrzygnięcia (l/g/n), na pięciu poziomach rozliczenia kalibracji.
-Opracowanie własne.}
-\label{tab:pdu:app:alg:est}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
- & \multicolumn{2}{c}{\textbf{A5}, $n=5$} & \multicolumn{2}{c}{\textbf{C3}, $n=2$} & \multicolumn{2}{c}{\textbf{C3}, $n=3$} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
-\textbf{Rozliczenie kalibracji} & iloraz & l/g/n & iloraz & l/g/n & iloraz & l/g/n \\
-\midrule
-koszt pominięty & 0,056--0,17 & 7/0/0 & 0,38--1,34 & 5/1/1 & 0,064--0,54 & 7/0/0 \\
-$15$ serii (werdykt) & 0,056--0,17 & 7/0/0 & 0,39--1,40 & 5/1/1 & 0,066--0,56 & 7/0/0 \\
-$1$ seria & 0,056--0,17 & 7/0/0 & 0,44--2,13 & 4/2/1 & 0,067--0,65 & 7/0/0 \\
-$15$ estymat & 0,056--0,17 & 7/0/0 & 0,48--3,21 & 3/3/1 & 0,068--0,71 & 7/0/0 \\
-$1$ estymata & 0,056--0,17 & 7/0/0 & 0,52--5,92 & 2/3/2 & 0,068--0,83 & 7/0/0 \\
-\bottomrule
-\end{tabular}
-\end{table}
-% ŹRÓDŁO tabeli: wyniki/a_estymacja.csv (n = 5; wartości dla n = 2 są w zestawie liczb, klucze e:A5:2:*) i wyniki/c_estymacja.csv (n = 2 i 3), estymator bp, migawki, kolumny mse_c_do_mse_estymatora i werdykt_c dla każdego poziomu w kolumnie uzycia; numery wierszy: rozdzial-4-x10.csv, klucze e:*.
-Dla $n=5$ tablica daje na migawkach pierwiastek MSE fazy 0,0099--0,015~rad wobec 0,025--0,047~rad, czyli MSE 6--18 razy mniejsze, niezależnie od poziomu rozliczenia (tabela~\ref{tab:pdu:app:alg:est}), a w rodzinie parametrycznej iloraz wynosi 0,025--0,081; dla $n=3$ i $4$ tablica jest lepsza w $13$ i $13$ z $13$ modeli z szumem, a dla $n=2$ w $8$.
-% ŹRÓDŁO: wyniki/a_estymacja.csv, 15 serii, estymatory c i bp, kolumna rmse_rad (klucze e:rmse:A5:*); hipoteza A5 dla n = 2, 3, 4 (klucze t:a5:*).
-Przewaga jest tak duża, bo tablica opisuje szum modelu dokładnie, z dokładnością do szumu jednej serii kalibracyjnej, a błąd modelu porównawczego jest obciążeniem, którego dodatkowe pomiary nie zmniejszają (bogatszych modeli ani zmiany szumu po kalibracji nie badano); bez szumu tablica szkodzi (iloraz $4{,}86$ dla $n=5$).
-% ŹRÓDŁO: README.md, sekcja Ograniczenia (A5) i kontrola niezależna od losowania (a/RAPORT.md, punkt 6: błąd modelu porównawczego prawie równy granicy przy nieskończonej liczbie pomiarów); wyniki/a_estymacja.csv, param_s0, n = 5, 15 serii, bp (klucz e:A5:5:s0).
-Dla trzech kubitów tablice są lepsze od modelu z zanikiem i macierzą odczytu na wszystkich migawkach na każdym poziomie rozliczenia, z przewagą od $1{,}8$ do $15$ razy przy $15$ seriach i od $1{,}2$ razy przy jednej estymacie na kalibrację; pierwiastek MSE amplitudy wynosi 0,0012--0,0044 wobec 0,0016--0,0078.
-Dla dwóch kubitów przewaga jest mała (0,00025--0,00042 wobec 0,00026--0,00054) i zależy od rozliczenia kalibracji: kryterium potwierdzenia jest spełnione tylko przy pominiętym koszcie i przy $15$ seriach, i to dokładnie na $5$ z $7$ migawek, przy czym dla migawki Lima górna granica przedziału wynosi $0{,}987$; przy jednej serii i przy $15$ estymatach kryterium nie jest spełnione, a przy jednej estymacie hipoteza byłaby obalona.
-Od próbkowania bez wzmacniania tablice są lepsze na $7$ z $7$ migawek, ale głównie dlatego, że tamten estymator nie koryguje błędu odczytu.
-% ŹRÓDŁO: wyniki/c_estymacja.csv, estymator bp na każdym poziomie (klucze t:c3:3:krotnosc:*, e:C3:*), estymatory c i bp, kolumna rmse_a (klucze e:rmse:C3:*), migawka Lima (klucz t:c3:lima:hi), estymator d (klucz t:c3:2:d:lepsza); szacunek, że przy nowym losowaniu migawka Lima wypadłaby jako nierozstrzygnięta z prawdopodobieństwem około 40 procent: c/RAPORT.md, punkt 4.3 (nie wpisano do tekstu).
-Najwięcej tablice zyskują przy silniejszych błędach koherentnych (iloraz $0{,}13$ dla dwóch i $0{,}0035$ dla trzech kubitów przy obrocie o $0{,}1$~rad po bramce CNOT), a bez szumu szkodzą (iloraz $2{,}83$ i $1{,}59$); model z zanikiem bez macierzy odczytu, jedyny bez żadnej kalibracji, ma dla dwóch kubitów MSE $7$--$25$ razy większe niż tablice.
-% ŹRÓDŁO: wyniki/c_estymacja.csv, 15 serii, estymator bp: param_s1_K2_0.1, param_s0; estymator b, n = 2, migawki (klucze e:C3:*).
-Także wobec modelu skalibrowanego na tych samych obwodach o znanym argumencie (stała poprawka estymaty fazy w A5, zanik i przesunięcie kąta w C3) tablice wypadają przy $15$ seriach lepiej: iloraz 0,065--0,18 dla $n=5$ w A5 (lepsze na $7$ z $7$ migawek) oraz 0,33--1,40 i 0,067--0,30 dla dwóch i trzech kubitów w C3 ($6$ i $7$ z $7$).
-% ŹRÓDŁO (PHD-TS-114; recenzja rozdzial-4-po-danych-b.md, D15): wyniki/a_estymacja.csv i c_estymacja.csv, 15 serii, estymator e, migawki, kolumny mse_c_do_mse_estymatora i werdykt_c (klucze e:A5:5:e*, e:C3:2:e*, e:C3:3:e*); definicja estymatora (e): OPIS.md, punkty 3.4 (A5) i 4.3 (C3).
-
-\paragraph{Czego symulacja nie obejmuje.}
-Szum jest stały w czasie i nie zależy od argumentu, więc wyniki A1, A2 przy tej samej budowie obwodu, A3 i C1 wynikają z konstrukcji; zmiany szumu po kalibracji tu nie badano.
-Część A nie świadczy o korzyści w estymacji fazy na urządzeniach, bo transformatę tuż przed pomiarem można tam wykonać bez bramek dwukubitowych, mierząc kubity w trakcie obwodu.
-Rejestr ma najwyżej pięć kubitów w części A i trzy w części C, transpilację i układ kubitów ustalono raz, a obwody o innej budowie odczytują po transpilacji częściowo inne kubity fizyczne, więc strata przenoszenia obejmuje na migawkach także inny błąd odczytu.
-Migawki nie zawierają błędów koherentnych, przesłuchu ani dryfu, a poziomy błędów koherentnych w rodzinie parametrycznej są założeniem.
-% ŹRÓDŁO: README.md, sekcje Ograniczenia i Czego nie zweryfikowano.
+\paragraph{Zastrzeżenia.}
+\begin{itemize}
+\item Szum jest stały w~czasie i~nie zależy od argumentu, więc A1, A2 przy tej samej budowie obwodu, A3 i~C1 wynikają z~konstrukcji; zmiany szumu po kalibracji nie badano.
+Migawki nie zawierają błędów koherentnych, przesłuchu ani dryfu, a~poziomy błędów koherentnych w~rodzinie parametrycznej są założeniem; $8192$ powtórzenia obwodu wobec zwykle $1024$ na urządzeniach (sekcja~\ref{app:results:pdu3}).
+\item Część A nie świadczy o~korzyści w~estymacji fazy na urządzeniach, bo transformatę tuż przed pomiarem można tam wykonać bez bramek dwukubitowych, mierząc kubity w~trakcie obwodu.
+\item Rejestr ma najwyżej pięć kubitów w~części A i~trzy w~części C, a~liczba obwodów kalibracyjnych tablicy dla $F(n)$, $2N$, podwaja się z~każdym kubitem.
+Transpilację i~układ kubitów ustalono raz, a~obwody o~innej budowie odczytują częściowo inne kubity fizyczne, więc strata przenoszenia obejmuje na migawkach także inny błąd odczytu.
+\item Wartości $p$ testu Wilcoxona z~poprawką Holma są na dolnej granicy testu, bo jedyną losowością jest próbkowanie, więc wnioski opierają się na wielkości efektu.
+\item Werdykt A2 zależy od progu: przy progu odzysku $0{,}95$ tablica przenosi się na obwody o~innej budowie w~$54$ ze $120$ komórek, a~w~klasie ścisłej w~żadnej.
+\item Warianty A4 są uproszczone: macierz odpowiedzi całego obwodu kalibruje się na $N$ fazach z~siatki, a~nie na stanach bazy obliczeniowej jak w~pracy~\cite{shen_circuit_2025}, samo tło ma jedną wagę z~danych kalibracyjnych PDU, a~korekta odczytu macierzą odwraca iloczyn macierzy $2\times2$ z~dwóch obwodów.
+\item Sprawdzian C2 na wyszukiwaniu Grovera mierzy według rachunku weryfikatora głównie niedopasowanie tła: tablica rodziny $G$ opisuje wynik o~tle $1/N$, a~wyszukiwanie z~$M>1$ ma tło $M/N$ (obwód z~rejestrem indeksu $\tfrac12$); w~$2$ wierszach wyszukiwania własna kalibracja nie pomaga, więc kryterium je pomija.
+\item Dla dwóch kubitów przewaga tablic jest mała, a~werdykt C3 zależy od rozliczenia kalibracji: kryterium jest spełnione tylko przy pominiętym koszcie i~przy $15$ seriach, i~to dokładnie na $5$ z~$7$ migawek (dla migawki Lima górna granica przedziału wynosi $0{,}987$), przy jednej serii i~przy $15$ estymatach nie jest spełnione, a~przy jednej estymacie hipoteza byłaby obalona.
+Od próbkowania bez wzmacniania tablice są lepsze głównie dlatego, że tamten estymator nie koryguje błędu odczytu.
+\item Przewaga tablicy w~estymacji wynika stąd, że tablica opisuje szum modelu dokładnie, z~dokładnością do szumu jednej serii kalibracyjnej, a~błąd modelu porównawczego jest obciążeniem, którego dodatkowe pomiary nie zmniejszają; modeli porównawczych o~więcej niż dwóch parametrach nie badano.
+\end{itemize}
+% ŹRÓDŁO: README.md, sekcje Ograniczenia i Czego nie zweryfikowano; liczba powtórzeń: wyniki/a_parametry.json, pole n_strzalow (klucz prot:powtorzenia), na urządzeniach: sekcja app:results:pdu3 (zdanie o replice: na urządzeniach zwykle 1024; dopisane w poprawkach po recenzji r2, B5-D1; liczby 1024 nie ma w starej wersji tej sekcji, jest w B.4 i w pdu.tex).
+% ŹRÓDŁO (A2, próg 0,95): wyniki/a_wyniki.csv, hipoteza A2b, warianty P2, P_zF, P_zQ1, P_zQ2, komórki realistyczne (klucz t:a2b:odz95); zależność werdyktu od progu: a/RAPORT.md, punkt 4.
+% ŹRÓDŁO (A4): OPIS.md, punkt 3.4 (tabela metod A4, równy budżet); README.md, sekcja Ograniczenia (macierz odpowiedzi kalibrowana na fazach z siatki).
+% ŹRÓDŁO (C2): wyniki/c_wyniki.csv, rodziny Grover2 i Grover3, hipoteza odniesienie, wariant W (klucz p:Gr:bez_odn); rachunek tła: c/RAPORT.md, punkt 6.
+% ŹRÓDŁO (C3): wyniki/c_estymacja.csv, estymator bp na każdym poziomie, migawka Lima (klucz t:c3:lima:hi); README.md, sekcja Ograniczenia (estymator bez wzmacniania nie koryguje odczytu); szacunek, że przy nowym losowaniu migawka Lima wypadłaby jako nierozstrzygnięta z prawdopodobieństwem około 40 procent: c/RAPORT.md, punkt 4.3 (nie wpisano do tekstu).
+% ŹRÓDŁO (przewaga w estymacji): README.md, sekcja Ograniczenia (A5) i kontrola niezależna od losowania (a/RAPORT.md, punkt 6: błąd modelu porównawczego prawie równy granicy przy nieskończonej liczbie pomiarów).

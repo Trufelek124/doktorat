@@ -1,0 +1,28 @@
+# Rysunek fig:dl:examples (PHD-TS-169, c6): MSE obrazów z panelu przykładów.
+# Źródło: eksperymenty/pix2pix-po-pdu/results/wyjscia_dla_x3/<R>x<R>_shots8192.npz (meta_json: ziarno 0,
+#   losowanie 0), tablice originals_u8 (/255), raw__fez, pdu__fez, r_sr__fez, l_pdu__fez, n_pdu__fez;
+#   obrazy: dwa pierwsze indeksy z idx_test (reguła ustalona przed obejrzeniem obrazów);
+#   MSE = średnia kwadratu różnicy wyniku obciętego do [0, 1] i oryginału (jak miary.py eksperymentu);
+#   kontrola: per_image/a/<R>x<R>_shots8192__fez__{odniesienia,sieci}.npz, pole mse__<wariant>[0, 0, j];
+#   skrypt eksperymenty/_build/PHD-TS-169/c6/dane_rysunkow.py.
+rozmiar indeks cyfra wariant mse
+8 16 6 raw 0.326289
+8 16 6 pdu 0.0683409
+8 16 6 r_sr 0.0913574
+8 16 6 l_pdu 0.0235679
+8 16 6 n_pdu 0.017154
+8 29 9 raw 0.304263
+8 29 9 pdu 0.0420864
+8 29 9 r_sr 0.0768921
+8 29 9 l_pdu 0.0152954
+8 29 9 n_pdu 0.0236284
+16 26 2 raw 0.806561
+16 26 2 pdu 0.348952
+16 26 2 r_sr 0.0466697
+16 26 2 l_pdu 0.0465216
+16 26 2 n_pdu 0.0481988
+16 38 4 raw 0.728516
+16 38 4 pdu 0.33356
+16 38 4 r_sr 0.0661036
+16 38 4 l_pdu 0.061021
+16 38 4 n_pdu 0.0693628

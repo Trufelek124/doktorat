@@ -1,6 +1,6 @@
 % !TeX root = ./../main.tex
 % PLIK GENEROWANY: składa go skrypt eksperymenty/weryfikacja-liczb/rozdzial-6-x15-skrypty/liczby.py z szablonu appendix_results_x15.szablon.tex
-% w tym samym katalogu (zadanie PHD-TS-148). Nie poprawiać ręcznie: zmiany wprowadzać w szablonie albo w skrypcie i złożyć plik ponownie.
+% w tym samym katalogu (zadanie PHD-TS-148, wzorzec krótki PHD-TS-160). Nie poprawiać ręcznie: zmiany wprowadzać w szablonie albo w skrypcie i złożyć plik ponownie.
 
 \section{Korekta po operacji na zakodowanym obrazie (do rozdziału~\ref{chapter:dl_error_reduction})}\label{app:results:x15}
 \agentinfo{
@@ -10,31 +10,24 @@ Zestaw liczb z plikiem, wierszem, filtrem, kolumną i wartością niezaokrąglon
 Nazwy: w druku bez etykiet eksperymentów i nazw z kodu. Operacje słowami (kody z OPIS.md: rozjaśnienie całego obrazu O1, obrót O2, rozjaśnienie prawej połowy O5, odbicie dolnej połowy O6, przesunięcie o kolumnę O4a, przesunięcie o kolumnę i wiersz O7, przesunięcie tam i z powrotem OT, przesunięcie o piksel O4b); poziomy szumu jak w dodatku app:results:dl; hipotezy P1a--P5b-wł jak w OPIS.md, sekcja 3. Korekta wyznaczona na obwodzie docelowym (D) = własna (tablica T-wł, schemat [wł]); z obwodu bez operacji (B) = tablica T0-odczyt i modele [0] (zapisane modele eksperymentu z rozdziału 6); uczona na innych operacjach (I) = schemat [inne].
 Analizy po obliczeniach: przeliczenie P1a z jednostronną kontrolą rozrzutu (skrypt, z klas bazowych w porownania.csv; zgodne z raportem weryfikacji, część 4c); przyczyny wrażliwości na kompilację (eksperymenty/_build/PHD-TS-143/analiza-po-obliczeniach/) nie podano. Porównania opisowe (Q1--Q6, kompilacja całości, przesunięcie o piksel, kontrola tam i z powrotem, porównania pierwszego losowania) zaplanowano przed obliczeniami, bez kryteriów.
 Pominięto dla objętości (są w zestawie liczb albo w plikach eksperymentu): tablicę indeksowaną pozycją przy kodowaniu (T0-kod), odzysk R, wskaźnik S i korelacje, ilorazy dla poszczególnych jednostek, regresję na obrazie bez korekty, porównanie sieci z regresją (Q5), sieć po operacjach bez bramek dwukubitowych (Q6), czasy uczenia poszczególnych przebiegów.
-Etykiety: app:results:x15, tab:x15:app:ops, tab:x15:app:verdicts.
+PHD-TS-160 (2026-12-13): sekcja we wzorcu krótkim; wykaz usunięć w eksperymenty/_build/PHD-TS-160/f/zmiany.md, poprawki po recenzji r4 w eksperymenty/_build/PHD-TS-160/poprawki/r4/zmiany.md. Liczby dawnych akapitów Wyniki i Porównania opisowe są w tabeli tab:x15:app:details (składa ją skrypt), a z druku zniknęły opis protokołu ponad nagłówek, kontrole poprawności, koszt i czasy uczenia (klucze n:ucz, n:wal, n:test, n:jedn_op, n:kal_t0, n:kal_t0:max, k:k1:n, k:k9:ep, k:k10:n, k:razem, k:wl, k:inne, k:godz, k:wczesne, w:por, w:met i w:tab zostają w zestawie liczb).
+Etykiety: app:results:x15, tab:x15:app:ops, tab:x15:app:verdicts, tab:x15:app:details.
 }
 
-Sekcja opisuje eksperyment, do którego odsyła podrozdział~\ref{par:dl:operation}: czy tablica PDU, regresja L-PDU i~sieć N-PDU z~rozdziału~\ref{chapter:dl_error_reduction}, wyznaczone dla samego zadania kodowania i~rekonstrukcji, działają nadal, gdy między kodowaniem LPIQE a~pomiarem obwód wykonuje operację na obrazie o~wyniku znanym klasycznie.
-Wszystkie liczby są wynikami symulacji; hipotezy i~kryteria ustalono przed obliczeniami, a~jedyne przeliczenie wykonane po nich oznaczono.
+Sekcja podaje wyniki szczegółowe symulacji z~podrozdziału~\ref{par:dl:operation}: czy tablica PDU, regresja L-PDU i~sieć N-PDU z~rozdziału~\ref{chapter:dl_error_reduction}, wyznaczone dla samego zadania kodowania i~rekonstrukcji, działają nadal, gdy między kodowaniem LPIQE a~pomiarem obwód wykonuje operację na obrazie o~wyniku znanym klasycznie (tabela~\ref{tab:x15:app:ops}), cofaną klasycznie po korekcie PDU bez znajomości oryginału.
+Wszystkie liczby są wynikami symulacji dla cyfr $8\times8$ z~podziałem z~podrozdziału~\ref{sec:dl:protocol}, a~jednostką porównania jest para operacji i~komórki, czyli poziomu szumu (ibm\_fez; ibm\_fez z~relaksacją w~czasie bezczynności, dalej ibm\_fez, bezcz.; param.\ $\times1$; dodatek~\ref{app:results:dl}) i~liczby pomiarów obrazu ($8192$ albo $100\,000$); obrazy testowe mierzy się w~$5$ losowaniach.
+B oznacza korektę z~obwodu bez operacji (tablicę obwodu kodującego stosowaną do piksela odczytanego w~tej samej pozycji, regresję i~sieć z~rozdziału~\ref{chapter:dl_error_reduction}), D korektę wyznaczoną na obwodzie docelowym, czyli kodującym z~dołączoną operacją (tablicę z~$6$ obrazów jednolitych, modele z~obrazów zmierzonych na nim), a~I model uczony na tylu samo obrazach z~obwodu bez operacji i~innych operacji z~bramkami dwukubitowymi, bez operacji docelowej; w~hipotezach o~modelach wejściem jest zawsze obraz po PDU z~tablicą D.
+Korekta B przenosi się w~jednostce, gdy iloraz $L$ jej średniego MSE do MSE tej samej korekty D ma górną granicę $95\%$ przedziału ufności bootstrap najwyżej $1{,}10$ (margines), a~$L\le1{,}10$ w~co najmniej czterech z~$5$ losowań i~przy każdym ziarnie sieci; nie przenosi się, gdy te warunki zachodzą w~drugą stronę (dolna granica powyżej $1{,}10$), a~różnica jest istotna (test Wilcoxona dla par obrazów, poprawka Holma); pozostałe jednostki są nierozstrzygnięte, także gdy dwie tablice albo dwie regresje D z~niezależnych serii różnią się o~więcej niż ten margines w~którąkolwiek stronę (kontrola rozrzutu).
+Hipotezy o~przewadze (modele uczone na innych operacjach, sieć po PDU) rozstrzyga się jak w~podrozdziale~\ref{sec:dl:protocol}, a~werdykt daje reguła progów $75\%$, $25\%$ i~$5\%$ jednostek, ustalona, jak hipotezy i~kryteria, przed obliczeniami.
 % ŹRÓDŁO: eksperymenty/korekta-po-operacji/OPIS.md, sekcje 3, 10 i 17 (zmiany Z1--Z18 przyjęte przed obliczeniami); results/hypotheses.csv, kolumna tresc.
-
-\paragraph{Dane i~szum.}
-Obrazami są cyfry $8\times8$ z~podziałem z~podrozdziału~\ref{sec:dl:protocol} ($1259$, $269$ i~$269$ obrazów) przy skali fazy $\phasescale=1$, więc regresja i~sieć zapisane w~eksperymencie z~rozdziału~\ref{chapter:dl_error_reduction} są wprost modelami uczonymi bez operacji.
-Poziomy szumu, nazwane jak w~dodatku~\ref{app:results:dl}, to ibm\_fez, ibm\_fez z~relaksacją w~czasie bezczynności (dalej ibm\_fez, bezcz.; tylko na tym poziomie szum działa też na kubity czekające między bramkami) i~param.\ $\times1$ (model parametryczny o~medianach migawki ibm\_fez), wszystkie bez błędów koherentnych, przesłuchu i~dryfu; każdy obraz mierzy się $8192$ albo $100\,000$ razy.
-Jednostką porównania jest para operacji i~komórki, czyli poziomu szumu i~liczby pomiarów ($6$ jednostek na operację); obrazy testowe mierzy się w~$5$ losowaniach pomiarów, każde z~własną kalibracją PDU, obrazy uczące i~walidacyjne raz, a~sieci uczy się z~$3$ ziarnami.
 % ŹRÓDŁO: runs/**/meta.json, n_uczace i n_walidacyjne (klucze n:ucz, n:wal); porownania.csv, n_obrazow, poziom, pomiary, długości list ilorazy_losowan i ilorazy_ziaren (klucze n:test, n:pom1, n:pom2, n:los, n:ziarna); OPIS.md, sekcje 4 i 7 (model szumu, skala fazy 1).
+% ŹRÓDŁO: koszt.csv, wiersze tablica T-wł (6), tablica T0 dla O1 i O5 (8, węzły 0--1,4 rad), model [wł], model [inne] (klucze n:kal, n:kal_t0, n:kal_t0:max); hypotheses.json, pule_inne; OPIS.md, sekcje 6.2 i 6.3, zmiana Z14 (osobna seria kalibracyjna wejść uczących).
+% ŹRÓDŁO: hypotheses.json, margines (1,1; klucz n:marg) i progi każdej hipotezy (kontrola w skrypcie: próg potwierdzenia = 75% jednostek); OPIS.md, sekcja 10 (bootstrap sparowany po obrazach, test Wilcoxona dwustronny, rodziny Holma P1a 12, P1b 12, P2a 6, P2b 18, pozostałe 24) i zmiana Z15 (kontrola rozrzutu dwustronna); korekta przeniesiona bez sygnału nie wystąpiła w żadnej jednostce (hypotheses.csv, bez_sygnalu = 0).
 
-\paragraph{Operacje i~obwody.}
-Operacja działa po kodowaniu, a~przed pomiarem (tabela~\ref{tab:x15:app:ops}): przestawia piksele bramkami na kubitach pozycji albo rozjaśnia piksele, dodając do ich fazy $0{,}4$~rad obrotem kubitu pomocniczego, w~rozjaśnieniu prawej połowy obrazu kontrolowanym kubitem kolumn.
-Operację transpiluje się osobno na tych samych siedmiu kubitach fizycznych procesora ibm\_fez i~dołącza po barierze do gotowego obwodu kodującego z~rozdziału~\ref{chapter:dl_error_reduction}, który ma $109$ bramek dwukubitowych CZ (bramka CZ zmienia znak składowej stanu, w~której oba kubity są w~stanie $\ket{1}$; na nie zamienia transpilacja bramki CNOT).
-Bariera zostawia obwód kodujący bez zmian (kompilacja przez złożenie), ale na poziomie ibm\_fez, bezcz.\ każe kubitom czekać na siebie, więc część pogorszenia na tym poziomie pochodzi z~samego oczekiwania; każda operacja z~bramkami dwukubitowymi zmienia też przypisanie kubitów logicznych do mierzonych kubitów fizycznych, a~więc błąd odczytu poszczególnych pikseli.
-Po korekcie PDU bez znajomości oryginału operację cofa się klasycznie, odwrotnym przestawieniem pikseli albo odjęciem $0{,}4$ od pikseli rozjaśnionych, a~MSE liczy się w~układzie oryginału po rzutowaniu na $[0,1]$, więc modele dostają obraz w~tym samym układzie po każdej operacji.
-Przesunięcie tam i~z~powrotem (przesunięcie o~kolumnę, bariera i~przesunięcie odwrotne) jest kontrolą o~wyniku równym oryginałowi, a~przesunięcie o~jeden piksel w~porządku wierszowym opisuje się bez hipotez.
-Przestawienie pikseli dałoby się w~obwodzie bez szumu zastąpić przenumerowaniem wyników po pomiarze, więc te operacje modelują szum dodanych bramek, a~nie przetwarzanie korzystające z~interferencji; na fazy przed interferencją działają tylko oba rozjaśnienia.
-% ŹRÓDŁO: OPIS.md, sekcje 5, 6.1 i 12 (rodzaj operacji), zmiany Z18 (bariera i synchronizacja na poziomie fez_idle) i 17.2; circuits.csv, opis (rozjaśnienie o 0,4, klucz n:delta), dwukubitowe obwodu O0 (109, klucz n:cz0), kubity_fizyczne (te same 7 kubitów dla wszystkich operacji przy złożeniu) i kubity_mierzone (inne niż w O0 dokładnie dla operacji z dodanymi bramkami; kontrola w skrypcie).
-
-\begin{table}[!htb]
+\begin{table}[!htbp]
 \centering
 \caption[Operacje dołączane przed pomiarem i~ich obwody]{Operacje dołączane przed pomiarem: hipotezy, które ich dotyczą, bramki CNOT przed transpilacją, bramki CZ dodane do $109$ bramek obwodu kodującego (w~nawiasie zakres przy $20$ ziarnach transpilacji, gdy różny), głębokość obwodu (Głęb.), czas jego wykonania na poziomie ibm\_fez, bezcz.\ oraz bramki CZ dodane, gdy cały obwód transpiluje się od nowa.
+Operację transpiluje się osobno i~dołącza po barierze do gotowego obwodu kodującego (kompilacja przez złożenie); rozjaśnienie dodaje do fazy pikseli $0{,}4$~rad.
 $^{*}$Operacja zmienia przypisanie kubitów logicznych do mierzonych kubitów fizycznych.
 $^{a}$Na innych kubitach fizycznych.
 Opracowanie własne.}
@@ -60,24 +53,15 @@ przesunięcie o~piksel$^{*}$ & opisowo & -- & 239 (237--245) & 1175 & 37{,}6 & 2
 \end{tabular}
 \end{table}
 % ŹRÓDŁO tabeli: results/circuits.csv, kompilacja zlozenie, harmonogram 1 (bramki i głębokość jak przy harmonogramie 0), kolumny cx_przed_transpilacja, dwukubitowe_dodane, dodane_min_20_ziaren, dodane_max_20_ziaren, glebokosc, czas_trwania_us, kubity_mierzone (gwiazdka: inne niż w O0); ostatnia kolumna: kompilacja calosc, dwukubitowe_dodane, kubity_fizyczne (a: inne niż 123 136 141--145); klucze op:<operacja>:* w eksperymenty/weryfikacja-liczb/rozdzial-6-x15.csv.
+% ŹRÓDŁO podpisu: OPIS.md, sekcje 5, 6.1 i 12 (rodzaj operacji), zmiany Z18 (bariera i synchronizacja na poziomie fez_idle) i 17.2; circuits.csv, opis (rozjaśnienie o 0,4, klucz n:delta), dwukubitowe obwodu O0 (109, klucz n:cz0), kubity_fizyczne (te same 7 kubitów dla wszystkich operacji przy złożeniu) i kubity_mierzone (inne niż w O0 dokładnie dla operacji z dodanymi bramkami; kontrola w skrypcie).
 
-\paragraph{Korekty i~kryteria.}
-Tablica PDU wyznaczona na obwodzie docelowym, czyli obwodzie kodującym z~dołączoną operacją, powstaje z~$6$ obrazów jednolitych zmierzonych na tym obwodzie (przestawienie pikseli nie zmienia obrazu jednolitego, a~rozjaśnienie zmienia jego jasność o~znaną wartość).
-Model wyznaczony na obwodzie docelowym to regresja albo sieć uczona na $1259$ obrazach zmierzonych na nim (i~$269$ walidacyjnych), z~wejściami poprawionymi osobną serią kalibracyjną, niezależną od obrazów testowych.
-Tablica z~obwodu bez operacji to tablica obwodu kodującego stosowana do piksela odczytanego w~tej samej pozycji, czyli bez wiedzy o~operacji (dla rozjaśnień z~$8$ obrazów jednolitych o~fazach do $1{,}4$~rad), a~modele z~obwodu bez operacji to regresja i~sieć z~rozdziału~\ref{chapter:dl_error_reduction}.
-Modele uczone na innych operacjach dostają tyle samo obrazów, rozdzielonych po równo między obwód bez operacji i~pozostałe operacje z~bramkami dwukubitowymi, bez operacji docelowej (dla przesunięć także bez drugiego przesunięcia).
-W~hipotezach o~modelach wejściem jest zawsze obraz po PDU z~tablicą wyznaczoną na obwodzie docelowym, bo tablica wymaga $6$ obwodów, a~model $1259$ uczących i~$269$ walidacyjnych.
-% ŹRÓDŁO: koszt.csv, wiersze tablica T-wł (6), tablica T0 dla O1 i O5 (8, węzły 0--1,4 rad), model [wł], model [inne] (klucze n:kal, n:kal_t0, n:kal_t0:max); hypotheses.json, pule_inne; OPIS.md, sekcje 6.2 i 6.3, zmiana Z14 (osobna seria kalibracyjna wejść uczących).
-Korekta wyznaczona bez operacji docelowej przenosi się w~jednostce, gdy iloraz $L$ jej średniego MSE do średniego MSE tej samej korekty wyznaczonej na obwodzie docelowym ma górną granicę $95\%$ przedziału ufności bootstrap nie większą niż $1{,}10$, a~$L\le1{,}10$ zachodzi w~co najmniej czterech z~$5$ losowań i, dla sieci, przy każdym ziarnie.
-Nie przenosi się, gdy różnica jest istotna w~teście Wilcoxona dla par obrazów po poprawce Holma w~rodzinie jednostek hipotezy, dolna granica przedziału przekracza $1{,}10$, a~warunki dla losowań i~ziaren zachodzą w~drugą stronę.
-Pozostałe jednostki są nierozstrzygnięte, także wtedy, gdy dwie tablice albo dwie regresje wyznaczone na obwodzie docelowym z~niezależnych serii różnią się o~więcej niż ten margines w~którąkolwiek stronę (kontrola rozrzutu, w~wersji dwustronnej przyjętej przed obliczeniami zamiast jednostronnej z~pierwotnego opisu).
-Hipotezy o~przewadze (modele uczone na innych operacjach, sieć po PDU) rozstrzyga się jak w~podrozdziale~\ref{sec:dl:protocol}, a~werdykt każdej hipotezy daje ta sama reguła progów $75\%$, $25\%$ i~$5\%$ jednostek.
-% ŹRÓDŁO: hypotheses.json, margines (1,1; klucz n:marg) i progi każdej hipotezy (kontrola w skrypcie: próg potwierdzenia = 75% jednostek); OPIS.md, sekcja 10 (bootstrap sparowany po obrazach, test Wilcoxona dwustronny, rodziny Holma P1a 12, P1b 12, P2a 6, P2b 18, pozostałe 24) i zmiana Z15 (kontrola rozrzutu dwustronna); korekta przeniesiona bez sygnału nie wystąpiła w żadnej jednostce (hypotheses.csv, bez_sygnalu = 0).
+\paragraph{Werdykty.}
+Od zastrzeżeń z~końca sekcji zależą werdykty P1a, P2b, P3-L i~P3-N (tabela~\ref{tab:x15:app:verdicts}).
 
-\begin{table}[!htb]
+\begin{table}[!htbp]
 \centering
-\caption[Hipotezy o~korekcie po operacji: werdykty]{Werdykty hipotez: liczba jednostek, liczby jednostek, w~których korekta przenosi się albo porównanie jest korzystne, nie przenosi się albo jest niekorzystne, i~nierozstrzygniętych ($+/-/\circ$), zakres ilorazu średnich MSE (pierwszy wariant do drugiego) i~werdykt.
-B: korekta z~obwodu bez operacji (modele z~rozdziału~\ref{chapter:dl_error_reduction}), D: wyznaczona na obwodzie docelowym, I: uczona na innych operacjach; wejściem regresji i~sieci jest obraz po PDU z~tablicą D; przyrostek -0 oznacza sieć z~rozdziału~\ref{chapter:dl_error_reduction}, a~-wł sieć wyznaczoną na obwodzie docelowym.
+\caption[Hipotezy o~korekcie po operacji: werdykty]{Werdykty hipotez (wyniki omawia podrozdział~\ref{par:dl:operation}): liczba jednostek, liczby jednostek, w~których korekta przenosi się albo porównanie jest korzystne, nie przenosi się albo jest niekorzystne, i~nierozstrzygniętych ($+/-/\circ$), zakres ilorazu średnich MSE (pierwszy wariant do drugiego) i~werdykt.
+B, D i~I oraz kryteria jak w~nagłówku sekcji; przyrostek -0 oznacza sieć z~rozdziału~\ref{chapter:dl_error_reduction}, a~-wł sieć wyznaczoną na obwodzie docelowym.
 Opracowanie własne.}
 \label{tab:x15:app:verdicts}
 \footnotesize
@@ -110,35 +94,66 @@ P5b-wł & sieć D a~obraz średni & 24 & 24/0/0 & 0{,}068--0{,}75 & potwierdzona
 \end{table}
 % ŹRÓDŁO tabeli: results/hypotheses.csv, kolumny n, korzystne_albo_przenosi_sie, niekorzystne_albo_nie_przenosi_sie, nierozstrzygniete, werdykt (zgodne z hypotheses.json i z klasami jednostek w porownania.csv; werdykty przeliczone w skrypcie z progów hypotheses.json); iloraz: porownania.csv, wiersze z daną hipotezą, kolumna iloraz (najmniejsza i największa wartość); klucze h:<hipoteza>:* w eksperymenty/weryfikacja-liczb/rozdzial-6-x15.csv.
 
-\paragraph{Wyniki.}
-Po operacjach z~bramkami dwukubitowymi tablica z~obwodu bez operacji ma MSE $1{,}06$--$1{,}71$ razy większy niż tablica wyznaczona na obwodzie docelowym przy $8192$ pomiarach i~$1{,}19$--$3{,}38$ razy przy $100\,000$, a~ta ostatnia ma MSE równy $0{,}24$--$0{,}29$ i~$0{,}062$--$0{,}12$ MSE obrazu bez korekty.
-Regresja z~rozdziału~\ref{chapter:dl_error_reduction} nie przenosi się tylko po przesunięciu o~kolumnę i~wiersz na poziomie ibm\_fez przy $100\,000$ pomiarach ($L=1{,}16$); hipoteza P3-L ma dokładnie progową liczbę jednostek, a~w~czterech z~nich górna granica przedziału leży tylko $0{,}007$--$0{,}014$ poniżej progu.
-Iloraz $L$ sieci wynosi dla rozjaśnienia prawej połowy $0{,}98$--$1{,}20$, dla odbicia $0{,}95$--$1{,}07$, a~dla przesunięć $0{,}95$--$1{,}11$ i~$0{,}87$--$1{,}04$.
-W~$5$ z~$6$ jednostek rozjaśnienia prawej połowy sieć z~rozdziału~\ref{chapter:dl_error_reduction} ma MSE większy o~$11$--$20\%$ niż sieć wyznaczona na obwodzie docelowym, a~obie jednostki, w~których sieć się nie przenosi, należą do tej operacji (przy $100\,000$ pomiarach), więc ona decyduje o~tym, że hipotezie P3-N do potwierdzenia zabrakło jednej jednostki; przyczyna nie jest znana.
-Z~przedziałem powyżej $1$ sieć wyznaczona na obwodzie docelowym jest lepsza także w~$7$ jednostkach odbicia i~przesunięć (MSE sieci z~rozdziału~\ref{chapter:dl_error_reduction} większy o~$3$--$11\%$), a~z~przedziałem poniżej $1$ jest gorsza w~$6$ jednostkach tych operacji.
-Względem obwodu bez operacji jej MSE rośnie (iloraz $1{,}03$--$1{,}15$ po odbiciu, $1{,}00$--$1{,}13$ i~$1{,}09$--$1{,}28$ po przesunięciach), więc ponowne uczenie nie odrabia straty z~dodanych bramek; dla obu rozjaśnień ilorazy wszystkich korekt są mniejsze od $1$, bo operacja zmienia zakres faz, a~nie dlatego, że szum jest mniejszy.
-W~$3$ jednostkach P3-L i~$5$ jednostkach P3-N korekta przenosi się, choć ta wyznaczona na obwodzie docelowym traci względem obwodu bez operacji więcej niż margines.
-% ŹRÓDŁO: porownania.csv: hipotezy P2a i P2b, iloraz (klucze d:tabL:8192, d:tabL:100000); tab_sygnal (d:sygn:*); P3-L, iloraz i ci_gorny (d:P3L:nie, d:P3L:zap: cztery najmniejsze zapasy 1,10 - ci_gorny, piąty ponad 0,02); P3-N, iloraz, ci_dolny, ci_gorny i klasa według operacji (d:P3N:*, d:siecL:*); deg_siec i deg_tab (d:deg:*; kontrola: dla O1 i O5 iloraz < 1); hypotheses.csv, przy_degradacji (h:P3-L:pd, h:P3-N:pd); progi: hypotheses.json, P3-N, potwierdzona_korzystne_min = 18; przyczyna gorszego przenoszenia sieci dla O5 jest przypuszczeniem (WYNIKI.md, zasada g), więc jej nie podano.
+\paragraph{Wyniki szczegółowe.}
+Tabela~\ref{tab:x15:app:details} podaje liczby, na których opierają się werdykty hipotez P2 i~P3, oraz porównania opisowe zaplanowane przed obliczeniami bez kryteriów.
+Względem obwodu bez operacji MSE sieci D rośnie (wiersze ,,sieć D''), więc ponowne uczenie nie odrabia straty z~dodanych bramek.
 
-\paragraph{Porównania opisowe.}
-Bez kryteriów sprzed obliczeń porównano warianty pomocnicze.
-Gdy na obwodzie docelowym nie wyznacza się niczego, sieć z~rozdziału~\ref{chapter:dl_error_reduction} z~tablicą z~obwodu bez operacji traci względem tej samej sieci z~tablicą wyznaczoną na obwodzie docelowym ponad margines w~$8$ z~$12$ jednostek operacji z~bramkami dwukubitowymi przy $100\,000$ pomiarach (iloraz do $9{,}7$).
-Tablica wyznaczona na obwodzie docelowym przy innym poziomie szumu niż ten, przy którym się ją stosuje, nie przenosi się w~$90$ z~$96$ jednostek (iloraz $1{,}05$--$15{,}7$).
-Po przesunięciu tam i~z~powrotem tablica z~obwodu bez operacji nie przenosi się w~$5$ z~$6$ jednostek (iloraz $1{,}06$--$2{,}07$), choć wynik idealny jest oryginałem, lecz ta kontrola nie oddziela skutku dodanych bramek od zmiany kubitów odczytu.
-Po przesunięciu o~jeden piksel regresja z~rozdziału~\ref{chapter:dl_error_reduction} ma MSE $1{,}05$--$1{,}76$ razy większy niż wyznaczona na obwodzie docelowym, a~sieć z~tego rozdziału jest w~$2$ z~$6$ jednostek gorsza od obrazu średniego.
-Gdy cały obwód, z~operacją i~bez bariery, transpiluje się od nowa, tablica z~obwodu bez operacji przenosi się po obu przesunięciach w~$9$ z~$12$ jednostek (iloraz $0{,}60$--$1{,}47$), a~dla czterech operacji z~hipotez P2a i~P2b razem w~$10$, nie przenosi się w~$9$ i~jest nierozstrzygnięta w~$5$ z~$24$; werdykt P2b dotyczy więc tylko kompilacji przez złożenie, a~przyczyny tej różnicy szukano dopiero po obliczeniach.
-% ŹRÓDŁO: porownania.csv: q3_siec0, O5, O6, O4a, O7, 100000 (d:q3:*); tab_poziom_fez, tab_poziom_fez_idle, tab_poziom_param_x1 (d:poz:*); tab_L, OT (d:OT:*); reg_L i siec0_sr, O4b (d:O4b:*); calosc_tab_L, O5, O6, O4a, O7 (d:cal:*); analiza przyczyny: eksperymenty/_build/PHD-TS-143/analiza-po-obliczeniach/ (poza protokołem, WYNIKI.md, zasada i).
+\begin{table}[!htbp]
+\centering
+\caption[Korekta po operacji: wyniki szczegółowe i~porównania opisowe]{Wyniki szczegółowe i~porównania opisowe: liczby jednostek z~danym wynikiem i~zakres ilorazu średnich MSE pierwszego wariantu do drugiego (dla korekty B do D to iloraz $L$); B, D i~kryteria jak w~nagłówku sekcji, $+/-/\circ$ jak w~tabeli~\ref{tab:x15:app:verdicts}.
+Opracowanie własne.}
+\label{tab:x15:app:details}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{7.6cm}l@{}}
+\toprule
+\textbf{Porównanie} & \textbf{Jednostki i~wynik} & \textbf{Iloraz} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Tablica (P2a, P2b), cztery operacje z~bramkami dwukubitowymi}} \\
+tablica B a~D & przy 8192 pomiarach & 1{,}06--1{,}71 \\
+tablica B a~D & przy 100\,000 pomiarach & 1{,}19--3{,}38 \\
+tablica D a~obraz bez korekty & przy 8192 pomiarach & 0{,}24--0{,}29 \\
+tablica D a~obraz bez korekty & przy 100\,000 pomiarach & 0{,}062--0{,}12 \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\textit{Regresja B a~D (P3-L)}} \\
+przesunięcie o~kolumnę i~wiersz & jedyna ,,nie przenosi się'': ibm\_fez, 100\,000 pomiarów & 1{,}16 \\
+wszystkie operacje & 3 jednostki ,,przenosi się'', choć D traci względem obwodu bez operacji ponad margines & -- \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\textit{Sieć B a~D (P3-N); sieć D: iloraz jej MSE do MSE na obwodzie bez operacji}} \\
+rozjaśnienie prawej połowy & w~5 z~6 MSE B większy o~11--20\% & 0{,}98--1{,}20 \\
+odbicie dolnej połowy & sieć D: 1{,}03--1{,}15 & 0{,}95--1{,}07 \\
+przesunięcie o~kolumnę & sieć D: 1{,}00--1{,}13 & 0{,}95--1{,}11 \\
+przesunięcie o~kolumnę i~wiersz & sieć D: 1{,}09--1{,}28 & 0{,}87--1{,}04 \\
+odbicie i~przesunięcia & D lepsza w~7 jednostkach (przedział powyżej $1$; MSE B większy o~3--11\%), gorsza w~6 (przedział poniżej $1$) & -- \\
+wszystkie operacje & 5 jednostek ,,przenosi się'', choć D traci względem obwodu bez operacji ponad margines & -- \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\textit{Porównania opisowe (bez kryteriów sprzed obliczeń)}} \\
+sieć B z~tablicą B a~z~tablicą D & 8 z~12 ,,nie przenosi się'' (100\,000 pomiarów) & do 9{,}7 \\
+tablica D z~innego poziomu szumu & 90 z~96 ,,nie przenosi się'' & 1{,}05--15{,}7 \\
+tablica B a~D & przesunięcie tam i~z~powrotem: 5 z~6 ,,nie przenosi się'' (wynik idealny: oryginał) & 1{,}06--2{,}07 \\
+regresja B a~D & przesunięcie o~piksel & 1{,}05--1{,}76 \\
+sieć B a~obraz średni & przesunięcie o~piksel: gorsza w~2 z~6 & -- \\
+tablica B a~D, transpilacja całości & oba przesunięcia: 9 z~12 ,,przenosi się'' & 0{,}60--1{,}47 \\
+tablica B a~D, transpilacja całości & operacje P2a i~P2b: 10/9/5 z~24 ($+/-/\circ$) & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: results/porownania.csv: hipotezy P2a i P2b, iloraz (d:tabL:8192, d:tabL:100000); tab_sygnal, O5, O6, O4a, O7 (d:sygn:*); P3-L, iloraz i klasa (d:P3L:nie: jedyna jednostka nie przenosi się, O7, fez, 100000; kontrola w skrypcie); P3-N, iloraz, ci_dolny, ci_gorny i klasa według operacji (d:P3N:*, d:siecL:*); deg_siec, O6, O4a, O7 (d:deg:*); q3_siec0, O5, O6, O4a, O7, 100000 (d:q3:*); tab_poziom_fez, tab_poziom_fez_idle, tab_poziom_param_x1 (d:poz:*); tab_L, OT (d:OT:*); reg_L i siec0_sr, O4b (d:O4b:*); calosc_tab_L, O5, O6, O4a, O7 (d:cal:*); results/hypotheses.csv, przy_degradacji (h:P3-L:pd, h:P3-N:pd); klucze w eksperymenty/weryfikacja-liczb/rozdzial-6-x15.csv.
 
 \paragraph{Zastrzeżenia.}
-Werdykt P1a zależy od dwustronnej kontroli rozrzutu: przy jednostronnej, z~pierwotnego opisu, byłoby $6$ jednostek przenosi się, $3$ nie przenosi się i~$3$ nierozstrzygnięte, a~hipoteza byłaby obalona (przeliczenie wykonane po obliczeniach).
-W~jednostce rozjaśnienia prawej połowy przy param.\ $\times1$ i~$100\,000$ pomiarach, w~której sieć się nie przenosi, $2$ z~$3$ sieci wyznaczonych na obwodzie docelowym doszły do limitu $300$ epok (najlepsze epoki $280$ i~$214$), a~iloraz $L$ różni się między ziarnami do $13\%$, czyli o~więcej niż margines.
-W~eksperymencie z~rozdziału~\ref{chapter:dl_error_reduction} wejścia uczące poprawiała ta sama seria kalibracyjna co pierwsze losowanie obrazów testowych (podrozdział~\ref{sec:dl:discussion}); modele z~tego rozdziału użyto bez zmian, ale modele wyznaczone na obwodzie docelowym mają osobną serię, a~porównania z~obwodem bez operacji używają tablicy z~niezależnej serii.
-Na obwodzie bez operacji regresja i~sieć z~rozdziału~\ref{chapter:dl_error_reduction} mają w~pierwszym losowaniu z~tablicą wspólną z~danymi uczącymi MSE o~$5$--$34\%$ mniejszy niż z~tablicą z~niezależnej serii, a~w~pozostałych losowaniach iloraz wynosi $0{,}87$--$1{,}16$.
-Wyniki dotyczą jednego modelu szumu bez błędów koherentnych, przesłuchu i~dryfu, który może zawyżać przenoszenie względem urządzenia, oraz operacji o~wyniku znanym klasycznie, dołączonych tuż przed pomiarem i~cofanych klasycznie, z~najwyżej $28$ dodanymi bramkami dwukubitowymi w~hipotezach.
-% ŹRÓDŁO: porownania.csv, P1a: klasa_bazowa i tab_k7 (klasa_bazowa) tej samej jednostki, przeliczenie w skrypcie (d:P1a1:*), zgodne z eksperymenty/_build/weryfikacja-x15/RAPORT.md, część 4c; runs/wl/O5/param_x1/shots100000/ziarno{0,1}/meta.json, epoki_wykonane 300 i najlepsza_epoka (k:limit*); P3-N, ilorazy_ziaren (d:P3N:ziarna: max/min - 1); seria0_reg i seria0_siec, ilorazy_losowan (d:s0:*); OPIS.md, zmiany Z14 i Z16, sekcja 7 (model może zawyżać przenoszenie); circuits.csv, O7 (n:maxdod).
-
-\paragraph{Kontrole, koszt i~weryfikacja.}
-Na obwodzie bez operacji MSE każdego obrazu testowego w~$6$ komórkach jest równy wynikom eksperymentu z~rozdziału~\ref{chapter:dl_error_reduction} (różnica $0$), $3$ pierwsze epoki uczenia sieci powtarzają tamto uczenie bez różnic, symulator idealny daje po każdej operacji obraz oczekiwany, a~$1947$ plików wcześniejszych eksperymentów, w~tym zbiorów i~modeli z~rozdziałów~\ref{chapter:pdu_images} i~\ref{chapter:dl_error_reduction}, się nie zmieniło.
-Uczono $126$ sieci ($72$ na obwodach docelowych i~$54$ na innych operacjach), razem przez $21{,}6$~h na procesorze; uczenie $124$ z~nich przerwała reguła $100$ epok bez poprawy.
-Niezależna weryfikacja odtworzyła własnym kodem wszystkie $1866$ porównań, werdykty i~$1404$ wierszy wyników zbiorczych, tablice od rozkładów dokładnych w~$7$ jednostkach i~sieci z~$2$ z~$42$ zestawów przebiegów; nie sprawdzała symulacji obwodów, pozostałych zestawów sieci ani wpływu osobnej serii kalibracyjnej wejść uczących na werdykty.
-% ŹRÓDŁO: kontrola_k1_mse.json (6 komórek O0, najwieksza_roznica 0), kontrola_k1_wejscia.json, kontrola_k9.json (epoki 3, najwieksza_roznica 0), kontrole_obwody.json i kontrole_obwody_calosc.json (K2: wszystkie zgodne), kontrola_k8_tablice.json, k10.json (76 + 1198 + 673 pliki, bez zmian); runs/**/meta.json (schemat, sekundy, zatrzymanie_wczesne; zgodne z koszt.csv); stałe w:* z eksperymenty/_build/weryfikacja-x15/RAPORT.md (Werdykt, części 1, 2, 6 i 11).
+\begin{itemize}
+\item Werdykt P1a zależy od kontroli rozrzutu w~wersji dwustronnej, przyjętej przed obliczeniami zamiast jednostronnej z~pierwotnego opisu: przy jednostronnej byłoby $6$ jednostek przenosi się, $3$ nie przenosi się i~$3$ nierozstrzygnięte, a~hipoteza byłaby obalona (przeliczenie po obliczeniach).
+\item Hipoteza P3-L ma dokładnie progową liczbę jednostek, a~w~czterech z~nich górna granica przedziału leży tylko $0{,}007$--$0{,}014$ poniżej progu.
+\item O~werdykcie P3-N decyduje rozjaśnienie prawej połowy: należą do niego obie jednostki, w~których sieć się nie przenosi (przy $100\,000$ pomiarach), więc do potwierdzenia zabrakło jednej jednostki, a~przyczyna nie jest znana.
+W~jednej z~nich (param.\ $\times1$) $2$ z~$3$ sieci wyznaczonych na obwodzie docelowym doszły do limitu $300$ epok (najlepsze epoki $280$ i~$214$), a~iloraz $L$ różni się między ziarnami do $13\%$, czyli o~więcej niż margines.
+\item Werdykt P2b dotyczy tylko kompilacji przez złożenie: gdy cały obwód, z~operacją i~bez bariery, transpiluje się od nowa, tablica B przenosi się po obu przesunięciach w~$9$ z~$12$ jednostek (dwa ostatnie wiersze tabeli~\ref{tab:x15:app:details}), a~przyczyny tej różnicy szukano dopiero po obliczeniach.
+\item Na poziomie ibm\_fez, bezcz.\ część pogorszenia pochodzi z~oczekiwania kubitów na siebie przy barierze, a~zmiana kubitów odczytu (gwiazdka w~tabeli~\ref{tab:x15:app:ops}) zmienia błąd odczytu pikseli; kontrola tam i~z~powrotem nie oddziela tego skutku od skutku dodanych bramek.
+\item Dla obu rozjaśnień ilorazy wszystkich korekt względem obwodu bez operacji są mniejsze od $1$, bo operacja zmienia zakres faz, a~nie dlatego, że szum jest mniejszy.
+Przestawienie pikseli dałoby się w~obwodzie bez szumu zastąpić przenumerowaniem wyników po pomiarze, więc te operacje modelują szum dodanych bramek, a~nie przetwarzanie korzystające z~interferencji; na fazy przed interferencją działają tylko oba rozjaśnienia.
+\item Wejścia uczące modeli z~rozdziału~\ref{chapter:dl_error_reduction} poprawiała ta sama seria kalibracyjna co pierwsze losowanie obrazów testowych (podrozdział~\ref{sec:dl:discussion}), w~którym na obwodzie bez operacji modele te mają MSE o~$5$--$34\%$ mniejszy niż z~tablicą z~niezależnej serii (w~pozostałych losowaniach iloraz $0{,}87$--$1{,}16$); modele D mają osobną serię, a~porównania z~obwodem bez operacji używają tablicy z~niezależnej serii.
+\item Wyniki dotyczą jednego modelu szumu bez błędów koherentnych, przesłuchu i~dryfu, który może zawyżać przenoszenie względem urządzenia, oraz operacji o~wyniku znanym klasycznie, dołączonych tuż przed pomiarem i~cofanych klasycznie, z~najwyżej $28$ dodanymi bramkami dwukubitowymi w~hipotezach.
+\item Niezależna weryfikacja nie sprawdzała symulacji obwodów, sieci poza $2$ z~$42$ zestawów przebiegów ani wpływu osobnej serii kalibracyjnej wejść uczących na werdykty.
+\end{itemize}
+% ŹRÓDŁO: porownania.csv, P1a: klasa_bazowa i tab_k7 (klasa_bazowa) tej samej jednostki, przeliczenie w skrypcie (d:P1a1:*), zgodne z eksperymenty/_build/weryfikacja-x15/RAPORT.md, część 4c; P3-L, ci_gorny (d:P3L:zap: cztery najmniejsze zapasy 1,10 - ci_gorny, piąty ponad 0,02); progi: hypotheses.json, P3-L i P3-N, potwierdzona_korzystne_min = 18; P3-N, klasa według operacji (obie jednostki nie przenosi się: O5, 100000, poziomy fez i param_x1; kontrola w skrypcie); runs/wl/O5/param_x1/shots100000/ziarno{0,1}/meta.json, epoki_wykonane 300 i najlepsza_epoka (k:limit*); P3-N, ilorazy_ziaren (d:P3N:ziarna: max/min - 1); przyczyna gorszego przenoszenia sieci dla O5 jest przypuszczeniem (WYNIKI.md, zasada g), więc jej nie podano.
+% ŹRÓDŁO: kompilacja całości: porownania.csv, calosc_tab_L (d:cal:*); analiza przyczyny: eksperymenty/_build/PHD-TS-143/analiza-po-obliczeniach/ (poza protokołem, WYNIKI.md, zasada i); bariera: OPIS.md, zmiana Z18; deg_tab i deg_siec: dla O1 i O5 iloraz < 1 (kontrola w skrypcie); przestawienie pikseli: OPIS.md, sekcje 5, 6.1, 12 i 17.2.
+% ŹRÓDŁO: seria0_reg i seria0_siec, ilorazy_losowan (d:s0:*); OPIS.md, zmiany Z14 i Z16, sekcja 7 (model może zawyżać przenoszenie); circuits.csv, O7 (n:maxdod); stałe w:* z eksperymenty/_build/weryfikacja-x15/RAPORT.md (Werdykt, części 1, 2, 6 i 11).

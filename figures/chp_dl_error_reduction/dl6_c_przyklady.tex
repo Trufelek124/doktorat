@@ -1,0 +1,32 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:dl:examples (PHD-TS-169, c6, 2026-12-14): przykłady obrazów testowych w komórce z migawką ibm_fez
+% przy 8192 pomiarach: oryginał, bez korekty (obraz odtworzony obcięty do [0, 1]), PDU (wariant Z), obraz średni
+% R-SR, regresja L-PDU, sieć N-PDU; pod kaflem MSE obrazu (dwie cyfry znaczące).
+% PLIK GENEROWANY skryptem eksperymenty/_build/PHD-TS-169/c6/dane_rysunkow.py (zmiany wprowadzać w skrypcie);
+% dane: eksperymenty/pix2pix-po-pdu/results/wyjscia_dla_x3/{8x8,16x16}_shots8192.npz (ziarno 0, losowanie 0),
+% obrazy: dwa pierwsze indeksy z idx_test każdego rozmiaru (reguła ustalona przed obejrzeniem); MSE w dl6_c_przyklady.dat,
+% sprawdzone z per_image/a/<R>x<R>_shots8192__fez__{odniesienia,sieci}.npz.
+% Kafle: dl6_c_kafel_<R>x<R>_<k>_<wariant>.png, piksel jako blok 12 x 12, skala szarości 0 (czarny) -- 1 (biały).
+% Układ: dwa bloki obok siebie, (a) 8x8 i (b) 16x16, w każdym nagłówki kolumn i dwa wiersze obrazów.
+% Przełącznik \ifdlcszesnascie ustawia rozdział przed \input tego pliku (\dlcszesnasciefalse wyłącza blok 16x16
+% i jego zdania w podpisie); bez ustawienia blok 16x16 jest drukowany.
+\expandafter\ifx\csname ifdlcszesnascie\endcsname\relax\expandafter\newif\csname ifdlcszesnascie\endcsname\csname dlcszesnascietrue\endcsname\fi
+\ifdefined\dlckafel\else\newlength{\dlckafel}\newlength{\dlcodstep}\fi
+\setlength{\dlckafel}{10.5mm}%
+\setlength{\dlcodstep}{1.2mm}%
+\newcommand{\dlctile}[2]{\vtop{\offinterlineskip\hbox{\includegraphics[width=\dlckafel]{figures/chp_dl_error_reduction/#1}}\vskip0.5mm\hbox to\dlckafel{\hss\scriptsize\rule{0pt}{1.9mm}#2\hss}}}%
+\newcommand{\dlchead}[2]{\begin{tabular}[b]{@{}c@{}}\makebox[\dlckafel]{\scriptsize #1}\\[-0.6mm]\makebox[\dlckafel]{\scriptsize #2}\end{tabular}}%
+\newcommand{\dlcheads}[1]{\dlchead{#1}{oryginał}\hspace{\dlcodstep}\dlchead{bez}{korekty}\hspace{\dlcodstep}\dlchead{}{PDU}\hspace{\dlcodstep}\dlchead{obraz}{średni}\hspace{\dlcodstep}\dlchead{regresja}{L-PDU}\hspace{\dlcodstep}\dlchead{sieć}{N-PDU}}%
+\newcommand{\dlcblok}[2]{\begin{tabular}[t]{@{}c@{}}\dlcheads{#1}\\#2\end{tabular}}%
+\dlcblok{\textbf{(a)}~$8\times8$}{%
+% obraz 16 zbioru 8x8 (cyfra 6)
+\dlctile{dl6_c_kafel_8x8_1_oryginal.png}{}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_8x8_1_raw.png}{0,33}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_8x8_1_pdu.png}{0,068}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_8x8_1_r_sr.png}{0,091}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_8x8_1_l_pdu.png}{0,024}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_8x8_1_n_pdu.png}{0,017}\\[1.3mm]
+% obraz 29 zbioru 8x8 (cyfra 9)
+\dlctile{dl6_c_kafel_8x8_2_oryginal.png}{}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_8x8_2_raw.png}{0,30}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_8x8_2_pdu.png}{0,042}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_8x8_2_r_sr.png}{0,077}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_8x8_2_l_pdu.png}{0,015}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_8x8_2_n_pdu.png}{0,024}}%
+\ifdlcszesnascie\hspace{7mm}%
+\dlcblok{\textbf{(b)}~$16\times16$}{%
+% obraz 26 zbioru 16x16 (cyfra 2)
+\dlctile{dl6_c_kafel_16x16_1_oryginal.png}{}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_16x16_1_raw.png}{0,81}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_16x16_1_pdu.png}{0,35}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_16x16_1_r_sr.png}{0,047}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_16x16_1_l_pdu.png}{0,047}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_16x16_1_n_pdu.png}{0,048}\\[1.3mm]
+% obraz 38 zbioru 16x16 (cyfra 4)
+\dlctile{dl6_c_kafel_16x16_2_oryginal.png}{}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_16x16_2_raw.png}{0,73}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_16x16_2_pdu.png}{0,33}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_16x16_2_r_sr.png}{0,066}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_16x16_2_l_pdu.png}{0,061}\hspace{\dlcodstep}\dlctile{dl6_c_kafel_16x16_2_n_pdu.png}{0,069}}%
+\fi

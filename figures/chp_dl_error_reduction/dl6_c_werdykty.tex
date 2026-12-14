@@ -1,0 +1,70 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:dl:verdicts (podrozdział 6.5, PHD-TS-169, 2026-12-14; zastępuje tabelę tab:dl:verdicts): werdykty dwunastu
+% hipotez o sieci N-PDU; słupki: odsetek jednostek (16 komórek realistycznych, w H6a i H6b 68 par komórek) korzystnych,
+% nierozstrzygniętych i niekorzystnych (czarne, szare, białe; opis w podpisie, bez legendy); obok liczby k/n/nr, zakres ilorazu średnich MSE sieci do odniesienia i werdykt.
+% Linie przerywane 25% i 75%: progi reguły werdyktu z podrozdziału sec:dl:protocol. Wynik symulacji; rysunek własny.
+% Dane: figures/chp_dl_error_reduction/dl6_c_werdykty.dat, wygenerowane skryptem eksperymenty/_build/PHD-TS-169/c6/dane_rysunkow.py
+%   z plików eksperymenty/pix2pix-po-pdu/results/hypotheses.csv (kolumny kategoria_jednostki i iloraz porównania
+%   rozstrzygającego: H1, H6a, H8a--H8c n_pdu~pdu; H2 n_pdu~r_sr; H3a n_pdu~l_pdu; H3b n_pdu~b_p; H4, H6b n_pdu~n_raw;
+%   H5 n_pdu~g_l1; H7 n_pdu_c04~r_sr04) i hypotheses.json (werdykt); liczby zgodne z dawną tabelą tab:dl:verdicts
+%   (kontrola w skrypcie, wynik c6/dane_rysunkow.out). Kolumna w: P potwierdzona, C częściowo potwierdzona, O obalona.
+% Wymaga: pgfplots (wczytane w config/my-settings.tex).
+\begin{tikzpicture}
+\def\dlcwP{potwierdzona}%
+\def\dlcwC{częściowo potwierdzona}%
+\def\dlcwO{obalona}%
+\pgfplotsset{
+  dlcbar/.style={draw=black, line width=0.4pt, bar width=2.2mm},
+  dlctxt/.style={draw=none, mark=none, nodes near coords, point meta=explicit symbolic,
+    every node near coord/.append style={anchor=west, font=\scriptsize, inner sep=0pt, outer sep=0pt}},
+}
+\begin{axis}[
+  name=dlcbars,
+  scale only axis,
+  width=46mm,
+  height=35mm,
+  xbar stacked,
+  clip=false,
+  xmin=0, xmax=100,
+  ymin=0.4, ymax=12.6,
+  y dir=reverse,
+  ytick={1,...,12},
+  yticklabels={H1: PDU, {H2: obraz średni i~K-STAŁE}, H3a: regresja L-PDU, H3b: korekta ważona B-P, H4: sieć N-RAW,
+               H5: generator G-L1, {H6a: PDU, sieć przeniesiona}, {H6b: N-RAW, obie przeniesione}, H7: PDU i~obraz średni 0--4,
+               {H8a: PDU, losowe piksele}, {H8b: PDU, figury geometryczne}, {H8c: PDU, cyfry z~innego zbioru}},
+  ytick style={draw=none},
+  yticklabel style={font=\scriptsize},
+  xtick={0,25,50,75,100},
+  tick label style={font=\scriptsize},
+  xticklabel={\pgfmathprintnumber{\tick}\,\%},
+]
+\addplot[dlcbar, fill=black!80] table[x=pk, y=wiersz] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
+\addplot[dlcbar, fill=black!20] table[x=pr, y=wiersz] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
+\addplot[dlcbar, fill=white] table[x=pn, y=wiersz] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
+\node[anchor=base east, font=\scriptsize\itshape, inner sep=0pt] at ([xshift=-1mm, yshift=1.8mm]axis description cs:0,1) {sieć N-PDU ma mniejszy MSE niż};
+\end{axis}
+% progi reguły werdyktu (25% i 75%) nad słupkami, rysowane po osi: biała linia pod czarną przerywaną, widoczna na każdym wypełnieniu
+\foreach \dlcp in {0.25,0.75}{%
+  \draw[white, line width=1.2pt] ($(dlcbars.south west)!\dlcp!(dlcbars.south east)$) -- ($(dlcbars.north west)!\dlcp!(dlcbars.north east)$);
+  \draw[black, dashed, line width=0.6pt] ($(dlcbars.south west)!\dlcp!(dlcbars.south east)$) -- ($(dlcbars.north west)!\dlcp!(dlcbars.north east)$);
+}
+\begin{axis}[
+  name=dlctext,
+  at={(dlcbars.south east)}, anchor=south west, xshift=3mm,
+  scale only axis,
+  width=60mm,
+  height=35mm,
+  xmin=0, xmax=60,
+  ymin=0.4, ymax=12.6,
+  y dir=reverse,
+  hide axis,
+  clip=false,
+]
+\addplot[dlctxt] table[x expr=0, y=wiersz, meta=liczby] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
+\addplot[dlctxt] table[x expr=13, y=wiersz, meta=iloraz] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
+\addplot[dlctxt, nodes near coords={\csname dlcw\pgfplotspointmeta\endcsname}] table[x expr=30, y=wiersz, meta=w] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
+\node[anchor=base west, font=\scriptsize\itshape, inner sep=0pt] at ([yshift=1.8mm]axis cs:0,0.4) {k/n/nr};
+\node[anchor=base west, font=\scriptsize\itshape, inner sep=0pt] at ([yshift=1.8mm]axis cs:13,0.4) {iloraz};
+\node[anchor=base west, font=\scriptsize\itshape, inner sep=0pt] at ([yshift=1.8mm]axis cs:30,0.4) {werdykt};
+\end{axis}
+\end{tikzpicture}

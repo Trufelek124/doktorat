@@ -7,61 +7,78 @@ Sekcja utworzona w zadaniu PHD-TS-103 (2026-11-28): układ i wyniki szczegółow
 Wszystkie liczby tabel i zdań pochodzą wprost z plików a_wyniki.csv, b_wyniki.csv, c_wyniki.csv, plików parametrów i a_obwody.json (zaokrąglenia liczone z CSV, nie z README); zestaw z plikiem, wierszem, kolumną i wartością niezaokrągloną: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-x8.csv} (opis: rozdzial-4-x8.md obok).
 Plik jest składany skryptem \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-x8-skrypty/liczby.py} z szablonu appendix_results_pdu3.szablon.tex w tym samym katalogu; poprawki liczb wprowadzać w szablonie albo skrypcie i złożyć plik ponownie.
 Oznaczenia eksperymentu a nazwy w tekście: funkcja referencyjna to O1, składnik o częstotliwości 2 to O2b, przesunięcie fazy to K1, dodatkowy obrót po bramce CNOT to K2, własna tablica to wariant W, tablica referencyjna odczytana dla fazy to P; metod pokrewnych nie oznaczono w tekście symbolami M1--M5, bo w rozdziale 8 symbole te oznaczają modele klasyfikatora, a K1--K6 to kryteria z podrozdziału 2.3.
-Etykiety: app:results:pdu3, tab:pdu:app:sim:h1, tab:pdu:app:sim:h2, tab:pdu:app:sim:h3, tab:pdu:app:sim:h4.
+Etykiety: app:results:pdu3, tab:pdu:app:sim:verdicts (werdykty, od PHD-TS-160), tab:pdu:app:sim:h1, tab:pdu:app:sim:h2, tab:pdu:app:sim:h3, tab:pdu:app:sim:h4, tab:pdu:app:sim:extra (liczby uzupełniające, od PHD-TS-160).
 Kolumna granica_probkowania plików wynikowych nazywa się w tekście wariancją próbkowania (średnia po węzłach z p(1-p) podzielona przez liczbę powtórzeń), bo sekcja 4.7.3 używa słów granica próbkowania dla wartości 2/(4 N_s).
 Nie przeniesiono z README: zdania o ponownej kalibracji przy zmienionym szumie (prawdziwe tylko dla funkcji referencyjnej, ustalenie R1 raportu weryfikacji), porównania wzoru uproszczonego z pomiarem w części B, szczegółów zmian błędu koherentnego, tabeli kosztów dla jednej serii ani rachunków odnoszących linie trendu do zmian szumu (sekcja Odniesienie do rozdziału 4 w README; raport weryfikacji sprawdził je tylko orientacyjnie).
 Przypisanie metod do pozycji literatury według tabeli z punktu 5 pliku OPIS.md; regresja liniowa na danych kalibracyjnych PDU nie jest metodą z pracy źródłowej, tylko zasadą metody CDR zastosowaną do danych PDU, dlatego nie ma przy niej cytowania.
 Wiersz input dla tego pliku dopisuje orkiestrator w pliku chapters/appendix_results.tex po wierszu z appendix_results_pdu2.tex.
 Zadanie PHD-TS-109 (2026-11-29): porównania z urządzeniami uzgodniono z danymi pierwotnymi i z rozdziałem 4 (zakres MSE serii obwodu referencyjnego 0,007--0,17 zamiast 0,01--0,06, liczba powtórzeń na urządzeniach, wynik E5 w 72 pierwszych i 268 kolejnych iteracjach); wiersz tabeli z dopiskiem jak w E5 zostawiono, bo tak samo brzmi wiersz tabeli tab:pdu:sim w rozdziale 4, a zdanie pod tabelą mówi, którą wersję sumy symulowano (\agentref{eksperymenty/_build/PHD-TS-109/zmiany.md}).
 Zadanie PHD-TS-114 (2026-11-30, recenzje \agentref{eksperymenty/recenzje/rozdzial-4-po-danych-a.md} i \agentref{eksperymenty/recenzje/rozdzial-4-po-danych-b.md}): zdanie o wyniku E5 na urządzeniach mówi teraz o 243 iteracjach funkcji dwóch zmiennych (wzrost MSE w każdej), a 72 iteracje z lutego 2022 r. przypisano funkcji jednej zmiennej (ustalenia B1 i B2 recenzji A); porównanie współczynników korelacji z tabelą tab:pdu:corr zastrzega, że tam liczono je łącznie dla serii z wielu dni (D9 recenzji B); zdanie o transpilacji oryginalnych eksperymentów uzgodniono z podrozdziałem 4.6 (D10 recenzji B); wykaz: \agentref{eksperymenty/_build/PHD-TS-114/p/zmiany.md}.
+PHD-TS-160 (2026-12-13): sekcja we wzorcu krótkim; wykaz usunięć w eksperymenty/_build/PHD-TS-160/j/zmiany.md.
+PHD-TS-160: kolumna Kryterium tabeli werdyktów podaje tylko zbiór testów i regułę werdyktu z nagłówka (z podziału wierszy tabeli tab:pdu:sim i z brzmienia H4), bo kryteria potwierdzenia i obalenia z OPIS.md, punkt 5, nie były dotąd drukowane; zdanie o wyniku E5 na urządzeniach (243 i 72 iteracje) usunięto jako powtórzenie podrozdziałów 4.7 i 4.7.4 oraz dodatku app:results:pdu5, a o tym, którą wersję sumy symulowano, mówi punkt Zastrzeżeń.
+PHD-TS-160, poprawki po recenzji r1 (2026-12-13): drugą kolumnę tabeli werdyktów nazwano Zbiór testów i reguła werdyktu (decyzja orkiestratora 2, wariant a recenzji) i objaśniono w podpisie; w komórce H2 zakres składników o tej samej budowie obwodu; zakres liczby porównań dla funkcji referencyjnej w wierszu H4, część 1; punkt Zastrzeżeń o liczbie powtórzeń; wykaz w eksperymenty/_build/PHD-TS-160/poprawki/r1/zmiany.md.
 }
 
-Sekcja uzupełnia podrozdział~\ref{subsec:pdu:results:sim}: opisuje układ odtworzenia metody PDU na zaszumionym symulatorze i podaje wyniki szczegółowe dla czterech hipotez, oznaczonych H1--H4.
-Wszystkie liczby pochodzą z symulacji przy podanych modelach szumu, a nie z urządzeń.
+Sekcja podaje wyniki szczegółowe symulacji z podrozdziału~\ref{subsec:pdu:results:sim} (hipotezy H1--H4); wszystkie liczby pochodzą z symulacji przy podanych modelach szumu, a nie z urządzeń.
+Symulowano obwody metody QCoSamp z rozdziału~\ref{chapter:pdu}: funkcję referencyjną $\coscomp_{1,0}$ (pięć kubitów, $16$ węzłów), składniki $\coscomp_{1,\pi/2}$, $\coscomp_{1,\pi}$, $\coscomp_{2,0}$ i $\coscomp_{3,0}$ o tej samej budowie obwodu (po transpilacji ten sam ciąg bramek dwukubitowych; $\coscomp_{2,0}$ transpilowano też osobno, co daje inną budowę), składnik $\coscomp_{1,\pi/16}$ o fazie położonej między węzłami, szereg dwuskładnikowy z eksperymentu E4 oraz funkcję dwóch zmiennych z eksperymentu E5 na siedmiu kubitach ($64$ konfiguracje wejścia).
+% ŹRÓDŁO: eksperymenty/pdu-qcosamp-symulator/OPIS.md, punkt 2 (tabela obwodów O1--O4; wspólny szablon, wariant transpilowany osobno); wyniki/a_parametry.json, pole funkcje_n_r (częstotliwości i fazy składników); wyniki/a_obwody.json, pola skl.bramki_2q_min_max i o2b_osobno.bramki_2q_min_max (klucze cx:skl, cx:o2b_osobno; od PHD-TS-160 liczby bramek CNOT nie są drukowane).
+Modelami szumu są migawki kalibracji (zapisane w bibliotece Qiskit) siedmiu urządzeń pięciokubitowych i czterech siedmiokubitowych, tych samych, na których wykonano eksperymenty E3 i E5 (depolaryzacja bramek, relaksacja i błąd odczytu), oraz rodzina parametryczna o jednakowych kubitach, w której mnożnik $s$ skaluje ten szum ($s=1$: mediany migawek pięciokubitowych), przy $s=1$ także z błędem koherentnym: przesunięciem fazy kubitu odczytu (model~\eqref{eq:tb:noise:fringe}) albo dodatkowym obrotem po każdej bramce CNOT (poziomy w tabeli~\ref{tab:pdu:app:sim:h1}).
+% ŹRÓDŁO: OPIS.md, punkt 1 (tabela migawek z datami) i punkt 3 (rodzina parametryczna, typy błędu koherentnego); wyniki/a_parametry.json, pole poziomy (s, K1_rad, K2_rad; klucze prot:poziomy_s, prot:poziomy_faza, prot:poziomy_cnot, od PHD-TS-160 widoczne tylko w wierszach tabeli tab:pdu:app:sim:h1); README.md, sekcja ,,Ograniczenia''.
+Replika składa się z serii kalibracyjnej i $15$ serii testowych, po $8192$ powtórzenia każdego obwodu (na urządzeniach zwykle $1024$), a~każdy wariant liczono w~$30$ replikach.
+Prawdopodobieństwo wyniku wyznaczano symulacją macierzy gęstości, a~zliczenia losowano z~rozkładu dwumianowego; tablica błędów pochodzi z jednej serii kalibracyjnej (definicja~\ref{def:pdu:correction}), a wyniku nie rzutuje się na przedział $[0,1]$.
+% ŹRÓDŁO: wyniki/a_parametry.json, pola n_strzalow, serie_na_replike, repliki (te same wartości w b_parametry.json i c_parametry.json); na urządzeniach (PHD-TS-109): eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md, tabela Wartości przyjęte w rozprawie, wiersz powtórzenia obwodu (A03: 1024, od maja 2022 r. i w tomografii 4000); OPIS.md, punkty 2 i 4; README.md, sekcja ,,Metoda w skrócie''.
+Miarą jest iloraz MSE po korekcie do MSE przed korektą (średnia geometryczna po replikach z $95$-procentowym przedziałem ufności, PU, metodą bootstrap po replikach), a stratą iloraz MSE po danej korekcie do MSE po korekcie tablicą z własnej kalibracji zadania; korekta \emph{pomaga}, gdy cały PU leży poniżej $1$, \emph{szkodzi}, gdy leży powyżej, a w pozostałych przypadkach wynik jest nierozstrzygnięty.
+% ŹRÓDŁO: OPIS.md, punkt 4 (analiza statystyczna, werdykty); README.md, sekcja ,,Metoda w skrócie'' (strata).
 
-\paragraph{Obwody i korekta.}
-Symulowano obwody metody QCoSamp opisane w rozdziale~\ref{chapter:pdu}: obwód referencyjny składnika $\coscomp_{1,0}$ na pięciu kubitach i $16$ węzłach, składniki $\coscomp_{1,\pi/2}$, $\coscomp_{1,\pi}$, $\coscomp_{2,0}$ i $\coscomp_{3,0}$, składnik $\coscomp_{1,\pi/16}$ o fazie położonej między węzłami, szereg dwuskładnikowy z eksperymentu E4 (osiem węzłów) oraz funkcję dwóch zmiennych z eksperymentu E5 na siedmiu kubitach ($64$ konfiguracje wejścia).
-% ŹRÓDŁO: eksperymenty/pdu-qcosamp-symulator/OPIS.md, punkt 2 (tabela obwodów O1--O4); wyniki/a_parametry.json, pole funkcje_n_r (częstotliwości i fazy składników).
-Obwody składników mają wspólny szablon, w którym kąty bramek są parametrami, więc po transpilacji wszystkie mają ten sam ciąg bramek dwukubitowych (11 albo 14 bramek CNOT, zależnie od urządzenia); tę własność nazywa się dalej tą samą budową obwodu.
-Dla porównania składnik $\coscomp_{2,0}$ transpilowano także osobno, z pełną optymalizacją, co daje obwód o innej budowie (8 albo 11 bramek CNOT).
-% ŹRÓDŁO: wyniki/a_obwody.json, pola skl.bramki_2q_min_max i o2b_osobno.bramki_2q_min_max dla siedmiu urządzeń pięciokubitowych; OPIS.md, punkt 2 (wspólny szablon, wariant transpilowany osobno).
-Układ kubitów fizycznych wybierano raz dla każdego urządzenia i nie zmieniano go między kalibracją a seriami testowymi.
-Korektę liczono według definicji~\ref{def:pdu:errors}, \ref{def:pdu:function} i~\ref{def:pdu:correction}: tablica błędów pochodzi z jednej serii kalibracyjnej, poprawkę odczytuje się dla znanej fazy kubitu odczytu, a wyniku nie rzutuje się na przedział $[0,1]$.
-% ŹRÓDŁO: OPIS.md, punkty 2 i 4; README.md, sekcja ,,Metoda w skrócie''.
+\paragraph{Werdykty.}
+Werdykty zestawia tabela~\ref{tab:pdu:app:sim:verdicts}.
 
-\paragraph{Modele szumu.}
-Użyto dwóch rodzajów modeli.
-Pierwszy tworzą modele zbudowane z danych kalibracyjnych urządzeń zapisanych w bibliotece Qiskit (migawek): siedmiu urządzeń pięciokubitowych i czterech siedmiokubitowych, tych samych, na których wykonano eksperymenty E3 i E5 (tabela~\ref{tab:pdu:protocols}).
-Model taki zawiera depolaryzację bramek, relaksację, także w czasie bezczynności kubitu, oraz błąd odczytu, osobny dla obu pomyłek; nie zawiera błędów koherentnych, przesłuchu, wycieku poza kubit ani zmian w czasie.
-Każda migawka opisuje jeden moment kalibracji urządzenia, a cztery z nich (Manila, Jakarta, Lagos i Perth) pochodzą z 2024~r., czyli spoza okresu badań.
-% ŹRÓDŁO: OPIS.md, punkt 1 (tabela migawek z datami) i punkt 3; README.md, sekcja ,,Ograniczenia''.
-Drugi rodzaj to rodzina parametryczna o jednakowych kubitach, w której mnożnik $s$ skaluje szum stochastyczny (depolaryzację bramek, relaksację i błąd odczytu); $s=1$ odpowiada medianom migawek pięciokubitowych, a zbadano $s\in\{0; 0{,}01; 0{,}03; 0{,}1; 0{,}3; 1; 3\}$.
-Przy $s=1$ dodawano opcjonalnie błąd koherentny jednego z dwóch typów: stałe przesunięcie fazy kubitu odczytu o $\cohangle\in\{0{,}05; 0{,}15; 0{,}5\}$~rad (model~\eqref{eq:tb:noise:fringe}) albo dodatkowy obrót po każdej bramce CNOT (o $0{,}02; 0{,}05; 0{,}1$~rad), którego skutek zależy od stanu kubitu kontrolnego.
-Poziomy błędów koherentnych są założeniem, a nie pomiarem.
-% ŹRÓDŁO: wyniki/a_parametry.json, pole poziomy (s, K1_rad, K2_rad); OPIS.md, punkt 3 (rodzina parametryczna, typy błędu koherentnego).
+\begin{table}[!htbp]
+\centering
+\caption[Symulacja metody PDU: werdykty]{Werdykty hipotez H1--H4 (w skrócie; wiersze hipotez w tabeli~\ref{tab:pdu:sim}) i wyników ocenianych opisowo; $r$: współczynnik Pearsona.
+Kolumna podaje zbiór testów i~regułę werdyktu, a~nie pełne brzmienie kryteriów sprzed obliczeń.
+Opracowanie własne.}
+\label{tab:pdu:app:sim:verdicts}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{8.25cm}>{\raggedright\arraybackslash}p{2.45cm}@{}}
+% PHD-TS-160, r1: szerokości kolumn 2--4 zmienione z 2,1 / 8,85 / 2,15 cm na 2,4 / 8,25 / 2,45 cm (ta sama suma), bo po poprawkach r1 (nagłówek, komórki H2) tabela była o 5,65 pt wyższa od strony.
+\toprule
+\textbf{Hipoteza albo wynik} & \textbf{Zbiór testów i~reguła werdyktu} & \textbf{Wynik} & \textbf{Werdykt} \\
+\midrule
+H1: tablica z własnych obwodów & pomaga (PU): migawki, $s\ge 0{,}1$ & $38$ testów: pomaga w $34$ (migawki i $s\ge 0{,}1$, także z błędem koherentnym; iloraz 0,0014--0,33), szkodzi w $4$ ($s=0{,}01$ i $0{,}03$; 1,31--1,86); próg opłacalności między $s=0{,}03$ a $0{,}1$, zgodnie z warunkiem~\eqref{eq:pdu:criterion} & potwierdzona \\
+% ŹRÓDŁO: wyniki/a_wyniki.csv, wiersze z hipotezą H1 (38 wierszy; werdykt pomaga w 34, szkodzi w 4: w.226, 231, 233, 238); zakresy ilorazu: klucze m:h1a i m:h1b (jak w tabeli tab:pdu:sim); werdykt: pdu.tex, 4.7.5 (Symulacja potwierdza hipotezy H1--H3).
+Kontrole indeksowania argumentem & opisowo & funkcja referencyjna: tablica o losowo przestawionych argumentach szkodzi we wszystkich $20$ modelach (1,81--2,12); na migawkach odjęcie stałej równej średniej tablicy prawie nie zmienia MSE (0,92--1,00), a tablica z innego układu kubitów pomaga słabiej (0,014--0,072; założenie~(\ref{itm:pdu:Z5})) & indeksowanie argumentem działa \\
+% ŹRÓDŁO: wyniki/a_wyniki.csv, zadanie O1: wariant K_przetasowana (20 wierszy, iloraz w.325 i w.418), K_stala dla migawek (w.36 i w.67), K_inny_uklad dla migawek (w.68 i w.161).
+Migawki a urządzenia & opisowo & MSE obwodu referencyjnego przed korektą 0,0021--0,027 wobec $0{,}007$--$0{,}17$ (mediana $0{,}034$) w $540$ seriach na siedmiu urządzeniach (podrozdział~\ref{sec:pdu:reference}); $r$ przed korektą bliski $1$ wobec $0{,}65$--$0{,}98$ (tabela~\ref{tab:pdu:corr}, E3, łącznie dla serii z wielu dni) & migawki zaniżają błąd urządzeń \\
+% ŹRÓDŁO: wyniki/a_wyniki.csv, mse_przed, zadanie O1, wariant W, migawki: w.188 (0.00207949) i w.64 (0.0266008); wartości z urządzeń (PHD-TS-109): eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md, tabela Wartości przyjęte w rozprawie, wiersz MSE serii obwodu referencyjnego (A07: 0,0070--0,172, mediana 0,0336, 540 serii), i rozdzial-4-dane-a.md, pozycja A07 (540 serii obwodu referencyjnego na 7 urządzeniach); rozprawa, podrozdział 4.3 (sec:pdu:reference); tabela tab:pdu:corr (r przed korektą od 0,646 do 0,978); ocena: pdu.tex, 4.7.5 (Modele z migawek zaniżają błąd urządzeń).
+\addlinespace
+H2: przenoszenie korekty & pomaga (PU): tablica referencyjna dla fazy, składniki o~tej samej budowie obwodu & $145$ testów: pomaga w $134$; szkodzi w $11$, tylko suma poprawek rejestrów (jak w E5; iloraz 1,75--3,14); ta sama budowa obwodu: pomaga w $56$ z $56$ (strata 1,17--11,2); inna budowa: pomaga, strata od kilku do kilkuset razy & potwierdzona w części zakresu (bez sumy poprawek); część błędu zależy od konfiguracji wejścia \\
+% ŹRÓDŁO: wyniki/a_wyniki.csv, wiersze z hipotezą H2 (145; pomaga 134, szkodzi 11: zadanie O4, wariant S); wariant P, zadania O2a_pi2, O2a_pi, O2b, O2c (56 wierszy): strata w.260 (1.17198) i w.163 (11.1538); werdykt: pdu.tex, 4.7 (H2 potwierdzona tylko w części zakresu: bez sumy poprawek rejestrów).
+Wyjaśnienia wyniku E5 (podrozdział~\ref{subsec:pdu:results:two}) & opisowo & tablica rejestru $x$ odczytana dla fazy $x+y$ zamiast sumy: iloraz 0,077--0,35 wobec 1,75--3,14; kalibracja na ośmiu obwodach z bramkami obu rejestrów bliska kalibracji na $64$ obwodach: strata 1,53--2,40, przy obrocie o $0{,}1$~rad po CNOT 11,2 & oba wyjaśnienia mają udział; kierunek szkody zgodny z E5 \\
+% ŹRÓDŁO: wyniki/a_wyniki.csv, zadanie O4, wariant F1 (klucz h2:F1) i S (klucz h2:S); wariant F2: strata w.486 (1.52755) i w.521 (2.40008) w dziesięciu modelach; w.531 (11.2359) dla param7_s1_K2_0.1; ocena: pdu.tex, 4.7.5 (zgodnym co do kierunku z eksperymentem E5, mają udział oba wyjaśnienia).
+\addlinespace
+H3: zmiana szumu po kalibracji & pomaga (PU): jedna grupa parametrów, losowe wahania & $308$ testów: pomaga w $296$; jedna grupa $224$ z $224$, wahania $24$ z $24$ (także rozrzut $50\%$); cały szum: pomaga dla czynników $0{,}5$--$3$, szkodzi dla $0{,}25$ i $0$ ($12$ testów), próg ilorazu $1$: $0{,}475$--$0{,}487$ & potwierdzona \\
+% ŹRÓDŁO: wyniki/b_wyniki.csv, wiersze z hipotezą H3 (308: schemat 1: 284, schemat 2: 24); grupy depolaryzacja, relaksacja, odczyt i koherentny: 224 wiersze, wszystkie pomaga; szkodzi: 12 wierszy grupy wszystko dla k = 0 i k = 0,25; próg: grupa wszystko, k = 0,25 i k = 0,5: w.194 i w.200 (próg 0,4750), w.821 i w.827 (próg 0,4873); interpolacja liniowa logarytmu ilorazu względem czynnika między 0,25 a 0,5 w sześciu parach punktu bazowego i zadania (klucze t:prog:* w rozdzial-4-x8.csv).
+\addlinespace
+H4, część 1: szum stochastyczny & PDU nie ,,gorsza'' (PU) & funkcja referencyjna, wszystkie dziesięć modeli (także z~błędami koherentnymi): PDU lepsza od każdej metody ($80$ z~$80$); $\coscomp_{2,0}$ bez błędów koherentnych: regresja liniowa dorównuje PDU albo jest lepsza na migawkach Lima, Manila, Quito (oba warianty) i~Athens (obwody Clifforda) & obalona dla składnika przenoszonego \\
+% ŹRÓDŁO: wyniki/c_wyniki.csv, zadanie O1: 80 wierszy H4, wszystkie PDU lepsza; zadanie O2b, metody M4a i M4b, migawki: werdykt_pdu (tabela tab:pdu:app:sim:h4, część b).
+H4, część 2: błędy koherentne & PDU ,,lepsza'' (PU) & PDU lepsza od wszystkich metod ($32$ z $32$); przy przesunięciu fazy po przeskalowaniu i regresjach zostaje 0,29--0,35 MSE bez korekty, po PDU 0,0048--0,0066; tylko PDU zwiększa $r$ & potwierdzona \\
+% ŹRÓDŁO: wyniki/c_wyniki.csv, konfiguracje z błędem koherentnym (32 wiersze H4, wszystkie PDU lepsza); konfiguracja param5_s1_K1_0.15: iloraz_do_braku metod M3, M4a, M4b w.167 (0.290955) i w.177 (0.351954); PDU w.162 (0.00477842) i w.172 (0.00661282).
+H4 w całości & obie części & $160$ porównań: PDU lepsza w $150$, gorsza w $8$, nierozstrzygnięte $2$ & obalona \\
+% ŹRÓDŁO: wyniki/c_wyniki.csv, wiersze z hipotezą H4 (160), kolumna werdykt_pdu; brzmienie i werdykt: OPIS.md, punkt 5 (H4) i pdu.tex, 4.7.5.
+\bottomrule
+\end{tabular}
+\end{table}
 
-\paragraph{Protokół i analiza statystyczna.}
-Replika składa się z serii kalibracyjnej i $15$ serii testowych o niezależnie losowanych pomiarach, po $8192$ powtórzenia każdego obwodu (na urządzeniach zwykle $1024$); każdy wariant liczono w $30$ replikach.
-% ŹRÓDŁO: wyniki/a_parametry.json, pola n_strzalow, serie_na_replike, repliki (te same wartości w b_parametry.json i c_parametry.json); na urządzeniach (PHD-TS-109): eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md, tabela Wartości przyjęte w rozprawie, wiersz powtórzenia obwodu (A03: 1024, od maja 2022 r. i w tomografii 4000).
-Prawdopodobieństwo wyniku wyznaczano symulacją macierzy gęstości, a zliczenia losowano z rozkładu dwumianowego.
-Miarą jest iloraz MSE po korekcie do MSE przed korektą, liczony ze średnich po seriach jednej repliki i uśredniony geometrycznie po replikach, z $95$-procentowym przedziałem ufności metodą bootstrap po replikach; kolumny MSE w tabelach także podają średnie geometryczne po replikach.
-Korekta \emph{pomaga}, gdy cały przedział leży poniżej $1$, \emph{szkodzi}, gdy leży powyżej, a w pozostałych przypadkach wynik jest nierozstrzygnięty.
-Obok podaje się dwustronny test Wilcoxona dla logarytmu ilorazu z poprawką Holma w obrębie hipotezy (podrozdział~\ref{par:tb:ml:stats}); rodziny liczą $38$, $145$, $308$ i $160$ testów.
-% ŹRÓDŁO: OPIS.md, punkt 4 (analiza statystyczna, werdykty); liczby testów: wiersze z hipotezą H1 i H2 w wyniki/a_wyniki.csv, H3 w b_wyniki.csv, H4 w c_wyniki.csv.
-Jedyną losowością jest próbkowanie pomiarów, więc wartości $p$ mówią tylko, że efekt nie wynika z losowania przy podanym modelu szumu, a wnioski opierają się na wielkości efektu.
-Wariancją próbkowania nazywa się tu średnią po węzłach wariancję estymatora częstości, $\prob(1-\prob)/\nshots$, czyli MSE wynikające z samej skończonej liczby powtórzeń, a stratą iloraz MSE po danej korekcie do MSE po korekcie tablicą z własnej kalibracji zadania.
-% ŹRÓDŁO: eksperymenty/pdu-qcosamp-symulator/x8_czesc_a.py, wiersz 217 (kolumna granica_probkowania: średnia z p(1-p) po węzłach podzielona przez liczbę powtórzeń); README.md, sekcja ,,Metoda w skrócie'' (strata).
+\paragraph{Wyniki szczegółowe.}
+Tabela~\ref{tab:pdu:app:sim:h1} podaje wyniki H1 osobno dla każdego modelu szumu, a liczby spoza tabel poszczególnych hipotez zbiera tabela~\ref{tab:pdu:app:sim:extra}.
 
-\paragraph{Hipoteza H1: korekta tablicą wyznaczoną na własnych obwodach.}
-Korekta pomaga w $34$ z $38$ testów rodziny (tabela~\ref{tab:pdu:app:sim:h1}): na wszystkich siedmiu migawkach i dla $s\ge 0{,}1$, także z błędem koherentnym; w pozostałych $4$ testach, przy $s=0{,}01$ i $s=0{,}03$, szkodzi.
-Wartości $p$ po poprawce Holma nie przekraczają w tej rodzinie $2{,}0\cdot10^{-6}$.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, wiersze z hipotezą H1 (38 wierszy; werdykt pomaga w 34, szkodzi w 4: w.226, 231, 233, 238); największe p_holm: w.233.
-\begin{table}[!tb]
+\begin{table}[!htbp]
 \centering
 \caption[Symulacja metody PDU: korekta tablicą wyznaczoną na własnych obwodach]{Hipoteza H1: korekta tablicą wyznaczoną na własnych obwodach.
-MSE funkcji referencyjnej $\coscomp_{1,0}$ przed korektą i po korekcie (średnie geometryczne po replikach) oraz iloraz MSE po korekcie do MSE przed korektą z~$95$-procentowym przedziałem ufności dla funkcji referencyjnej i dla składnika $\coscomp_{2,0}$; werdykt jest wspólny dla obu funkcji.
-Faza: przesunięcie fazy kubitu odczytu; obrót: dodatkowy obrót po każdej bramce CNOT.
-Wiersz $s=0$ jest kontrolą poza rodziną testów.
+MSE funkcji referencyjnej $\coscomp_{1,0}$ przed korektą i po korekcie (średnie geometryczne po replikach) oraz iloraz MSE po korekcie do MSE przed korektą z~PU dla funkcji referencyjnej i dla składnika $\coscomp_{2,0}$; werdykt jest wspólny dla obu funkcji.
+Faza: przesunięcie fazy kubitu odczytu, obrót: dodatkowy obrót po bramce CNOT, $s=0$: kontrola poza rodziną testów.
 Opracowanie własne.}
 \label{tab:pdu:app:sim:h1}
 \footnotesize
@@ -97,31 +114,53 @@ $s=1$, obrót $0{,}1$ rad & $8{,}0\cdot10^{-3}$ & $4{,}3\cdot10^{-5}$ & 0,0053 [
 \end{tabular}
 \end{table}
 % ŹRÓDŁO tabeli: wyniki/a_wyniki.csv, wariant W, zadania O1 (kolumny mse_przed, mse_po, iloraz, iloraz_lo, iloraz_hi) i O2b (iloraz, iloraz_lo, iloraz_hi), po jednym wierszu pliku na komórkę; numery wierszy i wartości niezaokrąglone: eksperymenty/weryfikacja-liczb/rozdzial-4-x8.csv, klucze h1:*.
-Próg opłacalności leży więc między $s=0{,}03$ a $s=0{,}1$, zgodnie z warunkiem~\eqref{eq:pdu:criterion}: poniżej progu składowa systematyczna błędu jest mniejsza od szumu próbkowania tablicy.
-Po korekcie MSE wynosi od $3{,}0\cdot10^{-5}$ do $5{,}6\cdot10^{-5}$, czyli od $1{,}84$ do $2{,}14$ wariancji próbkowania: korekta usuwa składową systematyczną i podwaja wariancję statystyczną, jak przewiduje wzór~\eqref{eq:pdu:residual} przy zerowym dryfie; bez szumu ($s=0$) samo podwojenie wariancji daje iloraz bliski $2$.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, 34 wiersze H1 z werdyktem pomaga: mse_po w.240 (2.96866e-05) i w.285 (5.55944e-05); mse_po / granica_probkowania w.267 (1,839) i w.416 (2,142); kontrola bez szumu: w.219 i w.224 (iloraz 1.99179 i 1.95657).
-Szum w modelu jest stały w czasie, więc sam werdykt wynika z konstrukcji; wartość mają wielkość efektu i próg.
-Współczynnik Pearsona prawie się nie zmienia (na migawkach 0,9986--0,9998 przed korektą i 0,9998--0,9999 po niej), bo szum stochastyczny spłaszcza wynik, nie zmieniając jego kształtu; wyraźnie rośnie tylko przy przesunięciu fazy o $0{,}5$~rad, z $0{,}88$ do $0{,}9999$.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, kolumny r_przed i r_po: 14 wierszy H1 dla migawek (r_przed 0.998565 w.157 i 0.9998 w.139; r_po 0.999827 w.77 i 0.999875 w.201); przesunięcie fazy 0,5 rad: w.354 (0.881988 i 0.999854).
-Trzy kontrole dla funkcji referencyjnej potwierdzają, że działa indeksowanie argumentem: tablica o losowo przestawionych argumentach szkodzi we wszystkich $20$ modelach szumu (iloraz 1,81--2,12), odjęcie stałej równej średniej tablicy prawie nie zmienia MSE na migawkach (iloraz 0,92--1,00), a tablica z innego układu kubitów pomaga na migawkach słabiej niż własna (iloraz 0,014--0,072), co odpowiada założeniu~(\ref{itm:pdu:Z5}).
-% ŹRÓDŁO: wyniki/a_wyniki.csv, zadanie O1: wariant K_przetasowana (20 wierszy, iloraz w.325 i w.418), K_stala dla migawek (w.36 i w.67), K_inny_uklad dla migawek (w.68 i w.161).
-Migawki zaniżają przy tym błąd urządzeń: MSE obwodu referencyjnego przed korektą wynosi w nich 0,0021--0,027 wobec $0{,}007$--$0{,}17$ (mediana $0{,}034$) w $540$ seriach na siedmiu urządzeniach (podrozdział~\ref{sec:pdu:reference}), a współczynnik Pearsona przed korektą jest bliski $1$ wobec $0{,}65$--$0{,}98$ w tabeli~\ref{tab:pdu:corr} (eksperyment E3; tam łącznie dla serii z wielu dni).
-% ŹRÓDŁO: wyniki/a_wyniki.csv, mse_przed, zadanie O1, wariant W, migawki: w.188 (0.00207949) i w.64 (0.0266008); wartości z urządzeń (PHD-TS-109): eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md, tabela Wartości przyjęte w rozprawie, wiersz MSE serii obwodu referencyjnego (A07: 0,0070--0,172, mediana 0,0336, 540 serii), i rozdzial-4-dane-a.md, pozycja A07 (540 serii obwodu referencyjnego na 7 urządzeniach); rozprawa, podrozdział 4.3 (sec:pdu:reference); tabela tab:pdu:corr (r przed korektą od 0,646 do 0,978).
 
-\paragraph{Hipoteza H2: przenoszenie korekty z funkcji referencyjnej.}
-W rodzinie $145$ testów korekta pomaga w $134$, a szkodzi w $11$, wyłącznie przy sumie poprawek rejestrów (tabela~\ref{tab:pdu:app:sim:h2}).
-% ŹRÓDŁO: wyniki/a_wyniki.csv, wiersze z hipotezą H2 (145; pomaga 134, szkodzi 11: zadanie O4, wariant S).
-\begin{table}[!tb]
+\begin{table}[!htbp]
+\centering
+\caption[Symulacja metody PDU: liczby uzupełniające]{Liczby uzupełniające do hipotez H1--H4; $r$: współczynnik Pearsona; $p$: dwustronny test Wilcoxona dla logarytmu ilorazu z~poprawką Holma w~obrębie hipotezy (podrozdział~\ref{par:tb:ml:stats}); wariancja próbkowania: średnia po węzłach z $\prob(1-\prob)/\nshots$.
+Korekta usuwa składową systematyczną i podwaja wariancję statystyczną (wzór~\eqref{eq:pdu:residual} przy zerowym dryfie); bez szumu ($s=0$, tabela~\ref{tab:pdu:app:sim:h1}) samo podwojenie daje iloraz bliski $2$.
+Opracowanie własne.}
+\label{tab:pdu:app:sim:extra}
+% ŹRÓDŁO podpisu: eksperymenty/pdu-qcosamp-symulator/x8_czesc_a.py, wiersz 217 (kolumna granica_probkowania: średnia z p(1-p) po węzłach podzielona przez liczbę powtórzeń); OPIS.md, punkt 4 (dwustronny test Wilcoxona dla logarytmu ilorazu z poprawką Holma w obrębie hipotezy); kontrola bez szumu: wyniki/a_wyniki.csv, w.219 i w.224 (iloraz 1.99179 i 1.95657).
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{9.9cm}l@{}}
+\toprule
+ & \textbf{Wielkość} & \textbf{Wartość} \\
+\midrule
+H1 & MSE po korekcie do wariancji próbkowania, testy ,,pomaga'' & 1,84--2,14 \\
+ & $r$ przed / po korekcie, migawki (prawie bez zmian) & 0,9986--0,9998 / 0,9998--0,9999 \\
+ & $r$ przed / po, przesunięcie fazy $0{,}5$~rad (jedyny wyraźny wzrost) & 0,88 / 0,9999 \\
+ & największa wartość $p$ po poprawce Holma & $2{,}0\cdot10^{-6}$ \\
+% ŹRÓDŁO: wyniki/a_wyniki.csv, 34 wiersze H1 z werdyktem pomaga: mse_po / granica_probkowania w.267 (1,839) i w.416 (2,142); kontrola bez szumu: w.219 i w.224 (iloraz 1.99179 i 1.95657); kolumny r_przed i r_po: 14 wierszy H1 dla migawek (r_przed 0.998565 w.157 i 0.9998 w.139; r_po 0.999827 w.77 i 0.999875 w.201); przesunięcie fazy 0,5 rad: w.354 (0.881988 i 0.999854); największe p_holm: w.233.
+\addlinespace[2pt]
+H2 & strata tablicy referencyjnej dla fazy, składniki o~tej samej budowie obwodu, rodzina parametryczna & najwyżej 4,27 \\
+ & $r$ funkcji dwóch zmiennych przed / po sumie poprawek & 0,88--1,00 / 0,57--0,96 \\
+% ŹRÓDŁO: wyniki/a_wyniki.csv, wariant P, rodzina parametryczna: największa strata w.453 (4.2674); zadanie O4, wariant S (11 wierszy): r_przed w.514 (0.883675) i w.484 (0.99974); r_po w.489 (0.572417) i w.479 (0.958857).
+\addlinespace[2pt]
+H3 & iloraz po pomnożeniu całego szumu przez $3$ / $0{,}5$ / $0{,}25$ & 0,35--0,36 / 0,80--0,90 / 7,06--7,56 \\
+ & największa wartość $p$ po poprawce Holma & 0,00055 \\
+% ŹRÓDŁO: wyniki/b_wyniki.csv, grupa wszystko, sześć wierszy na czynnik: k = 3: w.242 (0.347943) i w.866 (0.364096); k = 0,5: w.200 (0.804923) i w.827 (0.897406); k = 0,25: w.194 (7.05582) i w.821 (7.56447); największe p_holm: w.11 (0.000554826).
+\addlinespace[2pt]
+H4 & MSE po PDU do MSE po regresji liniowej, funkcja referencyjna, modele parametryczne bez przesunięcia fazy & 0,64--0,69 \\
+ & $r$ przed / po PDU, funkcja referencyjna, przesunięcie fazy $0{,}15$~rad & 0,990 / 0,9999 \\
+ & część MSE usuwana przez regresję na danych PDU (bez błędów koherentnych) & 94--99\% \\
+ & porównania istotne po poprawce Holma & 155 ze 160 \\
+% ŹRÓDŁO: wyniki/c_wyniki.csv, zadanie O1: iloraz_pdu_do_metody w.148 (0.642884) i w.188 (0.686709); konfiguracja param5_s1_K1_0.15: r_przed i r_metody w.162 (0.990223 i 0.999864); metoda M4a, modele bez błędu koherentnego, oba zadania: 1 - iloraz_do_braku (klucze h4:reg_usuwa:*); wiersze z hipotezą H4 (160), kolumna p_holm.
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
 \centering
 \caption[Symulacja metody PDU: przenoszenie korekty z funkcji referencyjnej]{Hipoteza H2: przenoszenie korekty z funkcji referencyjnej.
 Zakres ilorazu MSE po korekcie do MSE przed korektą oraz straty względem korekty tablicą z własnej kalibracji zadania po modelach szumu (siedem migawek pięciokubitowych albo cztery siedmiokubitowe i siedem modeli rodziny parametrycznej) i, w dwóch pierwszych wierszach, po czterech składnikach.
-Ta sama budowa obwodu: składniki $\coscomp_{1,\pi/2}$, $\coscomp_{1,\pi}$, $\coscomp_{2,0}$ i $\coscomp_{3,0}$.
 Wiersze oznaczone jako odniesienie i kontrola nie należą do rodziny testów.
 Opracowanie własne.}
 \label{tab:pdu:app:sim:h2}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.3cm}lll@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{6.2cm}lll@{}}
 \toprule
 \textbf{Zadanie} & \textbf{Korekta} & \textbf{Iloraz MSE} & \textbf{Strata} & \textbf{Werdykt} \\
 \midrule
@@ -142,32 +181,13 @@ funkcja dwóch zmiennych & kalibracja na $64$ obwodach (odniesienie) & 0,0015--0
 \end{tabular}
 \end{table}
 % ŹRÓDŁO tabeli: wyniki/a_wyniki.csv, kolumny iloraz, strata i werdykt; zbiory wierszy: wariant P albo D dla zadań O2a_pi2, O2a_pi, O2b, O2c; zadanie O2d, warianty P_liniowa i P_sklejana; zadanie O2b_osobno, wariant P; zadanie O3, warianty W i P2; zadanie O4, warianty W, S, F1, F2; numery wierszy z granicami zakresów: rozdzial-4-x8.csv, klucze h2:*.
-Tablica wyznaczona raz na funkcji referencyjnej i odczytana dla fazy pomaga we wszystkich $56$ testach dla czterech składników o tej samej budowie obwodu; MSE po takiej korekcie jest od 1,17 do 11,2 razy większe niż po korekcie tablicą z własnej kalibracji (w rodzinie parametrycznej najwyżej 4,27 razy), więc część błędu zależy od konfiguracji wejścia, a nie tylko od fazy.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, wariant P, zadania O2a_pi2, O2a_pi, O2b, O2c (56 wierszy): strata w.260 (1.17198) i w.163 (11.1538); rodzina parametryczna: największa strata w.453 (4.2674).
-Ta sama tablica odczytana dla konfiguracji wejścia zamiast dla fazy szkodzi w każdym teście.
-Dla fazy położonej między węzłami interpolacja liniowa i okresowa funkcja sklejana dają wynik bliski własnej kalibracji; w eksperymentach na urządzeniach interpolacji nie używano.
-Gdy budowa obwodu się różni, przenoszenie słabnie: dla składnika transpilowanego osobno, dla szeregu korygowanego średnią poprawek referencyjnych i dla funkcji dwóch zmiennych korygowanej tablicą jednego rejestru korekta pomaga, ale strata sięga od kilku do kilkuset razy.
-Korekta szeregu w tej postaci jest wariantem pomocniczym, bo rozdział~\ref{chapter:pdu} jej nie definiuje.
-Prosta suma poprawek obu rejestrów, czyli jedna z dwóch wersji korekty eksperymentu E5 zachowanych w repozytorium kodu, szkodzi we wszystkich $11$ modelach szumu i obniża współczynnik Pearsona z 0,88--1,00 do 0,57--0,96, a kierunek tej zmiany zgadza się z wynikiem z urządzeń.
-% ŹRÓDŁO: wyniki/a_wyniki.csv, zadanie O4, wariant S (11 wierszy): r_przed w.514 (0.883675) i w.484 (0.99974); r_po w.489 (0.572417) i w.479 (0.958857); wariant S to tab_x + tab_y (eksperymenty/pdu-qcosamp-symulator/x8_czesc_a.py, w. 352), czyli wersja e1[a] + e2[b] z commitu bc4311c; druga wersja (b588481) odejmuje dodatkowo błędy obu rejestrów w węźle -pi (PHD-TS-109: eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md, pozycja 9; rozdzial-4-dane-a.md, w. 117).
-Na urządzeniach korekta zwiększyła błąd w każdej z $243$ iteracji funkcji dwóch zmiennych, w tym w iteracjach liczonych prostą sumą; $72$ iteracje z lutego 2022~r., w których pomagała, dotyczą funkcji jednej zmiennej (podrozdział~\ref{subsec:pdu:results:two}).
-% ŹRÓDŁO (PHD-TS-114, zastępuje zdanie z PHD-TS-109 o 72 i 268 iteracjach): eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/c/c1_e5_zbiory_wynik.txt, sekcje 3, 4 i 6 (243 iteracje z wartościami oczekiwanymi dla x+y: MSE wzrósł w 243 z 243; 72 iteracje z 13--14.02.2022: funkcja jednej zmiennej na sześciu kubitach, spadek MSE w 72 z 72); prosta suma w iteracjach z 17.02.2022: eksperymenty/_build/PHD-TS-113/e5_sesje_wynik.txt (16 iteracji, wzrost MSE w każdej); rozprawa, podrozdział 4.7.4 i dodatek, tabela tab:pdu:app:e5.
-Oba wyjaśnienia podane w podrozdziale~\ref{subsec:pdu:results:two} mają w symulacji udział: odczyt tablicy rejestru $x$ dla fazy łącznej $x+y$ zamiast sumowania zamienia szkodę w częściową poprawę, a kalibracja na ośmiu obwodach zawierających bramki obu rejestrów daje wynik bliski pełnej kalibracji na $64$ obwodach (strata 1,53--2,40, a przy obrocie o $0{,}1$~rad po bramce CNOT 11,2).
-% ŹRÓDŁO: wyniki/a_wyniki.csv, zadanie O4, wariant F2: strata w.486 (1.52755) i w.521 (2.40008) w dziesięciu modelach; w.531 (11.2359) dla param7_s1_K2_0.1.
-Na migawkach obwody kalibracyjne rejestru $x$ odczytują po transpilacji inny kubit fizyczny niż obwód zadania, więc różnica między dwoma ostatnimi wariantami obejmuje tam także inny błąd odczytu; w rodzinie parametrycznej, w której kubity są jednakowe, tablica jednego rejestru daje podobny iloraz (0,11--0,30).
-% ŹRÓDŁO: eksperymenty/pdu-qcosamp-symulator/IMPLEMENTACJA.md, punkt 4.2 (kubit odczytu obwodów kalibracyjnych); wyniki/a_wyniki.csv, zadanie O4, wariant F1, rodzina parametryczna: w.515 (0.114522) i w.530 (0.300375).
 
-\paragraph{Hipoteza H3: zmiana szumu między kalibracją a użyciem.}
-Tablicę wyznaczano przy parametrach bazowych, a serie testowe symulowano przy parametrach zmienionych.
-Badano tylko rodzinę parametryczną na pięciu kubitach, w trzech punktach bazowych ($s=1$ bez błędu koherentnego, z przesunięciem fazy o $0{,}15$~rad i z obrotem o $0{,}05$~rad po bramce CNOT), dla funkcji referencyjnej z własną tablicą i dla składnika $\coscomp_{2,0}$ z tablicą referencyjną.
-W pierwszym schemacie jedną grupę parametrów albo cały szum mnożono po kalibracji przez stały czynnik od $0$ do $3$ (błąd koherentny także przez $-1$), a w drugim każda seria testowa miała parametry losowane wokół wartości bazowych z zadanym rozrzutem względnym.
-% ŹRÓDŁO: OPIS.md, punkt 5 (H3) i punkt 11 (zmiany części B); wyniki/b_parametry.json, pola punkty_bazowe, grupy, rozrzuty.
-\begin{table}[!tb]
+\begin{table}[!htbp]
 \centering
-\caption[Symulacja metody PDU: zmiana szumu między kalibracją a użyciem]{Hipoteza H3: iloraz MSE po korekcie do MSE przed korektą, gdy szum zmienia się między kalibracją a użyciem tablicy.
-(a)~Funkcja referencyjna z własną tablicą, punkt bazowy bez błędu koherentnego; kolumna $1$ to szum bez zmian.
-(b)~Zakres po trzech punktach bazowych (dla błędu koherentnego po dwóch), obu zadaniach i wszystkich czynnikach oraz liczba testów z danym werdyktem.
-(c)~Losowe wahania wszystkich grup parametrów między seriami: zakres po trzech punktach bazowych i obu zadaniach; wariant z kalibracją przy wylosowanych parametrach jest poza rodziną testów.
+\caption[Symulacja metody PDU: zmiana szumu między kalibracją a użyciem]{Hipoteza H3: iloraz MSE po korekcie do MSE przed korektą, gdy szum zmienia się między kalibracją a użyciem tablicy (punkty bazowe: $s=1$ bez błędu koherentnego, z przesunięciem fazy o $0{,}15$~rad i z obrotem o $0{,}05$~rad po bramce CNOT; zadania: funkcja referencyjna z własną tablicą i składnik $\coscomp_{2,0}$ z tablicą referencyjną).
+(a)~Funkcja referencyjna, punkt bazowy bez błędu koherentnego: jedną grupę parametrów albo cały szum mnożono po kalibracji przez stały czynnik; kolumna $1$ to szum bez zmian.
+(b)~Zakres po trzech punktach bazowych (dla błędu koherentnego, mnożonego także przez $-1$, po dwóch), obu zadaniach i wszystkich czynnikach oraz liczba testów z danym werdyktem.
+(c)~Parametry każdej serii testowej losowane wokół wartości bazowych z zadanym rozrzutem względnym: zakres po trzech punktach bazowych i obu zadaniach; wariant z kalibracją przy wylosowanych parametrach jest poza rodziną testów.
 Opracowanie własne.}
 \label{tab:pdu:app:sim:h3}
 \footnotesize
@@ -213,24 +233,17 @@ $50\%$ & 0,076--0,11 & 0,11--0,19 \\
 \end{tabular}
 \end{table}
 % ŹRÓDŁO tabeli: wyniki/b_wyniki.csv, kolumna iloraz; (a) baza s1, zadanie O1, wariant W, po jednym wierszu pliku na komórkę (kolumna 1: konfiguracja s1_baza, w.2); (b) wiersze z hipotezą H3 danej grupy; (c) schemat 2, hipoteza H3 (kalibracja bazowa) i hipoteza dodatek (kalibracja losowana); numery wierszy: rozdzial-4-x8.csv, klucze h3:*.
-Po zmianie jednej grupy parametrów korekta pomaga we wszystkich $224$ testach ($224$ werdyktów \emph{pomaga}), w całym zbadanym zakresie, a przy losowych wahaniach we wszystkich $24$ ($24$), także przy rozrzucie $50\%$ (tabela~\ref{tab:pdu:app:sim:h3}).
-Po zmianie całego szumu pomaga dla czynników od $0{,}5$ do $3$ i szkodzi dla $0{,}25$ i $0$; w rodzinie $308$ testów daje to $296$ werdyktów \emph{pomaga} i $12$ werdyktów \emph{szkodzi}, przy wartościach $p$ po poprawce Holma nie większych niż $0{,}00055$.
-% ŹRÓDŁO: wyniki/b_wyniki.csv, wiersze z hipotezą H3 (308: schemat 1: 284, schemat 2: 24); grupy depolaryzacja, relaksacja, odczyt i koherentny: 224 wiersze, wszystkie pomaga; szkodzi: 12 wierszy grupy wszystko dla k = 0 i k = 0,25; największe p_holm: w.11 (0.000554826).
-Próg, przy którym iloraz równa się $1$, wyznaczony interpolacją między czynnikami $0{,}25$ i $0{,}5$, wynosi od $0{,}475$ do $0{,}487$ w sześciu parach punktu bazowego i zadania.
-% ŹRÓDŁO: wyniki/b_wyniki.csv, grupa wszystko, k = 0,25 i k = 0,5: w.194 i w.200 (próg 0,4750), w.821 i w.827 (próg 0,4873); interpolacja liniowa logarytmu ilorazu względem czynnika (klucze t:prog:* w rozdzial-4-x8.csv).
-Kierunek zmiany ma znaczenie: przy trzykrotnym wzroście całego szumu iloraz wynosi 0,35--0,36, czyli korekta nadal usuwa większość MSE, przy spadku do połowy 0,80--0,90, a przy spadku do jednej czwartej korekta zwiększa MSE ponad siedmiokrotnie (iloraz 7,06--7,56), bo odejmuje błąd, którego już nie ma.
-% ŹRÓDŁO: wyniki/b_wyniki.csv, grupa wszystko, sześć wierszy na czynnik: k = 3: w.242 (0.347943) i w.866 (0.364096); k = 0,5: w.200 (0.804923) i w.827 (0.897406); k = 0,25: w.194 (7.05582) i w.821 (7.56447).
-Zmiany są w tym modelu jednakowe dla wszystkich kubitów i bramek, skokowe albo niezależne między seriami; zmian różnych dla różnych kubitów, powolnego dryfu ani zmian w trakcie serii nie badano.
-Wynik jest przelicznikiem między zmianą szumu a resztą błędu po korekcie w przyjętym modelu i nie mówi, jak zmieniały się parametry urządzeń między kalibracjami.
+% ŹRÓDŁO podpisu (układ H3): OPIS.md, punkt 5 (H3) i punkt 11 (zmiany części B); wyniki/b_parametry.json, pola punkty_bazowe, grupy, rozrzuty.
 
-\paragraph{Hipoteza H4: metody pokrewne przy równym budżecie pomiarów.}
-Każda metoda otrzymuje na replikę tyle samo powtórzeń co PDU, czyli $2\,097\,152$: metody kalibrowane przeznaczają na kalibrację $1/16$ budżetu, podzieloną równo między swoje obwody kalibracyjne, a ekstrapolacja, która kalibracji nie ma, wykonuje każdy obwód zadania w trzech skalach szumu (powielanie bramek CNOT; skale: $1, 3, 5$) po $2912$ powtórzeń.
-% ŹRÓDŁO: wyniki/c_parametry.json, pola budzet_na_replike, koszty[].udzial_kalibracji, skale_ekstrapolacji, powtorzen_na_skale_ekstrapolacji.
-\begin{table}[!tb]
+W tabeli~\ref{tab:pdu:app:sim:h4} każda metoda otrzymuje na replikę tyle samo powtórzeń co PDU, a metody kalibrowane przeznaczają na kalibrację $1/16$ budżetu.
+Regresję liniową wyniku dokładnego względem zmierzonego (zasada metody CDR) dopasowuje się na tych samych $16$ obwodach referencyjnych, z których powstaje tablica PDU, i różni się ona wtedy od PDU tylko tym, że korekta zależy od wartości zmierzonej, a nie od argumentu, albo na $16$ obwodach o kątach bramek zamienionych na wielokrotności $\pi$ (obwody Clifforda).
+% ŹRÓDŁO: OPIS.md, punkt 5 (tabela metod M1--M5 z odpowiednikami w literaturze i oceną wierności) oraz punkt 11 (zmiany części C); wyniki/c_parametry.json, pola budzet_na_replike, koszty[].udzial_kalibracji (klucze prot:budzet, prot:udzial_kal; od PHD-TS-160 budżet 2 097 152, skale ekstrapolacji i liczba powtórzeń na skalę nie są drukowane: klucze prot:budzet, prot:zne_skale, prot:zne_powt).
+
+\begin{table}[!htbp]
 \centering
-\caption[Symulacja metody PDU: metody pokrewne przy równym budżecie pomiarów]{Hipoteza H4: PDU na tle uproszczonych wariantów metod pokrewnych przy równym budżecie pomiarów.
-(a)~Liczba obwodów kalibracyjnych (Kal.), zakres ilorazu MSE po metodzie do MSE bez korekty (Bez kor.; dziesięć modeli szumu, oba zadania) oraz iloraz MSE po PDU do MSE po metodzie: zakres dla funkcji referencyjnej $\coscomp_{1,0}$ (dziesięć modeli), zakres dla składnika $\coscomp_{2,0}$ na siedmiu migawkach i wartości dla $\coscomp_{2,0}$ w rodzinie parametrycznej ($s=1$) bez błędu koherentnego, z przesunięciem fazy o $0{,}15$~rad i z obrotem o $0{,}05$~rad po bramce CNOT.
-(b)~Składnik $\coscomp_{2,0}$: iloraz MSE po PDU do MSE po regresji liniowej z~$95$-procentowym przedziałem ufności, werdykt dla PDU (gwiazdka: różnica nieistotna po poprawce Holma) i strata przenoszenia tablicy referencyjnej, czyli iloraz MSE po korekcie tablicą referencyjną do MSE po korekcie tablicą własną (tabela~\ref{tab:pdu:app:sim:h2}); $s=1$: rodzina parametryczna bez błędu koherentnego.
+\caption[Symulacja metody PDU: metody pokrewne przy równym budżecie pomiarów]{Hipoteza H4: PDU na tle uproszczonych wariantów metod pokrewnych przy równym budżecie pomiarów; zadania: funkcja referencyjna (PDU z własną tablicą) i składnik $\coscomp_{2,0}$, funkcja przenoszona (PDU z tablicą referencyjną odczytaną dla fazy; pozostałe metody także kalibrowane raz).
+(a)~Liczba obwodów kalibracyjnych (Kal.), zakres ilorazu MSE po metodzie do MSE bez korekty (Bez kor.; siedem migawek pięciokubitowych i trzy modele rodziny parametrycznej, oba zadania) oraz iloraz MSE po PDU do MSE po metodzie: zakres dla funkcji referencyjnej $\coscomp_{1,0}$ (dziesięć modeli), zakres dla składnika $\coscomp_{2,0}$ na siedmiu migawkach i wartości dla $\coscomp_{2,0}$ w rodzinie parametrycznej ($s=1$) bez błędu koherentnego, z przesunięciem fazy o $0{,}15$~rad i z obrotem o $0{,}05$~rad po bramce CNOT.
+(b)~Składnik $\coscomp_{2,0}$: iloraz MSE po PDU do MSE po regresji liniowej z~PU, werdykt dla PDU (gwiazdka: różnica nieistotna po poprawce Holma) i strata przenoszenia tablicy referencyjnej (tabela~\ref{tab:pdu:app:sim:h2}); $s=1$: rodzina parametryczna bez błędu koherentnego; PDU nie jest lepsza od regresji liniowej na żadnej z czterech migawek o największej stracie.
 Iloraz poniżej $1$ oznacza przewagę PDU.
 Opracowanie własne.}
 \label{tab:pdu:app:sim:h4}
@@ -279,38 +292,26 @@ $s=1$, obrót $0{,}05$ rad & 0,68 [0,61; 0,76] & lepsza & 0,81 [0,72; 0,92] & le
 \end{tabular}
 \end{table}
 % ŹRÓDŁO tabeli: (a) wyniki/c_parametry.json, pole koszty[].obwody_kalibracyjne; wyniki/c_wyniki.csv, kolumny iloraz_do_braku (20 wierszy metody) i iloraz_pdu_do_metody (zadanie O1: 10 wierszy; zadanie O2b: 7 migawek oraz konfiguracje param5_s1, param5_s1_K1_0.15, param5_s1_K2_0.05); (b) wyniki/c_wyniki.csv, zadanie O2b, metody M4a i M4b, kolumny iloraz_pdu_do_metody, iloraz_pdu_do_metody_lo, iloraz_pdu_do_metody_hi, werdykt_pdu, p_holm (gwiazdka przy p_holm >= 0,05: w.39 i w.159, p_holm = 0.459748); strata: wyniki/a_wyniki.csv, zadanie O2b, wariant P, kolumna strata; numery wierszy: rozdzial-4-x8.csv, klucze h4:* i h4b:*.
-Zadaniami są funkcja referencyjna (PDU z własną tablicą) i składnik $\coscomp_{2,0}$, nazywany w rozdziale~\ref{chapter:pdu} funkcją przenoszoną (PDU z tablicą referencyjną odczytaną dla fazy; pozostałe metody także kalibrowane raz), a modelami szumu siedem migawek pięciokubitowych i trzy modele rodziny parametrycznej.
-Metody pokrewne z podrozdziału~\ref{sec:lr:qem} zaimplementowano w wariantach uproszczonych.
-W korekcie odczytu macierzą odwraca się macierz $2\times2$ jednego mierzonego kubitu.
-Ekstrapolacja do zerowego szumu ma trzy warianty (liniowy, Richardsona i wykładniczy) i nie jest łączona z korektą odczytu macierzą.
-Przeskalowanie jednym współczynnikiem rozciąga wynik wokół $\tfrac{1}{2}$ o współczynnik wyznaczony z jednego obwodu o wyniku idealnym $1$, na wzór metody obwodu szacującego szum, bez randomizacji obwodu.
-Regresja liniowa wyniku dokładnego względem zmierzonego, czyli zasada metody CDR, jest dopasowywana w dwóch wariantach: na tych samych $16$ obwodach referencyjnych, z których powstaje tablica PDU, oraz na $16$ obwodach o kątach bramek zamienionych na wielokrotności $\pi$ (obwody Clifforda).
-Pierwszy wariant różni się od PDU tylko tym, że korekta zależy od wartości zmierzonej, a nie od argumentu.
-Odjęcie błędu jednego punktu, na wzór metody REM, odejmuje od każdego wyniku błąd zmierzony w jednym węźle.
-Metody GEM nie włączono, bo dla jednego mierzonego kubitu jej macierz sprowadza się do przekształcenia liniowego wyniku, czyli do tej samej klasy co regresja.
-% ŹRÓDŁO: OPIS.md, punkt 5 (tabela metod M1--M5 z odpowiednikami w literaturze i oceną wierności) oraz punkt 11 (zmiany części C); README.md, sekcja ,,Ograniczenia''.
+% ŹRÓDŁO zdania o czterech migawkach o największej stracie (podpis, część b): wyniki/a_wyniki.csv, zadanie O2b, wariant P, kolumna strata (Athens, Lima, Quito, Manila) wobec werdyktów części b.
 
-W rodzinie $160$ porównań PDU jest lepsza w $150$, gorsza w $8$, a $2$ są nierozstrzygnięte; po poprawce Holma istotnych jest $155$ porównań (tabela~\ref{tab:pdu:app:sim:h4}).
-% ŹRÓDŁO: wyniki/c_wyniki.csv, wiersze z hipotezą H4 (160), kolumny werdykt_pdu i p_holm.
-Dla funkcji referencyjnej PDU jest lepsza od każdej metody we wszystkich dziesięciu modelach szumu ($80$ z $80$ porównań); najbliżej jest regresja liniowa, dla której w modelach parametrycznych bez przesunięcia fazy iloraz wynosi 0,64--0,69.
-% ŹRÓDŁO: wyniki/c_wyniki.csv, zadanie O1: 80 wierszy H4, wszystkie PDU lepsza; iloraz_pdu_do_metody w.148 (0.642884) i w.188 (0.686709).
-Przy błędach koherentnych PDU jest lepsza od wszystkich metod w obu zadaniach ($32$ z $32$ porównań).
-Przy przesunięciu fazy przewaga jest duża: po przeskalowaniu i po obu regresjach zostaje 0,29--0,35 MSE wyniku bez korekty, a po PDU 0,0048--0,0066, i tylko PDU zwiększa współczynnik Pearsona (dla funkcji referencyjnej z $0{,}990$ do $0{,}9999$); korekty liniowe względem wartości zmierzonej nie zmieniają korelacji w obrębie serii z samej swojej postaci.
-% ŹRÓDŁO: wyniki/c_wyniki.csv, konfiguracja param5_s1_K1_0.15: iloraz_do_braku metod M3, M4a, M4b w.167 (0.290955) i w.177 (0.351954); PDU w.162 (0.00477842) i w.172 (0.00661282); r_przed i r_metody w.162 (0.990223 i 0.999864).
-Obwody Clifforda prawie nie reagują na przesunięcie fazy, więc o metodach zależnych od wartości zmierzonej świadczy przy nim regresja na danych kalibracyjnych PDU.
-Dla składnika $\coscomp_{2,0}$ przy szumie bez błędów koherentnych regresja liniowa dorównuje PDU albo jest lepsza: na migawkach Lima, Manila i Quito w obu wariantach, a na migawce Athens w wariancie z obwodami Clifforda.
-PDU pozostaje lepsza na migawkach Belem, Bogota i Santiago, przy czym dla migawki Belem i regresji na obwodach Clifforda różnica nie jest istotna po poprawce Holma.
-Hipoteza H4 głosiła, że PDU nie jest gorsza od żadnej z metod przy szumie stochastycznym, a przy błędach koherentnych jest lepsza od metod, których korekta zależy od wartości zmierzonej.
-Pierwsza część jest zatem obalona dla składnika przenoszonego, druga potwierdzona, a hipoteza w pełnym brzmieniu obalona.
-Możliwe wyjaśnienie, które jest interpretacją, a nie pomiarem: w modelach bez błędów koherentnych błąd jest prawie liniową funkcją wartości idealnej, więc prosta o dwóch parametrach usuwa od $94\%$ do $99\%$ MSE i ma mniej szumu kalibracji niż tablica o $16$ wpisach, a tablica przenoszona na inną funkcję traci dodatkowo na części błędu zależnej od konfiguracji wejścia.
-PDU nie jest lepsza od regresji liniowej na żadnej z czterech migawek o największej stracie przenoszenia (ostatnia kolumna części~(b) tabeli).
-% ŹRÓDŁO: wyniki/c_wyniki.csv, metoda M4a, modele bez błędu koherentnego, oba zadania: 1 - iloraz_do_braku (klucze h4:reg_usuwa:*); strata przenoszenia: wyniki/a_wyniki.csv, zadanie O2b, wariant P, kolumna strata.
-Odjęcie błędu jednego punktu zwiększa MSE (iloraz 2,53--2,94), bo błąd nie jest stałym przesunięciem.
-Porównanie dotyczy uproszczonych wariantów, tych obwodów i ustalonego podziału budżetu ($15$ serii na jedną kalibrację), a składnik przenoszony ma tę samą budowę obwodu co referencyjny, co sprzyja PDU.
-Nie jest to ocena metod źródłowych w ogóle, a ponieważ struktura błędu urządzeń nie jest znana, z porównania nie wynika, która metoda byłaby lepsza na urządzeniach.
 
-\paragraph{Czego symulacja nie obejmuje.}
-Układu kubitów oryginalnych eksperymentów nie zapisywano, a w 2021~r. i w E5 obwody transpilowano w każdej serii; tutaj układ ustalono raz, a wspólny szablon obwodów sprzyja przenoszeniu korekty.
-Rodzina parametryczna ma jednakowe kubity, a zmiany szumu badano tylko w niej, dla jednego obwodu na pięciu kubitach.
-Wierności uproszczonych wariantów metod pokrewnych wobec prac źródłowych nie sprawdzano, podobnie jak innego podziału budżetu i przypadku jednej korygowanej serii.
-% ŹRÓDŁO: README.md, sekcje ,,Ograniczenia'' i ,,Czego nie zweryfikowano''.
+\paragraph{Zastrzeżenia.}
+\begin{itemize}
+\item Szum w modelu jest stały w czasie, a jedyną losowością jest próbkowanie pomiarów, więc sam werdykt H1 wynika z konstrukcji, wartości $p$ mówią tylko, że efekt nie wynika z losowania, a wnioski opierają się na wielkości efektu i progu.
+\item Modele z migawek nie zawierają błędów koherentnych, przesłuchu, wycieku poza kubit ani zmian w czasie, każda opisuje jeden moment kalibracji urządzenia, a cztery z nich (Manila, Jakarta, Lagos i Perth) pochodzą z 2024~r., czyli spoza okresu badań; poziomy błędów koherentnych są założeniem, a nie pomiarem.
+% ŹRÓDŁO: OPIS.md, punkt 1 (tabela migawek z datami) i punkt 3; README.md, sekcja ,,Ograniczenia''.
+\item Symulacje przyjęły $8192$ powtórzenia obwodu wobec zwykle $1024$ na urządzeniach.
+% ŹRÓDŁO (PHD-TS-160, r1, D9): wyniki/a_parametry.json, pole n_strzalow; na urządzeniach: eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md, tabela Wartości przyjęte w rozprawie, wiersz powtórzenia obwodu (A03: 1024, od maja 2022 r. i w tomografii 4000); zastrzeżenie jak w ograniczeniach podrozdziału 4.9.
+\item Układ kubitów fizycznych wybierano raz dla każdego urządzenia i nie zmieniano go między kalibracją a seriami testowymi, a ta sama budowa obwodów sprzyja przenoszeniu korekty; w 2021~r. i w E5 obwody transpilowano w każdej serii, a układu kubitów nie zapisywano.
+\item W eksperymentach na urządzeniach interpolacji tablicy nie używano, a korekta szeregu średnią poprawek referencyjnych jest wariantem pomocniczym, bo rozdział~\ref{chapter:pdu} jej nie definiuje.
+\item Symulowano prostą sumę poprawek obu rejestrów, jedną z~dwóch wersji korekty eksperymentu E5 zachowanych w~repozytorium kodu; na urządzeniach korekta zwiększyła błąd także w~iteracjach liczonych prostą sumą.
+Na migawkach obwody kalibracyjne rejestru $x$ odczytują po transpilacji inny kubit fizyczny niż obwód zadania, więc dwa ostatnie warianty funkcji dwóch zmiennych w tabeli~\ref{tab:pdu:app:sim:h2} różnią się tam także błędem odczytu; w rodzinie parametrycznej o jednakowych kubitach tablica jednego rejestru daje podobny iloraz (0,11--0,30).
+% ŹRÓDŁO: wariant S to tab_x + tab_y (eksperymenty/pdu-qcosamp-symulator/x8_czesc_a.py, w. 352), czyli wersja e1[a] + e2[b] z commitu bc4311c; druga wersja (b588481) odejmuje dodatkowo błędy obu rejestrów w węźle -pi (PHD-TS-109: eksperymenty/weryfikacja-liczb/rozdzial-4-dane.md, pozycja 9; rozdzial-4-dane-a.md, w. 117); eksperymenty/pdu-qcosamp-symulator/IMPLEMENTACJA.md, punkt 4.2 (kubit odczytu obwodów kalibracyjnych); wyniki/a_wyniki.csv, zadanie O4, wariant F1, rodzina parametryczna: w.515 (0.114522) i w.530 (0.300375).
+% ŹRÓDŁO (PHD-TS-160, r1, I4; człon o iteracjach liczonych prostą sumą przywrócony ze starej wersji sekcji): prosta suma w iteracjach z 17.02.2022: eksperymenty/_build/PHD-TS-113/e5_sesje_wynik.txt (16 iteracji, wzrost MSE w każdej); eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/c/c1_e5_zbiory_wynik.txt, sekcje 3, 4 i 6; rozprawa, podrozdział 4.7.4.
+\item Zmiany szumu przy H3 badano tylko w rodzinie parametrycznej, dla jednego obwodu na pięciu kubitach, jako zmiany jednakowe dla wszystkich kubitów i bramek, skokowe albo niezależne między seriami; zmian różnych dla różnych kubitów, powolnego dryfu ani zmian w trakcie serii nie badano.
+Wynik jest przelicznikiem między zmianą szumu a resztą błędu po korekcie w przyjętym modelu i nie mówi, jak zmieniały się parametry urządzeń między kalibracjami.
+\item Metody pokrewne z podrozdziału~\ref{sec:lr:qem} zaimplementowano w wariantach uproszczonych (między innymi ekstrapolacja do zerowego szumu nie jest łączona z korektą odczytu macierzą, a przeskalowanie jednym współczynnikiem jest bez randomizacji obwodu); ich wierności wobec prac źródłowych, innego podziału budżetu ani przypadku jednej korygowanej serii nie sprawdzano.
+\item Porównanie H4 dotyczy tych obwodów i podziału budżetu ($15$ serii na jedną kalibrację), a ta sama budowa obwodu składnika przenoszonego i referencyjnego sprzyja PDU; nie jest to ocena metod źródłowych w ogóle, a przy nieznanej strukturze błędu urządzeń z porównania nie wynika, która metoda byłaby lepsza na urządzeniach.
+\item Obwody Clifforda prawie nie reagują na przesunięcie fazy, więc o metodach zależnych od wartości zmierzonej świadczy przy nim regresja na danych kalibracyjnych PDU.
+\end{itemize}
+% ŹRÓDŁO: README.md, sekcje ,,Ograniczenia'' i ,,Czego nie zweryfikowano''; OPIS.md, punkt 5 (tabela metod M1--M5 z oceną wierności) i punkt 11 (zmiany części C).

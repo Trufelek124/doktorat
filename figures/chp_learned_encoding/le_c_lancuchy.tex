@@ -1,0 +1,88 @@
+% !TeX root = ./../../main.tex
+% Korekty wyniku w przebiegu H1 na dziewięciu łańcuchach kubitów (podrozdział 7.4.4, rys. fig:le:chains).
+% Wykres własny (PHD-TS-169, agent c78, 2026-12-14), w pgfplots, z zapisanych pomiarów z ibm_fez (bez nowych przebiegów i obliczeń poza różnicami).
+% Dane (skrypt eksperymenty/_build/PHD-TS-169/c78/dane_rysunkow.py, który sprawdza też zgodność z liczbami z 7.4 i 7.4.4):
+%   figures/chp_learned_encoding/le_c_lancuchy.dat       -- różnica miary po korekcie i bez korekty na łańcuch,
+%     z eksperymenty/pdu-ibm-fez/autoenkoder/wyniki/h1_podsumowanie_lancuchy.csv (metoda, lancuch, n, F, mae_obraz);
+%   figures/chp_learned_encoding/le_c_lancuchy_razem.dat -- to samo dla wszystkich 228 rejestrów, z 95-procentowym przedziałem ufności
+%     (bootstrap percentylowy po rejestrach), z h1_podsumowanie.csv (roznica_vs_surowe, roznica_ci95_lo, roznica_ci95_hi).
+% Serie (nazwy z akapitu par:le:corrections; w plikach): odwrócenie krzywej błędu = PDU-V/lancuch, odwrócenie depolaryzacji = depol/lancuch,
+%   korekta addytywna = PDU-S/lancuch, kontrola bez pomiaru = prior/glob (jak w tekście: F 0,935, MAE 0,183).
+% Szare pasy: łańcuchy 5 i 8, najsłabsze (wierność bez korekty 0,776 i 0,656; PROTOKOL.md, punkt 8).
+% Punkty odróżnia kształt i wypełnienie znacznika, a nie barwa (druk czarno-biały).
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\begin{tikzpicture}
+\pgfplotsset{
+  lecV/.style={only marks, mark=*, mark size=1.5pt, black},
+  lecD/.style={only marks, mark=triangle, mark size=2.0pt, black, mark options={fill=white}},
+  lecS/.style={only marks, mark=square*, mark size=1.4pt, black!55},
+  lecP/.style={only marks, mark=diamond, mark size=2.1pt, black, mark options={fill=white}},
+  lecerr/.style={error bars/y dir=both, error bars/y explicit, error bars/error bar style={black, thin}, error bars/error mark options={black, mark size=1.2pt, rotate=90}},
+}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.05cm},
+  width=0.505\textwidth,
+  height=4.0cm,
+  xmin=-0.6, xmax=10.5,
+  xtick={0,1,2,3,4,5,6,7,8,9.9},
+  xticklabels={0,1,2,3,4,5,6,7,8,razem},
+  xtick pos=bottom,
+  typeset ticklabels with strut,
+  xlabel={łańcuch kubitów},
+  xlabel shift=-1mm,
+  ymajorgrids,
+  grid style={black!12},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize, yshift=-1.5mm},
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, use comma},
+  scaled y ticks=false,
+  legend style={font=\scriptsize, legend columns=4, draw=none, legend cell align=left, /tikz/every even column/.append style={column sep=3mm}},
+]
+% ---------- (a) wierność Hellingera ----------
+\nextgroupplot[
+  title={(a) wierność Hellingera $\hfid$},
+  ylabel={zmiana po korekcie},
+  ymin=-0.66, ymax=0.33,
+  ytick={-0.6,-0.4,-0.2,0,0.2},
+  yticklabel style={/pgf/number format/precision=1},
+  legend to name=lecleg,
+]
+\fill[black!8] (axis cs:4.55,-0.66) rectangle (axis cs:5.45,0.33);
+\fill[black!8] (axis cs:7.55,-0.66) rectangle (axis cs:8.45,0.33);
+\draw[black!45, densely dotted] (axis cs:9.15,-0.66) -- (axis cs:9.15,0.33);
+\draw[black!70, thin] (axis cs:-0.6,0) -- (axis cs:10.5,0);
+\addplot[lecV] table[x expr=\thisrow{x}-0.27, y=dF_V] {figures/chp_learned_encoding/le_c_lancuchy.dat};
+\addlegendentry{odwrócenie krzywej błędu}
+\addplot[lecD] table[x expr=\thisrow{x}-0.09, y=dF_dep] {figures/chp_learned_encoding/le_c_lancuchy.dat};
+\addlegendentry{odwrócenie depolaryzacji}
+\addplot[lecS] table[x expr=\thisrow{x}+0.09, y=dF_S] {figures/chp_learned_encoding/le_c_lancuchy.dat};
+\addlegendentry{korekta addytywna}
+\addplot[lecP] table[x expr=\thisrow{x}+0.27, y=dF_prior] {figures/chp_learned_encoding/le_c_lancuchy.dat};
+\addlegendentry{kontrola bez pomiaru}
+\addplot[lecV, lecerr, forget plot, restrict expr to domain={\coordindex}{0:0}] table[x expr=\thisrow{x}-0.27, y=dF, y error minus=dF_lo, y error plus=dF_hi] {figures/chp_learned_encoding/le_c_lancuchy_razem.dat};
+\addplot[lecD, lecerr, forget plot, restrict expr to domain={\coordindex}{1:1}] table[x expr=\thisrow{x}-0.09, y=dF, y error minus=dF_lo, y error plus=dF_hi] {figures/chp_learned_encoding/le_c_lancuchy_razem.dat};
+\addplot[lecS, lecerr, forget plot, restrict expr to domain={\coordindex}{2:2}] table[x expr=\thisrow{x}+0.09, y=dF, y error minus=dF_lo, y error plus=dF_hi] {figures/chp_learned_encoding/le_c_lancuchy_razem.dat};
+\addplot[lecP, lecerr, forget plot, restrict expr to domain={\coordindex}{3:3}] table[x expr=\thisrow{x}+0.27, y=dF, y error minus=dF_lo, y error plus=dF_hi] {figures/chp_learned_encoding/le_c_lancuchy_razem.dat};
+% ---------- (b) MAE obrazu ----------
+\nextgroupplot[
+  title={(b) MAE obrazu},
+  ymin=-0.065, ymax=0.25,
+  ytick={-0.05,0,0.05,0.10,0.15,0.20},
+  yticklabel style={/pgf/number format/precision=2},
+]
+\fill[black!8] (axis cs:4.55,-0.065) rectangle (axis cs:5.45,0.25);
+\fill[black!8] (axis cs:7.55,-0.065) rectangle (axis cs:8.45,0.25);
+\draw[black!45, densely dotted] (axis cs:9.15,-0.065) -- (axis cs:9.15,0.25);
+\draw[black!70, thin] (axis cs:-0.6,0) -- (axis cs:10.5,0);
+\addplot[lecV] table[x expr=\thisrow{x}-0.27, y=dMAE_V] {figures/chp_learned_encoding/le_c_lancuchy.dat};
+\addplot[lecD] table[x expr=\thisrow{x}-0.09, y=dMAE_dep] {figures/chp_learned_encoding/le_c_lancuchy.dat};
+\addplot[lecS] table[x expr=\thisrow{x}+0.09, y=dMAE_S] {figures/chp_learned_encoding/le_c_lancuchy.dat};
+\addplot[lecP] table[x expr=\thisrow{x}+0.27, y=dMAE_prior] {figures/chp_learned_encoding/le_c_lancuchy.dat};
+\addplot[lecV, lecerr, restrict expr to domain={\coordindex}{0:0}] table[x expr=\thisrow{x}-0.27, y=dMAE, y error minus=dMAE_lo, y error plus=dMAE_hi] {figures/chp_learned_encoding/le_c_lancuchy_razem.dat};
+\addplot[lecD, lecerr, restrict expr to domain={\coordindex}{1:1}] table[x expr=\thisrow{x}-0.09, y=dMAE, y error minus=dMAE_lo, y error plus=dMAE_hi] {figures/chp_learned_encoding/le_c_lancuchy_razem.dat};
+\addplot[lecS, lecerr, restrict expr to domain={\coordindex}{2:2}] table[x expr=\thisrow{x}+0.09, y=dMAE, y error minus=dMAE_lo, y error plus=dMAE_hi] {figures/chp_learned_encoding/le_c_lancuchy_razem.dat};
+\addplot[lecP, lecerr, restrict expr to domain={\coordindex}{3:3}] table[x expr=\thisrow{x}+0.27, y=dMAE, y error minus=dMAE_lo, y error plus=dMAE_hi] {figures/chp_learned_encoding/le_c_lancuchy_razem.dat};
+\end{groupplot}
+\node[anchor=north] at ($(group c1r1.outer south)!0.5!(group c2r1.outer south)+(0,0.05cm)$) {\pgfplotslegendfromname{lecleg}};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+# PHD-TS-169 (c5), rysunek fig:pdui:compression; skrypt eksperymenty/_build/PHD-TS-169/c5/rysunki_c5.py
+# iloraz = mse wariantu / mse kodeka JPEG o jakości 50 (kompresja-t2/results/jpeg_curve.csv, subset=test, q=50: 8x8 w.51, 16x16 w.251);
+# wiersz 1: kompresja-t2/results/comparison.csv (variant=pdu, subset=test, rola=realistyczna; jedno losowanie);
+# wiersze 2-6: pdu-adaptacje/results/part_a.csv (pdu, bayes_g), part_b.csv (pdu, bayes_g), part_d.csv (bayes_g, skala_fazy=pi); rola=realistyczna, średnie z 5 losowań;
+# kolumny: blok (rozmiar obrazu), wiersz (wiersz dawnej tabeli tab:pdui:compression), y (pozycja odcinka), yc (środek wiersza), n (liczba komórek),
+# il_min, il_max (zakres ilorazu; nan: wariant nie dotyczy rozmiaru), q_min, q_max (zakres q_eq; 0 oznacza q_eq < 1),
+# tekst_il, tekst_q (zakresy zaokrąglone jak w dawnej tabeli: k2 i q_eq skryptu weryfikacja-liczb/rozdzial-5-skrypty/liczby.py)
+blok wiersz y yc n il_min il_max q_min q_max tekst_il tekst_q
+8 1 6.16 6 10 7.82247 87.376 0 5 7,8--87 $<$1--5
+16 1 5.84 6 6 100.755 188.32 0 0 101--188 $<$1
+8 2 5.16 5 10 7.14888 83.8753 0 7 7,1--84 $<$1--7
+16 2 4.84 5 6 98.202 189.35 0 0 98--189 $<$1
+8 3 4.16 4 10 2.92099 40.9876 0 23 2,9--41 $<$1--23
+16 3 3.84 4 6 34.4523 43.7138 0 0 34--44 $<$1
+8 4 3.16 3 10 3.5233 36.4183 0 20 3,5--36 $<$1--20
+16 4 2.84 3 6 17.8144 144.765 0 0 18--145 $<$1
+8 5 2.16 2 10 2.39484 20.9345 0 27 2,4--21 $<$1--27
+16 5 1.84 2 6 5.67146 43.0825 0 7 5,7--43 $<$1--7
+8 6 1.16 1 0 nan nan nan nan -- --
+16 6 0.84 1 6 1.73399 6.69941 6 31 1,7--6,7 6--31

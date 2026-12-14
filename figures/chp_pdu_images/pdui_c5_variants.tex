@@ -1,0 +1,73 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:pdui:variants (podrozdział 5.5.5, PHD-TS-169, 2026-12-14; zastępuje tabelę tab:pdui:variants):
+% MSE (oś logarytmiczna) i średni współczynnik r obrazów testowych bez korekty i po korekcie bez znajomości oryginału (wariant Z)
+% w 16 komórkach realistycznych; wiersz = rozmiar obrazu i szum, górny znacznik 8192 pomiary, dolny 100 000 (przesunięcie +-0,2 w danych).
+% ŹRÓDŁO: eksperymenty/lpiqe-pdu-pix2pix/results/metrics.csv, subset=test: MSE bez korekty variant=raw_clipped, mse_mean;
+%   r bez korekty variant=raw, pearson_r_mean; po korekcie variant=pdu, mse_mean i pearson_r_mean; zmiana r: wilcoxon_p_pearson_r
+%   wiersza pdu z poprawką Holma w rodzinie 16 komórek (kolumna kier, na rysunku nieużywana). Dane: figures/chp_pdu_images/pdui_c5_variants.dat,
+%   wygenerowane skryptem eksperymenty/_build/PHD-TS-169/c5/rysunki_c5.py (wydruk kontrolny c5/rysunki_c5.out: zakresy zgodne
+%   z dawną tabelą tab:pdui:variants i z tabelami tab:pdui:app:x2a8, tab:pdui:app:x2a16; krotność 1,8--16; 9 wzrostów, 6 spadków, 1 bez zmiany r).
+% Wariantu O (znającego oryginał) celowo nie rysuje się (decyzja autora z 2026-11-29; jego liczby są w tabelach dodatku app:results:pdui).
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\def\pduicvdat{figures/chp_pdu_images/pdui_c5_variants.dat}
+\begin{tikzpicture}
+\pgfplotsset{
+  pduicvbez/.style={only marks, mark size=1.5pt, mark options={draw=black, fill=white, line width=0.45pt}},
+  pduicvz/.style={only marks, mark size=1.5pt, mark options={draw=black, fill=black, line width=0.45pt}},
+  pduicvseg/.style={draw=none, mark=none, forget plot, error bars/x dir=both, error bars/x explicit, error bars/error mark=none,
+    error bars/error bar style={black!55, line width=0.6pt}},
+  pduicvgr/.style={restrict expr to domain={\thisrow{grupa}}{#1:#1}},
+  pduicvblok/.style={restrict expr to domain={\thisrow{blok}}{#1:#1}},
+  pduicvmse/.style={xmin=0.02, xmax=1, xtick={0.02,0.05,0.1,0.2,0.5,1}},
+  pduicvr/.style={xmin=-0.12, xmax=1, xtick={0,0.2,0.4,0.6,0.8,1}},
+}
+% Seria w panelu: #1 kolumna wartości bez korekty, #2 po korekcie, #3 i #4 grupy (8192 i 100 000 pomiarów).
+\def\pduicvseries#1#2#3#4{%
+  \addplot[pduicvbez, mark=o, pduicvgr=#3] table[x=#1, y=y] {\pduicvdat};
+  \addplot[pduicvz, mark=*, pduicvgr=#3] table[x=#2, y=y] {\pduicvdat};
+  \addplot[pduicvbez, mark=square, pduicvgr=#4] table[x=#1, y=y] {\pduicvdat};
+  \addplot[pduicvz, mark=square*, pduicvgr=#4] table[x=#2, y=y] {\pduicvdat};
+}
+\begin{groupplot}[
+  group style={group size=2 by 2, horizontal sep=0.4cm, vertical sep=0.15cm, y descriptions at=edge left, x descriptions at=edge bottom},
+  scale only axis,
+  width=5.3cm,
+  ytick pos=left,
+  xtick pos=bottom,
+  xmajorgrids,
+  grid style={black!15},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  tick align=outside,
+  major tick length=1.5pt,
+  minor tick length=0pt,
+]
+% ---------- 8x8, MSE ----------
+\nextgroupplot[xmode=log, pduicvmse, height=1.85cm, ymin=0.42, ymax=5.58,
+  ytick={1,2,3,4,5}, yticklabels={{Nairobi, bezczynność}, {ibm\_fez, bezczynność}, {ibm\_fez}, {param.\ $\times3$}, {param.\ $\times1$}},
+  ylabel={$8\times8$}]
+\addplot[pduicvseg, pduicvblok=8] table[x=mse_z, y=y, x error plus expr={\thisrow{mse_bez}-\thisrow{mse_z}}, x error minus expr=0] {\pduicvdat};
+\pduicvseries{mse_bez}{mse_z}{1}{2}
+% ---------- 8x8, r ----------
+\nextgroupplot[pduicvr, height=1.85cm, ymin=0.42, ymax=5.58, ytick={1,2,3,4,5}]
+\draw[black!60, thin] (axis cs:0,0.42) -- (axis cs:0,5.58);
+\addplot[pduicvseg, pduicvblok=8] table[x=r_z, y=y, x error plus expr={max(0,\thisrow{r_bez}-\thisrow{r_z})}, x error minus expr={max(0,\thisrow{r_z}-\thisrow{r_bez})}] {\pduicvdat};
+\pduicvseries{r_bez}{r_z}{1}{2}
+% ---------- 16x16, MSE ----------
+\nextgroupplot[xmode=log, pduicvmse, height=1.1cm, ymin=0.42, ymax=3.58,
+  ytick={1,2,3}, yticklabels={{ibm\_fez, bezczynność}, {ibm\_fez}, {param.\ $\times1$}},
+  ylabel={$16\times16$}, xlabel={MSE (skala logarytmiczna)}, xticklabels={$0{,}02$,$0{,}05$,$0{,}1$,$0{,}2$,$0{,}5$,$1$},
+  legend to name=pduicvlegend, legend columns=4,
+  legend style={font=\scriptsize, draw=black!40, fill=white, inner sep=2pt, /tikz/every even column/.append style={column sep=2.5mm}},
+  legend cell align=left]
+\addplot[pduicvseg, pduicvblok=16] table[x=mse_z, y=y, x error plus expr={\thisrow{mse_bez}-\thisrow{mse_z}}, x error minus expr=0] {\pduicvdat};
+\pduicvseries{mse_bez}{mse_z}{3}{4}
+\legend{{bez korekty, $\nshots=8192$}, {po korekcie, $\nshots=8192$}, {bez korekty, $\nshots=100\,000$}, {po korekcie, $\nshots=100\,000$}}
+% ---------- 16x16, r ----------
+\nextgroupplot[pduicvr, height=1.1cm, ymin=0.42, ymax=3.58, ytick={1,2,3}, xlabel={współczynnik $r$}, xticklabels={$0$,$0{,}2$,$0{,}4$,$0{,}6$,$0{,}8$,$1$}]
+\draw[black!60, thin] (axis cs:0,0.42) -- (axis cs:0,3.58);
+\addplot[pduicvseg, pduicvblok=16] table[x=r_z, y=y, x error plus expr={max(0,\thisrow{r_bez}-\thisrow{r_z})}, x error minus expr={max(0,\thisrow{r_z}-\thisrow{r_bez})}] {\pduicvdat};
+\pduicvseries{r_bez}{r_z}{3}{4}
+\end{groupplot}
+\node[anchor=north] at ([yshift=-1mm]current bounding box.south) {\pgfplotslegendfromname{pduicvlegend}};
+\end{tikzpicture}

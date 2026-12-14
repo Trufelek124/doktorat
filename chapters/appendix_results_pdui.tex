@@ -8,47 +8,164 @@ Wszystkie liczby pochodzą wprost z plików wynikowych albo, dla X2a, z przelicz
 Plik jest składany skryptem \agentref{eksperymenty/weryfikacja-liczb/rozdzial-5-skrypty/liczby.py} z szablonu appendix_results_pdui.szablon.tex w tym samym katalogu; poprawki liczb wprowadzać w szablonie albo skrypcie i złożyć plik ponownie.
 Oznaczenia eksperymentów a nazwy w tekście: wariant Z = pdu__poziom (X2a), pdu (X7, X9); Z16 = pdu_avg16__poziom; O = pdu_oracle__poziom; korekta ważona = bayes_g (rozkład jasności ze zbioru uczącego), bayes_u (bez wiedzy o obrazach), bayes_p (rozkład dla pozycji); fragmenty = część D eksperymentu X9; postać z nieujemnością = nnls, z odwróceniem = odwr; droga 1 i droga 2 jak w OPIS.md X10, punkt 5.4.
 Wiersz input dla tego pliku dopisuje orkiestrator w pliku chapters/appendix_results.tex (po sekcji app:results:pdu4).
-Etykiety: app:results:pdui, tab:pdui:app:x2a8, tab:pdui:app:x2a16, tab:pdui:app:compression, tab:pdui:app:spectrum.
+Etykiety: app:results:pdui, tab:pdui:app:werdykty (od PHD-TS-160), tab:pdui:app:x2a8, tab:pdui:app:x2a16, tab:pdui:app:compression, tab:pdui:app:spectrum, tab:pdui:app:spectrum:miary (od PHD-TS-160).
 Poprawki po recenzji \agentref{eksperymenty/recenzje/rozdzial-5-sekcje-5.5.5-5.7.md} wprowadziło zadanie PHD-TS-107 (2026-11-29; wykaz: \agentref{eksperymenty/_build/PHD-TS-107/b/zmiany.md}); akapit Odtworzenie korekty zawiera teraz zmienność kierunku zmiany r w pięciu losowaniach i wpływ 16 serii kalibracyjnych, do których odsyłają podrozdział 5.5.5 i dyskusja 5.6.
 Zadanie PHD-TS-114 (2026-11-30, audyt spójności, ustalenia I1 i D9): skala fazy to makro phasescale (dawniej s), miara hipotezy B0 makro respeta (dawniej eta), równoważna jakość JPEG makro jpegq (dawniej Q); zmiany wprowadzono w szablonie i, tymi samymi zamianami, w pliku złożonym w rozprawie, bez ponownego uruchamiania skryptu (liczby bez zmian).
 Zadanie PHD-TS-142 (2026-12-07, audyt b/audyt.md): akapit Zbiory obrazów według kodu i plików danych X2a (datasets.py, data/images_*.npz), CX zamienione na CNOT, wygrywa na jest lepsza; wprowadzone jednakowo w szablonie i w pliku, bez uruchamiania skryptu.
 Zadanie PHD-TS-152 (2026-12-09, decyzja autora „Tak, opisz krótko”): akapit Okno faz przed akapitem Widmo obrazu, z wynikami dwóch symulacji okna faz (X13 \agentref{eksperymenty/okno-faz/README.md} i X14 \agentref{eksperymenty/okno-faz-potwierdzenie/README.md}; raporty weryfikacji \agentref{eksperymenty/_build/weryfikacja-x13/RAPORT.md} \agentref{eksperymenty/_build/weryfikacja-x14/RAPORT.md}); wpisany jednakowo w szablonie i w pliku, liczby wprost (bez kluczy skryptu), sprawdzone skryptem \agentref{eksperymenty/_build/PHD-TS-152/a/sprawdz_liczby.py}, zestaw \agentref{eksperymenty/weryfikacja-liczb/rozdzial-5-okno-faz.md}; w druku bez etykiet X13, X14 i nazw wariantów z kodu; hipotezy H1--H6 tego akapitu to hipotezy X13, nie X9; zasady pisania: eksperymenty/_indeks/WYNIKI.md, części X13 i X14.
+PHD-TS-160 (2026-12-13): sekcja we wzorcu krótkim; wykaz usunięć w eksperymenty/_build/PHD-TS-160/c/zmiany.md; poprawki po recenzji \agentref{eksperymenty/recenzje/dodatek-b-wzorzec-krotki-r3.md} (B9-1 do B9-8 i nagłówki tabeli werdyktów): wykaz eksperymenty/_build/PHD-TS-160/poprawki/r3/zmiany.md; brzmień hipotez adaptacji korekty i okna faz nie ma w tekście głównym, więc podpis tabeli werdyktów odsyła tam tylko po wyniki.
 }
 
-Sekcja uzupełnia podrozdziały~\ref{subsec:pdui:results:variants}--\ref{subsec:pdui:results:spectrum} o opis zbiorów obrazów, wyniki dla każdego poziomu szumu i każdej komórki, kryteria hipotez i ograniczenia.
-Wszystkie liczby są wynikami symulacji przy podanych modelach szumu, stałych w czasie i pozbawionych błędów koherentnych, przesłuchu i dryfu, a nie pomiarami na urządzeniach.
-
-\paragraph{Zbiory obrazów.}
-Zbiór obrazów $8\times8$ obejmuje wszystkie $1797$ obrazów cyfr dostępnych w bibliotece scikit-learn, czyli część testową zbioru~\cite{alpaydin_optical_1998}, od $174$ do $183$ w każdej klasie; ich $17$ poziomów jasności, od $0$ do $16$, przeskalowano do przedziału od $0$ do $255$ z zaokrągleniem do liczby całkowitej.
-Zbiór obrazów $16\times16$ to po $200$ obrazów każdej cyfry, wylosowanych bez zwracania z części uczącej zbioru MNIST~\cite{lecun1998gradient} i zmniejszonych z $28\times28$ do $16\times16$ przez uśrednianie: piksel wyniku jest średnią pikseli źródła ważoną polem ich części wspólnej z tym pikselem, zaokrągloną do liczby całkowitej od $0$ do $255$.
-W obu zbiorach intensywność piksela jest poziomem jasności podzielonym przez $255$, a podział na części uczącą, walidacyjną i testową w proporcjach 70/15/15 wykonano osobno w każdej klasie, co daje $1259$, $269$ i $269$ oraz $1400$, $300$ i $300$ obrazów.
-Ziarno generatora liczb losowych wynosi 20261126 przy podziale obrazów $8\times8$ i przy wyborze obrazów MNIST, a 20261127 przy podziale obrazów $16\times16$.
+Sekcja uzupełnia podrozdziały~\ref{subsec:pdui:results:variants}--\ref{subsec:pdui:results:spectrum} o opis zbiorów obrazów, wyniki dla każdego poziomu szumu i każdej komórki, kryteria hipotez i ograniczenia; wszystkie liczby są wynikami symulacji, a nie pomiarami na urządzeniach.
+Obrazy $8\times8$ to wszystkie $1797$ obrazów cyfr dostępnych w bibliotece scikit-learn, czyli część testowa zbioru~\cite{alpaydin_optical_1998}, a obrazy $16\times16$ to po $200$ obrazów każdej cyfry, wylosowanych bez zwracania z części uczącej zbioru MNIST~\cite{lecun1998gradient} i zmniejszonych z $28\times28$ przez uśrednianie.
+Podział na części uczącą, walidacyjną i testową w proporcjach 70/15/15 wykonano osobno w każdej klasie, co daje $1259$, $269$ i $269$ oraz $1400$, $300$ i $300$ obrazów, przy ziarnie generatora liczb losowych 20261126 dla podziału obrazów $8\times8$ i wyboru obrazów MNIST, a 20261127 dla podziału obrazów $16\times16$.
 % ŹRÓDŁO (PHD-TS-142): eksperymenty/lpiqe-pdu-pix2pix/lpiqe_pdu/datasets.py, w. 65--77 (stratified_split: podział w każdej klasie, fractions 0.70/0.15/0.15), 80--96 (area_resize: wagi równe polu części wspólnej), 107--124 (build_digits_8x8: load_digits, rint(value / 16 * 255)), 127--153 (build_mnist_16x16: 200 obrazów na klasę z x_train bez zwracania, area_resize do 16, rint i obcięcie do 0..255, split_seed = seed + 1), 37--38 (intensywność = uint8 / 255); scripts/build_datasets.py, w. 21--22 (seed = MASTER_SEED); lpiqe_pdu/pipeline.py, w. 13 (MASTER_SEED = 20261126); data/images_8x8.npz: images_u8 (1797 obrazów, 17 poziomów), labels (liczności klas 174--183), split (1259/269/269), meta_json (source: test part zbioru UCI, split_seed 20261126); data/images_16x16.npz: labels (po 200), split (1400/300/300), meta_json (selection_seed 20261126, split_seed 20261127); odczyt interpreterem z .venv eksperymentu.
-
-\paragraph{Odtworzenie korekty.}
-Tabele~\ref{tab:pdui:app:x2a8} i~\ref{tab:pdui:app:x2a16} podają MSE i średni współczynnik Pearsona obrazów testowych dla wszystkich poziomów szumu, dla $8192$ i $100\,000$ pomiarów oraz w granicy nieskończonej liczby pomiarów, obok wariantu Z16, w którym funkcję PDU wyznacza się z $16$ serii kalibracyjnych zamiast jednej.
-Miary przeliczono od nowa z zapisanych zbiorów eksperymentu; zgadzają się z jego tabelą wynikową z dokładnością względną $8{,}8\cdot10^{-5}$ dla MSE i bezwzględną $2{,}3\cdot10^{-8}$ dla $r$, a największa różnica względna dotyczy MSE równego $3{,}3\cdot10^{-9}$, zapisanego w zbiorach z pojedynczą precyzją (10 wierszy z MSE równym zeru pominięto).
-% ŹRÓDŁO: eksperymenty/lpiqe-pdu-pix2pix/results/dataset_<R>x<R>_<pomiary>.npz (podział testowy, tablice float32) i results/metrics.csv (225 wierszy, subset=test); klucze x2a:kontrola:* (największa różnica: 16x16, granica dokładna, param_x3, wariant O; poprawka D1 recenzji rozdzial-5-sekcje-5.5.5-5.7.md, zadanie PHD-TS-107).
-Model parametryczny ma po każdej bramce kanał depolaryzujący złożony z tłumieniem fazy i asymetryczny błąd odczytu, o parametrach równych krotności median migawki ibm\_fez, a modele migawek pochodzą z pakietu qiskit-ibm-runtime~\cite{qiskit_ibm_runtime_2026}, w wariancie z relaksacją w czasie bezczynności po rozplanowaniu bramek w czasie.
+Model parametryczny (param.\ $\times k$) ma po każdej bramce kanał depolaryzujący złożony z tłumieniem fazy i asymetryczny błąd odczytu, o parametrach równych $k$-krotności median migawki ibm\_fez, a modele migawek oznaczone słowem bezczynność uwzględniają relaksację w czasie bezczynności po rozplanowaniu bramek w czasie.
 % ŹRÓDŁO: README.md X2a, sekcja Modele szumu i dobór siły szumu.
+Dwie symulacje okna faz kodowały jasność $p_j$ fazą $a+(b-a)\,p_j$ z okna $[a,b]\subseteq[0,\pi]$ o końcach w wielokrotnościach $\pi/8$ ($28$ okien dla $8\times8$, $15$ dla $16\times16$), korygowały odczyt w wariancie~Z z tablicą o $17$ węzłach $k\pi/16$, a okno wybierały z błędu całej procedury korekty przewidzianego na podstawie prążka interferencyjnego dopasowanego do tablicy (przy różnicy poniżej $1\%$ okno szersze), przy wagach jasności jednostajnych albo z podziału uczącego.
+% ŹRÓDŁO: eksperymenty/okno-faz/okno_faz/config.py (UNIT = pi/8, MIN_WIDTH, N_KNOTS = 17, KNOT_STEP = pi/16); results/okna.csv, czesc=A, orientacja=rosnąca: 28 okien (8x8) i 15 (16x16), końce w wielokrotnościach pi/8; reguła wyboru (W-kal: wagi jednostajne; W-kal-G: histogram jasności podziału uczącego): OPIS.md X13, sekcje 5 i 11; sprawdzenie: eksperymenty/_build/PHD-TS-152/a/sprawdz_liczby.py.
+
+\paragraph{Werdykty.}
+
+{\scriptsize\setstretch{1}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\caption[Hipotezy i wyniki symulacji korekty obrazów: werdykty]{Hipotezy w skrócie (wyniki omawiają podrozdziały~\ref{subsec:pdui:results:variants}--\ref{subsec:pdui:results:spectrum}) i wyniki symulacji w komórkach realistycznych; opisowo: bez kryterium sprzed obliczeń, kreska: bez oceny.
+Trójki liczb: w oknie faz komórki z wynikiem lepszym, gorszym i bez różnicy, w widmie komórki, w których wariant pomaga, szkodzi i z wynikiem nierozstrzygniętym; zysk (strata) praktyczny: górna (dolna) granica $95$-procentowego przedziału ufności ilorazu MSE do skali $\pi$ poniżej $0{,}98$ (powyżej $1{,}02$).
+Opracowanie własne.}\label{tab:pdui:app:werdykty}\\
+\toprule
+\textbf{Hipoteza albo wynik} & \textbf{Kryterium} & \textbf{Wynik} & \textbf{Werdykt} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\emph{Tabela~\ref{tab:pdui:app:werdykty} (cd.)}} \\
+\toprule
+\textbf{Hipoteza albo wynik} & \textbf{Kryterium} & \textbf{Wynik} & \textbf{Werdykt} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{15.9cm}@{}}{\textit{Odtworzenie korekty: wariant~Z wobec obrazu bez korekty i Z16 wobec Z; $16$ komórek realistycznych, jeśli wiersz nie mówi inaczej}} \\
+\addlinespace[2pt]
+Zmiana $r$ po korekcie, jedno losowanie kalibracji i pomiarów (test Wilcoxona dla par obrazów z poprawką Holma w rodzinie $16$ komórek) & opisowo & wzrost w 9, spadek w 6 i brak istotnej zmiany w 1 komórce (największa p-wartość po poprawce wśród zmian istotnych $4{,}6\cdot10^{-4}$) & -- \\
+\addlinespace[1pt]
+Kierunek zmiany $r$ w pięciu losowaniach (skala fazy $1$; pierwsze to losowanie z tabel) & opisowo & średni $r$ z poszczególnych losowań po obu stronach $r$ bez korekty w 4 z 15 komórek ze zmianą istotną: $8\times8$ przy param.\ $\times3$ i przy ibm\_fez z bezczynnością, $16\times16$ przy param.\ $\times1$ i przy ibm\_fez, wszystkie przy $8192$ pomiarach & -- \\
+\addlinespace[1pt]
+Zmiana $r$ w granicy nieskończonej liczby pomiarów & opisowo & wzrost na każdym poziomie szumu, np.\ $8\times8$ z migawką Nairobi z $-0{,}02$ do 0,90, $16\times16$ z migawką ibm\_fez z bezczynnością z $-0{,}06$ do 0,76 & -- \\
+\addlinespace[1pt]
+Szesnaście serii kalibracyjnych zamiast jednej (Z16): MSE & opisowo & iloraz MSE przy jednej serii do MSE przy szesnastu 0,92--1,2; w granicy nieskończonej liczby pomiarów oba warianty identyczne & \hspace{0pt}\textbf{zmiana niewielka} \\
+\addlinespace[1pt]
+Z16: $r$, pierwsze losowanie & opisowo & wyższy we wszystkich 6 komórkach ze spadkiem, odzysk od 26 do 120\% spadku (powyżej $100\%$ przy param.\ $\times3$) & -- \\
+\addlinespace[1pt]
+Z16: $r$, pięć losowań & opisowo & średni $r$ wyższy w 14 z $16$ komórek, w 9 w każdym losowaniu; kierunek zmiany zależny od losowania w 2 komórkach ze zmianą istotną; w 5 z 6 komórek ze spadkiem $r$ zawsze mniejszy niż bez korekty & -- \\
+\midrule
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{15.9cm}@{}}{\textit{Porównanie z kompresją JPEG: PDU w wariancie~Z; kryterium sprzed obliczeń: komórka A, gdy dolna granica $95$-procentowego przedziału ufności $\jpegq$ wynosi co najmniej $50$, B, gdy $\jpegq$ co najmniej $10$, a MSE jest mniejszy niż obrazu stałego równego średniej zbioru uczącego (0,142 dla $8\times8$ i 0,074 dla $16\times16$), inaczej C; rozstrzygają wyłącznie komórki realistyczne}} \\
+\addlinespace[2pt]
+Ocena komórek A, B albo C & klasy A--C w nagłówku & C we wszystkich 16 komórkach (A w 0, B w 0); MSE od 28 do 515 razy większy niż kodeka o jakości $75$ (w pięciu powtórzeniach losowania od 23 do 538 razy); dla $16\times16$ PDU gorsza od obrazu stałego (MSE 0,20--0,38) & \hspace{0pt}\textbf{odpowiedź negatywna} \\
+\addlinespace[1pt]
+Więcej pomiarów & opisowo & w granicy nieskończonej liczby pomiarów $\jpegq$ w komórkach realistycznych najwyżej 17 dla $8\times8$ i 3 dla $16\times16$; JPEG $50$ tylko bez szumu urządzenia, od około 24\,500 pomiarów dla $8\times8$ i 133\,000 dla $16\times16$, albo dla $8\times8$ przy param.\ $\times0{,}1$, od około 543\,000 (jakość $75$ przy tym szumie nieosiągalna przy dowolnej liczbie pomiarów) & \hspace{0pt}\textbf{nie wystarcza} \\
+\midrule
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{15.9cm}@{}}{\textit{Adaptacje korekty i kodowania: pięć losowań, $16$ komórek realistycznych, kryteria sprzed obliczeń}} \\
+\addlinespace[2pt]
+H1: korekta ważona lepsza od PDU i nie gorsza od obrazu stałego & sprzed obliczeń & lepsza od PDU w 16 komórkach, nie gorsza od obrazu stałego tylko w 9 & \hspace{0pt}\textbf{częściowo potwierdzona} \\
+\addlinespace[1pt]
+H2: korekta ważona z rozkładem a priori osobnym dla każdej pozycji wnosi informację ponad obraz średni pozycji ze zbioru uczącego (MSE 0,074 i 0,048) & sprzed obliczeń & wnosi ją w 9 komórkach; na fragmentach przy skali $\pi$ najwyższa w komórkach realistycznych równoważna jakość JPEG, 32 (wariant główny: 31) & \hspace{0pt}\textbf{częściowo potwierdzona} \\
+\addlinespace[1pt]
+Udział rozkładu a priori w zysku korekty ważonej & opisowo & większość zysku w 11 z $16$ komórek, np.\ dla $8\times8$, ibm\_fez i $8192$ pomiarów MSE mniejszy niż po PDU o 42\%, a bez wiedzy o obrazach o 12\%; w pozostałych bez wiedzy o obrazach 52--82\% tego zysku & -- \\
+\addlinespace[1pt]
+H3: trzy serie kalibracyjne zamiast jednej dają zysk co najmniej $5\%$ & sprzed obliczeń & w 14 z $16$ komórek (mediana 8,6\%) & \hspace{0pt}\textbf{potwierdzona} \\
+\addlinespace[1pt]
+H3: doliczanie niepewności kalibracji daje zysk co najmniej $5\%$ & sprzed obliczeń & w 4 komórkach (mediana 3,1\%) & \hspace{0pt}\textbf{obalona} \\
+\addlinespace[1pt]
+H4: skala fazy $\pi$ dla korekty ważonej & sprzed obliczeń & lepsza w 13 z $16$ komórek, istotnie gorsza w 2 & \hspace{0pt}\textbf{obalona} \\
+\addlinespace[1pt]
+H5: przy kalibracji niedopasowanej natężeniem szumu emulowane pozycje wzorcowe spełniają próg odzysku & sprzed obliczeń & spełniony w 8 z 12 wierszy rozstrzygających & \hspace{0pt}\textbf{częściowo potwierdzona} \\
+\addlinespace[1pt]
+H6: fragmenty $8\times8$ zamiast jednego obwodu $16\times16$ & sprzed obliczeń & lepsze we wszystkich 6 komórkach, z krotnością 1,1--5,1 & \hspace{0pt}\textbf{potwierdzona} \\
+\addlinespace[1pt]
+Obszar $95$-procentowy korekty ważonej przy skali $1$ & opisowo & obejmuje tylko 76--94\% wartości prawdziwych & \hspace{0pt}\textbf{nie jest wiarygodną miarą błędu} \\
+\midrule
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{15.9cm}@{}}{\textit{Okno faz, pierwsza symulacja: zbiory i $16$ komórek realistycznych z podrozdziału~\ref{subsec:pdui:results:variants}, $5$ losowań, hipotezy H1--H6 tej symulacji; wybór z wagami jednostajnymi, jeśli wiersz nie mówi inaczej}} \\
+\addlinespace[2pt]
+H1: wybór wobec skali $\pi$ i wobec skali $1$ & sprzed obliczeń & wobec skali $\pi$: $4$, $3$, $9$; wobec skali $1$: $16$, $0$, $0$ & \hspace{0pt}\textbf{obalona} \\
+\addlinespace[1pt]
+H2: wybór wobec okna dobranego dla komórki na obrazach walidacyjnych (wymaga ich zmierzenia w każdym oknie siatki) & sprzed obliczeń & gorszy o ponad $10\%$ w $9$ komórkach & \hspace{0pt}\textbf{obalona} \\
+\addlinespace[1pt]
+H3: wybór wobec jednego okna na rozmiar obrazu, dobranego na obrazach walidacyjnych & sprzed obliczeń & $3$ (wszystkie z oknem $[0,\pi]$), $11$, $2$ & -- \\
+\addlinespace[1pt]
+H4: wybór wobec wyboru z tablicy o przestawionych wierszach & sprzed obliczeń & $16$, $0$, $0$ & \hspace{0pt}\textbf{potwierdzona}: tablica niesie informację o oknie \\
+\addlinespace[1pt]
+H5a: okno wybrane z tablicy innego poziomu szumu wobec wybranego z własnej & najwyżej o $10\%$ gorsze w co najmniej $18$ z $22$ par & najwyżej o $10\%$ gorsze w $18$ z $22$ par, dokładnie na progu, a w $12$ z nich to samo okno; w $4$ parach spoza progu, wszystkich przy $100\,000$ pomiarów, iloraz $1{,}17$--$1{,}93$ & \hspace{0pt}\textbf{potwierdzona} \\
+\addlinespace[1pt]
+H5b: z tablicą korekty także z innego poziomu, wobec skali $\pi$ & sprzed obliczeń & $3$, $9$, $10$ & \hspace{0pt}\textbf{obalona} \\
+\addlinespace[1pt]
+H6: stałe przesunięcie fazy kubitu pomocniczego o $\pi/8$, nieznane przy wyborze okna, wobec jednego okna na rozmiar & sprzed obliczeń & $7$, $1$, $0$ ($8$ komórek dwóch poziomów szumu) & -- \\
+\addlinespace[1pt]
+Wybór z wagami z podziału uczącego wobec skali $\pi$ & opisowo & $12$, $2$, $2$ (obie komórki z wynikiem gorszym są wrażliwe na konwencję odczytu nasyconego opisaną w zastrzeżeniach; z tolerancją $14$, $0$, $2$) & -- \\
+\addlinespace[1pt]
+Odczyt z obu wyników kubitu pomocniczego wobec odczytu z $\ket{j0}$, skala $\pi$ & opisowo & lepszy w $15$ komórkach (mediana ilorazu $0{,}89$) & -- \\
+\addlinespace[1pt]
+Korekta ważona wobec PDU, skala $\pi$ & opisowo & lepsza w $16$ komórkach (mediana ilorazu $0{,}56$) & -- \\
+\addlinespace[1pt]
+Okno dobrane na obrazach walidacyjnych z korektą ważoną: $8\times8$, ibm\_fez, $100\,000$ pomiarów & opisowo & MSE $0{,}0029$ wobec $0{,}0036$ kodeka JPEG o jakości $50$ ($\jpegq=56$) & -- \\
+\midrule
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{15.9cm}@{}}{\textit{Okno faz, druga symulacja: wybór z wagami z podziału uczącego bez zmian, wobec skali $\pi$; $36$ komórek, $20$ losowań, obie konwencje odczytu nasyconego (wniosek tylko, gdy w obu taki sam); $2000$ obrazów z części testowej Fashion-MNIST~\cite{xiao_fashion_2017} ($8\times8$ i $16\times16$, podział $1400/300/300$), ich negatywy $8\times8$ i $520$ fragmentów $8\times8$ dwóch fotografii z pakietu scikit-learn}} \\
+\addlinespace[2pt]
+Negatywy Fashion-MNIST & sprzed obliczeń & zysk w $9$ z $10$ komórek (iloraz $0{,}447$--$0{,}869$ przy równości co do bitu, w dziesiątej $1{,}001$); od okna dobranego na obrazach walidacyjnych najwyżej o $10\%$ gorszy we wszystkich (w $8$ to samo okno) & \hspace{0pt}\textbf{reguła potwierdzona} \\
+\addlinespace[1pt]
+Fashion-MNIST & sprzed obliczeń & przy równości co do bitu zysk w $9$ z $16$ komórek i strata w $1$, z tolerancją zysk w $10$ bez straty; zysk w $8$ z $10$ komórek $8\times8$ i tylko w $1$ albo $2$ z $6$ komórek $16\times16$ & \hspace{0pt}\textbf{wniosek zależy od konwencji} \\
+\addlinespace[1pt]
+Fragmenty fotografii & opisowo & w $6$ komórkach wybór zostawił skalę $\pi$, w $4$ dał zysk, w żadnej straty & -- \\
+\addlinespace[1pt]
+Wagi jasności cyfr zamiast własnych, wobec wyboru z wagami własnymi & opisowo (obserwacja) & gorszy o ponad $2\%$ (dolna granica przedziału ilorazu powyżej $1{,}02$) w $9$ z $10$ komórek negatywów (iloraz do $1{,}49$) i w $4$ z $16$ Fashion-MNIST (do $1{,}08$) & -- \\
+\midrule
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{15.9cm}@{}}{\textit{Widmo obrazu: obrazy $8\times8$, $10$ komórek realistycznych, $30$ powtórzeń, werdykt komórki z $95$-procentowego przedziału ufności średniej geometrycznej ilorazu; kryteria sprzed obliczeń: B1 i B2 są potwierdzone, gdy wariant pomaga we wszystkich komórkach, a obalone, gdy w co najmniej połowie szkodzi albo jest nierozstrzygnięty, B3 obalana jest tylko komórkami, w których szkodzi; liczby dla postaci korekty bez wartości ujemnych, jeśli wiersz nie mówi inaczej}} \\
+\addlinespace[2pt]
+B0: model $\mathbf{A}\mathbf{P}$ opisuje błąd & opisowo & mediana $\respeta$ po obrazach 0,0063--0,022 przy $\phasescale=1$ i 0,027--0,091 przy $\phasescale=\pi$ & -- \\
+\addlinespace[1pt]
+B1: korekta zmniejsza MSE widma, $\phasescale=1$ & w nagłówku & $10$, $0$, $0$; iloraz 0,00043--0,062 & \hspace{0pt}\textbf{potwierdzona} \\
+\addlinespace[1pt]
+B1, $\phasescale=\pi$ & w nagłówku & $10$, $0$, $0$; iloraz 0,011--0,38 & \hspace{0pt}\textbf{potwierdzona} \\
+\addlinespace[1pt]
+B2: widmo skorygowane lepsze od widma średniego zbioru uczącego, $\phasescale=1$ & w nagłówku & $4$, $5$, $1$; iloraz 0,069--73,4 & \hspace{0pt}\textbf{obalona} \\
+\addlinespace[1pt]
+B2, $\phasescale=\pi$ & w nagłówku & $9$, $1$, $0$; iloraz 0,011--2,85 & \hspace{0pt}\textbf{nierozstrzygnięta} \\
+\addlinespace[1pt]
+B3: droga~1 (przez transformatę) lepsza od drogi~2 (przez piksele), $\phasescale=1$ & w nagłówku & $8$, $2$, $0$; iloraz 0,023--16,7; bez szumu urządzenia 0,091; 0,25 przy $8192$ i $100\,000$ pomiarów, a PDU w drodze~2 zwiększa wtedy błąd widma 6,07 i 1,91 raza & \hspace{0pt}\textbf{nierozstrzygnięta} \\
+\addlinespace[1pt]
+B3, $\phasescale=\pi$ & w nagłówku & $10$, $0$, $0$; iloraz 0,0032--0,19; bez szumu urządzenia 0,067; 0,039 przy $8192$ i $100\,000$ pomiarów; bez korekty w obu drogach 0,041--0,31 & \hspace{0pt}\textbf{potwierdzona} \\
+\addlinespace[1pt]
+B1--B3 w postaci z odwróceniem macierzy & w nagłówku & werdykty te same poza B1 przy $\phasescale=\pi$ ($9$, $1$, $0$; iloraz do 1,14); przy $\phasescale=1$ ilorazy do 1040 dla B2 i 236 dla B3 & B1 przy $\phasescale=\pi$ \hspace{0pt}\textbf{nierozstrzygnięta} \\
+\end{longtable}
+}
+% ŹRÓDŁO (odtworzenie korekty): przeliczenie (scipy.stats.wilcoxon, dwustronny), p-wartości zgodne z kolumną wilcoxon_p_pearson_r w metrics.csv (różnica względna $0$); poprawki Holma eksperyment X2a nie stosował; listy komórek: rozdzial-5.md.
+% ŹRÓDŁO: eksperymenty/pdu-adaptacje/results/parts_a/part_<R>x<R>__<poziom>.npz, r__pdu (średnia po obrazach dla każdego z 5 powtórzeń; powtórzenie 0 równe X2a, kontrola w skrypcie liczby.py), wobec r bez korekty z dataset_<R>x<R>_shots<N>.npz (klucze t:x9r:sig, t:x9r:mix, t:x9r:mix:margin; listy komórek: rozdzial-5.md); ustalenie I1 recenzji rozdzial-5-sekcje-5.5.5-5.7.md (recenzent podał 3 komórki, przeliczenie w zadaniu PHD-TS-107 daje 4: dochodzi 8x8, 8192, fez_idle, r wariantu Z 0,641--0,691 wobec 0,659 bez korekty).
+% ŹRÓDŁO: dataset_<R>x<R>_exact.npz, średnie r (klucze t:x2a:exact:*).
+% ŹRÓDŁO: przeliczenie ze zbiorów, pdu__ i pdu_avg16__ (klucz t:x2a:z16); dataset_<R>x<R>_shots<N>.npz, pdu_avg16__ wobec pdu__ i raw__ (klucze t:x2a:odzysk16*); parts_a/*.npz, r__pdu_avg16 wobec r__pdu (klucze t:x9r:wyzej:*, t:x9r:mix16, t:x9r:down16); ustalenie I2 recenzji, punkt (b).
+% ŹRÓDŁO (kompresja): eksperymenty/kompresja-t2/OPIS.md, sekcja 9 i doprecyzowania U1 i U3; results/baselines.csv, srednia_zbioru_uczacego (klucze b:staly:*); weryfikacja-x7/RAPORT.md, zastrzeżenie Z1 (werdykt zależy od U1, które działa na niekorzyść hipotezy).
+% ŹRÓDŁO: comparison.csv, kolumna klasa; comparison_thresholds.csv, q=75; shots_sweep.csv (klucze x7:klasa:*, x7:il75*, x7:mse16); comparison.csv, pomiary=dokładne, poziomy realistyczne (klucze x7:qex:*); shots_needed.csv, w.14, 214, 39 i 40 (klucze x7:need:*).
+% ŹRÓDŁO (adaptacje): results/hypotheses.json, H1 (bayes_g) i H2 (bayes_p, OPIS.md X9, sekcje 3 i 9); baselines.csv, srednia_pozycji (klucze x9:H1:*, x9:H2*, x9:poz:*); ustalenia B2 i D8 recenzji rozdzial-5-sekcje-5.5.5-5.7.md.
+% ŹRÓDŁO: part_a.csv, bayes_g i bayes_u wobec pdu, iloraz (pdu - bayes_u) / (pdu - bayes_g) (klucze x9:zysk:*; listy komórek: rozdzial-5.csv); ustalenie D7 recenzji.
+% ŹRÓDŁO: hypotheses.json, H3.czynniki (klucze x9:H3:*); etykieta obalona po poprawce z weryfikacji (weryfikacja-x9/RAPORT.md, ustalenie I1).
+% ŹRÓDŁO: hypotheses.json, H4, H5 (grupa sila_ogolna) i H6 (klucze x9:H4:*, x9:H5:*, x9:H6:*); part_a.csv, bayes_g, trafnosc_95 (klucz x9:traf1).
+% ŹRÓDŁO: eksperymenty/okno-faz/results/hypotheses.json, powtorzenia (5), hipotezy.H1 (wobec_S-pi 4/3/9, wobec_S-1 16/0/0, werdykt obalona); porownania.csv, rodzina=H1, odniesienie=S-pi, kolumny klasa, okno, okno_odniesienia (8 z 9 „bez różnicy” z oknem o0-8 w każdym powtórzeniu; „gorszy”: 8x8 param_x1 8192 i nairobi_idle 8192 z oknem „o0-8×4 o0-7×1”, 8x8 fez 8192 z oknem o0-7 we wszystkich); WYNIKI.md, X13, zasada (e).
+% ŹRÓDŁO: porownania.csv, rodziny H3 (W-kal wobec W-wsp; okno o0-8 w trzech komórkach „lepszy”), H4 (W-perm), H6 (część C, W-wsp), H2 (W-wal, iloraz_ci_lo > 1,10 w 9); hypotheses.json, H2 (dolna_granica_powyzej_1.10 = 9, werdykt obalona), H3 (3/11/2), H4 (werdykt potwierdzona), H6 (7/1/0); WYNIKI.md, X13, zasady (c) i (d).
+% ŹRÓDŁO: hypotheses.json, H5a (gorna_granica_najwyzej_1.10 = 18 z 22, próg 18 w OPIS.md X13, sekcja 10; werdykt potwierdzona) i H5b (3/9/10, obalona); porownania.csv, rodzina H5a: 12 par z okno = okno_odniesienia i ilorazem 1; 4 pary z iloraz_ci_hi > 1,10, pomiary 100000, iloraz 1,17--1,93.
+% ŹRÓDŁO: porownania.csv, rodziny W-kal-G (wobec S-pi: 12/2/2), odczyt-ratio (S-pi/ratio wobec S-pi: 15 lepszy, mediana ilorazu z 16 komórek 0,886), czesc-F (S-pi/bayes wobec S-pi: 16 lepszy, mediana 0,559); warianty.csv, wariant W-wal/bayes, 8x8, fez, 100000: mse 0,00286, q_eq_jpeg 56 (w pozostałych 15 komórkach q_eq_jpeg najwyżej 46); eksperymenty/kompresja-t2/results/jpeg_curve.csv, 8x8, test, q=50: mse 0,00364 (iloraz 0,79); WYNIKI.md, X13, zasada (h).
+% PHD-TS-153 (recenzja, 2026-12-09): poprawiono zdanie o wagach jasności cyfr (strata liczona wobec wyboru z wagami własnymi: porownania.csv X14, rodzina O3, odniesienie W-kal-G, 9 z 10 FN, iloraz do 1,4948, i 4 z 16 F, do 1,0829; wobec skali pi byłoby 4 z 10 i 2 albo 0 z 16); dopisano wynik 14, 0, 2 z tolerancją (okno-faz-potwierdzenie/results/k1.json, T.klasy_W-kal-G_do_S-pi), opis reguły (OPIS.md X13, sekcja 5 i U1), koszt okna z walidacji (OPIS.md X13, 5.6), zakres konwencji (WYNIKI.md, X14, zasada f) i podział akapitu na dwa.
+% ŹRÓDŁO: eksperymenty/okno-faz-potwierdzenie/results/hypotheses.json, powtorzenia (20 dla F, FN, P), werdykty.*.wniosek (B, T, eksperymentu); porownania.csv, rodzina G1: 16 + 10 + 10 = 36 komórek; data/zbiory/jasnosc.json, F_8x8 (obrazow_uczacych 1400, obrazow_walidacyjnych 300, obrazow_testowych 300) i P_8x8 (razem 520); źródła zbiorów i progi zysku i straty: OPIS.md X14, sekcje 2, 3 i 10 (okno_potw/config.py: ZYSK = 0,98, STRATA = 1,02).
+% ŹRÓDŁO: porownania.csv, zbior=FN, rodzina G1 (B i T: zysk_praktyczny 9, w tym poprawa_10 9, strata 0; iloraz 0,447--0,869 w B, 0,447--0,864 w T; dziesiąta komórka 1,001) i G2 (iloraz_ci_hi najwyżej 1,10 w 10, identyczne 8); hypotheses.json, werdykty.FN (G1, G2 potwierdzone; wniosek „reguła potwierdzona” w B, T i łącznie).
+% ŹRÓDŁO: porownania.csv, zbior=F, rodzina G1 (B: zysk 9, strata 1; T: zysk 10, strata 0; 8x8: zysk 8 z 10 w obu; 16x16: B fez 100000, T także fez_idle 100000); hypotheses.json, werdykty.F.wniosek („zależy od konwencji odczytu nasyconego”) i komorki_zalezne_od_konwencji (F 16x16 fez_idle 100000: iloraz_B 1,0364 [1,0319; 1,0408], iloraz_T 0,9555 [0,9504; 0,9604]); WYNIKI.md, X14, zasady (a) i (c).
+% ŹRÓDŁO: porownania.csv, zbior=P, rodzina G1 (identyczne 6 z oknem odniesienia o0-8, zysk 4, strata 0, w B i T); rodzina O3 (W-kal-G-obcy wobec W-kal-G: strata_praktyczna 9 z 10 dla FN, 4 z 16 dla F, w B i T); WYNIKI.md, X14, zasady (d) i (e).
+% ŹRÓDŁO (widmo): OPIS.md, punkty 2.3 i 5.4; weryfikacja-x10/b/RAPORT.md, punkt 4 (kryteria w kodzie zgodne z opisem, niezmienione po zapisie); b_b0.csv, mediana eta po obrazach (klucze b:eta:*); b_wyniki.csv, hipotezy B1, B2, B3 i B1_dodatkowe, B2_dodatkowe, B3_dodatkowe, komórki realistyczne (klucze s:B*:nie:*, s:B*:odw:*, liczby komórek s:B*:*:*:p, :s, :n i etykiety :et; zgodność etykiet obu postaci sprawdza liczby.py); kontrola_brak_szumu: nnls / droga2_pdu i droga2_pdu / droga2_surowa (klucze s:B3:ideal:*, s:d2:ideal:*); B3_informacyjne, surowe / droga2_surowa, s=pi (klucz s:B3:surowe:pi).
+
+\paragraph{Wyniki szczegółowe.}
+Tabele~\ref{tab:pdui:app:x2a8} i~\ref{tab:pdui:app:x2a16} podają MSE i średni współczynnik Pearsona obrazów testowych dla wszystkich poziomów szumu, dla $8192$ i $100\,000$ pomiarów oraz w granicy nieskończonej liczby pomiarów.
 Po rzutowaniu na $[0,1]$ obraz bez korekty bywa stały, w komórkach realistycznych nawet w 300 obrazach testowych, i jego współczynnik $r$ jest wtedy nieokreślony, dlatego tabele podają $r$ bez rzutowania; rzutowanie wariantu~O zmniejszyłoby jego MSE do 0,51--0,97 wartości z tabel.
 % ŹRÓDŁO: przeliczenie ze zbiorów (klucze t:x2a:nund i t:x2a:Oc).
-Szesnaście serii kalibracyjnych zmienia MSE wariantu~Z w komórkach realistycznych niewiele (iloraz MSE przy jednej serii do MSE przy szesnastu wynosi 0,92--1,2), a w granicy nieskończonej liczby pomiarów oba warianty są identyczne.
-% ŹRÓDŁO: przeliczenie ze zbiorów, pdu__ i pdu_avg16__ (klucz t:x2a:z16).
-Zmianę $r$ po korekcie oceniono testem Wilcoxona dla par obrazów z poprawką Holma w rodzinie $16$ komórek realistycznych: wzrost w 9, spadek w 6 i brak istotnej zmiany w 1 komórce (największa p-wartość po poprawce wśród zmian istotnych $4{,}6\cdot10^{-4}$).
-% ŹRÓDŁO: przeliczenie (scipy.stats.wilcoxon, dwustronny), p-wartości zgodne z kolumną wilcoxon_p_pearson_r w metrics.csv (różnica względna $0$); poprawki Holma eksperyment X2a nie stosował; listy komórek: rozdzial-5.md.
-Wszystkie obrazy komórki koryguje ta sama funkcja PDU z jednej serii kalibracyjnej, a obrazy i kalibrację zmierzono w jednym losowaniu, więc test ujmuje tylko zmienność między obrazami, a nie między losowaniami.
-W pięciu losowaniach kalibracji i pomiarów z eksperymentu adaptacji korekty (przy skali fazy $1$; pierwsze z nich jest losowaniem z tabel) średni $r$ wariantu~Z z poszczególnych losowań leży po obu stronach $r$ bez korekty w 4 z 15 komórek ze zmianą istotną: dla obrazów $8\times8$ przy modelu o trzykrotnych medianach i migawce ibm\_fez z bezczynnością oraz dla $16\times16$ przy modelu o medianach i migawce ibm\_fez, wszystkie przy $8192$ pomiarach (w ostatniej różnica przeciwnego znaku nie przekracza 0,003).
-Odniesieniem jest $r$ bez korekty z pierwszego losowania, bo dla pozostałych zapisano je tylko po rzutowaniu.
-% ŹRÓDŁO: eksperymenty/pdu-adaptacje/results/parts_a/part_<R>x<R>__<poziom>.npz, r__pdu (średnia po obrazach dla każdego z 5 powtórzeń; powtórzenie 0 równe X2a, kontrola w skrypcie liczby.py), wobec r bez korekty z dataset_<R>x<R>_shots<N>.npz (klucze t:x9r:sig, t:x9r:mix, t:x9r:mix:margin; listy komórek: rozdzial-5.md); ustalenie I1 recenzji rozdzial-5-sekcje-5.5.5-5.7.md (recenzent podał 3 komórki, przeliczenie w zadaniu PHD-TS-107 daje 4: dochodzi 8x8, 8192, fez_idle, r wariantu Z 0,641--0,691 wobec 0,659 bez korekty).
-Szesnaście serii kalibracyjnych zamiast jednej podnosi w pierwszym losowaniu $r$ we wszystkich 6 komórkach ze spadkiem i odzyskuje od 26 do 120\% spadku (powyżej $100\%$ przy modelu o trzykrotnych medianach), a w pięciu losowaniach podnosi średni $r$ w 14 z $16$ komórek realistycznych, w 9 z nich w każdym losowaniu; kierunek zmiany zależy wtedy od losowania w 2 komórkach ze zmianą istotną, a w 5 z 6 komórek ze spadkiem $r$ pozostaje w każdym losowaniu mniejszy niż bez korekty.
-% ŹRÓDŁO: dataset_<R>x<R>_shots<N>.npz, pdu_avg16__ wobec pdu__ i raw__ (klucze t:x2a:odzysk16*); parts_a/*.npz, r__pdu_avg16 wobec r__pdu (klucze t:x9r:wyzej:*, t:x9r:mix16, t:x9r:down16); ustalenie I2 recenzji, punkt (b).
-W granicy nieskończonej liczby pomiarów wariant~Z podnosi $r$ na każdym poziomie szumu, na przykład dla migawki Nairobi z $-0{,}02$ do 0,90, a dla obrazów $16\times16$ z migawką ibm\_fez z bezczynnością z $-0{,}06$ do 0,76, więc spadek $r$ wynika ze skończonej liczby pomiarów, w tym z szumu próbkowania jednej serii kalibracyjnej (akapit~\ref{par:pdui:procedure}); jego mechanizmu przy danej liczbie pomiarów nie badano.
-% ŹRÓDŁO: dataset_<R>x<R>_exact.npz, średnie r (klucze t:x2a:exact:*); wcześniejsze wyjaśnienie (wzmacnianie szumu próbkowania przy odwracaniu charakterystyki piksela) usunięte jako niesprawdzone (ustalenie I2 recenzji: wspólne dla wszystkich pikseli przekształcenie afiniczne nie zmienia r).
 
-\begin{table}[!tb]
+\begin{table}[!htbp]
 \centering
-\caption[Odtworzenie korekty: obrazy $8\times8$]{Obrazy $8\times8$ ($269$ testowych): MSE i średni współczynnik $r$ obrazu bez korekty i po korekcie w wariantach Z, Z16 i O; MSE obrazu bez korekty po rzutowaniu na $[0,1]$, $r$ bez rzutowania; wariant O zna oryginał i służy tylko porównaniu z pracami źródłowymi; $^{*}$poziom komórki realistycznej; param.\ $\times k$: model parametryczny o $k$-krotnych medianach migawki ibm\_fez.
+\caption[Odtworzenie korekty: obrazy $8\times8$]{Obrazy $8\times8$ ($269$ testowych): MSE i średni współczynnik $r$ obrazu bez korekty i po korekcie w wariantach Z, Z16 (funkcja PDU wyznaczona z $16$ serii kalibracyjnych zamiast jednej) i O; MSE obrazu bez korekty po rzutowaniu na $[0,1]$, $r$ bez rzutowania; wariant O zna oryginał i służy tylko porównaniu z pracami źródłowymi; $^{*}$poziom komórki realistycznej; param.\ $\times k$: model parametryczny o $k$-krotnych medianach migawki ibm\_fez.
 Opracowanie własne.}
 \label{tab:pdui:app:x2a8}
 \footnotesize
@@ -89,7 +206,7 @@ dokładne & bez szumu & 0 & 0 & 0 & 0 & 1,00 & 1,00 & 1,00 & 1,00 \\
 \end{tabular}
 \end{table}
 
-\begin{table}[!tb]
+\begin{table}[!htbp]
 \centering
 \caption[Odtworzenie korekty: obrazy $16\times16$]{Obrazy $16\times16$ ($300$ testowych), oznaczenia jak w tabeli~\ref{tab:pdui:app:x2a8}.
 Opracowanie własne.}
@@ -129,18 +246,9 @@ dokładne & bez szumu & 0 & 0 & 0 & 0 & 1,00 & 1,00 & 1,00 & 1,00 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Porównanie z kompresją stratną.}
-Kryterium zapisane przed obliczeniami ocenia komórkę na A, gdy dolna granica $95$-procentowego przedziału ufności równoważnej jakości JPEG wynosi co najmniej $50$, na B, gdy równoważna jakość wynosi co najmniej $10$, a MSE jest mniejszy niż dla obrazu stałego równego średniej zbioru uczącego (0,142 dla $8\times8$ i 0,074 dla $16\times16$), i na C w pozostałych przypadkach; o werdykcie rozstrzygają wyłącznie komórki realistyczne.
-% ŹRÓDŁO: eksperymenty/kompresja-t2/OPIS.md, sekcja 9 i doprecyzowania U1 i U3; results/baselines.csv, srednia_zbioru_uczacego (klucze b:staly:*); weryfikacja-x7/RAPORT.md, zastrzeżenie Z1 (werdykt zależy od U1, które działa na niekorzyść hipotezy).
-PDU w wariancie~Z ma we wszystkich 16 komórkach ocenę C (A w 0, B w 0), MSE od 28 do 515 razy większy niż kodek o jakości $75$ (w pięciu powtórzeniach losowania od 23 do 538 razy), a dla obrazów $16\times16$ jest gorsza od obrazu stałego (MSE 0,20--0,38).
-% ŹRÓDŁO: comparison.csv, kolumna klasa; comparison_thresholds.csv, q=75; shots_sweep.csv (klucze x7:klasa:*, x7:il75*, x7:mse16).
-Więcej pomiarów nie wystarcza, bo w granicy nieskończonej ich liczby równoważna jakość w komórkach realistycznych wynosi najwyżej 17 dla obrazów $8\times8$ i 3 dla $16\times16$; poziom JPEG $50$ osiąga się tylko bez szumu urządzenia, od około 24\,500 pomiarów dla obrazów $8\times8$ i 133\,000 dla $16\times16$, albo dla obrazów $8\times8$ przy szumie dziesięciokrotnie słabszym od median migawki, od około 543\,000 pomiarów, przy którym jakość $75$ jest nieosiągalna przy dowolnej liczbie pomiarów.
-% ŹRÓDŁO: comparison.csv, pomiary=dokładne, poziomy realistyczne (klucze x7:qex:*); shots_needed.csv, w.14, 214, 39 i 40 (klucze x7:need:*).
-Wariant~O, poza werdyktem, ma równoważną jakość 8--13 dla obrazów $8\times8$ przy $8192$ pomiarach, 34--65 przy $100\,000$ i 9--13 dla $16\times16$ przy $100\,000$; jest to jedynie porównanie z pracami źródłowymi, bo korekta korzysta tu z obrazu, który ma odtworzyć.
-% ŹRÓDŁO: comparison.csv, variant=pdu_oracle, rola=realistyczna (klucze x7:qO:*); weryfikacja-x7/RAPORT.md, punkt 3.
-Tabela~\ref{tab:pdui:app:compression} zestawia wyniki obu eksperymentów dla każdej komórki realistycznej.
+Tabela~\ref{tab:pdui:app:compression} zestawia dla każdej komórki realistycznej wyniki porównania z kompresją JPEG i adaptacji korekty.
 
-\begin{table}[!tb]
+\begin{table}[!htbp]
 \centering
 \caption[Korekta obrazów a kompresja JPEG: komórki realistyczne]{Komórki realistyczne: MSE obrazu bez korekty (po rzutowaniu na $[0,1]$) i po PDU w wariancie Z z jednego losowania pomiarów wraz z ilorazem do MSE kodeka JPEG o jakości $50$ oraz MSE i równoważna jakość JPEG (MSE/$\jpegq$) z pięciu losowań dla PDU w wariancie Z i korekty ważonej (k.\,w.) przy skali fazy $1$ i $\pi$ oraz dla korekty ważonej na czterech fragmentach $8\times8$ przy skali $\pi$.
 Opracowanie własne.}
@@ -176,67 +284,11 @@ $16\times16$ & 8192 & param.\ $\times1$ & 0,83 & 0,38 & 188 & 0,38/${<}1$ & 0,08
 \end{tabular}
 \end{table}
 
-\paragraph{Adaptacje korekty i kodowania.}
-Korekta ważona wyznacza dla każdego piksela średnią rozkładu a posteriori jego intensywności: wiarygodność zliczeń pochodzi z dwuparametrowego modelu odpowiedzi piksela dopasowanego do kalibracji, a rozkład a priori z intensywności obrazów uczących; kalibracji ani obrazów testowych rozkład ten nie wykorzystuje.
-% ŹRÓDŁO: eksperymenty/pdu-adaptacje/OPIS.md, sekcja 5 i U4--U5; pdu_adaptacje/bayes.py, priors.py (README.md X9, sekcja Pliki); weryfikacja-x9/RAPORT.md, punkt 4.
-Według kryteriów zapisanych przed obliczeniami (reguły wyników mieszanych, oznaczanych jako częściowo potwierdzone, są tylko w kodzie eksperymentu) korekta ważona jest lepsza od PDU w 16 komórkach, lecz nie gorsza od obrazu stałego tylko w 9 (H1: częściowo potwierdzona), a jej odmiana z rozkładem a priori osobnym dla każdej pozycji wnosi informację ponad obraz średni pozycji ze zbioru uczącego (MSE 0,074 i 0,048) w 9 komórkach (H2: częściowo potwierdzona) i na fragmentach przy skali $\pi$ osiąga najwyższą w komórkach realistycznych równoważną jakość JPEG, 32 (wariant główny: 31).
-% ŹRÓDŁO: results/hypotheses.json, H1 (bayes_g) i H2 (bayes_p, OPIS.md X9, sekcje 3 i 9); baselines.csv, srednia_pozycji (klucze x9:H1:*, x9:H2*, x9:poz:*); reguły werdyktów mieszanych H1, H2 i H5 są tylko w pdu_adaptacje/hypotheses.py (weryfikacja-x9/RAPORT.md, ustalenie D2); ustalenia B2 i D8 recenzji rozdzial-5-sekcje-5.5.5-5.7.md.
-W 11 z $16$ komórek większość zysku korekty ważonej daje rozkład a priori, na przykład dla obrazów $8\times8$ z migawką ibm\_fez i $8192$ pomiarami zmniejsza ona MSE względem PDU o 42\%, a bez wiedzy o obrazach o 12\%; w pozostałych korekta bez wiedzy o obrazach daje 52--82\% tego zysku.
-% ŹRÓDŁO: part_a.csv, bayes_g i bayes_u wobec pdu, iloraz (pdu - bayes_u) / (pdu - bayes_g) (klucze x9:zysk:*; listy komórek: rozdzial-5.csv); ustalenie D7 recenzji.
-Trzy serie kalibracyjne zamiast jednej dają zysk co najmniej $5\%$ w 14 z $16$ komórek (mediana 8,6\%, H3: potwierdzona), a doliczanie niepewności kalibracji w 4 (mediana 3,1\%, obalona).
-% ŹRÓDŁO: hypotheses.json, H3.czynniki (klucze x9:H3:*); etykieta obalona po poprawce z weryfikacji (weryfikacja-x9/RAPORT.md, ustalenie I1).
-Skala fazy $\pi$ jest dla korekty ważonej lepsza w 13 z $16$ komórek i istotnie gorsza w 2 (H4: obalona), fragmenty $8\times8$ są lepsze od jednego obwodu $16\times16$ we wszystkich 6 komórkach, z krotnością 1,1--5,1 (H6: potwierdzona), a przy kalibracji niedopasowanej natężeniem szumu emulowane pozycje wzorcowe spełniają próg odzysku w 8 z 12 wierszy rozstrzygających (H5: częściowo potwierdzona).
-% ŹRÓDŁO: hypotheses.json, H4, H5 (grupa sila_ogolna) i H6 (klucze x9:H4:*, x9:H5:*, x9:H6:*); reguły werdyktów mieszanych H1 i H5 są tylko w kodzie (weryfikacja-x9/RAPORT.md, ustalenie D2).
-Obszar $95$-procentowy podawany przez korektę ważoną obejmuje przy skali $1$ tylko 76--94\% wartości prawdziwych, więc nie jest wiarygodną miarą błędu.
-% ŹRÓDŁO: part_a.csv, bayes_g, trafnosc_95 (klucz x9:traf1).
-
-\paragraph{Okno faz.}
-Dwie symulacje kodowały jasność $p_j$ fazą $a+(b-a)\,p_j$ z okna $[a,b]\subseteq[0,\pi]$ o końcach w wielokrotnościach $\pi/8$ ($28$ okien dla $8\times8$, $15$ dla $16\times16$), korygowały odczyt w wariancie~Z z tablicą o $17$ węzłach $k\pi/16$, a okno wybierały z błędu całej procedury korekty przewidzianego na podstawie prążka interferencyjnego dopasowanego do tablicy (przy różnicy poniżej $1\%$ okno szersze), przy wagach jasności jednostajnych albo z podziału uczącego.
-% ŹRÓDŁO: eksperymenty/okno-faz/okno_faz/config.py (UNIT = pi/8, MIN_WIDTH, N_KNOTS = 17, KNOT_STEP = pi/16); results/okna.csv, czesc=A, orientacja=rosnąca: 28 okien (8x8) i 15 (16x16), końce w wielokrotnościach pi/8; reguła wyboru (W-kal: wagi jednostajne; W-kal-G: histogram jasności podziału uczącego): OPIS.md X13, sekcje 5 i 11; sprawdzenie: eksperymenty/_build/PHD-TS-152/a/sprawdz_liczby.py.
-Pierwsza objęła zbiory i $16$ komórek realistycznych z podrozdziału~\ref{subsec:pdui:results:variants} w $5$ losowaniach; według jej kryteriów sprzed obliczeń (hipotezy H1--H6 tej symulacji) wybór z wagami jednostajnymi był (liczby komórek: lepszy, gorszy, bez różnicy) wobec skali $\pi$: $4$, $3$, $9$ (w $8$ bez różnicy wybór dawał zawsze $[0,\pi]$, a w $2$ gorszych inne okno tylko raz na $5$ losowań), a wobec skali $1$: $16$, $0$, $0$ (H1 obalona).
-% ŹRÓDŁO: eksperymenty/okno-faz/results/hypotheses.json, powtorzenia (5), hipotezy.H1 (wobec_S-pi 4/3/9, wobec_S-1 16/0/0, werdykt obalona); porownania.csv, rodzina=H1, odniesienie=S-pi, kolumny klasa, okno, okno_odniesienia (8 z 9 „bez różnicy” z oknem o0-8 w każdym powtórzeniu; „gorszy”: 8x8 param_x1 8192 i nairobi_idle 8192 z oknem „o0-8×4 o0-7×1”, 8x8 fez 8192 z oknem o0-7 we wszystkich); WYNIKI.md, X13, zasada (e).
-Wobec jednego okna na rozmiar obrazu, dobranego na obrazach walidacyjnych, wynik to $3$ (wszystkie z oknem $[0,\pi]$), $11$, $2$ (H3), wobec wyboru z tablicy o przestawionych wierszach $16$, $0$, $0$ (H4 potwierdzona: tablica niesie informację o oknie), a przy stałym przesunięciu fazy kubitu pomocniczego o $\pi/8$, nieznanym przy wyborze okna ($8$ komórek dwóch poziomów szumu), wobec tego jednego okna $7$, $1$, $0$ (H6); od okna dobranego dla komórki na obrazach walidacyjnych (wymaga ich zmierzenia w każdym oknie siatki) wybór był gorszy o ponad $10\%$ w $9$ komórkach (H2 obalona).
-% ŹRÓDŁO: porownania.csv, rodziny H3 (W-kal wobec W-wsp; okno o0-8 w trzech komórkach „lepszy”), H4 (W-perm), H6 (część C, W-wsp), H2 (W-wal, iloraz_ci_lo > 1,10 w 9); hypotheses.json, H2 (dolna_granica_powyzej_1.10 = 9, werdykt obalona), H3 (3/11/2), H4 (werdykt potwierdzona), H6 (7/1/0); WYNIKI.md, X13, zasady (c) i (d).
-Okno wybrane z tablicy innego poziomu szumu było od wybranego z własnej najwyżej o $10\%$ gorsze w $18$ z $22$ par, dokładnie na progu (H5a potwierdzona), lecz w $12$ z nich było to samo okno, a w $4$ parach spoza progu, wszystkich przy $100\,000$ pomiarów, iloraz wynosi $1{,}17$--$1{,}93$; z tablicą korekty także z innego poziomu wynik wobec skali $\pi$ to $3$, $9$, $10$ (H5b obalona).
-% ŹRÓDŁO: hypotheses.json, H5a (gorna_granica_najwyzej_1.10 = 18 z 22, próg 18 w OPIS.md X13, sekcja 10; werdykt potwierdzona) i H5b (3/9/10, obalona); porownania.csv, rodzina H5a: 12 par z okno = okno_odniesienia i ilorazem 1; 4 pary z iloraz_ci_hi > 1,10, pomiary 100000, iloraz 1,17--1,93.
-Bez kryteriów sprzed obliczeń obserwowano: wybór z wagami z podziału uczącego wobec skali $\pi$: $12$, $2$, $2$ (obie komórki z wynikiem gorszym są wrażliwe na konwencję opisaną niżej; z tolerancją $14$, $0$, $2$); przy skali $\pi$ odczyt z obu wyników kubitu pomocniczego lepszy od odczytu z $\ket{j0}$ w $15$ komórkach (mediana ilorazu $0{,}89$) i korektę ważoną lepszą od PDU w $16$ (mediana $0{,}56$); okno dobrane na obrazach walidacyjnych z korektą ważoną dało dla $8\times8$, migawki ibm\_fez i $100\,000$ pomiarów MSE $0{,}0029$ wobec $0{,}0036$ kodeka JPEG o jakości $50$ ($\jpegq=56$).
-% ŹRÓDŁO: porownania.csv, rodziny W-kal-G (wobec S-pi: 12/2/2), odczyt-ratio (S-pi/ratio wobec S-pi: 15 lepszy, mediana ilorazu z 16 komórek 0,886), czesc-F (S-pi/bayes wobec S-pi: 16 lepszy, mediana 0,559); warianty.csv, wariant W-wal/bayes, 8x8, fez, 100000: mse 0,00286, q_eq_jpeg 56 (w pozostałych 15 komórkach q_eq_jpeg najwyżej 46); eksperymenty/kompresja-t2/results/jpeg_curve.csv, 8x8, test, q=50: mse 0,00364 (iloraz 0,79); WYNIKI.md, X13, zasada (h).
-% PHD-TS-153 (recenzja, 2026-12-09): poprawiono zdanie o wagach jasności cyfr (strata liczona wobec wyboru z wagami własnymi: porownania.csv X14, rodzina O3, odniesienie W-kal-G, 9 z 10 FN, iloraz do 1,4948, i 4 z 16 F, do 1,0829; wobec skali pi byłoby 4 z 10 i 2 albo 0 z 16); dopisano wynik 14, 0, 2 z tolerancją (okno-faz-potwierdzenie/results/k1.json, T.klasy_W-kal-G_do_S-pi), opis reguły (OPIS.md X13, sekcja 5 i U1), koszt okna z walidacji (OPIS.md X13, 5.6), zakres konwencji (WYNIKI.md, X14, zasada f) i podział akapitu na dwa.
-
-Gdy odczyt fazy wynosi dokładnie $0$ albo $\pi$, a charakterystyka piksela ma tam odcinek stały, odwrócenie takiego odczytu skrajnego (nasyconego) wymaga konwencji: punkt charakterystyki uznaje się za równy odczytowi co do bitu, jak w pierwszej symulacji i w podrozdziałach~\ref{subsec:pdui:results:variants} i~\ref{subsec:pdui:results:compression} (tamtych liczb w drugiej konwencji nie przeliczano), albo z tolerancją $10^{-9}$.
-% ŹRÓDŁO: eksperymenty/okno-faz/OPIS.md, punkty U9 i U13 (funkcja odwracająca X2a zwraca środek odcinka stałego tylko dla punktów równych odczytowi co do bitu); eksperymenty/okno-faz-potwierdzenie/results/hypotheses.json, tolerancja_konwencji_T (1e-09), konwencje B i T; WYNIKI.md, X13, zasada (f).
-Druga symulacja sprawdziła wybór z wagami z podziału uczącego bez zmian, w obu konwencjach (wniosek obowiązuje tylko wtedy, gdy jest w obu taki sam), w $36$ komórkach i $20$ losowaniach, na $2000$ obrazach z części testowej Fashion-MNIST~\cite{xiao_fashion_2017} ($8\times8$ i $16\times16$, podział $1400/300/300$), ich negatywach $8\times8$ i, opisowo, $520$ fragmentach $8\times8$ dwóch fotografii z pakietu scikit-learn; zysk praktyczny oznacza, że górna granica $95$-procentowego przedziału ufności ilorazu MSE do skali $\pi$ leży poniżej $0{,}98$, a strata praktyczna, że dolna przekracza $1{,}02$.
-% ŹRÓDŁO: eksperymenty/okno-faz-potwierdzenie/results/hypotheses.json, powtorzenia (20 dla F, FN, P), werdykty.*.wniosek (B, T, eksperymentu); porownania.csv, rodzina G1: 16 + 10 + 10 = 36 komórek; data/zbiory/jasnosc.json, F_8x8 (obrazow_uczacych 1400, obrazow_walidacyjnych 300, obrazow_testowych 300) i P_8x8 (razem 520); źródła zbiorów i progi zysku i straty: OPIS.md X14, sekcje 2, 3 i 10 (okno_potw/config.py: ZYSK = 0,98, STRATA = 1,02).
-Dla negatywów zysk był w $9$ z $10$ komórek (iloraz $0{,}447$--$0{,}869$ przy równości co do bitu, w dziesiątej $1{,}001$), a od okna dobranego na obrazach walidacyjnych wybór był najwyżej o $10\%$ gorszy we wszystkich (w $8$ to samo okno): reguła potwierdzona.
-% ŹRÓDŁO: porownania.csv, zbior=FN, rodzina G1 (B i T: zysk_praktyczny 9, w tym poprawa_10 9, strata 0; iloraz 0,447--0,869 w B, 0,447--0,864 w T; dziesiąta komórka 1,001) i G2 (iloraz_ci_hi najwyżej 1,10 w 10, identyczne 8); hypotheses.json, werdykty.FN (G1, G2 potwierdzone; wniosek „reguła potwierdzona” w B, T i łącznie).
-Dla Fashion-MNIST zysk był w $9$ z $16$ komórek i strata w $1$ przy równości co do bitu, a z tolerancją zysk w $10$ bez straty, więc wniosek zależy od konwencji; rozstrzyga komórka $16\times16$ z migawką ibm\_fez z relaksacją w czasie bezczynności przy $100\,000$ pomiarów (iloraz $1{,}036$ [$1{,}032$; $1{,}041$] albo $0{,}955$ [$0{,}950$; $0{,}960$]), a zysk był w $8$ z $10$ komórek $8\times8$ i tylko w $1$ albo $2$ z $6$ komórek $16\times16$.
-% ŹRÓDŁO: porownania.csv, zbior=F, rodzina G1 (B: zysk 9, strata 1; T: zysk 10, strata 0; 8x8: zysk 8 z 10 w obu; 16x16: B fez 100000, T także fez_idle 100000); hypotheses.json, werdykty.F.wniosek („zależy od konwencji odczytu nasyconego”) i komorki_zalezne_od_konwencji (F 16x16 fez_idle 100000: iloraz_B 1,0364 [1,0319; 1,0408], iloraz_T 0,9555 [0,9504; 0,9604]); WYNIKI.md, X14, zasady (a) i (c).
-We fragmentach fotografii wybór w $6$ komórkach zostawił skalę $\pi$, w $4$ dał zysk, w żadnej straty; z wagami jasności cyfr zamiast własnych był od wyboru z wagami własnymi gorszy o ponad $2\%$ (dolna granica przedziału ilorazu powyżej $1{,}02$) w $9$ z $10$ komórek negatywów (iloraz do $1{,}49$) i w $4$ z $16$ Fashion-MNIST (do $1{,}08$; obserwacja).
-% ŹRÓDŁO: porownania.csv, zbior=P, rodzina G1 (identyczne 6 z oknem odniesienia o0-8, zysk 4, strata 0, w B i T); rodzina O3 (W-kal-G-obcy wobec W-kal-G: strata_praktyczna 9 z 10 dla FN, 4 z 16 dla F, w B i T); WYNIKI.md, X14, zasady (d) i (e).
-Cyfry mają przewagę czerni (jasność $0$ ma $48{,}9\%$ pikseli podziału uczącego $8\times8$ i $71{,}3\%$ dla $16\times16$), obrazy Fashion-MNIST ten sam rodzaj rozkładu jasności (skupienie przy ciemnym końcu skali), a negatywy to inny rozkład jasności tych samych obrazów, nie niezależny zbiór; wszystko to wyniki symulacji.
-% ŹRÓDŁO: eksperymenty/okno-faz-potwierdzenie/data/zbiory/jasnosc.json, X13_8x8.udzial_rowne_0 (0,489) i X13_16x16.udzial_rowne_0 (0,713), pole rodzaj („skupienie przy ciemnym końcu” dla X13 i F, „przy jasnym końcu” dla FN); WYNIKI.md, X13, zasada (a), i X14, zasady (b), (c) i (g).
-
-\paragraph{Widmo obrazu.}
-Obwód ma $74$ bramki CNOT przed transpilacją, a po niej 129 bramek dwukubitowych dla migawki ibm\_fez i 135 dla Nairobi; przy $\phasescale=1$ składowa stała obejmuje średnio 0,87 widma idealnego, a przy $\phasescale=\pi$ 0,23.
-% ŹRÓDŁO: b_parametry.json, cx_logiczne; b_obwody.json, two_qubit_gates; b_b0.csv, udzial_skladowej_stalej (klucze b:cx, b:cz:*, b:dc:*).
+Tabela~\ref{tab:pdui:app:spectrum} podaje ilorazy dla każdej komórki i obu postaci korekty.
 Miara $\respeta$ hipotezy B0 jest ilorazem odległości całkowitej zmienności, czyli połowy sumy modułów różnic prawdopodobieństw, między rozkładem zmierzonym a przewidzianym $\mathbf{A}\mathbf{P}$ i między rozkładem zmierzonym a idealnym $\mathbf{P}$, liczonych z rozkładów dokładnych; $\eta=0$ oznacza, że model kanału klasycznego opisuje cały błąd, a $\eta=1$, że nie przewiduje wyniku lepiej niż widmo idealne.
 % ŹRÓDŁO: eksperymenty/pdu-algorytmy/OPIS.md, punkt 5.3.
-Model ten jest przybliżeniem, bo macierz odpowiedzi opisuje tylko moce czystych częstotliwości, a szum po zakodowaniu obrazu splata także ich amplitudy, szum w trakcie kodowania zaś zależy od samego obrazu; w badanych modelach górny kwartyl $\respeta$ po obrazach wynosi 0,0078--0,026 przy $\phasescale=1$ i 0,032--0,10 przy $\phasescale=\pi$.
-% ŹRÓDŁO: OPIS.md, punkt 5.3 (dwa mechanizmy); b_b0.csv, eta_q75 (klucze b:eta75:*); dla pojedynczych obrazów eta do 0,15 przy s = pi (weryfikacja-x10/b/RAPORT.md, punkt B0).
-Korekta działa także przy złej macierzy odpowiedzi: właściwa częstotliwość wzorca ma prawdopodobieństwo 6,4--63\%, a uwarunkowanie macierzy wynosi 1,9--160, przy czym najgorsze wartości dotyczą migawki Nairobi.
-% ŹRÓDŁO: b_b0.csv, wlasciwy_wynik_wzorca i uwarunkowanie, s=1 (klucze b:wl, b:cond).
-W granicy nieskończonej liczby pomiarów korekta zostawia 0,012--0,20\% MSE widma przy $\phasescale=1$ i 0,89--5,8\% przy $\phasescale=\pi$; macierz o losowo przestawionych kolumnach zwiększa błąd 1,94--18,6 razy, samo usunięcie tła jednostajnego zostawia 6,1--77\% błędu, a wariant znający widmo prawdziwe, poza werdyktami, 0,0037--1,5\%.
-% ŹRÓDŁO: b_b0.csv, iloraz_graniczny_nnls; b_wyniki.csv, hipotezy kontrola i gorna_granica, komórki realistyczne obu skal (klucze b:gran:*, s:k:*).
-Granica ta stanowi przy $8192$ pomiarach 3,3--16\% ($\phasescale=1$) i 15--46\% ($\phasescale=\pi$) MSE po korekcie, więc resztę błędu wyznacza tam głównie szum próbkowania, a przy $100\,000$ pomiarach 24--68\% i 46--91\%: ponad połowę przy $\phasescale=\pi$ w 4 z $5$ komórek, a przy $\phasescale=1$ tylko w 1, dla migawki ibm\_fez z bezczynnością (w pozostałych 24--37\%).
-% ŹRÓDŁO: b_b0.csv, granica_nnls_mse, podzielone przez mse_wariantu (b_wyniki.csv, B1, nieujemność), klucze s:udzial:* i s:udzial:*:n50; uogólnienie z README X10 i z weryfikacja-x10/b/RAPORT.md, punkt 5 (przy większej liczbie pomiarów resztę wyznacza sama metoda) usunięte jako fałszywe dla s = 1 (ustalenie B1 recenzji rozdzial-5-sekcje-5.5.5-5.7.md).
-Bez szumu urządzenia iloraz MSE widma drogi przez transformatę do MSE drogi~2 (przez piksele) wynosi przy $8192$ i $100\,000$ pomiarów 0,091; 0,25 dla $\phasescale=1$ i 0,067; 0,039 dla $\phasescale=\pi$, przy czym PDU w drodze przez piksele zwiększa wtedy błąd widma 6,07 i 1,91 raza przy $\phasescale=1$; przewagę drogi przez transformatę można więc rozbić na część bez szumu i część od szumu albo na część bez korekty i zysk z korekty w każdej drodze, a obie rachuby prowadzą przy $\phasescale=1$ do różnych wniosków o udziale korekty; przy $\phasescale=\pi$ droga przez transformatę jest lepsza zarówno bez szumu urządzenia, jak i bez korekty w obu drogach (iloraz 0,041--0,31), więc oba rozbicia przypisują część przewagi samemu sposobowi pomiaru.
-% ŹRÓDŁO: b_wyniki.csv, kontrola_brak_szumu: nnls / droga2_pdu i droga2_pdu / droga2_surowa (klucze s:B3:ideal:*, s:d2:ideal:*); B3_informacyjne, surowe / droga2_surowa, s=pi (klucz s:B3:surowe:pi); weryfikacja-x10/b/RAPORT.md, punkt 5 (rozbicie przewagi); ustalenie D16 recenzji rozdzial-5-sekcje-5.5.5-5.7.md.
-Kryteria zapisano przed obliczeniami: B1 i B2 są potwierdzone, gdy wariant pomaga we wszystkich komórkach, a obalone, gdy w co najmniej połowie szkodzi albo jest nierozstrzygnięty, B3 obalana jest tylko komórkami, w których szkodzi, a werdykt pojedynczej komórki wynika z $95$-procentowego przedziału ufności średniej geometrycznej ilorazu po $30$ powtórzeniach.
-% ŹRÓDŁO: OPIS.md, punkty 2.3 i 5.4; weryfikacja-x10/b/RAPORT.md, punkt 4 (kryteria w kodzie zgodne z opisem, niezmienione po zapisie).
-Tabela~\ref{tab:pdui:app:spectrum} podaje ilorazy dla każdej komórki i obu postaci korekty; komórka B3 przy $\phasescale=1$, modelu o trzykrotnych medianach i $8192$ pomiarach ma przedział [1,003; 1,31] i przy innym losowaniu mogłaby wypaść jako nierozstrzygnięta.
-% ŹRÓDŁO: b_wyniki.csv, w.212 (klucz s:B3:x3:ci); weryfikacja-x10/b/RAPORT.md, punkt 2.
 
-\begin{table}[!tb]
+\begin{table}[!htbp]
 \centering
 \caption[Widmo obrazu fazowego: komórki realistyczne]{Widmo mocy obrazu fazowego w komórkach realistycznych: mediana $\respeta$ po obrazach i iloraz MSE widma dla hipotez B1 (po korekcie do przed), B2 (do widma średniego zbioru uczącego) i B3 (droga 1 do drogi 2), w postaci bez wartości ujemnych (nnls) i z odwróceniem macierzy (odwr); $^{\uparrow}$wariant szkodzi, $^{\circ}$wynik nierozstrzygnięty, pozostałe pomagają.
 Opracowanie własne.}
@@ -274,9 +326,69 @@ $\pi$ & param.\ $\times1$ & 8192 & 0,060 & 0,030 & 0,032 & 0,057 & 0,060 & 0,019
 \end{tabular}
 \end{table}
 
-\paragraph{Czego symulacja nie obejmuje.}
-Szum jest stały w czasie, więc zmian szumu w czasie nie badano, a niedopasowanie kalibracji do szumu pomiaru tylko w emulacji (H5); modele migawek mogą zaniżać błąd urządzeń i pomijają błędy koherentne, przesłuch i dryf.
-Obrazy są małe: obraz $8\times8$ jest jednym blokiem JPEG, a $16\times16$ czterema, nagłówek pliku przewyższa rozmiar danych, więc porównanie dotyczy zniekształcenia przy danym poziomie jakości, a nie stopnia kompresji; zbadano jeden kodek.
+Tabela~\ref{tab:pdui:app:spectrum:miary} zbiera miary pomocnicze widma w komórkach realistycznych.
+
+\begin{table}[!htbp]
+\centering
+\caption[Widmo obrazu fazowego: miary pomocnicze]{Widmo mocy obrazu fazowego w komórkach realistycznych: miary pomocnicze do hipotez B0--B3 w postaci korekty bez wartości ujemnych; wiersze bez podziału na skale fazy dotyczą obu skal łącznie.
+Opracowanie własne.}
+\label{tab:pdui:app:spectrum:miary}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{9.6cm}cc@{}}
+\toprule
+\textbf{Miara} & $\phasescale=1$ & $\phasescale=\pi$ \\
+\midrule
+Udział składowej stałej w widmie idealnym, średnio & 0,87 & 0,23 \\
+Górny kwartyl $\respeta$ po obrazach & 0,0078--0,026 & 0,032--0,10 \\
+MSE widma po korekcie w granicy nieskończonej liczby pomiarów, \% MSE bez korekty & 0,012--0,20 & 0,89--5,8 \\
+Udział tej granicy w MSE po korekcie, $8192$ pomiary, \% & 3,3--16 & 15--46 \\
+Udział tej granicy w MSE po korekcie, $100\,000$ pomiarów, \% & 24--68 & 46--91 \\
+Komórki z $5$, w których granica stanowi ponad połowę MSE po korekcie, $100\,000$ pomiarów & 1$^{a}$ & 4 \\
+\addlinespace
+Prawdopodobieństwo właściwej częstotliwości wzorca, \% & \multicolumn{2}{c}{6,4--63$^{b}$} \\
+Uwarunkowanie macierzy odpowiedzi & \multicolumn{2}{c}{1,9--160$^{b}$} \\
+Macierz o losowo przestawionych kolumnach: krotność wzrostu błędu & \multicolumn{2}{c}{1,94--18,6} \\
+Samo usunięcie tła jednostajnego: pozostały błąd, \% & \multicolumn{2}{c}{6,1--77} \\
+Wariant znający widmo prawdziwe, poza werdyktami: pozostały błąd, \% & \multicolumn{2}{c}{0,0037--1,5} \\
+\bottomrule
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{13.4cm}@{}}{$^{a}$Migawka ibm\_fez z bezczynnością; w pozostałych 24--37\%. $^{b}$Korekta działa także przy złej macierzy odpowiedzi; najgorsze wartości dotyczą migawki Nairobi.} \\
+\end{tabular}
+\end{table}
+% ŹRÓDŁO: b_b0.csv, udzial_skladowej_stalej (klucze b:dc:*); b_b0.csv, eta_q75 (klucze b:eta75:*); dla pojedynczych obrazów eta do 0,15 przy s = pi (weryfikacja-x10/b/RAPORT.md, punkt B0).
+% ŹRÓDŁO: b_b0.csv, iloraz_graniczny_nnls (klucze b:gran:*); b_b0.csv, granica_nnls_mse, podzielone przez mse_wariantu (b_wyniki.csv, B1, nieujemność), klucze s:udzial:* i s:udzial:*:n50; uogólnienie z README X10 i z weryfikacja-x10/b/RAPORT.md, punkt 5 (przy większej liczbie pomiarów resztę wyznacza sama metoda) usunięte jako fałszywe dla s = 1 (ustalenie B1 recenzji rozdzial-5-sekcje-5.5.5-5.7.md).
+% ŹRÓDŁO: b_b0.csv, wlasciwy_wynik_wzorca i uwarunkowanie, s=1, wartości jednakowe dla obu skal (klucze b:wl, b:cond; zdanie „Korekta działa także przy złej macierzy odpowiedzi” w przypisie b ze starej wersji sekcji, przywrócone po recenzji r3, ustalenie B9-4; opiera się na werdyktach B1 w tabeli tab:pdui:app:werdykty); b_wyniki.csv, hipotezy kontrola i gorna_granica, komórki realistyczne obu skal (klucze s:k:*).
+
+\paragraph{Zastrzeżenia.}
+\begin{itemize}
+\item Szum jest stały w czasie i pozbawiony błędów koherentnych, przesłuchu i dryfu, więc zmian szumu w czasie nie badano, a niedopasowanie kalibracji do szumu pomiaru tylko w emulacji (H5); modele migawek mogą zaniżać błąd urządzeń.
+\item Obrazy są małe: obraz $8\times8$ jest jednym blokiem JPEG, a $16\times16$ czterema, nagłówek pliku przewyższa rozmiar danych, więc porównanie dotyczy zniekształcenia przy danym poziomie jakości, a nie stopnia kompresji; zbadano jeden kodek.
+\item Wariant~O, poza werdyktem, ma równoważną jakość 8--13 dla obrazów $8\times8$ przy $8192$ pomiarach, 34--65 przy $100\,000$ i 9--13 dla $16\times16$ przy $100\,000$; jest to jedynie porównanie z pracami źródłowymi, bo korekta korzysta tu z obrazu, który ma odtworzyć.
+% ŹRÓDŁO: comparison.csv, variant=pdu_oracle, rola=realistyczna (klucze x7:qO:*); weryfikacja-x7/RAPORT.md, punkt 3.
+\item Wszystkie obrazy komórki koryguje ta sama funkcja PDU z jednej serii kalibracyjnej, a obrazy i kalibrację zmierzono w jednym losowaniu, więc test Wilcoxona ujmuje tylko zmienność między obrazami, a nie między losowaniami.
+W pięciu losowaniach odniesieniem jest $r$ bez korekty z pierwszego losowania (dla pozostałych zapisano je tylko po rzutowaniu), a w komórce $16\times16$ z migawką ibm\_fez z listy w tabeli~\ref{tab:pdui:app:werdykty} różnica przeciwnego znaku nie przekracza 0,003.
+% ŹRÓDŁO: eksperymenty/pdu-adaptacje/results/parts_a/part_<R>x<R>__<poziom>.npz, r__pdu (średnia po obrazach dla każdego z 5 powtórzeń; powtórzenie 0 równe X2a, kontrola w skrypcie liczby.py), wobec r bez korekty z dataset_<R>x<R>_shots<N>.npz (klucz t:x9r:mix:margin).
+\item Spadek $r$ po korekcie wynika ze skończonej liczby pomiarów, w tym z szumu próbkowania jednej serii kalibracyjnej (akapit~\ref{par:pdui:procedure}); jego mechanizmu przy danej liczbie pomiarów nie badano.
+% ŹRÓDŁO: dataset_<R>x<R>_exact.npz, średnie r (klucze t:x2a:exact:*); wcześniejsze wyjaśnienie (wzmacnianie szumu próbkowania przy odwracaniu charakterystyki piksela) usunięte jako niesprawdzone (ustalenie I2 recenzji: wspólne dla wszystkich pikseli przekształcenie afiniczne nie zmienia r).
+\item Reguły wyników mieszanych w adaptacjach korekty, oznaczanych jako częściowo potwierdzone, są tylko w kodzie eksperymentu.
+% ŹRÓDŁO: reguły werdyktów mieszanych H1, H2 i H5 są tylko w pdu_adaptacje/hypotheses.py (weryfikacja-x9/RAPORT.md, ustalenie D2).
+\item Rozkład a priori korekty ważonej pochodzi z intensywności obrazów uczących, a nie z kalibracji ani z obrazów testowych.
+% ŹRÓDŁO: eksperymenty/pdu-adaptacje/OPIS.md, sekcja 5 i U4--U5; pdu_adaptacje/bayes.py, priors.py (README.md X9, sekcja Pliki); weryfikacja-x9/RAPORT.md, punkt 4.
 Korekta ważona korzysta ze zbioru uczącego złożonego z cyfr o dużym kontraście, dla których rozkład jasności jest szczególnie informatywny, a skala fazy $\pi$ i fragmenty zmieniają kodowanie i nie mają odpowiednika w pracach źródłowych; fragmenty wymagają czterech obwodów zamiast jednego.
-Część B obejmuje tylko obrazy $8\times8$, a droga przez piksele używa PDU w wariancie~Z, bez adaptacji opisanych wyżej; jej wynik przy najsilniejszym szumie zależy o kilka procent od sposobu odwracania charakterystyki piksela.
+\item W pierwszej symulacji okna faz w $8$ komórkach bez różnicy wobec skali $\pi$ wybór dawał zawsze $[0,\pi]$, a w $2$ komórkach z wynikiem gorszym inne okno tylko raz na $5$ losowań.
+W hipotezie H5a tej symulacji $18$ z $22$ par to wynik dokładnie na progu, a w $12$ z nich było to samo okno.
+% ŹRÓDŁO: eksperymenty/okno-faz/results/porownania.csv, rodzina=H1, odniesienie=S-pi (okna w komórkach bez różnicy i gorszych) i rodzina H5a (12 par z okno = okno_odniesienia); hypotheses.json, H5a (próg 18 w OPIS.md X13, sekcja 10); pełne komentarze pod tabelą werdyktów; WYNIKI.md, X13, zasady (d) i (e).
+\item Gdy odczyt fazy wynosi dokładnie $0$ albo $\pi$, a charakterystyka piksela ma tam odcinek stały, odwrócenie takiego odczytu skrajnego (nasyconego) wymaga konwencji: punkt charakterystyki uznaje się za równy odczytowi co do bitu, jak w pierwszej symulacji i w podrozdziałach~\ref{subsec:pdui:results:variants} i~\ref{subsec:pdui:results:compression} (tamtych liczb w drugiej konwencji nie przeliczano), albo z tolerancją $10^{-9}$.
+% ŹRÓDŁO: eksperymenty/okno-faz/OPIS.md, punkty U9 i U13 (funkcja odwracająca X2a zwraca środek odcinka stałego tylko dla punktów równych odczytowi co do bitu); eksperymenty/okno-faz-potwierdzenie/results/hypotheses.json, tolerancja_konwencji_T (1e-09), konwencje B i T; WYNIKI.md, X13, zasada (f).
+\item W drugiej symulacji okna faz wniosek dla Fashion-MNIST rozstrzyga komórka $16\times16$ z migawką ibm\_fez z relaksacją w czasie bezczynności przy $100\,000$ pomiarów (iloraz $1{,}036$ [$1{,}032$; $1{,}041$] przy równości co do bitu albo $0{,}955$ [$0{,}950$; $0{,}960$] z tolerancją).
+% ŹRÓDŁO: eksperymenty/okno-faz-potwierdzenie/results/hypotheses.json, komorki_zalezne_od_konwencji (F 16x16 fez_idle 100000: iloraz_B 1,0364 [1,0319; 1,0408], iloraz_T 0,9555 [0,9504; 0,9604]); WYNIKI.md, X14, zasady (a) i (c).
+\item Cyfry mają przewagę czerni (jasność $0$ ma $48{,}9\%$ pikseli podziału uczącego $8\times8$ i $71{,}3\%$ dla $16\times16$), obrazy Fashion-MNIST ten sam rodzaj rozkładu jasności (skupienie przy ciemnym końcu skali), a negatywy to inny rozkład jasności tych samych obrazów, nie niezależny zbiór; wszystko to wyniki symulacji.
+% ŹRÓDŁO: eksperymenty/okno-faz-potwierdzenie/data/zbiory/jasnosc.json, X13_8x8.udzial_rowne_0 (0,489) i X13_16x16.udzial_rowne_0 (0,713), pole rodzaj („skupienie przy ciemnym końcu” dla X13 i F, „przy jasnym końcu” dla FN); WYNIKI.md, X13, zasada (a), i X14, zasady (b), (c) i (g).
+\item Przewagę drogi przez transformatę można rozbić na część bez szumu i od szumu albo na część bez korekty i zysk z korekty w każdej drodze; przy $\phasescale=1$ obie rachuby prowadzą do różnych wniosków o udziale korekty, a przy $\phasescale=\pi$ obie przypisują część przewagi samemu sposobowi pomiaru.
+% ŹRÓDŁO: weryfikacja-x10/b/RAPORT.md, punkt 5 (rozbicie przewagi); ustalenie D16 recenzji rozdzial-5-sekcje-5.5.5-5.7.md.
+Komórka B3 przy $\phasescale=1$, modelu o trzykrotnych medianach i $8192$ pomiarach ma przedział [1,003; 1,31] i przy innym losowaniu mogłaby wypaść jako nierozstrzygnięta.
+% ŹRÓDŁO: b_wyniki.csv, w.212 (klucz s:B3:x3:ci); weryfikacja-x10/b/RAPORT.md, punkt 2.
+\item Model $\mathbf{A}\mathbf{P}$ hipotezy B0 jest przybliżeniem, bo macierz odpowiedzi opisuje tylko moce czystych częstotliwości, a szum po zakodowaniu obrazu splata także ich amplitudy, szum w trakcie kodowania zaś zależy od samego obrazu (górny kwartyl $\respeta$ w tabeli~\ref{tab:pdui:app:spectrum:miary}).
+% ŹRÓDŁO: eksperymenty/pdu-algorytmy/OPIS.md, punkt 5.3 (dwa mechanizmy).
+Porównanie widma obejmuje tylko obrazy $8\times8$, a droga przez piksele używa PDU w wariancie~Z, bez adaptacji opisanych wyżej; jej wynik przy najsilniejszym szumie zależy o kilka procent od sposobu odwracania charakterystyki piksela.
 % ŹRÓDŁO: README.md X7, sekcja Ograniczenia; README.md X9, sekcja Ograniczenia; README.md X10, sekcja Ograniczenia (część B); weryfikacja-x10/b/RAPORT.md, zastrzeżenie 4 i punkt Droga 2 (wariant Z, bez dostępu do oryginału); README.md X2a o migawkach (uwaga z innych badań autora, bez danych liczbowych); ustalenia D9, D10 i D11 recenzji rozdzial-5-sekcje-5.5.5-5.7.md.
+\end{itemize}

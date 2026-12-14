@@ -1,29 +1,31 @@
 % !TeX root = ./../main.tex
 
 \chapter{Wyniki uzupełniające}\label{appendix:results}
+% PHD-TS-158 i PHD-TS-160 (2026-12-13): skład dodatku B -- tabele i rysunki mogą dzielić stronę z tekstem, bez wymuszonych nowych stron między sekcjami.
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.85}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.85}\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}
+\raggedbottom
+\makeatletter
+\newcommand{\dodatek@czekaja}{\begingroup\let\@elt\relax\edef\@tempa{\@deferlist}\ifx\@tempa\@empty\endgroup\expandafter\@gobble\else\endgroup\expandafter\@firstofone\fi}
+\newcommand{\dodatekbariera}{\par\dodatek@czekaja{\newpage\dodatek@czekaja{\clearpage}}}
+\makeatother
 
 \agentinfo{
-Tabele i rysunki, które nie mieszczą się w rozdziałach głównych: pełne tabele MSE dla poszczególnych urządzeń, dodatkowe przykłady obrazów przed korektą i po korekcie, krzywe uczenia sieci.
-Stan po przeglądzie struktury w zadaniu PHD-TS-52 (2026-11-27): dodatek ma jedną sekcję, app:results:pdu (rozdział 4), poprawioną po recenzji w zadaniu PHD-TS-91; jej treści w zadaniu PHD-TS-52 nie zmieniano.
-Układ docelowy: jedna sekcja na rozdział, w kolejności rozdziałów, z etykietami app:results:pdu, app:results:pdu-images (rozdział 5), app:results:dl (rozdział 6), app:results:le (rozdział 7), app:results:cls (rozdział 8); etykiety tabel i rysunków według wzoru tab:pdu:app:nazwa, czyli tab:le:app:nazwa i tab:cls:app:nazwa.
-Sekcje dla rozdziałów 5 i 6 czekają na te rozdziały (pełne tabele MSE urządzeń, przykłady obrazów, krzywe uczenia sieci z pierwotnego konspektu).
-Brakuje sekcji dla rozdziałów 7 i 8; niczego do nich nie przeniesiono, bo o przeniesieniu decyduje autor (skracanie tych rozdziałów czeka na jego sygnał).
-Kandydaci z rozdziału 7 zapisani w jego konspektach i zadaniach \agentref{chapters/learned_encoding.tex}: (a) tabela wyników wszystkich wariantów korekty kalibracyjnej z podrozdziału 7.4.4 (H1 łącznie i bez dwóch najsłabszych łańcuchów, kontrola syntetyczna, H2 zadanie bazowe i powtórny pomiar, symulator: błąd względem obrazu wejściowego i względem rekonstrukcji bezszumowej), której jeszcze nie ma i którą trzeba zbudować z plików eksperymentów \agentref{eksperymenty/pdu-ibm-fez/autoenkoder/README.md} \agentref{eksperymenty/krzywe-degradacji/autoenkoder/README.md}; (b) tabela tab:le:data (dane, podział i trening), jeśli nie zostanie połączona z tab:le:configs; (c) galeria rekonstrukcji fig:le:gallery, wstrzymana do zgody autora na reprodukcję kafli lotniczych; (d) szczegóły metodyki pominięte dla objętości, wypisane w konspekcie podrozdziału 7.3 (próby doboru hiperparametrów, siatka bliźniaka, plan zadań H1 i H2).
-Kandydaci z rozdziału 8 zapisani w jego konspekcie \agentref{chapters/classification.tex}: (a) tabela tab:cls:models (około 0,4 strony); (b) tabela tab:cls:hw-results (około 0,4 strony); (c) tabela tab:cls:pdu-recovery (około 0,27 strony) i analiza uzupełniająca modelu M1; (d) pełne tabele eksperymentu porównawczego z plików \agentref{eksperymenty/trening-w-szumie/wyniki/tabela.md} \agentref{eksperymenty/trening-w-szumie/gleboka/wyniki/tabela.md}, jeśli podrozdział 8.4.3 ma zostać skrócony; (e) opis kalibracji stanami GHZ z wiernościami dla 2--7 kubitów.
-Przy przenoszeniu tabeli zmienić w rozdziale odwołania na postać stosowaną w rozdziale 4 (słowo dodatek i numer tabeli albo strona) i zachować komentarze źródłowe przy liczbach.
+Dodatek B: tabele i rysunki uzupełniające rozdziały 2 i 4--8; kolejność sekcji wyznaczają wiersze input w tym pliku (jedna albo kilka sekcji na rozdział).
+Wzorzec krótki (PHD-TS-160, 2026-12-13, uwaga autora o dodatkach; pilotaż PHD-TS-158): sekcja ma krótki wstęp, akapity Werdykty (tabela werdyktów), Zestawienia, Wyniki szczegółowe (tabele z najwyżej dwoma zdaniami), Analizy eksploracyjne tylko w sekcjach app:results:pdu5 i app:results:dl (zdania zostawione decyzjami autora, nie zmieniać) oraz Zastrzeżenia (lista); opis protokołu, kontrole i historia zbiorów są w katalogach eksperymentów, nie w rozprawie.
+Żadnego werdyktu, wyniku niekorzystnego ani zastrzeżenia nie usuwać; w tabelach werdyktów nagłówki Hipoteza albo wynik (w sekcjach bez hipotez Porównanie), Kryterium, Wynik, Werdykt, a słowo opisowo oznacza brak kryterium sprzed obliczeń.
+Skład (blok na początku pliku): tabele z parametrem [!htbp], bez wymuszonej nowej strony między sekcjami; przed każdym input poza pierwszym stoi dodatekbariera, która wypuszcza zaległe tabele przed następną sekcją.
+Sekcje generowane (pdu3, pdu4, x11, pdui, repr, dl, x15, cls_x3) zmieniać tylko w szablonach i skryptach z katalogu eksperymenty/weryfikacja-liczb, zawsze z jawnym katalogiem wyjściowym.
+Wykazy usunięć i recenzje: eksperymenty/_build/PHD-TS-160/ORKIESTRATOR.md, eksperymenty/recenzje/dodatek-b-wzorzec-krotki-r1.md do -r4.md.
 Parametry urządzeń i symulatorów, wersje bibliotek i dostępność danych należą do dodatku o środowisku \agentref{chapters/appendix_experiments.tex}, a nie tutaj.
-Numeracja: do czasu poprawki włączenia dodatków w pliku main.tex (opis w komentarzu do zadania PHD-TS-52) sekcja tego dodatku ma numer .1, a jego tabele i rysunki numery bez litery dodatku.
-Zadanie PHD-TS-142 (2026-12-07): dodano tekst wprowadzający do dodatku (zawartość, przyporządkowanie sekcji rozdziałom, odczyt werdyktów i zapisu z ukośnikami); opis układu w wierszach wyżej jest nieaktualny, obowiązuje kolejność wierszy input w tym pliku.
-Zadanie PHD-TS-148 (2026-12-09): po sekcji app:results:dl włączono generowaną sekcję app:results:x15 (korekta po operacji na zakodowanym obrazie, do akapitu par:dl:operation w rozdziale 6) i dopisano ją w zdaniu o przyporządkowaniu sekcji rozdziałom.
 }
 
-Dodatek zawiera tabele i rysunki uzupełniające rozdziały~\ref{chapter:theoretical_background} i~\ref{chapter:pdu}--\ref{chapter:classification}: wyniki szczegółowe, opis danych pierwotnych i rozbieżności między źródłami, a dla eksperymentów symulacyjnych także kryteria hipotez, kontrole i ograniczenia.
+Dodatek zawiera tabele i rysunki uzupełniające rozdziały~\ref{chapter:theoretical_background} i~\ref{chapter:pdu}--\ref{chapter:classification}: wyniki szczegółowe, opis danych pierwotnych i rozbieżności między źródłami, a dla eksperymentów symulacyjnych i analiz zapisanych danych także werdykty hipotez i zastrzeżenia.
 Sekcje następują w kolejności rozdziałów: sekcja~\ref{app:results:tb} dotyczy rozdziału~\ref{chapter:theoretical_background}, sekcje \ref{app:results:pdu}--\ref{app:results:x11} rozdziału~\ref{chapter:pdu}, sekcje \ref{app:results:pdui:src}--\ref{app:results:repr} rozdziału~\ref{chapter:pdu_images}, sekcje \ref{app:results:dl} i~\ref{app:results:x15} rozdziału~\ref{chapter:dl_error_reduction}, sekcja~\ref{app:results:le} rozdziału~\ref{chapter:learned_encoding}, a sekcje \ref{app:results:cls} i~\ref{app:results:cls:x3} rozdziału~\ref{chapter:classification}.
+Sekcje o eksperymentach mają wspólną budowę: krótki wstęp, tabela werdyktów, tabele wyników szczegółowych i zastrzeżenia; słowo \emph{opisowo} oznacza w nich wynik, dla którego nie ustalono kryterium przed obliczeniami.
 Werdykty pojedynczych porównań (na przykład \emph{pomaga} albo \emph{szkodzi}) i hipotez (potwierdzona, częściowo potwierdzona, obalona albo nierozstrzygnięta) wynikają z reguł podanych w danej sekcji albo w opisie protokołu we właściwym rozdziale; werdykt hipotezy zależy zwykle od liczby komórek, czyli zestawów warunków eksperymentu, w których porównanie wypadło korzystnie, niekorzystnie albo bez rozstrzygnięcia.
 Zapis z ukośnikami w tabelach, na przykład k/n/nr, podaje te liczby (albo liczby wierszy lub migawek) w kolejności kategorii wymienionych w podpisie tabeli.
 
 \input{chapters/appendix_results_tb.tex}    % rozdział 2: tabela kanałów szumu (PHD-TS-95)
-\clearpage
 
 \section{Wyniki uzupełniające do rozdziału~\ref{chapter:pdu}}\label{app:results:pdu}
 \agentinfo{
@@ -39,83 +41,44 @@ Sekcja dodatku zajmowała przed poprawkami 2 strony; po dodaniu tabeli i trzech 
 Stan po zadaniu PHD-TS-108 (2026-11-29, dane pierwotne \agentref{previous_experiments/quantumErrorCorrection}; wykazy \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane-a.md} i \agentref{eksperymenty/weryfikacja-liczb/rozdzial-4-dane-b.md}): tabele tab:pdu:app:pvalues i tab:pdu:app:iccs przeliczono z danych (zbiór pracy magisterskiej i zbiór artykułu w postaci zapisanej, oczyszczone warianty C1 i C2 w tab:pdu:app:iccs); tabela tab:pdu:app:discrepancies ma kolumnę z wartością z danych, przyjętą w rozprawie; podpisy rysunków podają urządzenie, węzeł i dobór punktów według danych.
 Uwagi dotyczące wykresu pearson.png i tabeli artykułu (DO WIADOMOŚCI AUTORA): r przed korektą i przyrosty z tego wykresu odpowiadają wersji zbioru zapisanej w pliku (Belem 1248 próbek), a liczności i współczynniki po korekcie w tabeli artykułu (Belem 1360, Quito 154) wersji, w której 112 próbek urządzenia Quito z 14.12.2021 r. oznaczono jako Belem (wykaz B, sekcja 2.2); tau po korekcie dla Santiago w artykule (0,91) nie odtwarza się (dane 0,894).
 PHD-TS-150 (2026-12-09): dopisano zdanie o znaku poprawki (przeniesione z podrozdziału 4.4) i dwa zdania o macierzy gęstości z urządzenia Lima (przeniesione z podrozdziału 4.7.1); wykaz w eksperymenty/_build/PHD-TS-150/c/zmiany.md.
+PHD-TS-160 (2026-12-13): sekcja we wzorcu krótkim; wykaz usunięć w eksperymenty/_build/PHD-TS-160/a/zmiany.md.
+PHD-TS-160: zdania o wynikach z serią jako jednostką i o przykładzie z urządzenia Lima są teraz wierszami tabeli tab:pdu:app:findings (werdykty E1, E3 i E5); tabela różnic tab:pdu:app:discrepancies bez zmian; z podpisu tabeli tab:pdu:app:iccs usunięto zdanie powtarzające wiersze tabeli różnic.
+PHD-TS-160, poprawki po recenzji r1 (2026-12-13): przywrócone zdanie o tym, czego dotyczą testy z tabeli tab:pdu:app:pvalues; nagłówki tabeli tab:pdu:app:findings według decyzji orkiestratora (Porównanie, Kryterium, Wynik, Werdykt); wykaz w eksperymenty/_build/PHD-TS-160/poprawki/r1/zmiany.md.
 }
 
-Dodatek uzupełnia rozdział~\ref{chapter:pdu} o pięć elementów.
-Tabela~\ref{tab:pdu:app:pvalues} podaje p-wartości testów istotności współczynników korelacji z tabeli~\ref{tab:pdu:corr} dla funkcji jednej zmiennej; testy te dotyczą hipotezy o braku korelacji z wartościami oczekiwanymi, a nie poprawy po korekcie.
-Przyjęta w podrozdziale~\ref{sec:pdu:methodology} definicja próbki (wynik dla jednego węzła w jednej serii) jest zgodna z kodem analizy, a liczności pięciu z siedmiu urządzeń, niebędące wielokrotnościami $16$, wynikają z niepełnych serii z 2021~r. (dodatek~\ref{app:results:pdu5}).
-% ŹRÓDŁO: PearsonWilcoxonTest.ipynb; 134 wiersze zbioru artykułu z niepełnych serii (Athens 4, Lima 14, Manila 67, Quito 26, Santiago 23); wykaz A, A40, wykaz B, B-068.
-Przedziały ufności z tabeli~\ref{tab:pdu:corr} zakładają niezależność próbek i rozkład normalny obu zmiennych, są więc przybliżone i optymistyczne: próbki z jednej serii dzielą stan urządzenia, a wartości oczekiwane tworzą stałą siatkę.
-Gdy za niezależną jednostkę przyjąć serię, czyli w miejsce liczby próbek $N$ wstawić $N/16$ w eksperymencie E3 i $N/64$ w eksperymencie E5, przedziały przed korektą i po korekcie pozostają w eksperymencie E3 rozłączne dla wszystkich urządzeń poza Athens, a w eksperymencie E5 zachodzą na siebie dla każdego urządzenia i dla zbioru łącznego $243$ iteracji funkcji dwóch zmiennych ($[0{,}49;\,0{,}66]$ i $[0{,}29;\,0{,}50]$).
-% ŹRÓDŁO: wartości z danych, eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/b/wyniki/b1_tab_corr.tsv, klucze msc:*:PU_serie_przed, PU_serie_po, PU_serie_rozlaczne (E3, n = część całkowita N/16) i E5:*:PU_serie_* (n = N/64); E5 łącznie po poprawce z PHD-TS-114 (tylko 243 iteracje z wartościami oczekiwanymi funkcji dwóch zmiennych): n = 243: [0,494; 0,661] i [0,285; 0,498], skrypt eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/c/c1_e5_zbiory.py (wynik sekcja 4); przedziały zachodzą także dla każdego z czterech urządzeń (przeliczenie orkiestratora 2026-11-30); wcześniejsze wartości dla 340 iteracji całego pliku ([0,423; 0,582] i [0,326; 0,502]) obejmowały serie innej funkcji; wykaz B, sekcja 2.1 (wniosek potwierdzony także po zmianie wiersza Lima).
-Tabela~\ref{tab:pdu:app:iccs} zawiera wyniki dla mniejszego zbioru danych, opisanego w pracy~\cite{werner_experiment_driven_2022}, w postaci zapisanej i po oczyszczeniu, a tabela~\ref{tab:pdu:app:discrepancies} zestawia różnice między danymi a pracami źródłowymi.
-Co do znaku poprawki źródła nie są jednolite ani wewnętrznie spójne (tabela~\ref{tab:pdu:app:discrepancies}); rozprawa stosuje konsekwentnie definicje~\ref{def:pdu:errors} i~\ref{def:pdu:correction}.
-% PHD-TS-150 (2026-12-09, pozycja K4.5): zdanie wyżej przeniesione bez zmian z podrozdziału 4.4 (sec:pdu:definition) razem z dwoma komentarzami niżej.
-% Dane (PHD-TS-108, wykaz A, pozycja A67): wszystkie wersje kodu korekty są równoważne definicjom rozprawy (różnią się tylko znakiem przechowywanej różnicy i działaniem).
-% ŹRÓDŁO: ICCS main.tex, streszczenie (the final result after correction is the sum of PDF and PDU) i sekcja Materials and methods (epsilon(x) = gamma-tilde(x) - gamma(x)); magisterka 02.tex, sekcja PDU (znalezioną wartość należy odjąć) oraz 03.tex, sekcja ,,Korekcja funkcji jednej zmiennej'' (dodawano wartość; listing lst:experiment_1: oczekiwany_wynik - wynik, wynik + blad).
-Rysunek~\ref{fig:pdu:app:density} przedstawia macierz gęstości kubitu odczytu omawianą w podrozdziale~\ref{subsec:pdu:results:devices}: na urządzeniu Lima w węźle $\tfrac{7}{8}\pi$, w którym obwód idealny pozostawia ten kubit bardzo blisko stanu $\ket{1}$, opisuje ona stan mieszany o długości wektora Blocha $0{,}52$ wobec $1$ dla stanu czystego.
-Odstępstwo elementu $\rho_{00}$ od wartości idealnej jest tym samym błędem, który w modelu próbkowania obserwuje się jako błąd wyznaczony $\pdu_D$.
-% PHD-TS-150 (2026-12-09, pozycja K4.4): dwa zdania wyżej przeniesiono z podrozdziału 4.7.1 (subsec:pdu:results:devices), gdzie zostało jedno zdanie z medianami długości wektora Blocha dla urządzeń; brzmienia przed i po: eksperymenty/_build/PHD-TS-150/c/zmiany.md.
-% ŹRÓDŁO: dm/densitymatrix_01_13_2022_09_38_16_ibmq_lima_1_1_1_1.csv: rho00 = 0,276, rho11 = 0,724 (elementy diagonalne, od PHD-TS-123 w podpisie rysunku fig:pdu:app:density), rho01 = 0,054 - 0,125i, długość wektora Blocha 0,524; plik rysunku identyczny (MD5) z plikiem repozytorium; idealne rho11 dla x = 7/8 pi: 0,962; znak odchylenia rho00 zgodny ze znakiem błędu wyznaczonego w 15 z 15 węzłów Quito; wykaz A, pozycje A41--A45 i A71 (skrypty s05_macierze.py, s05b_tomografia_a_probkowanie.py).
-Rysunek~\ref{fig:pdu:app:scatter} przedstawia rozrzut pojedynczych pomiarów błędu, do którego odnosi się podrozdział~\ref{subsec:pdu:results:stability}.
+Sekcja podaje wyniki szczegółowe do podrozdziałów~\ref{sec:pdu:methodology} i~\ref{sec:pdu:results}, przeliczone z~danych pierwotnych eksperymentów na urządzeniach pięcio- i~siedmiokubitowych z~lat 2021--2022, oraz różnice między tymi danymi a~pracami źródłowymi.
 
-\begin{table}[htbp]
+\paragraph{Werdykty.}
+Werdykty E3 i~E5 w~tabeli~\ref{tab:pdu:app:findings} wynikają z~reguły z~początku podrozdziału~\ref{sec:pdu:results}, a~ocena E1 z~podrozdziału~\ref{subsec:pdu:results:devices}.
+
+\begin{table}[!htbp]
 \centering
-\caption[P-wartości współczynników korelacji dla funkcji jednej zmiennej]{P-wartości testów istotności współczynników korelacji z tabeli~\ref{tab:pdu:corr} dla funkcji jednej zmiennej (eksperyment E3), przed korektą i po korekcie funkcją PDU.
-Zapis $0$ oznacza wartość mniejszą od najmniejszej dodatniej liczby reprezentowalnej w arytmetyce zmiennoprzecinkowej.
-Opracowanie własne na podstawie danych zbioru z~pracy~\cite{werner_magisterka_2022}.}
-\label{tab:pdu:app:pvalues}
+\caption[Werdykty E1 oraz E3 i~E5 przy serii jako jednostce]{Werdykty wyników z~danych z~urządzeń (E3 i~E5: zbiory z~tabeli~\ref{tab:pdu:corr}); PU: przedział ufności współczynnika Pearsona $r$ z~podrozdziału~\ref{sec:pdu:methodology}, liczony też z~serią jako jednostką, czyli dla $N/16$ jednostek w~E3 i~$N/64$ w~E5.
+Opracowanie własne na podstawie danych z~eksperymentów.}
+\label{tab:pdu:app:findings}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrcccccc@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{7.7cm}>{\raggedright\arraybackslash}p{3.1cm}@{}}
 \toprule
- & & \multicolumn{2}{c}{Pearson} & \multicolumn{2}{c}{Kendall} & \multicolumn{2}{c}{Spearman} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
-\textbf{Urządzenie} & $N$ & przed & po & przed & po & przed & po \\
+\textbf{Porównanie} & \textbf{Kryterium} & \textbf{Wynik} & \textbf{Werdykt} \\
 \midrule
-Athens & 100 & $3{,}45\cdot10^{-69}$ & $1{,}27\cdot10^{-72}$ & $2{,}05\cdot10^{-35}$ & $1{,}57\cdot10^{-37}$ & $2{,}12\cdot10^{-64}$ & $2{,}57\cdot10^{-73}$ \\
-Belem & 1248 & $0$ & $0$ & $1{,}91\cdot10^{-235}$ & $0$ & $0$ & $0$ \\
-Bogota & 3760 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
-Lima & 1470 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
-Manila & 1667 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
-Quito & 1162 & $0$ & $0$ & $7{,}54\cdot10^{-270}$ & $0$ & $0$ & $0$ \\
-Santiago & 679 & $1{,}59\cdot10^{-215}$ & $0$ & $5{,}49\cdot10^{-165}$ & $1{,}01\cdot10^{-245}$ & $5{,}55\cdot10^{-206}$ & $0$ \\
+E3: wzrost $r$ & opisowo & PU przed korektą i~po niej rozłączne poza urządzeniem Athens, także z~serią jako jednostką & korzystny; Athens: nierozstrzygnięty \\
+E5 ($243$ iteracje funkcji dwóch zmiennych): spadek $r$ & opisowo & z~serią jako jednostką PU zachodzą na siebie na każdym urządzeniu i~łącznie: $[0{,}49;\,0{,}66]$ przed, $[0{,}29;\,0{,}50]$ po korekcie & niekorzystny według MSE (dodatek~\ref{app:results:pdu5}) \\
+E1: stan kubitu odczytu (rysunek~\ref{fig:pdu:app:density}) & opisowo & długość wektora Blocha (stan czysty: $1$): Lima, $x_D=\tfrac{7}{8}\pi$: $0{,}52$ (stan mieszany); mediany urządzeń od $0{,}22$ (Bogota) do $0{,}67$ (Quito) & bez całkowitej utraty informacji kwantowej poza urządzeniem Bogota (korekty nie ocenia) \\
 \bottomrule
 \end{tabular}
 \end{table}
-% ŹRÓDŁO tabeli (PHD-TS-108): b1_tab_corr.tsv, klucze msc:<urządzenie>:p_r_przed, p_r_po, p_tau_przed, p_tau_po, p_rs_przed, p_rs_po (scipy.stats: pearsonr, kendalltau, spearmanr); wiersze z gen_tabele.py. Praca magisterska (03.tex) podawała m.in. Quito tau przed 0 (wartość dla 1338 próbek; B-P176), Belem r_S przed 7,8e-316, Santiago tau 1,8e-163 i 3,2e-255, r_S przed 1,5e-199 (wykładniki nieodtwarzalne, B-P182--B-P184; przyczyny nie ustalono).
+% ŹRÓDŁO wiersza E1 (PHD-TS-160: liczby ze zdania przy rysunku fig:pdu:app:density i z wiersza macierze z pozostałych urządzeń tabeli tab:pdu:app:discrepancies): dm/densitymatrix_01_13_2022_09_38_16_ibmq_lima_1_1_1_1.csv, długość wektora Blocha 0,524 (pełny komentarz przy zdaniu o rysunku niżej); mediany urządzeń: wykaz A, pozycje A41--A45 i A71. Ocena w kolumnie Werdykt: podrozdział 4.7.1 (subsec:pdu:results:devices).
+% ŹRÓDŁO wierszy E3 i E5 (PHD-TS-160: liczby ze zdania o serii jako jednostce, dawniej w prozie na początku sekcji): wartości z danych, eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/b/wyniki/b1_tab_corr.tsv, klucze msc:*:PU_serie_przed, PU_serie_po, PU_serie_rozlaczne (E3, n = część całkowita N/16) i E5:*:PU_serie_* (n = N/64); E5 łącznie po poprawce z PHD-TS-114 (tylko 243 iteracje z wartościami oczekiwanymi funkcji dwóch zmiennych): n = 243: [0,494; 0,661] i [0,285; 0,498], skrypt eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/c/c1_e5_zbiory.py (wynik sekcja 4); przedziały zachodzą także dla każdego z czterech urządzeń (przeliczenie orkiestratora 2026-11-30); wcześniejsze wartości dla 340 iteracji całego pliku ([0,423; 0,582] i [0,326; 0,502]) obejmowały serie innej funkcji; wykaz B, sekcja 2.1 (wniosek potwierdzony także po zmianie wiersza Lima).
+% Werdykty: E3 korzystny i Athens nierozstrzygnięty (poprawa r), E5 niekorzystny: bilans na początku podrozdziału 4.7 (sec:pdu:results), zdania o Athens w 4.7.3 i o przedziałach E5 w 4.7.4; tabela tab:pdu:app:verdicts w dodatku app:results:pdu5.
 
-\begin{table}[htbp]
-\centering
-\caption[Współczynniki korelacji dla zbioru danych z artykułu ICCS 2022]{Współczynniki korelacji wyników z wartościami oczekiwanymi dla zbioru danych opisanego w pracy~\cite{werner_experiment_driven_2022}, przeliczone z danych: Pearsona $r$, Kendalla $\tau$ i Spearmana $r_{\mathrm{S}}$ przed korektą i po korekcie funkcją PDU; $N$ oznacza liczbę próbek.
-Część górna: zbiór w postaci zapisanej, z etykietami urządzeń z pliku; dolne wiersze: zbiór po oczyszczeniu regułami C1 i C2 (dodatek~\ref{app:results:pdu5}).
-Tabela artykułu podaje dla urządzeń Belem i Quito liczności $1360$ i $154$ oraz $\tau=0{,}91$ po korekcie dla Santiago, a jego tekst przyrost $r$ dla Santiago $0{,}099$ (tabela~\ref{tab:pdu:app:discrepancies}).
-Opracowanie własne na podstawie danych z~eksperymentów.}
-\label{tab:pdu:app:iccs}
-\footnotesize
-\begin{tabular}{@{}lrcccccc@{}}
-\toprule
- & & \multicolumn{2}{c}{$r$} & \multicolumn{2}{c}{$\tau$} & \multicolumn{2}{c}{$r_{\mathrm{S}}$} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
-\textbf{Urządzenie} & $N$ & przed & po & przed & po & przed & po \\
-\midrule
-Athens & 100 & 0,979 & 0,982 & 0,886 & 0,913 & 0,973 & 0,982 \\
-Belem & 1248 & 0,836 & 0,966 & 0,653 & 0,843 & 0,828 & 0,956 \\
-Bogota & 1856 & 0,887 & 0,971 & 0,728 & 0,855 & 0,888 & 0,962 \\
-Lima & 990 & 0,898 & 0,971 & 0,741 & 0,845 & 0,897 & 0,957 \\
-Manila & 1027 & 0,821 & 0,964 & 0,662 & 0,842 & 0,818 & 0,956 \\
-Quito & 266 & 0,954 & 0,984 & 0,788 & 0,895 & 0,930 & 0,977 \\
-Santiago & 519 & 0,979 & 0,988 & 0,878 & 0,894 & 0,972 & 0,980 \\
-łącznie & 6006 & 0,876 & 0,971 & 0,712 & 0,854 & 0,871 & 0,962 \\
-\midrule
-łącznie, C1 & 4940 & 0,874 & 0,972 & 0,713 & 0,859 & 0,871 & 0,963 \\
-łącznie, C2 & 4976 & 0,872 & 0,972 & 0,709 & 0,857 & 0,868 & 0,962 \\
-\bottomrule
-\end{tabular}
-\end{table}
-% ŹRÓDŁO tabeli (PHD-TS-108): wyniki_corrected_summary.csv (6006 wierszy), eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/b/wyniki/b2_iccs.tsv, klucze zapis:<urządzenie>:*, C1:lacznie:*, C2:lacznie:*; wiersze z gen_tabele.py; zapisany zbiór zgadza się z tekstem artykułu (r 0,876 -> 0,9707) i z wykresem pearson.png z katalogu artykułu (np. Belem 0,8364 -> 0,9661, Santiago 0,9785 -> 0,9884, przyrost 0,0099); tabela artykułu (tab:coefficients: Belem 1360, Quito 154, tau i r_S po korekcie Belem 0,85 i 0,96, Quito 0,89 i 0,97) odpowiada wersji etykiet z blokiem Quito z 14.12.2021 r. (112 wierszy) oznaczonym jako Belem (b2_iccs.tsv, art:ibmq_belem:*, art:ibmq_quito:*; wykaz B, sekcja 2.2, B-I193, B-I221); tau Santiago 0,91 w artykule wobec 0,894 w danych (B-I233). Poprzednia wersja tej tabeli (PHD-TS-91) podawała r przed i przyrosty z wykresu pearson.png oraz r, tau, r_S po korekcie z tabeli artykułu z dokładnością do 0,01.
+\dodatekbariera % PHD-TS-160 (dawniej \clearpage z PHD-TS-108): tabela werdyktów przed długą tabelą różnic (longtable nie jest obiektem ruchomym)
+\paragraph{Zestawienia.}
+Tabela~\ref{tab:pdu:app:discrepancies} zestawia różnice między danymi a~pracami źródłowymi; co do znaku poprawki źródła nie są jednolite ani wewnętrznie spójne, a~rozprawa stosuje konsekwentnie definicje~\ref{def:pdu:errors} i~\ref{def:pdu:correction}.
+% PHD-TS-150 (2026-12-09, pozycja K4.5): zdanie wyżej przeniesione bez zmian z podrozdziału 4.4 (sec:pdu:definition) razem z dwoma komentarzami niżej. PHD-TS-160: połączone ze zdaniem o tabeli tab:pdu:app:discrepancies.
+% Dane (PHD-TS-108, wykaz A, pozycja A67): wszystkie wersje kodu korekty są równoważne definicjom rozprawy (różnią się tylko znakiem przechowywanej różnicy i działaniem).
+% ŹRÓDŁO: ICCS main.tex, streszczenie (the final result after correction is the sum of PDF and PDU) i sekcja Materials and methods (epsilon(x) = gamma-tilde(x) - gamma(x)); magisterka 02.tex, sekcja PDU (znalezioną wartość należy odjąć) oraz 03.tex, sekcja ,,Korekcja funkcji jednej zmiennej'' (dodawano wartość; listing lst:experiment_1: oczekiwany_wynik - wynik, wynik + blad).
 
-\clearpage % PHD-TS-108: tabele B.2 i B.3 przed długą tabelą rozbieżności (longtable nie jest obiektem ruchomym)
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
@@ -169,7 +132,69 @@ liczba obwodów pełnej kalibracji dwóch rejestrów & -- & $2^{nm}$ & $2^{m+m'}
 % Pominięte w tabeli dla objętości (PHD-TS-91), opisane w konspektach rozdziału 4: praca magisterska podaje w tekście najmniejszy przyrost r dla urządzenia Manila (0.0895), a z jej tabeli wynika Athens (0.003) i 0.121 dla urządzenia Manila; zakres argumentów w eksperymencie E5 podano do 7/8 pi przy skoku 1/4 pi (w rozprawie: osiem węzłów na rejestr, od -pi do 3/4 pi).
 % ŹRÓDŁO tabeli (c.d.): odczyty z rysunków: zmiana do 0,022 i poziom MSE urządzenia Bogota 0,049--0,036 z pliku pdu_trend_iccs.jpg (skrypt eksperymenty/recenzje/_robocze/PHD-TS-62/odczyt_trendow.py, powtórzony w PHD-TS-91); poziom około 0,105--0,11 z pliku pdu_trend_msc.png (odczyt wzrokowy, PHD-TS-91).
 
-\begin{figure}[htbp]
+\paragraph{Wyniki szczegółowe.}
+Na rysunku~\ref{fig:pdu:app:density} (podrozdział~\ref{subsec:pdu:results:devices}) obwód idealny pozostawia kubit odczytu bardzo blisko stanu $\ket{1}$, a~odstępstwo elementu $\rho_{00}$ od wartości idealnej jest tym samym błędem, który w~modelu próbkowania obserwuje się jako błąd wyznaczony $\pdu_D$.
+% PHD-TS-150 (2026-12-09, pozycja K4.4): dwa zdania wyżej przeniesiono z podrozdziału 4.7.1 (subsec:pdu:results:devices), gdzie zostało jedno zdanie z medianami długości wektora Blocha dla urządzeń; brzmienia przed i po: eksperymenty/_build/PHD-TS-150/c/zmiany.md. PHD-TS-160: urządzenie, węzeł i długość wektora Blocha są w wierszu E1 tabeli tab:pdu:app:findings.
+% ŹRÓDŁO: dm/densitymatrix_01_13_2022_09_38_16_ibmq_lima_1_1_1_1.csv: rho00 = 0,276, rho11 = 0,724 (elementy diagonalne, od PHD-TS-123 w podpisie rysunku fig:pdu:app:density), rho01 = 0,054 - 0,125i, długość wektora Blocha 0,524; plik rysunku identyczny (MD5) z plikiem repozytorium; idealne rho11 dla x = 7/8 pi: 0,962; znak odchylenia rho00 zgodny ze znakiem błędu wyznaczonego w 15 z 15 węzłów Quito; wykaz A, pozycje A41--A45 i A71 (skrypty s05_macierze.py, s05b_tomografia_a_probkowanie.py).
+Testy z~tabeli~\ref{tab:pdu:app:pvalues} dotyczą hipotezy o~braku korelacji z~wartościami oczekiwanymi, a~nie poprawy po korekcie.
+% PHD-TS-160, poprawki po recenzji r1 (I5): zdanie przywrócone z dawnego wstępu sekcji (jedyne przywołanie tabeli tab:pdu:app:pvalues w druku).
+
+\begin{table}[!htbp]
+\centering
+\caption[Współczynniki korelacji dla zbioru danych z artykułu ICCS 2022]{Współczynniki korelacji wyników z wartościami oczekiwanymi dla zbioru danych opisanego w pracy~\cite{werner_experiment_driven_2022}, przeliczone z danych: Pearsona $r$, Kendalla $\tau$ i Spearmana $r_{\mathrm{S}}$ przed korektą i po korekcie funkcją PDU; $N$ oznacza liczbę próbek.
+Część górna: zbiór w postaci zapisanej, z etykietami urządzeń z pliku; dolne wiersze: zbiór po oczyszczeniu regułami C1 i C2 (dodatek~\ref{app:results:pdu5}); różnice względem tabeli artykułu podaje tabela~\ref{tab:pdu:app:discrepancies}.
+Opracowanie własne na podstawie danych z~eksperymentów.}
+\label{tab:pdu:app:iccs}
+\footnotesize
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{$r$} & \multicolumn{2}{c}{$\tau$} & \multicolumn{2}{c}{$r_{\mathrm{S}}$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Urządzenie} & $N$ & przed & po & przed & po & przed & po \\
+\midrule
+Athens & 100 & 0,979 & 0,982 & 0,886 & 0,913 & 0,973 & 0,982 \\
+Belem & 1248 & 0,836 & 0,966 & 0,653 & 0,843 & 0,828 & 0,956 \\
+Bogota & 1856 & 0,887 & 0,971 & 0,728 & 0,855 & 0,888 & 0,962 \\
+Lima & 990 & 0,898 & 0,971 & 0,741 & 0,845 & 0,897 & 0,957 \\
+Manila & 1027 & 0,821 & 0,964 & 0,662 & 0,842 & 0,818 & 0,956 \\
+Quito & 266 & 0,954 & 0,984 & 0,788 & 0,895 & 0,930 & 0,977 \\
+Santiago & 519 & 0,979 & 0,988 & 0,878 & 0,894 & 0,972 & 0,980 \\
+łącznie & 6006 & 0,876 & 0,971 & 0,712 & 0,854 & 0,871 & 0,962 \\
+\midrule
+łącznie, C1 & 4940 & 0,874 & 0,972 & 0,713 & 0,859 & 0,871 & 0,963 \\
+łącznie, C2 & 4976 & 0,872 & 0,972 & 0,709 & 0,857 & 0,868 & 0,962 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli (PHD-TS-108): wyniki_corrected_summary.csv (6006 wierszy), eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/b/wyniki/b2_iccs.tsv, klucze zapis:<urządzenie>:*, C1:lacznie:*, C2:lacznie:*; wiersze z gen_tabele.py; zapisany zbiór zgadza się z tekstem artykułu (r 0,876 -> 0,9707) i z wykresem pearson.png z katalogu artykułu (np. Belem 0,8364 -> 0,9661, Santiago 0,9785 -> 0,9884, przyrost 0,0099); tabela artykułu (tab:coefficients: Belem 1360, Quito 154, tau i r_S po korekcie Belem 0,85 i 0,96, Quito 0,89 i 0,97) odpowiada wersji etykiet z blokiem Quito z 14.12.2021 r. (112 wierszy) oznaczonym jako Belem (b2_iccs.tsv, art:ibmq_belem:*, art:ibmq_quito:*; wykaz B, sekcja 2.2, B-I193, B-I221); tau Santiago 0,91 w artykule wobec 0,894 w danych (B-I233). Poprzednia wersja tej tabeli (PHD-TS-91) podawała r przed i przyrosty z wykresu pearson.png oraz r, tau, r_S po korekcie z tabeli artykułu z dokładnością do 0,01.
+
+\begin{table}[!htbp]
+\centering
+\caption[P-wartości współczynników korelacji dla funkcji jednej zmiennej]{P-wartości testów istotności współczynników korelacji z tabeli~\ref{tab:pdu:corr} dla funkcji jednej zmiennej (eksperyment E3), przed korektą i po korekcie funkcją PDU.
+Zapis $0$ oznacza wartość mniejszą od najmniejszej dodatniej liczby reprezentowalnej w arytmetyce zmiennoprzecinkowej.
+Opracowanie własne na podstawie danych zbioru z~pracy~\cite{werner_magisterka_2022}.}
+\label{tab:pdu:app:pvalues}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Pearson} & \multicolumn{2}{c}{Kendall} & \multicolumn{2}{c}{Spearman} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Urządzenie} & $N$ & przed & po & przed & po & przed & po \\
+\midrule
+Athens & 100 & $3{,}45\cdot10^{-69}$ & $1{,}27\cdot10^{-72}$ & $2{,}05\cdot10^{-35}$ & $1{,}57\cdot10^{-37}$ & $2{,}12\cdot10^{-64}$ & $2{,}57\cdot10^{-73}$ \\
+Belem & 1248 & $0$ & $0$ & $1{,}91\cdot10^{-235}$ & $0$ & $0$ & $0$ \\
+Bogota & 3760 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+Lima & 1470 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+Manila & 1667 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+Quito & 1162 & $0$ & $0$ & $7{,}54\cdot10^{-270}$ & $0$ & $0$ & $0$ \\
+Santiago & 679 & $1{,}59\cdot10^{-215}$ & $0$ & $5{,}49\cdot10^{-165}$ & $1{,}01\cdot10^{-245}$ & $5{,}55\cdot10^{-206}$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli (PHD-TS-108): b1_tab_corr.tsv, klucze msc:<urządzenie>:p_r_przed, p_r_po, p_tau_przed, p_tau_po, p_rs_przed, p_rs_po (scipy.stats: pearsonr, kendalltau, spearmanr); wiersze z gen_tabele.py. Praca magisterska (03.tex) podawała m.in. Quito tau przed 0 (wartość dla 1338 próbek; B-P176), Belem r_S przed 7,8e-316, Santiago tau 1,8e-163 i 3,2e-255, r_S przed 1,5e-199 (wykładniki nieodtwarzalne, B-P182--B-P184; przyczyny nie ustalono).
+
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.62\textwidth]{figures/chp_pdu/pdu_density_matrix.png}
 \caption[Macierz gęstości kubitu odczytu po wykonaniu obwodu referencyjnego]{Macierz gęstości kubitu odczytu odtworzona metodą tomografii stanu po wykonaniu obwodu referencyjnego na urządzeniu Lima w~węźle $x_D=\tfrac{7}{8}\pi$, 13.01.2022~r. (eksperyment E1; tomografia jednego kubitu, $3$ obwody po $4000$ powtórzeń): część rzeczywista (po lewej) i urojona (po prawej); elementy diagonalne wynoszą $0{,}28$ i $0{,}72$.
@@ -178,7 +203,7 @@ Rysunek własny autora, przeniesiony z~pracy~\cite{werner_magisterka_2022}.}
 \end{figure}
 % ŹRÓDŁO podpisu (PHD-TS-108; elementy diagonalne przeniesione z sekcji 4.7.1 w PHD-TS-123): dm/densitymatrix_01_13_2022_09_38_16_ibmq_lima_1_1_1_1.csv (rho00 0,276, rho11 0,724, rho01 0,054 - 0,125i; plik rysunku identyczny co do MD5 z plikiem repozytorium); quantum_tomography_1q.py (3 obwody, shots 4000); wykaz A, pozycje A71 i A72. Praca magisterska (03.tex) opisuje rysunek jako Quito, pi.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \begin{tabular}{@{}cc@{}}
 \includegraphics[width=0.45\textwidth]{figures/chp_pdu/pdu_scatter_manila.png} &
@@ -190,28 +215,34 @@ Rysunki własne autora, przeniesione z~pracy~\cite{werner_magisterka_2022}.}
 \end{figure}
 % ŹRÓDŁO podpisu (PHD-TS-108; zdanie o trzech godzinach przeniesione z sekcji 4.5, a odsetek 61 procent z sekcji 4.7.2 w PHD-TS-123): odsetek w paśmie dla Manili, węzeł -pi: 85/102 = 83,3% (wiersze wybrane jak w kodzie autora), wszystkie 125 wartości węzła, także 21 serii równoległych z grudnia 2021 r.: 60,8% (wyniki.csv; wykaz A, pozycje A47--A49, skrypt s02_pasmo.py); kolumna last_calibrated punktów rysunków: Manila 1--66 min, Santiago 1--173 min (wykaz A, A12); wyniki.csv, program 1/2(1+cosphi), wiersze wybrane po etykiecie kąta jak w error_statistics_helper.py (funkcja retrieve_error_dataframe_for_backend_for_angle: usunięcie wartości równych minimum i maksimum): Manila -pi 102 z 104 wierszy (27.05--4.11.2021), Santiago 3/4 pi 82 z 84 (23.05--24.09.2021); oś x = last_calibrated [min], oś y = |0percent - expected_value|; serie równoległe od 2.12.2021 r. mają stałą etykietę kąta i kod ich nie wybiera; wykaz A, pozycje A12, A47, A73; zakresy dat: eksperymenty/_build/PHD-TS-108/skrypty/manila.py; pliki rysunków identyczne (MD5) z plikami repozytorium.
 
-\clearpage
+\paragraph{Zastrzeżenia.}
+\begin{itemize}
+\item Przedziały ufności z~tabeli~\ref{tab:pdu:corr} zakładają niezależność próbek i~rozkład normalny obu zmiennych, są więc przybliżone i~optymistyczne: próbki z~jednej serii dzielą stan urządzenia, a~wartości oczekiwane tworzą stałą siatkę.
+\end{itemize}
+
+\dodatekbariera
 \input{chapters/appendix_results_pdu2.tex}  % rozdział 4: rysunki przeniesione przy skracaniu (PHD-TS-97)
-\clearpage
+\dodatekbariera
 \input{chapters/appendix_results_pdu3.tex}  % rozdział 4: symulacja PDU z szumem, eksperyment X8 (PHD-TS-103)
-\clearpage
+\dodatekbariera
 \input{chapters/appendix_results_pdu4.tex}  % rozdział 4: transformata Fouriera i wzmacnianie amplitudy, eksperyment X10, części A i C (PHD-TS-105)
-\clearpage
+\dodatekbariera
 \input{chapters/appendix_results_pdu5.tex}  % rozdział 4: zbiory danych pierwotnych, czas od wyznaczenia tablicy, eksperyment E4 (PHD-TS-108)
-\clearpage
+\dodatekbariera
 \input{chapters/appendix_results_x11.tex}    % rozdział 4, sekcja 4.8: eksperyment X11 (PHD-TS-123)
-\clearpage
+\dodatekbariera
 \input{chapters/appendix_results_pdui_src.tex}  % rozdział 5: protokoły i rozbieżności źródeł (PHD-TS-44)
-\clearpage
+\dodatekbariera
 \input{chapters/appendix_results_pdui.tex}  % rozdział 5: odtworzenie na symulatorze, eksperymenty X2a, X7, X9 i X10 część B (PHD-TS-106)
-\clearpage
+\dodatekbariera
 \input{chapters/appendix_results_repr.tex}  % rozdział 5: porównanie reprezentacji FRQI, NEQR, LPIQE i kodowania uczonego, eksperyment X6b (PHD-TS-115)
-\clearpage\input{chapters/appendix_results_dl.tex}  % rozdział 6: sieć pix2pix po korekcie PDU, eksperyment X2b, tabele szczegółowe (PHD-TS-47)
-\clearpage
+\dodatekbariera
+\input{chapters/appendix_results_dl.tex}  % rozdział 6: sieć pix2pix po korekcie PDU, eksperyment X2b, tabele szczegółowe (PHD-TS-47)
+\dodatekbariera
 \input{chapters/appendix_results_x15.tex}  % rozdział 6: korekta po operacji na zakodowanym obrazie, eksperyment X15 (PHD-TS-148; plik generowany skryptem eksperymenty/weryfikacja-liczb/rozdzial-6-x15-skrypty/liczby.py)
-\clearpage
+\dodatekbariera
 \input{chapters/appendix_results_le.tex}    % rozdział 7: tabele i szczegóły protokołu (PHD-TS-98)
-\clearpage
+\dodatekbariera
 \input{chapters/appendix_results_cls.tex}   % rozdział 8: tabele i szczegóły protokołu (PHD-TS-99)
-\clearpage
+\dodatekbariera
 \input{chapters/appendix_results_cls_x3.tex}    % rozdział 8, podrozdział 8.4.4: eksperyment X3 (PHD-TS-84, PHD-TS-86)

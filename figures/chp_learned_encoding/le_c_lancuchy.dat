@@ -1,0 +1,15 @@
+# PHD-TS-169 (c78): różnica miary po korekcie i bez korekty (wynik bez korekty = surowe) w przebiegu H1, na łańcuch kubitów.
+# Źródło: eksperymenty/pdu-ibm-fez/autoenkoder/wyniki/h1_podsumowanie_lancuchy.csv (kolumny metoda, lancuch, n, F, mae_obraz);
+# różnica = wartość metody - wartość surowe w tym samym łańcuchu (te same rejestry). Skrypt: eksperymenty/_build/PHD-TS-169/c78/dane_rysunkow.py.
+# V = PDU-V/lancuch (odwrócenie krzywej błędu), dep = depol/lancuch (odwrócenie depolaryzacji), S = PDU-S/lancuch (korekta addytywna),
+# prior = prior/glob (kontrola bez pomiaru); dF_* = różnica wierności Hellingera F, dMAE_* = różnica MAE obrazu.
+lancuch x n dF_V dF_dep dF_S dF_prior dMAE_V dMAE_dep dMAE_S dMAE_prior
+0 0 36 -0.09073 -0.07411 0.07093 0.07748 0.01978 0.01137 -0.03403 -0.01572
+1 1 24 -0.03545 -0.04086 0.04915 0.04693 -0.00634 -0.00612 -0.01992 0.00513
+2 2 24 -0.04213 -0.04263 0.06284 0.06813 -0.00191 -0.00282 -0.01505 0.00373
+3 3 24 -0.10625 -0.08506 0.07137 0.08445 0.02454 0.01428 -0.03736 -0.02119
+4 4 24 -0.06584 -0.05815 0.07265 0.09262 0.00093 -0.00118 -0.03272 -0.01777
+5 5 24 -0.46036 -0.32913 0.12240 0.15774 0.08558 0.05523 -0.03922 -0.03111
+6 6 24 -0.06878 -0.05505 0.07035 0.08182 0.00381 -0.00069 -0.02425 -0.00947
+7 7 24 -0.05407 -0.04965 0.05146 0.05330 -0.00536 -0.00622 -0.01058 0.01274
+8 8 24 -0.59079 -0.59145 0.21849 0.27471 0.23517 0.23590 -0.04772 -0.04532

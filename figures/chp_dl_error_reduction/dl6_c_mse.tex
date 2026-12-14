@@ -1,0 +1,84 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:dl:mse (podrozdział 6.5, PHD-TS-169, 2026-12-14; zastępuje tabelę tab:dl:main): średni MSE obrazów testowych
+% w 16 komórkach realistycznych dla PDU (wariant Z), regresji L-PDU, korekty ważonej B-P i sieci N-RAW i N-PDU
+% (znaczniki z 95% przedziałem bootstrap średniej po obrazach) oraz MSE obrazu średniego R-SR i obrazu jednolitego K-STAŁE
+% (linie pionowe, w każdej komórce danego rozmiaru te same); (a) obrazy 8x8, (b) 16x16. Wynik symulacji; rysunek własny.
+% Dane: figures/chp_dl_error_reduction/dl6_c_mse.dat, wygenerowane skryptem eksperymenty/_build/PHD-TS-169/c6/dane_rysunkow.py
+%   z pliku eksperymenty/pix2pix-po-pdu/results/metrics.csv (czesc = a, rola = realistyczna; kolumny mse, mse_ci_dolny,
+%   mse_ci_gorny); kolumna seria: 1 pdu, 2 l_pdu, 3 b_p, 4 n_raw, 5 n_pdu; em i ep: odległość końców przedziału od mse.
+% Linie pionowe: metrics.csv, wariant r_sr (8x8 0,07385; 16x16 0,04768) i k_stale (8x8 0,1417; 16x16 0,07354), stałe
+%   we wszystkich komórkach danego rozmiaru (kontrola w skrypcie, także zgodności tych liczb z tym plikiem).
+% Wiersze: 1--5 przy 8192 pomiarach, 6--10 przy 100 000 pomiarów, poziomy szumu w kolejności dodatku app:results:dl.
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\begin{tikzpicture}
+\pgfplotsset{
+  dlcmse/.style={only marks, mark size=1.3pt, error bars/x dir=both, error bars/x explicit,
+    error bars/error bar style={black, thin}, error bars/error mark options={black, mark size=1pt, rotate=90}},
+  dlcpdu/.style={dlcmse, mark=square*, mark options={draw=black, fill=black!40}},
+  dlclpdu/.style={dlcmse, mark=triangle, mark options={draw=black, fill=white}, mark size=1.55pt},
+  dlcbp/.style={dlcmse, mark=diamond, mark options={draw=black, fill=white}, mark size=1.55pt},
+  dlcnraw/.style={dlcmse, mark=o, mark options={draw=black, fill=white}},
+  dlcnpdu/.style={dlcmse, mark=*, mark options={draw=black, fill=black}},
+  dlcrsr/.style={black, densely dotted, thick},
+  dlckst/.style={black!55, dashed},
+}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=4mm, y descriptions at=edge left},
+  scale only axis,
+  width=60mm,
+  height=35mm,
+  xmode=log,
+  xmax=0.5,
+  ymin=0.45, ymax=10.55,
+  y dir=reverse,
+  ytick={1,...,10},
+  yticklabels={natężenie 1, natężenie 3, ibm\_fez, {ibm\_fez, bezcz.}, {Nairobi, bezcz.},
+               natężenie 1, natężenie 3, ibm\_fez, {ibm\_fez, bezcz.}, {Nairobi, bezcz.}},
+  ytick style={draw=none},
+  minor ytick={1.5,2.5,...,9.5},
+  yminorgrids,
+  minor grid style={black!12},
+  xmajorgrids,
+  grid style={black!12},
+  log ticks with fixed point,
+  /pgf/number format/use comma,
+  tick label style={font=\scriptsize},
+  title style={font=\footnotesize, yshift=-1.8mm},
+  legend style={font=\scriptsize, draw=black!40, fill=white, inner sep=2pt, /tikz/every even column/.append style={column sep=3mm}},
+  legend cell align=left,
+  legend columns=7,
+]
+% ---------- (a) 8x8 ----------
+\nextgroupplot[title={(a) $8\times8$}, xmin=0.003, xtick={0.005,0.01,0.02,0.05,0.1,0.2}, legend to name=dlcmselegend]
+\draw[black!50, thin] (axis cs:0.003,5.5) -- (axis cs:0.5,5.5);
+\addplot[dlcpdu] table[x=mse, y=y, x error minus=em, x error plus=ep, restrict expr to domain={10*\thisrow{rozmiar}+\thisrow{seria}}{81:81}] {figures/chp_dl_error_reduction/dl6_c_mse.dat};
+\addlegendentry{PDU}
+\addplot[dlclpdu] table[x=mse, y=y, x error minus=em, x error plus=ep, restrict expr to domain={10*\thisrow{rozmiar}+\thisrow{seria}}{82:82}] {figures/chp_dl_error_reduction/dl6_c_mse.dat};
+\addlegendentry{L-PDU}
+\addplot[dlcbp] table[x=mse, y=y, x error minus=em, x error plus=ep, restrict expr to domain={10*\thisrow{rozmiar}+\thisrow{seria}}{83:83}] {figures/chp_dl_error_reduction/dl6_c_mse.dat};
+\addlegendentry{B-P}
+\addplot[dlcnraw] table[x=mse, y=y, x error minus=em, x error plus=ep, restrict expr to domain={10*\thisrow{rozmiar}+\thisrow{seria}}{84:84}] {figures/chp_dl_error_reduction/dl6_c_mse.dat};
+\addlegendentry{N-RAW}
+\addplot[dlcnpdu] table[x=mse, y=y, x error minus=em, x error plus=ep, restrict expr to domain={10*\thisrow{rozmiar}+\thisrow{seria}}{85:85}] {figures/chp_dl_error_reduction/dl6_c_mse.dat};
+\addlegendentry{N-PDU}
+\addplot[dlcrsr] coordinates {(0.07385,0.45) (0.07385,10.55)};
+\addlegendentry{R-SR}
+\addplot[dlckst] coordinates {(0.1417,0.45) (0.1417,10.55)};
+\addlegendentry{K-STAŁE}
+% ---------- (b) 16x16 ----------
+\nextgroupplot[title={(b) $16\times16$}, xmin=0.025, xtick={0.03,0.05,0.1,0.2,0.4}]
+\draw[black!50, thin] (axis cs:0.025,5.5) -- (axis cs:0.5,5.5);
+\addplot[dlcpdu] table[x=mse, y=y, x error minus=em, x error plus=ep, restrict expr to domain={10*\thisrow{rozmiar}+\thisrow{seria}}{161:161}] {figures/chp_dl_error_reduction/dl6_c_mse.dat};
+\addplot[dlclpdu] table[x=mse, y=y, x error minus=em, x error plus=ep, restrict expr to domain={10*\thisrow{rozmiar}+\thisrow{seria}}{162:162}] {figures/chp_dl_error_reduction/dl6_c_mse.dat};
+\addplot[dlcbp] table[x=mse, y=y, x error minus=em, x error plus=ep, restrict expr to domain={10*\thisrow{rozmiar}+\thisrow{seria}}{163:163}] {figures/chp_dl_error_reduction/dl6_c_mse.dat};
+\addplot[dlcnraw] table[x=mse, y=y, x error minus=em, x error plus=ep, restrict expr to domain={10*\thisrow{rozmiar}+\thisrow{seria}}{164:164}] {figures/chp_dl_error_reduction/dl6_c_mse.dat};
+\addplot[dlcnpdu] table[x=mse, y=y, x error minus=em, x error plus=ep, restrict expr to domain={10*\thisrow{rozmiar}+\thisrow{seria}}{165:165}] {figures/chp_dl_error_reduction/dl6_c_mse.dat};
+\addplot[dlcrsr] coordinates {(0.04768,0.45) (0.04768,10.55)};
+\addplot[dlckst] coordinates {(0.07354,0.45) (0.07354,10.55)};
+\end{groupplot}
+% opisy liczby pomiarów z lewej strony etykiet poziomów (obrócone, po jednym na blok pięciu wierszy)
+\path (group c1r1.north west) ++(-26mm,0) coordinate (dlcL);
+\node[rotate=90, font=\scriptsize, anchor=center] at ($(dlcL)!0.25!(dlcL |- group c1r1.south west)$) {$\nshots=8192$};
+\node[rotate=90, font=\scriptsize, anchor=center] at ($(dlcL)!0.75!(dlcL |- group c1r1.south west)$) {$\nshots=100\,000$};
+\node[anchor=north] at ($(group c1r1.south east)!0.5!(group c2r1.south west)+(0,-4.5mm)$) {\pgfplotslegendfromname{dlcmselegend}};
+\end{tikzpicture}
