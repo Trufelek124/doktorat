@@ -8,10 +8,12 @@
 % 0,1897; 0,1867; 0,1599; 0,1652; 0,2749 zgodne z kluczami C2:<przedział>:mediana w b5_czas.tsv). Nie poprawiać liczb ręcznie.
 % PHD-TS-128, runda 2: wysokość 3,9 cm -> 5,2 cm i punkty półprzezroczyste z cienką obwódką (w pierwszych trzech godzinach punkty się zlewały; wariant draw=none pgfplots ignoruje, a bez obwódki punkty są za małe; porównanie w k/rysunek2/test); dane bez zmian.
 % PHD-TS-128, runda 2: odstęp między pozycjami legendy przez column sep po kolumnach z napisami zamiast \quad (w podglądzie 300 dpi linia przerywana stykała się z napisem); legenda leży nad linią 1, a wszystkie punkty pod nią (iloraz do 0,641).
+% PHD-TS-171 (k4, 2026-12-14): barwy według palety z config/my-settings.tex (dane i układ bez zmian): serie po korekcie funkcją PDU kolPDU,
+%   mediany w ciemniejszym odcieniu tej barwy, linia 1 czarna (kolOdniesienie).
 \begin{tikzpicture}
 \begin{axis}[
   width=\textwidth,
-  height=5.2cm,
+  height=4.0cm, % PHD-TS-173 (2026-12-14, pozycja M4.59): było 5.2cm
   xmin=-0.5, xmax=22.5,
   ymode=log, ymin=0.03, ymax=4,
   xtick={0,3,6,9,12,15,18,21},
@@ -27,15 +29,15 @@
   legend columns=3,
   legend cell align=left,
 ]
-\addplot[only marks, mark=*, mark size=1.2pt, mark options={draw=black, draw opacity=0.6, line width=0.2pt, fill=black, fill opacity=0.25}] table[x=t, y=q] {figures/chp_pdu/pdu_time_ratio.dat};
+\addplot[only marks, mark=*, mark size=1.2pt, mark options={draw=kolPDU, draw opacity=0.75, line width=0.2pt, fill=kolPDU, fill opacity=0.3}] table[x=t, y=q] {figures/chp_pdu/pdu_time_ratio.dat};
 \addlegendentry{seria}
-\addplot[very thick, black] coordinates {(0,0.1897) (1,0.1897)};
+\addplot[very thick, kolPDU!70!black] coordinates {(0,0.1897) (1,0.1897)};
 \addlegendentry{mediana w przedziale}
-\addplot[very thick, black, forget plot] coordinates {(1,0.1867) (3,0.1867)};
-\addplot[very thick, black, forget plot] coordinates {(3,0.1599) (6,0.1599)};
-\addplot[very thick, black, forget plot] coordinates {(6,0.1652) (12,0.1652)};
-\addplot[very thick, black, forget plot] coordinates {(12,0.2749) (21.75,0.2749)};
-\addplot[dashed, black] coordinates {(-0.5,1) (22.5,1)};
+\addplot[very thick, kolPDU!70!black, forget plot] coordinates {(1,0.1867) (3,0.1867)};
+\addplot[very thick, kolPDU!70!black, forget plot] coordinates {(3,0.1599) (6,0.1599)};
+\addplot[very thick, kolPDU!70!black, forget plot] coordinates {(6,0.1652) (12,0.1652)};
+\addplot[very thick, kolPDU!70!black, forget plot] coordinates {(12,0.2749) (21.75,0.2749)};
+\addplot[dashed, kolOdniesienie] coordinates {(-0.5,1) (22.5,1)};
 \addlegendentry{brak zmiany}
 \end{axis}
 \end{tikzpicture}

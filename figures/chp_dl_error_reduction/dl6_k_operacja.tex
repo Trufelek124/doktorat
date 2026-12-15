@@ -1,0 +1,64 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:dl:operation (podrozdział 6.5.3, akapit par:dl:operation; PHD-TS-171, k6, 2026-12-14): korekta po operacji
+% na zakodowanym obrazie 8x8. Iloraz średniego MSE korekty wyznaczonej na obwodzie bez operacji (tablica PDU, regresja
+% L-PDU, sieć N-PDU z rozdziału 6) do MSE tej samej korekty wyznaczonej na obwodzie z operacją, w 6 komórkach każdej
+% operacji (poziomy ibm_fez, ibm_fez z relaksacją w czasie bezczynności, natężenie 1; 8192 pomiary: znacznik pusty,
+% 100 000: pełny), z 95% przedziałem bootstrap; linia ciągła 1, przerywana: margines 1,10 kryterium przenoszenia.
+% Wynik symulacji; rysunek własny.
+% Dane: figures/chp_dl_error_reduction/dl6_k_operacja.dat, wygenerowane skryptem eksperymenty/_build/PHD-TS-171/k6/dane_operacja.py
+%   z plików eksperymenty/korekta-po-operacji/results/porownania.csv (kompilacja zlozenie; porównania tab_L: P1a, P2a, P2b;
+%   reg_L: P1b, P3-L; siec_L: P3-N; kolumny iloraz, ci_dolny, ci_gorny) i circuits.csv (dwukubitowe_dodane, w nawiasach
+%   etykiet osi); kontrole zgodności z liczbami akapitu par:dl:operation i tabel dodatku app:results:x15 w skrypcie
+%   (wynik k6/dane_operacja.out).
+% Barwy według ról z config/my-settings.tex: tablica kolPDU, regresja kolRegresja, sieć kolSiec, linie kolOdniesienie;
+%   serie rozróżnia też kształt znacznika (kwadrat, trójkąt, koło), a liczbę pomiarów wypełnienie.
+% Wymaga: pgfplots (wczytane w config/my-settings.tex).
+\begin{tikzpicture}
+\pgfplotsset{
+  dlkop/.style={only marks, mark size=1.3pt, error bars/x dir=both, error bars/x explicit,
+    error bars/error bar style={thin}, error bars/error mark options={mark size=0.8pt, rotate=90}},
+  dlktab/.style={dlkop, color=kolPDU, mark=square*},
+  dlkreg/.style={dlkop, color=kolRegresja, mark=triangle*, mark size=1.6pt},
+  dlksiec/.style={dlkop, color=kolSiec, mark=*},
+  dlkpusty/.style={mark options={fill=white, line width=0.5pt}},
+}
+\begin{axis}[
+  scale only axis,
+  width=74mm,
+  height=30mm,
+  xmode=log,
+  xmin=0.84, xmax=4,
+  xtick={0.9,1,1.1,1.5,2,3,4},
+  xticklabels={{0,9},1,{1,1},{1,5},2,3,4},
+  ymin=0.45, ymax=6.55,
+  y dir=reverse,
+  ytick={1,...,6},
+  yticklabels={rozjaśnienie całego obrazu (0), obrót o~$180^{\circ}$ (0), rozjaśnienie prawej połowy (5),
+               odbicie dolnej połowy (9), przesunięcie o~kolumnę (12), przesunięcie o~kolumnę i~wiersz (28)},
+  ytick style={draw=none},
+  minor ytick={1.5,2.5,...,5.5},
+  yminorgrids,
+  minor grid style={black!12},
+  xmajorgrids,
+  grid style={black!12},
+  tick label style={font=\scriptsize},
+  xlabel={iloraz MSE korekty z~obwodu bez operacji do korekty z~obwodu z~operacją},
+  xlabel style={font=\scriptsize, yshift=1.5mm},
+  legend style={at={(1.03,0.5)}, anchor=west, font=\scriptsize, draw=black!40, fill=white, inner sep=2pt},
+  legend cell align=left,
+]
+% operacje bez bramek dwukubitowych (wiersze 1--2) i z nimi (3--6)
+\draw[black!50, thin] (axis cs:0.84,2.5) -- (axis cs:4,2.5);
+\addplot[kolOdniesienie, thin, forget plot] coordinates {(1,0.45) (1,6.55)};
+\addplot[kolOdniesienie, dashed, forget plot] coordinates {(1.1,0.45) (1.1,6.55)};
+\addplot[dlktab, dlkpusty, forget plot] table[x=iloraz, y=y, x error minus=em, x error plus=ep, restrict expr to domain={\thisrow{g}}{11:11}] {figures/chp_dl_error_reduction/dl6_k_operacja.dat};
+\addplot[dlktab] table[x=iloraz, y=y, x error minus=em, x error plus=ep, restrict expr to domain={\thisrow{g}}{12:12}] {figures/chp_dl_error_reduction/dl6_k_operacja.dat};
+\addlegendentry{tablica PDU}
+\addplot[dlkreg, dlkpusty, forget plot] table[x=iloraz, y=y, x error minus=em, x error plus=ep, restrict expr to domain={\thisrow{g}}{21:21}] {figures/chp_dl_error_reduction/dl6_k_operacja.dat};
+\addplot[dlkreg] table[x=iloraz, y=y, x error minus=em, x error plus=ep, restrict expr to domain={\thisrow{g}}{22:22}] {figures/chp_dl_error_reduction/dl6_k_operacja.dat};
+\addlegendentry{regresja L-PDU}
+\addplot[dlksiec, dlkpusty, forget plot] table[x=iloraz, y=y, x error minus=em, x error plus=ep, restrict expr to domain={\thisrow{g}}{31:31}] {figures/chp_dl_error_reduction/dl6_k_operacja.dat};
+\addplot[dlksiec] table[x=iloraz, y=y, x error minus=em, x error plus=ep, restrict expr to domain={\thisrow{g}}{32:32}] {figures/chp_dl_error_reduction/dl6_k_operacja.dat};
+\addlegendentry{sieć N-PDU}
+\end{axis}
+\end{tikzpicture}

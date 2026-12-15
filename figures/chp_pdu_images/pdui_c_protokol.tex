@@ -10,6 +10,9 @@
 % rzutowany na [0,1]) i z korektą bez znajomości oryginału (N). Konfiguracje: I8, I16 (symulator idealny),
 % NAI, PER, OSL (poziom optymalizacji 1), NAI-P2, PER-P2, OSL-P2 (poziom domyślny), NAI-RZ (tylko obwód Z-RZ).
 % Pozycje na osi x: 0 I8, 1 I16, 2 NAI, 3 PER, 4 OSL, 5 NAI-P2, 6 PER-P2, 7 OSL-P2, 8 NAI-RZ.
+% PHD-TS-171 (2026-12-14): barwy ról z config/my-settings.tex: bez korekty kolBezKorekty, korekta bez znajomości oryginału kolPDU;
+% obwód budowany przez zachowany kod: słupki kreskowane (bez korekty ukośnie, z korektą w kratkę), obwód z podrozdziału 5.2: słupki pełne
+% (bez korekty jasnoszare, z korektą niebieskie). Wariantu O (znającego oryginał) rysunek nie zawiera.
 \begin{figure}[tb]
 \centering
 \begin{tikzpicture}
@@ -36,16 +39,16 @@
   legend columns=2,
   legend cell align=left,
 ]
-\addplot[draw=black, fill=white, line width=0.3pt] coordinates {
+\addplot[draw=kolBezKorekty, pattern=north east lines, pattern color=kolBezKorekty, line width=0.3pt] coordinates {
   (0,-0.0060) (1,-0.0012) (2,0.0224) (3,0.0333) (4,0.0585) (5,0.0523) (6,0.0350) (7,0.0386)};
 \addlegendentry{zachowany kod, bez korekty}
-\addplot[draw=black, fill=black!30, line width=0.3pt] coordinates {
+\addplot[draw=kolPDU, pattern=crosshatch, pattern color=kolPDU, line width=0.3pt] coordinates {
   (0,-0.0190) (1,-0.0009) (2,0.0017) (3,-0.0018) (4,-0.0099) (5,0.0097) (6,-0.0504) (7,-0.0155)};
 \addlegendentry{zachowany kod, korekta bez znajomości oryginału}
-\addplot[draw=black, fill=black!65, line width=0.3pt] coordinates {
+\addplot[draw=kolBezKorekty, fill=kolBezKorekty!45, line width=0.3pt] coordinates {
   (0,0.9942) (1,0.9536) (2,0.0792) (3,0.0805) (4,0.0997) (5,0.4151) (6,0.4420) (7,0.6375) (8,0.5237)};
 \addlegendentry{obwód z podrozdziału~\ref{sec:pdui:scheme}, bez korekty}
-\addplot[draw=black, fill=black, line width=0.3pt] coordinates {
+\addplot[draw=kolPDU!70!black, fill=kolPDU, line width=0.3pt] coordinates {
   (0,0.9888) (1,0.9203) (2,0.0010) (3,0.0353) (4,0.0506) (5,0.4112) (6,0.4381) (7,0.6167) (8,0.7135)};
 \addlegendentry{obwód z podrozdziału~\ref{sec:pdui:scheme}, korekta bez znajomości oryginału}
 \draw[black!40, line width=0.3pt] (axis cs:1.5,-0.1) -- (axis cs:1.5,1.05);

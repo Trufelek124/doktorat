@@ -18,6 +18,10 @@
 % Linia pozioma w panelu (c): skurczenie zmierzone w przebiegu H2, 0.4472
 %   (eksperymenty/krzywe-degradacji/autoenkoder/wyniki/odniesienie_sprzet.json, pole skurczenie_s).
 % Linie odróżnia rodzaj kreski i znacznik, a nie barwa (druk czarno-biały).
+% PHD-TS-171 (2026-12-14, k7): barwy palety z config/my-settings.tex, jednakowe w całym rozdziale 7 (eksperymenty/_build/PHD-TS-171/k7/zmiany.md):
+%   bez korekty kolBezKorekty, korekta addytywna plotblue, odwrócenie depolaryzacji plotmagenta, korekta uczona plotteal,
+%   model bez szumu (symulator idealny) i obraz jednolity kolOdniesienie; w panelu (c) współczynniki skurczenia z zaszumionego symulatora
+%   w kolSymulator (rodzaj linii i znacznik bez zmian), wartość z przebiegu H2 w kolUrzadzenie; pasmo dopasowań i siatka bez barwy.
 % Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
 \begin{tikzpicture}
 \begin{groupplot}[
@@ -50,17 +54,17 @@
   legend to name=lepdulegend,
 ]
 \fill[black!9] (axis cs:0.015,0.075) rectangle (axis cs:0.0202,0.23);
-\addplot[black, mark=*, mark size=1.3pt] table[x=p, y=surowe_mae_x] {figures/chp_learned_encoding/le_pdu_krzywe_A_N4096.dat};
+\addplot[kolBezKorekty, mark=*, mark size=1.3pt] table[x=p, y=surowe_mae_x] {figures/chp_learned_encoding/le_pdu_krzywe_A_N4096.dat};
 \addlegendentry{bez korekty}
-\addplot[black, dashed, mark=square, mark size=1.3pt, mark options={solid}] table[x=p, y=PDUS_mae_x] {figures/chp_learned_encoding/le_pdu_krzywe_A_N4096.dat};
+\addplot[plotblue, dashed, mark=square, mark size=1.3pt, mark options={solid}] table[x=p, y=PDUS_mae_x] {figures/chp_learned_encoding/le_pdu_krzywe_A_N4096.dat};
 \addlegendentry{korekta addytywna}
-\addplot[black, dashdotted, mark=triangle, mark size=1.6pt, mark options={solid}] table[x=p, y=depol_mae_x] {figures/chp_learned_encoding/le_pdu_krzywe_A_N4096.dat};
+\addplot[plotmagenta, dashdotted, mark=triangle, mark size=1.6pt, mark options={solid}] table[x=p, y=depol_mae_x] {figures/chp_learned_encoding/le_pdu_krzywe_A_N4096.dat};
 \addlegendentry{odwrócenie depolaryzacji}
-\addplot[black!55, mark=diamond*, mark size=1.6pt, mark options={solid}] table[x=p, y=CNN_mae_x] {figures/chp_learned_encoding/le_pdu_krzywe_A_N4096.dat};
+\addplot[plotteal, mark=diamond*, mark size=1.6pt, mark options={solid}] table[x=p, y=CNN_mae_x] {figures/chp_learned_encoding/le_pdu_krzywe_A_N4096.dat};
 \addlegendentry{korekta uczona}
-\addplot[black!45, thin, domain=-0.002:0.052, samples=2] {0.0795429};
+\addplot[kolOdniesienie, thin, domain=-0.002:0.052, samples=2] {0.0795429};
 \addlegendentry{model bez szumu, wartość dokładna}
-\addplot[black, densely dotted, thick, domain=-0.002:0.052, samples=2] {0.083346};
+\addplot[kolOdniesienie, densely dotted, thick, domain=-0.002:0.052, samples=2] {0.083346};
 \addlegendentry{obraz jednolity}
 % ---------- (b) MAE w funkcji liczby pomiarów, depolaryzacja 0,018 ----------
 \nextgroupplot[
@@ -76,17 +80,17 @@
   ytick={0.08,0.10,0.12,0.15,0.20},
   yticklabels={},
 ]
-\addplot[black!45, thin, domain=600:115000000, samples=2] {0.0795429};
-\addplot[black, densely dotted, thick, domain=600:115000000, samples=2] {0.083346};
-\addplot[black, mark=*, mark size=1.3pt] table[x=N, y=surowe_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018.dat};
-\addplot[black, dashed, mark=square, mark size=1.3pt, mark options={solid}] table[x=N, y=PDUS_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018.dat};
-\addplot[black, dashdotted, mark=triangle, mark size=1.6pt, mark options={solid}] table[x=N, y=depol_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018.dat};
-\addplot[black!55, mark=diamond*, mark size=1.6pt, mark options={solid}] table[x=N, y=CNN_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018.dat};
+\addplot[kolOdniesienie, thin, domain=600:115000000, samples=2] {0.0795429};
+\addplot[kolOdniesienie, densely dotted, thick, domain=600:115000000, samples=2] {0.083346};
+\addplot[kolBezKorekty, mark=*, mark size=1.3pt] table[x=N, y=surowe_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018.dat};
+\addplot[plotblue, dashed, mark=square, mark size=1.3pt, mark options={solid}] table[x=N, y=PDUS_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018.dat};
+\addplot[plotmagenta, dashdotted, mark=triangle, mark size=1.6pt, mark options={solid}] table[x=N, y=depol_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018.dat};
+\addplot[plotteal, mark=diamond*, mark size=1.6pt, mark options={solid}] table[x=N, y=CNN_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018.dat};
 % rozkład dokładny (N = inf) w umownym położeniu 2^26
-\addplot[black, only marks, mark=*, mark size=1.3pt] table[x expr=67108864, y=surowe_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018_Ninf.dat};
-\addplot[black, only marks, mark=square, mark size=1.3pt] table[x expr=67108864, y=PDUS_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018_Ninf.dat};
-\addplot[black, only marks, mark=triangle, mark size=1.6pt] table[x expr=67108864, y=depol_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018_Ninf.dat};
-\addplot[black!55, only marks, mark=diamond*, mark size=1.6pt] table[x expr=67108864, y=CNN_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018_Ninf.dat};
+\addplot[kolBezKorekty, only marks, mark=*, mark size=1.3pt] table[x expr=67108864, y=surowe_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018_Ninf.dat};
+\addplot[plotblue, only marks, mark=square, mark size=1.3pt] table[x expr=67108864, y=PDUS_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018_Ninf.dat};
+\addplot[plotmagenta, only marks, mark=triangle, mark size=1.6pt] table[x expr=67108864, y=depol_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018_Ninf.dat};
+\addplot[plotteal, only marks, mark=diamond*, mark size=1.6pt] table[x expr=67108864, y=CNN_mae_x] {figures/chp_learned_encoding/le_pdu_pomiary_A_p0.018_Ninf.dat};
 % ---------- (c) współczynniki skurczenia ----------
 \nextgroupplot[
   title={(c) skurczenie},
@@ -100,10 +104,10 @@
   yticklabels={0,{0,25},{0,50},{0,75},1},
   yticklabel pos=right,
 ]
-\addplot[black, dashed, mark=square, mark size=1.3pt, mark options={solid}] table[x=p, y=s_srednia_kanalu] {figures/chp_learned_encoding/le_pdu_skurczenie_A.dat};
-\addplot[black, mark=*, mark size=1.3pt] table[x=p, y=s_kal] {figures/chp_learned_encoding/le_pdu_skurczenie_A.dat};
-\addplot[black, densely dotted, thick, mark=triangle, mark size=1.6pt, mark options={solid, thin}] table[x=p, y=s_detal] {figures/chp_learned_encoding/le_pdu_skurczenie_A.dat};
-\addplot[black!45, thin, domain=-0.002:0.052, samples=2] {0.4472};
+\addplot[kolSymulator, dashed, mark=square, mark size=1.3pt, mark options={solid}] table[x=p, y=s_srednia_kanalu] {figures/chp_learned_encoding/le_pdu_skurczenie_A.dat};
+\addplot[kolSymulator, mark=*, mark size=1.3pt] table[x=p, y=s_kal] {figures/chp_learned_encoding/le_pdu_skurczenie_A.dat};
+\addplot[kolSymulator, densely dotted, thick, mark=triangle, mark size=1.6pt, mark options={solid, thin}] table[x=p, y=s_detal] {figures/chp_learned_encoding/le_pdu_skurczenie_A.dat};
+\addplot[kolUrzadzenie, thin, domain=-0.002:0.052, samples=2] {0.4472};
 \node[anchor=south west, font=\scriptsize, inner sep=1pt] at (axis cs:-0.0015,0.4472) {H2};
 \end{groupplot}
 \node[anchor=north] at ($(group c1r1.south west)!0.5!(group c3r1.south east)+(0,-0.95cm)$) {\pgfplotslegendfromname{lepdulegend}};

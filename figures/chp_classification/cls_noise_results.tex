@@ -8,6 +8,9 @@
 %   (źródło: /Users/krzysztofwerner/git/quantum-classifier/runs/noisesweep_7_435_331_187_286_202_torus_c3_f200_29-07-2026-16-26-05/results.csv).
 % Oba pliki danych generuje eksperymenty/weryfikacja-liczb/rozdzial-8-skrypty/rysunki.py.
 % PHD-TS-126: wysokość wykresów zmniejszona o 0,3 cm (objętość rozdziału 8).
+% PHD-TS-171 (agent k8, 2026-12-14): barwy ról z config/my-settings.tex; (a) promień na symulatorze kolSymulator (kółko puste),
+%   na urządzeniu kolUrzadzenie (kółko pełne), zgodność predykcji czarna (krzyżyk); (b) natężenie depolaryzacji odcieniami kolSymulator
+%   od jasnego do ciemnego, przy zachowanych kształtach znaczników; dane bez zmian.
 % Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
 \begin{tikzpicture}
 \begin{groupplot}[
@@ -37,11 +40,11 @@
   ylabel={średni promień, zgodność},
   legend pos=south west,
 ]
-\addplot[only marks, mark=o, mark size=2.2pt, black] table[x=cz, y=rsim] {figures/chp_classification/cls_depth.dat};
+\addplot[only marks, mark=o, mark size=2.2pt, kolSymulator, thick] table[x=cz, y=rsim] {figures/chp_classification/cls_depth.dat};
 \addlegendentry{promień, symulator}
-\addplot[only marks, mark=*, mark size=2.2pt, black] table[x=cz, y=rhw] {figures/chp_classification/cls_depth.dat};
+\addplot[only marks, mark=*, mark size=2.2pt, kolUrzadzenie] table[x=cz, y=rhw] {figures/chp_classification/cls_depth.dat};
 \addlegendentry{promień, urządzenie}
-\addplot[only marks, mark=x, mark size=3pt, thick, black!75] table[x=cz, y=agree] {figures/chp_classification/cls_depth.dat};
+\addplot[only marks, mark=x, mark size=3pt, thick, kolOdniesienie] table[x=cz, y=agree] {figures/chp_classification/cls_depth.dat};
 \addlegendentry{zgodność predykcji}
 \node[font=\scriptsize, anchor=east, inner sep=4pt] at (axis cs:1814,0.105) {M1};
 \node[font=\scriptsize, anchor=north west, inner sep=3pt] at (axis cs:233,0.3658) {M2};
@@ -61,13 +64,13 @@
   legend columns=2,
   legend style={/tikz/every even column/.append style={column sep=2mm}},
 ]
-\addplot[only marks, mark=o, mark size=2pt, black, restrict expr to domain={\thisrow{dep}}{0:0}] table[x=r, y=accfinal] {figures/chp_classification/cls_noise_sweep.dat};
+\addplot[only marks, mark=o, mark size=2pt, kolSymulator!40, thick, restrict expr to domain={\thisrow{dep}}{0:0}] table[x=r, y=accfinal] {figures/chp_classification/cls_noise_sweep.dat};
 \addlegendentry{$\qdep=0$}
-\addplot[only marks, mark=square, mark size=1.8pt, black, restrict expr to domain={\thisrow{dep}}{1:1}] table[x=r, y=accfinal] {figures/chp_classification/cls_noise_sweep.dat};
+\addplot[only marks, mark=square, mark size=1.8pt, kolSymulator!60, thick, restrict expr to domain={\thisrow{dep}}{1:1}] table[x=r, y=accfinal] {figures/chp_classification/cls_noise_sweep.dat};
 \addlegendentry{$\qdep=0{,}01$}
-\addplot[only marks, mark=triangle, mark size=2.4pt, black, restrict expr to domain={\thisrow{dep}}{2:2}] table[x=r, y=accfinal] {figures/chp_classification/cls_noise_sweep.dat};
+\addplot[only marks, mark=triangle, mark size=2.4pt, kolSymulator!80, thick, restrict expr to domain={\thisrow{dep}}{2:2}] table[x=r, y=accfinal] {figures/chp_classification/cls_noise_sweep.dat};
 \addlegendentry{$\qdep=0{,}05$}
-\addplot[only marks, mark=*, mark size=1.8pt, black, restrict expr to domain={\thisrow{dep}}{3:3}] table[x=r, y=accfinal] {figures/chp_classification/cls_noise_sweep.dat};
+\addplot[only marks, mark=*, mark size=1.8pt, kolSymulator, restrict expr to domain={\thisrow{dep}}{3:3}] table[x=r, y=accfinal] {figures/chp_classification/cls_noise_sweep.dat};
 \addlegendentry{$\qdep=0{,}10$}
 \end{groupplot}
 \end{tikzpicture}

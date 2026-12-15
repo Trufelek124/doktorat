@@ -1,0 +1,87 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:pdui:window (koniec podrozdziału 5.5.6, PHD-TS-171, 2026-12-14; zastępuje zakres ilorazu w zdaniu o negatywach):
+% okno faz (zakres faz pikseli) wybrane regułą: (a) iloraz MSE do MSE przy skali fazy pi, (b) iloraz MSE do MSE okna dobranego
+% dla komórki na obrazach walidacyjnych; komórki realistyczne (koło 8192, kwadrat 100 000 pomiarów), odcinki: 95-procentowe
+% przedziały ufności (bootstrap po obrazach); cyfry: wybór z samej tablicy, Fashion-MNIST i negatywy: wybór z rozkładem jasności
+% własnego zbioru uczącego; znaczniki pełne: równość co do bitu przy odczycie nasyconym, puste: z tolerancją (pod pełnymi, gdy równe).
+% ŹRÓDŁO: eksperymenty/okno-faz/results/porownania.csv (wariant W-kal; rodziny H1 z odniesieniem S-pi i H2 z odniesieniem W-wal)
+%   i eksperymenty/okno-faz-potwierdzenie/results/porownania.csv (wariant W-kal-G, zbiory F i FN, konwencje B i T; rodziny G1 i G2),
+%   pola iloraz, iloraz_ci_lo, iloraz_ci_hi. Dane: figures/chp_pdu_images/pdui_k_okno.dat, wygenerowane skryptem
+%   eksperymenty/_build/PHD-TS-171/k5/rysunki_k5.py (wydruk kontrolny k5/rysunki_k5.out: H1 4 lepsze, 3 gorsze; H2 9 komórek
+%   z dolną granicą powyżej 1,10; negatywy: zysk praktyczny w 9 z 10 komórek, iloraz 0,447--0,869).
+% Barwy (PHD-TS-171): wybór z samej tablicy plotorange, wybór z rozkładem jasności plotmagenta (serie właściwe dla rozdziału 5; brąz jest w tym rozdziale barwą JPEG);
+%   linie 1 i próg 1,10 kolOdniesienie.
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\def\pduikodat{figures/chp_pdu_images/pdui_k_okno.dat}
+\colorlet{pduikoA}{plotorange}
+\colorlet{pduikoB}{plotmagenta}
+\begin{tikzpicture}
+\pgfplotsset{
+  pduikopt/.style={only marks, mark size=1.25pt, error bars/x dir=both, error bars/x explicit, error bars/error mark=none},
+  pduikofil/.style={restrict expr to domain={\thisrow{kod}*10+\thisrow{pom}+0.5}{#1:#1.9}}, % +0,5: filtr dokładny {n:n} gubi punkty przez zaokrąglenie
+}
+% Seria wiersza: #1 wiersz, #2 barwa, #3 kolumna ilorazu (pi albo wal), #4 konwencja (1 równość co do bitu: znaczniki pełne,
+% 2 z tolerancją: puste, rysowane przed pełnymi, więc widoczne tylko tam, gdzie wynik się różni).
+\def\pduikowiersz#1#2#3#4{%
+  \ifnum#4=1 \def\pduikofill{#2}\def\pduikomk{*}\def\pduikomks{square*}\else\def\pduikofill{white}\def\pduikomk{o}\def\pduikomks{square}\fi
+  \edef\pduikotmp{\noexpand\pduikodwa{#1}{#2}{#3}{#4}{\pduikofill}{\pduikomk}{\pduikomks}}\pduikotmp
+}
+\def\pduikodwa#1#2#3#4#5#6#7{%
+  \addplot[pduikopt, mark=#6, mark options={draw=#2, fill=#5, line width=0.5pt}, error bars/error bar style={#2!60, line width=0.4pt},
+    pduikofil=#1#41] table[x=il_#3, y=y, x error plus expr={\thisrow{hi_#3}-\thisrow{il_#3}}, x error minus expr={\thisrow{il_#3}-\thisrow{lo_#3}}] {\pduikodat};
+  \addplot[pduikopt, mark=#7, mark options={draw=#2, fill=#5, line width=0.5pt}, error bars/error bar style={#2!60, line width=0.4pt},
+    pduikofil=#1#42] table[x=il_#3, y=y, x error plus expr={\thisrow{hi_#3}-\thisrow{il_#3}}, x error minus expr={\thisrow{il_#3}-\thisrow{lo_#3}}] {\pduikodat};
+}
+\def\pduikowszystkie#1{%
+  \pduikowiersz{3}{pduikoB}{#1}{2}\pduikowiersz{2}{pduikoB}{#1}{2}\pduikowiersz{1}{pduikoB}{#1}{2}%
+  \pduikowiersz{5}{pduikoA}{#1}{1}\pduikowiersz{4}{pduikoA}{#1}{1}%
+  \pduikowiersz{3}{pduikoB}{#1}{1}\pduikowiersz{2}{pduikoB}{#1}{1}\pduikowiersz{1}{pduikoB}{#1}{1}%
+  \draw[black!25, line width=0.3pt] (rel axis cs:0,0.6) -- (rel axis cs:1,0.6);
+}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=0.3cm, y descriptions at=edge left},
+  scale only axis,
+  width=5.3cm,
+  height=2.35cm,
+  ymin=0.5, ymax=5.5,
+  ytick={1,2,3,4,5},
+  yticklabels={{negatywy Fashion-MNIST, $8\times8$}, {Fashion-MNIST, $16\times16$}, {Fashion-MNIST, $8\times8$}, {cyfry, $16\times16$}, {cyfry, $8\times8$}},
+  ytick pos=left,
+  xtick pos=bottom,
+  tick align=outside,
+  major tick length=1.5pt,
+  minor tick length=0pt,
+  xmajorgrids,
+  grid style={black!12},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+]
+% ---------- (a) wobec skali pi ----------
+\nextgroupplot[xmin=0.4, xmax=1.1, xtick={0.4,0.5,0.6,0.7,0.8,0.9,1,1.1},
+  xticklabels={$0{,}4$,$0{,}5$,$0{,}6$,$0{,}7$,$0{,}8$,$0{,}9$,$1$,$1{,}1$},
+  xlabel={(a) wobec skali fazy $\pi$}]
+\draw[kolOdniesienie, line width=0.5pt] (axis cs:1,0.5) -- (axis cs:1,5.5);
+\pduikowszystkie{pi}
+% ---------- (b) wobec okna dobranego na obrazach walidacyjnych ----------
+\nextgroupplot[xmode=log, xmin=0.93, xmax=2.7, xtick={1,1.1,1.25,1.5,2,2.5},
+  xticklabels={$1$,$1{,}1$,$1{,}25$,$1{,}5$,$2$,$2{,}5$},
+  xlabel={(b) wobec okna dobranego\\na obrazach walidacyjnych}, xlabel style={align=center},
+  legend to name=pduikolegend, legend columns=5,
+  legend style={font=\scriptsize, draw=black!40, fill=white, inner sep=2pt, /tikz/every even column/.append style={column sep=2mm}},
+  legend cell align=left]
+\addlegendimage{only marks, mark=*, mark size=1.25pt, mark options={draw=black, fill=black}}
+\addlegendentry{$\nshots=8192$}
+\addlegendimage{only marks, mark=square*, mark size=1.25pt, mark options={draw=black, fill=black}}
+\addlegendentry{$\nshots=100\,000$}
+\addlegendimage{only marks, mark=o, mark size=1.25pt, mark options={draw=black, fill=white, line width=0.5pt}}
+\addlegendentry{z tolerancją}
+\addlegendimage{only marks, mark=square*, mark size=2pt, mark options={draw=pduikoA, fill=pduikoA}}
+\addlegendentry{z samej tablicy}
+\addlegendimage{only marks, mark=square*, mark size=2pt, mark options={draw=pduikoB, fill=pduikoB}}
+\addlegendentry{z rozkładem jasności}
+\draw[kolOdniesienie, line width=0.5pt] (axis cs:1,0.5) -- (axis cs:1,5.5);
+\draw[kolOdniesienie, dashed, line width=0.5pt] (axis cs:1.1,0.5) -- (axis cs:1.1,5.5);
+\pduikowszystkie{wal}
+\end{groupplot}
+\node[anchor=north] at ([yshift=-0.5mm]current bounding box.south) {\pgfplotslegendfromname{pduikolegend}};
+\end{tikzpicture}

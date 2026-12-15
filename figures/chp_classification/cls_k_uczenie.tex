@@ -1,0 +1,79 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:cls:training (PHD-TS-171, agent k8, 2026-12-14): eksperyment porównawczy, dokładność na części testowej (średnia i odchylenie
+% standardowe po pięciu ziarnach) dla czterech strategii; zastępuje w tekście głównym tabelę tab:cls:training (od PHD-TS-171 w dodatku app:results:cls).
+% Dane: figures/chp_classification/cls_k_uczenie.dat, wygenerowane skryptem eksperymenty/_build/PHD-TS-171/k8/dane_rysunkow.py
+%   z plików eksperymenty/trening-w-szumie/wyniki/komorki.csv (mała głębokość) i eksperymenty/trening-w-szumie/gleboka/wyniki/komorki.csv
+%   (duża głębokość, model M2), kolumny dokl_srednia i dokl_sd; wartości zgodne z tabelą tab:cls:training (sprawdza skrypt).
+% Barwy: bez działań kolBezKorekty, FZ kolPDU (funkcja błędu fazy, najbliższa funkcji PDU), AR kolRegresja, uczenie na zaszumionym
+%   symulatorze kolSymulator; strategie rozróżnia też kształt znacznika (druk w skali szarości); w panelu (b) linia kropkowana:
+%   wybór losowy 1/7 (jak w tekście podrozdziału 8.4.3).
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\begin{tikzpicture}
+\pgfplotsset{
+  clsu1/.style={only marks, mark=*, mark size=1.6pt, kolBezKorekty},
+  clsu2/.style={only marks, mark=square*, mark size=1.4pt, kolPDU},
+  clsu3/.style={only marks, mark=triangle*, mark size=2.0pt, kolRegresja},
+  clsu4/.style={only marks, mark=diamond*, mark size=2.0pt, kolSymulator},
+  clsuerr/.style={error bars/y dir=both, error bars/y explicit, error bars/error bar style={thin}, error bars/error mark=none},
+}
+\def\clsuser#1#2#3{%
+  \addplot[clsu#2, clsuerr, restrict expr to domain={\thisrow{g}*10+\thisrow{s}}{#1#2:#1#2}] table[x expr=\thisrow{x}+#3, y=m, y error plus=sd, y error minus=sd] {figures/chp_classification/cls_k_uczenie.dat};
+}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.25cm},
+  scale only axis,
+  height=3.2cm,
+  ymajorgrids,
+  grid style={black!12},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize, yshift=-1mm},
+  xticklabel style={align=center, font=\scriptsize},
+  xtick style={draw=none},
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2, use comma},
+  legend style={font=\scriptsize, draw=none, legend columns=5, /tikz/every even column/.append style={column sep=3mm}},
+  legend cell align=left,
+]
+% ---------- (a) mała głębokość ----------
+\nextgroupplot[
+  title={(a) mała głębokość},
+  width=3.9cm,
+  xmin=0.5, xmax=4.5,
+  xtick={1,2,3,4},
+  xticklabels={brak, {$0{,}10^{\ast}$}, {odstr.\\$0{,}10$}, {depol.\\$0{,}10$}},
+  ymin=0.63, ymax=0.84,
+  ytick={0.65,0.70,0.75,0.80},
+  ylabel={dokładność},
+  legend to name=clsuleg,
+]
+% granica: z lewej trzy składowe szumu naraz, z prawej jedna składowa
+\draw[black!45, densely dashed] (axis cs:2.5,0.63) -- (axis cs:2.5,0.84);
+\addlegendimage{clsu1}\addlegendentry{bez działań}
+\addlegendimage{clsu2}\addlegendentry{FZ}
+\addlegendimage{clsu3}\addlegendentry{AR}
+\addlegendimage{clsu4}\addlegendentry{uczenie na zaszumionym symulatorze}
+\addlegendimage{kolOdniesienie, densely dotted, thin}\addlegendentry{wybór losowy, (b)}
+\clsuser{1}{1}{-0.24}
+\clsuser{1}{2}{-0.08}
+\clsuser{1}{3}{0.08}
+\clsuser{1}{4}{0.24}
+% ---------- (b) duża głębokość (M2) ----------
+\nextgroupplot[
+  title={(b) duża głębokość (model M2)},
+  width=8.2cm,
+  xmin=0.5, xmax=7.5,
+  xtick={1,2,3,4,5,6,7},
+  xticklabels={brak, {$0{,}05^{\ast}$}, {$0{,}10$}, {$0{,}10$\\(d)}, {odstr.\\$0{,}10$}, {depol.\\$0{,}10$}, {depol.\\$0{,}10$ (d)}},
+  ymin=0.10, ymax=0.44,
+  ytick={0.10,0.20,0.30,0.40},
+]
+% granica: z lewej trzy składowe szumu naraz, z prawej jedna składowa; wybór losowy 1/7 (podrozdział 8.4.3, akapit Spadek dokładności bez działań)
+\draw[black!45, densely dashed] (axis cs:4.5,0.10) -- (axis cs:4.5,0.44);
+\draw[kolOdniesienie, densely dotted, thin] (axis cs:0.5,0.142857) -- (axis cs:7.5,0.142857);
+\clsuser{2}{1}{-0.24}
+\clsuser{2}{2}{-0.08}
+\clsuser{2}{3}{0.08}
+\clsuser{2}{4}{0.24}
+\end{groupplot}
+\node[anchor=north] at ($(group c1r1.south west)!0.5!(group c2r1.south east)+(0,-0.9cm)$) {\pgfplotslegendfromname{clsuleg}};
+\end{tikzpicture}

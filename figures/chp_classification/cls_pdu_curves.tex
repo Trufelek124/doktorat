@@ -10,13 +10,16 @@
 % Poziom ibm_fez modelu M2: odstrojenie 0,0012756 rad, depolaryzacja 0,0029837, tłumienie fazy 0 (kolumna ibm_fez = 1).
 % Najlepsza stała predykcja: 0,1555 (wyniki/kontrole.csv, kolumna dokl_stala_predykcja).
 % PHD-TS-126: wysokość wykresów zmniejszona o 0,3 cm (objętość rozdziału 8).
+% PHD-TS-171 (agent k8, 2026-12-14): barwy ról z config/my-settings.tex: bez korekty kolBezKorekty (linia ciągła z kółkami; wartości
+%   dokładne grubą jasną linią tej barwy), FZ kolPDU (kreskowana, kwadraty), AR kolRegresja (kreska-kropka, trójkąty); linie odniesienia
+%   czarne i szare jak dotąd; rodzaje linii i znaczniki bez zmian; dane bez zmian.
 % Wymaga: pgfplots z biblioteką groupplots i biblioteki calc (wczytane w config/my-settings.tex).
 \begin{tikzpicture}
 \pgfplotsset{
-  clsbez/.style={black, thick, mark=*, mark size=1.5pt},
-  clsexact/.style={black!45, line width=1.3pt, no marks},
-  clsfz/.style={black, dashed, mark=square, mark size=1.6pt, mark options={solid}},
-  clsar/.style={black, densely dashdotted, mark=triangle, mark size=2.2pt, mark options={solid}},
+  clsbez/.style={kolBezKorekty, thick, mark=*, mark size=1.5pt},
+  clsexact/.style={kolBezKorekty!40, line width=1.6pt, no marks},
+  clsfz/.style={kolPDU, dashed, thick, mark=square, mark size=1.6pt, mark options={solid}},
+  clsar/.style={kolRegresja, densely dashdotted, thick, mark=triangle, mark size=2.2pt, mark options={solid}},
 }
 \begin{groupplot}[
   group style={group size=3 by 1, horizontal sep=0.45cm, y descriptions at=edge left},

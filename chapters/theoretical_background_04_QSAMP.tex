@@ -17,6 +17,8 @@ uwaga ze str. 25 w. 764-766 (nośniki i metody w jednym zdaniu) jest zaznaczona 
 Reguła R5 (słowo przed numerem wzoru).
 Wykaz zmian i odpowiedzi na pytania autora: \agentref{eksperymenty/_build/PHD-TS-139/c/zmiany.md}.
 PHD-TS-150 (2026-12-09): skrócono 2.4.2 o akapit o drugim sposobie wprowadzania danych (kodowanie danych stałych w fazach lokalnych operatorem diagonalnym); pochodzenie kodowania w fazach podają wstęp 2.4 i podrozdział 2.5.2, a operator diagonalny definicja LPIQE; wykaz w eksperymenty/_build/PHD-TS-150/a/zmiany.md.
+PHD-TS-173 (2026-12-14): usunięto zdanie o nazwach pracy źródłowej (component, ancilla; odstępstwa od tego zapisu są pytaniem do autora w znaczniku niżej) i zdanie o funkcji dwóch zmiennych w pracy magisterskiej i danych pierwotnych (fazę x+y+pi podaje 4.6), a akapit Wykorzystanie w pracy połączono w jedno zdanie bez odesłania do analizy przenoszenia na początku 4.7 (razem z nim wypadł komentarz PHD-TS-131 o myślniku); objaśnienia symboli kappa 2,0 i Gamma 1,0 z uwagi autora zostały; wykaz w eksperymenty/_build/PHD-TS-173/a/zmiany.md.
+Tamże, druga runda (dla wiersza składu, bez utraty treści): zwięźlejsze pierwsze zdanie 2.4.1 i zdanie o liczbie eksperymentów stablicowania składnika w 2.4.2.
 }
 
 Wynik obliczenia kwantowego można odczytywać na różne sposoby; w pracy jest nim rozkład prawdopodobieństwa wyników pomiaru.
@@ -24,7 +26,7 @@ Podrozdział~\ref{subsec:tb:qsamp:sampling} definiuje ten sposób prowadzenia ob
 
 \subsection{Obliczenia oparte na próbkowaniu}\label{subsec:tb:qsamp:sampling}
 
-Pojedyncze wykonanie obwodu kończy się pomiarem dającym jeden stan bazowy (podrozdział~\ref{subsec:tb:measurement}); w \glslink{quantum-sampling}{próbkowaniu kwantowym} (termin za pracami~\cite{wereszczynski_cosine_2020,werner_experiment_driven_2022}) wynikiem obliczeń jest natomiast rozkład prawdopodobieństwa stanów bazowych, szacowany z wielu wykonań obwodu.
+Każde wykonanie obwodu kończy się pomiarem dającym jeden stan bazowy (podrozdział~\ref{subsec:tb:measurement}); w \glslink{quantum-sampling}{próbkowaniu kwantowym} (termin za pracami~\cite{wereszczynski_cosine_2020,werner_experiment_driven_2022}) wynikiem obliczeń jest rozkład prawdopodobieństwa stanów bazowych, szacowany z wielu wykonań obwodu.
 
 \begin{Definition}[Eksperyment próbkowania i znormalizowany histogram]\label{def:tb:qsamp:sampling}
 Niech $U$ będzie operatorem ewolucji obwodu, a $\mathbb{E}$ bazą pomiarową złożoną ze stanów bazowych mierzonych kubitów.
@@ -43,8 +45,6 @@ W odróżnieniu od pojedynczej bramki $\mathrm{P}(nx+r)$, dającej tę samą war
 \begin{Definition}[Składnik cosinusowy]\label{def:tb:qsamp:component}
 \emph{Składnikiem cosinusowym} o częstotliwości (krotności argumentu) $n\in\{1,2,\dots\}$ i fazie $r\in\mathbb{R}$ nazywa się funkcję $\coscomp_{n,r}(x)=\tfrac{1}{2}\bigl(1+\cos(nx+r)\bigr)$ o wartościach w przedziale $[0,1]$, określoną dla $x\in[-\pi,\pi)$.
 \end{Definition}
-
-W pracy źródłowej składnikiem (\emph{component}) nazywa się parę takich funkcji o wspólnej częstotliwości, a kubit, na którym zachodzi interferencja, kubitem pomocniczym (\emph{ancilla}); tu składnikiem jest pojedyncza funkcja, a kubit ten nazywa się kubitem odczytu.
 \agenttask{
 Pytanie do autora (recenzja 2.4-I1): czy zaakceptować odstępstwa od zapisu pracy źródłowej metody QCoSamp (składnik jako pojedyncza funkcja, nazwa kubit odczytu zamiast ancilla, oznaczenia własne składnika, obwodu i bloku fazowego) i czy potwierdzić u współautorów preprintu dwie usterki jego zapisu, których rozprawa po skróceniu już nie przytacza (warunek na współczynniki z prawą stroną 2 zamiast 4 oraz wzór odtwarzania bez odjęcia wyrazu stałego)?
 }
@@ -92,7 +92,7 @@ Opracowanie własne na podstawie~\cite{wereszczynski_cosine_2020,werner_magister
 \label{fig:tb:qsamp:circuits}
 \end{figure}
 
-Obwód składnika (rysunek~\ref{fig:tb:qsamp:component}) wymaga $m$ kontrolowanych bramek fazowych, a stablicowanie składnika na całej siatce $2^{m}$ eksperymentów próbkowania, po jednym dla każdego ciągu $D$.
+Obwód składnika (rysunek~\ref{fig:tb:qsamp:component}) wymaga $m$ kontrolowanych bramek fazowych, a stablicowanie składnika na siatce $2^{m}$ eksperymentów próbkowania, po jednym na każdy ciąg $D$.
 
 \emph{Szeregiem wieloskładnikowym} nazywa się kombinację wypukłą składników cosinusowych, $\cosseries(x)=\sum_{c}w_c\,\coscomp_{n_c,r_c}(x)$, gdzie $w_c>0$ i $\sum_{c}w_c=1$.
 W obwodzie realizującym szereg składnik wskazują stany bazowe dodatkowych kubitów pomocniczych, a iloczyny faz różnych składników usuwa się przez \glslink{uncomputation}{dekomputację}.
@@ -104,12 +104,9 @@ Funkcję dwóch zmiennych otrzymuje się, dodając drugi rejestr argumentu, prze
 \prob(\ket{0}_a)=\frac{1}{2}\bigl(1+\cos(nx_D+n'y_{D'}+r)\bigr)=\coscomp_{n,\,r+n'y_{D'}}(x_D),
 \end{equation}
 gdzie $y_{D'}$ jest argumentem kodowanym przez $D'$ zgodnie z definicją~\ref{def:tb:qsamp:argument}.
-Konstrukcję tego typu autor zastosował do funkcji zapisanej w pracy~\cite{werner_magisterka_2022} jako $\tfrac{1}{2}(1+\cos(x+y))$; w danych pierwotnych wartości oczekiwane liczono jednak głównie dla innej fazy (podrozdział~\ref{sec:pdu:methodology}).
 \agenttask{
 Pytanie do autora (recenzja 2.4-I3): po skróceniu rozprawa nie używa nazwy operator zniekształcenia fazy (PDO), która pochodzi z koncepcji z 2022 r., a nie ze źródeł opublikowanych, i myliła się z nazwą PDU; czy nazwa ma wrócić (jedno zdanie na końcu podrozdziału 2.4.2 albo w definicji LPIQE)? Akapit o drugim sposobie wprowadzania danych (kodowanie danych stałych), do którego pytanie pierwotnie się odnosiło, usunięto w PHD-TS-150.
 }
 
 \paragraph{Wykorzystanie w pracy.}
-Z całego podrozdziału korzysta rozdział~\ref{chapter:pdu}, w którym obwód $\compcirc_{1,0}$ składnika $\coscomp_{1,0}(x)=\tfrac{1}{2}(1+\cos x)$ jest obwodem referencyjnym PDU (podrozdział~\ref{sec:pdu:reference}).
-Korektę składnika $\coscomp_{2,0}(x)=\tfrac{1}{2}(1+\cos 2x)$ z~definicji~\ref{def:tb:qsamp:component}, szeregu z rysunku~\ref{fig:tb:qsamp:two-components} i funkcji ze wzoru~\eqref{eq:tb:qsamp:two-variables} badają podrozdziały~\ref{subsec:pdu:results:one} i~\ref{subsec:pdu:results:two}, a~przenoszenie korekty z~obwodu referencyjnego na $\coscomp_{2,0}$ --- początek podrozdziału~\ref{sec:pdu:results}.
-% PHD-TS-131 (recenzja dopisków eksperymenty/recenzje/rozdzial-4-x12-dopiski.md, D5): dopisano myślnik w miejscu opuszczonego orzeczenia (bada); łamanie stron bez zmian (test eksperymenty/_build/PHD-TS-131/test131.py, wariant q_a).
+Z całego podrozdziału korzysta rozdział~\ref{chapter:pdu}: obwód $\compcirc_{1,0}$ składnika $\coscomp_{1,0}(x)=\tfrac{1}{2}(1+\cos x)$ jest obwodem referencyjnym PDU (podrozdział~\ref{sec:pdu:reference}), a~korektę składnika $\coscomp_{2,0}(x)=\tfrac{1}{2}(1+\cos 2x)$ z~definicji~\ref{def:tb:qsamp:component}, szeregu z rysunku~\ref{fig:tb:qsamp:two-components} i funkcji ze wzoru~\eqref{eq:tb:qsamp:two-variables} badają podrozdziały~\ref{subsec:pdu:results:one} i~\ref{subsec:pdu:results:two}.

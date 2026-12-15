@@ -30,15 +30,13 @@ UWAGI AUTORA 2026-12-06 (PHD-TS-139; strony i wiersze wersji do uwag z 2026-12-0
 Wprowadzono: nowy pierwszy akapit rozdziału (cztery zdania przed akapitem Rozdział wyjaśnia, który został drugim akapitem); pierwsze zdanie drugiego akapitu skrócono, żeby nie powtarzało końca nowego akapitu (dawniej: i dlaczego w rozprawie bada się ich ograniczanie na przykładzie przetwarzania i klasyfikacji obrazów).
 To PROPOZYCJA ORKIESTRATORA (wariant 1) do akceptacji albo przepisania przez autora; wariant 2 jest w pliku eksperymenty/_build/PHD-TS-139/ZLECENIE-A.md.
 Nie dopisywać do tego akapitu twierdzeń o możliwościach komputerów kwantowych ani sztucznej inteligencji, których nie da się obronić.
+PHD-TS-173 (2026-12-14): skrócono wstęp rozdziału o akapit Rozdział wyjaśnia (zapowiedź treści rozdziału; tekst przed 1.1 to teraz tylko akapit z pytaniem do czytelnika); wykaz w eksperymenty/_build/PHD-TS-173/a/zmiany.md.
 }
 
 Co pozostanie do zrobienia człowiekowi, gdy sztuczna inteligencja nauczy się większości tego, co dziś umiemy sami, i~czy komputery kwantowe pomogą wtedy zadawać pytania, na które maszyny klasyczne nie odpowiedzą?
 Odpowiedź na drugie z~tych pytań zależy od rzeczy przyziemnej: czy wynikom urządzeń kwantowych można ufać.
 Dziś każda ich operacja jest obarczona błędem, a~w~dłuższym obliczeniu błędy narastają tak, że wyniku bez poprawienia często nie da się użyć.
 Rozprawa zajmuje się wąskim odcinkiem drogi, którą trzeba przejść, zanim tamto pytanie stanie się praktyczne: ograniczaniem i~korekcją błędów w~kwantowym przetwarzaniu i~klasyfikacji obrazów na obecnych urządzeniach.
-
-Rozdział wyjaśnia, dlaczego błędy urządzeń są dziś główną przeszkodą w~obliczeniach kwantowych i~dlaczego ich ograniczanie bada się tu na przykładzie obrazów.
-Następnie formułuje problem badawczy, określa zakres i~wkład pracy oraz opisuje jej układ.
 
 \section{Motywacja}\label{sec:introduction:motivation}
 \agentinfo{
@@ -58,6 +56,7 @@ UWAGI AUTORA 2026-12-06 (PHD-TS-139; strony i wiersze wersji do uwag z 2026-12-0
 (10) str. 2, dół strony: we wstępie napisać, jak rozwinęły się komputery kwantowe w czasie tych badań, co było możliwe wtedy, a co teraz. Wprowadzono: jedno zdanie na początku drugiego akapitu (procesory z eksperymentów urosły z pięciu do 156 kubitów; mitygacja na 127 kubitach; kubit logiczny trwalszy od najlepszego kubitu fizycznego), a po nim przeredagowane zdanie o erze NISQ (dawne Największe procesory nadprzewodzące...); fakty wyłącznie z dodatku A i podrozdziałów 3.2 i 3.3. Dłuższa postać (dwa-trzy zdania) nie mieściła się w 8 stronach rozdziału.
 Ponadto według reguł ogólnych z tych uwag: rozwinięto skrót NISQ przy pierwszym użyciu (R2), a z trzech cytowań przy zdaniu o zasadzie korekty zostały dwa (R6; praca lolur_reference-state_2023 jest omawiana w podrozdziałach 2.3.1, 3.3 i w rozdziale 4).
 PHD-TS-150 (2026-12-09): skrócono zdanie o wartości progowej (bez zdania o wykazaniu działania poniżej progu, które podaje podrozdział 3.2) i zdanie porównujące korektę samego błędu odczytu z korektą wyniku zadania (szczegóły porównania podaje podrozdział 2.3.1; ograniczenie korekty wyniku do zadania, urządzenia i kubitów oraz przeciwstawienie obu korekt orkiestrator przywrócił tego samego dnia, po recenzji PHD-TS-151) oraz usunięto zdanie z pytaniem rozprawy; objaśnienie progu (uwaga 4) i dopowiedzenie o odchyleniu powtarzającym się w kolejnych seriach (uwaga 6) zostały; wykaz w eksperymenty/_build/PHD-TS-150/a/zmiany.md.
+PHD-TS-173 (2026-12-14): skrócono zdania o korekcji (bez wniosku, że nie zostawia miejsca zadaniu, który powtarza zdanie Skoro na takich urządzeniach) i o mitygacji (bez członu o klasycznym oszacowaniu z wyników wykonań, podanego w definicji mitygacji w 2.3.1) oraz usunięto zdanie przejścia do 3.8 i 1.2; objaśnienie progu, zdanie W odróżnieniu od korekty samego błędu odczytu i dopowiedzenie o odchyleniu powtarzającym się w kolejnych seriach bez zmian; wykaz w eksperymenty/_build/PHD-TS-173/a/zmiany.md.
 }
 
 Pomiar kończący obwód kwantowy daje jeden stan bazowy, wylosowany z~rozkładu wyznaczonego przez stan rejestru (podrozdział~\ref{subsec:tb:measurement}).
@@ -78,8 +77,8 @@ Główną przeszkodą w~obliczeniach o~użytecznej skali są więc dziś błędy
 Rozprawa rozróżnia trzy drogi przeciwdziałania błędom, nazywane zgodnie z~definicjami z~podrozdziału~\ref{subsec:tb:qec:taxonomy}.
 Kwantowa korekcja błędów (QEC) korzysta z~dodatkowych kubitów: stan kubitu logicznego zapisuje w~stanie wielu kubitów fizycznych tak, aby dało się go odzyskać także wtedy, gdy część z~nich ulegnie dekoherencji albo innemu błędowi (podrozdział~\ref{subsec:tb:qec:codes}).
 Pozwala więc zachować stan kwantowy przez całe obliczenie, lecz jej ceną są dodatkowe kubity i~bramki, a~pomaga dopiero wtedy, gdy prawdopodobieństwo błędu pojedynczej operacji jest mniejsze od wartości progowej właściwej dla kodu; powyżej tej wartości dodatkowe kubity i~bramki wnoszą więcej błędów, niż kod usuwa.
-Na urządzeniach nadprzewodzących liczących około stu kubitów pełna korekcja zużywa cały rejestr na jeden lub kilka kubitów logicznych (podrozdział~\ref{sec:lr:qec}), więc zadaniu, które samo potrzebuje całego rejestru, nie zostawia miejsca.
-Mitygacja błędów (QEM) nie naprawia stanu w~trakcie obliczeń, lecz ingeruje przed pomiarem: zmienia obwód zadania lub sposób jego wykonania albo wykonuje dodatkowo zmienione warianty obwodu, a~z~wyników tych wykonań można potem obliczyć klasycznie oszacowanie mniej zniekształcone przez szum.
+Na urządzeniach nadprzewodzących liczących około stu kubitów pełna korekcja zużywa cały rejestr na jeden lub kilka kubitów logicznych (podrozdział~\ref{sec:lr:qec}).
+Mitygacja błędów (QEM) nie naprawia stanu w~trakcie obliczeń, lecz ingeruje przed pomiarem: zmienia obwód zadania lub sposób jego wykonania albo wykonuje dodatkowo zmienione warianty obwodu.
 Jej ceną są, zależnie od metody, zmienione obwody, aktualny model szumu, obliczenia na komputerze klasycznym albo dodatkowe wykonania obwodów, których liczba rośnie wykładniczo ze średnią liczbą błędów w~jednym wykonaniu obwodu~\cite{cai2023quantum}, co potwierdzają dolne ograniczenia narzutu~\cite{takagi_fundamental_2022,quek_exponentially_2024}.
 Trzecią drogą, nazywaną w~pracy redukcją błędów, a~w~literaturze zaliczaną do mitygacji, jest korekta wyniku wyłącznie po pomiarze: obwód zadania wykonuje się bez zmian, a~zmierzony wynik koryguje się po stronie klasycznej modelem wyznaczonym z~pomiarów kalibracyjnych albo z~danych uczących.
 % PHD-TS-142 (h, 2026-12-07): z definicji mitygacji dwa zdania wyżej usunięto cytowanie cai2023quantum, bo przegląd obejmuje mitygacją także metody działające po pomiarze (korekta pomiaru, podrozdz. III.3; metody uczone, III.8); to, że literatura zalicza je do mitygacji, cytuje podrozdział 2.3.1 (theoretical_background_03_QEC.tex, cai2023quantum). Cytowanie dopisane w tym zdaniu wydłużało akapit o wiersz, a rozdział 1 o stronę.
@@ -94,7 +93,6 @@ W~klasyfikacji ocenia się z~kolei decyzję, a~błąd, który nie przenosi prób
 
 Skoro na takich urządzeniach korekcja jest dla zadań zajmujących cały rejestr niedostępna, a~mitygacja wymaga dodatkowych wykonań, zmiany obwodu, modelu szumu albo obliczeń klasycznych, najtańszą pod względem zasobów kwantowych drogą pozostaje korekta wyniku kalibrowana pomiarem.
 Jej zasada jest znana z~literatury~\cite{jattana_general_2020,czarnik_error_2021}, a~rozprawa rozwija jej własną realizację, funkcję odwracania zniekształceń fazy (PDU)~\cite{werner_experiment_driven_2022}.
-Wybór ten uzasadnia, w~zestawieniu z~metodami pokrewnymi opisanymi w~literaturze, podrozdział~\ref{sec:lr:gap}, a~pytania badawcze i~tezy formułuje podrozdział~\ref{sec:introduction:theses}.
 
 \section{Problem badawczy, tezy i cele pracy}\label{sec:introduction:theses}
 \agentinfo{
@@ -166,10 +164,11 @@ str. 5, w. 169-171: na symulatorach bez szumu i na zaszumionych symulatorach - n
 str. 5, w. 175: jednego zadania - może lepiej nie pisać albo zaimplementować jeszcze jakieś zadanie; słowa usunięto ze zdania o zakresie (zostają w punkcie b sekcji 1.4 i w sekcji 1.5, gdzie opisują eksperyment; do decyzji autora); drugie zadanie dla porównania X11 to pomysł autora na przyszłość;
 str. 6, w. 181: wyłączenia zakresu (obrazy kolorowe w FRQI, NEQR i LPIQE; większe niż 16x16) - a to może można doimplementować: pomysł autora na przyszłość, bez zmian w tekście.
 PHD-TS-148 (2026-12-09; wykaz eksperymenty/_build/PHD-TS-148/a/zmiany.md): w ostatnim zdaniu sekcji „przetwarzania ani przesyłania zakodowanego stanu obrazu między kodowaniem a odczytem” zastąpiono „przesyłania zakodowanego stanu obrazu ani jego przetwarzania poza kilkoma operacjami zbadanymi w symulacji”, bo podrozdział 5.5.7 (subsec:pdui:results:spectrum) koryguje wynik po transformacie Fouriera na zakodowanym obrazie, a akapit par:dl:operation w 6.5.3 po sześciu prostych operacjach o wyniku znanym klasycznie; dłuższe brzmienie z nazwą transformaty Fouriera dawałoby wiersz więcej.
+PHD-TS-173 (2026-12-14): skrócono drugie zdanie sekcji o objaśnienie redukcji błędów (korekta wyniku po stronie klasycznej przy niezmienionym obwodzie zadania; definicja stoi w 1.1 i w definicji redukcji w 2.3.1); wykaz w eksperymenty/_build/PHD-TS-173/a/zmiany.md.
 }
 
 Rozprawa dotyczy ograniczania wpływu błędów urządzeń kwantowych na wynik obliczeń w~przetwarzaniu i~klasyfikacji obrazów.
-Obejmuje ona działania po obu stronach pomiaru (podrozdział~\ref{subsec:tb:qec:taxonomy}): przed pomiarem wybór reprezentacji obrazu i~skali kodowania oraz uczenie kodowania i~klasyfikatora na zaszumionym symulatorze, a~po pomiarze redukcję błędów, czyli korektę wyniku po stronie klasycznej przy niezmienionym obwodzie zadania, która zajmuje w~pracy najwięcej miejsca, i~klasyczny model poprawiający wynik po tej korekcie.
+Obejmuje ona działania po obu stronach pomiaru (podrozdział~\ref{subsec:tb:qec:taxonomy}): przed pomiarem wybór reprezentacji obrazu i~skali kodowania oraz uczenie kodowania i~klasyfikatora na zaszumionym symulatorze, a~po pomiarze redukcję błędów: korektę wyniku, która zajmuje w~pracy najwięcej miejsca, i~klasyczny model poprawiający wynik po tej korekcie.
 Rdzeniem pracy jest redukcja błędów kalibrowana pomiarem w~obliczeniach opartych na próbkowaniu kwantowym (podrozdział~\ref{sec:tb:qsamp}), czyli metoda PDU zbadana głównie na obwodach metody QCoSamp (rozdział~\ref{chapter:pdu}).
 Kolejne rozdziały sprawdzają, jak daleko sięga ta sama zasada: w~kodowaniu i~rekonstrukcji obrazów monochromatycznych $8\times8$ i~$16\times16$ w~reprezentacji LPIQE, zestawianej z~FRQI i~NEQR (rozdział~\ref{chapter:pdu_images}), w~połączeniu z~klasycznym modelem translacji obrazu na obraz (rozdział~\ref{chapter:dl_error_reduction}), w~kodowaniu małych obrazów kolorowych opartym na sieci neuronowej, w~autoenkoderze hybrydowym (rozdział~\ref{chapter:learned_encoding}) oraz w~klasyfikacji, badanej na klasyfikatorze z~odczytem fazowym i~danych syntetycznych, a~także na obrazach monochromatycznych odtworzonych z~pomiarów po redukcji błędów (rozdział~\ref{chapter:classification}).
 Metoda QCoSamp i~reprezentacja LPIQE pochodzą z~pracy~\cite{wereszczynski_cosine_2020}, a~na autoenkoderze i~klasyfikatorze mierzy się wpływ szumu i~korekty; nie są one propozycjami konkurencyjnymi wobec metod klasycznych.
@@ -255,12 +254,12 @@ Opis rozdziału 8 uzupełniono o klasyfikację obrazów odtworzonych z pomiarów
 Podsumowanie jest rozdziałem 9 (etykieta chapter:summary); rozdziału o strukturze szumu nie ma i nie wolno odwoływać się do jego dawnej etykiety.
 UWAGI AUTORA 2026-12-06 (PHD-TS-139): według uwagi ze str. 5, w. 161 (obrazy kolorowe, nie barwne) zmieniono w opisie rozdziału 7 kodowanie obrazów barwnych na kodowanie obrazów kolorowych; słowa na jednym zadaniu w opisie rozdziału 4 zostały (uwaga ze str. 5, w. 175 dotyczy zdania o zakresie w sekcji 1.3; do decyzji autora).
 PHD-TS-150 (2026-12-09): skrócono akapit o rozdziałach 2 i 3 do jednego zdania i usunięto akapit opisujący rozdziały 4--8 jeden po drugim (opisują je sekcja 1.3, zdanie o wspólnej zasadzie i tabela tab:introduction:map), razem z opisem rozdziału 7 i słowami na jednym zadaniu; wykaz w eksperymenty/_build/PHD-TS-150/a/zmiany.md.
+PHD-TS-173 (2026-12-14): usunięto zdanie wyliczające rozdziały 4--8 (Rozdział 4 definiuje ją...; to samo podaje kolumna Przedmiot tabeli tab:introduction:map), a odsyłacz do tabeli dopisano do zdania o wspólnej zasadzie; lista PHD-TS-154 oceniała to jako pozycję C (N1.1), więc do decyzji autora; wykaz w eksperymenty/_build/PHD-TS-173/a/zmiany.md.
 }
 
 Rozdział~\ref{chapter:theoretical_background} wprowadza pojęcia i~oznaczenia, w~tym definicje korekcji, mitygacji i~redukcji błędów, a~rozdział~\ref{chapter:literature_review} omawia stan badań i~kończy się zestawieniem zagadnień podejmowanych w~rozprawie (podrozdział~\ref{sec:lr:gap}).
 
-Rozdziały~\ref{chapter:pdu}--\ref{chapter:classification} łączy jedna zasada: korekta wyniku wyznaczana po pomiarze z~obwodów o~znanym wyniku.
-Rozdział~\ref{chapter:pdu} definiuje ją i~bada dla pojedynczej fazy, rozdział~\ref{chapter:pdu_images} stosuje do obrazu, rozdział~\ref{chapter:dl_error_reduction} dodaje po niej model uczony, a~rozdziały~\ref{chapter:learned_encoding} i~\ref{chapter:classification} sprawdzają, czy przenosi się ona na kodowanie oparte na sieci neuronowej i~na klasyfikację (tabela~\ref{tab:introduction:map}).
+Rozdziały~\ref{chapter:pdu}--\ref{chapter:classification} łączy jedna zasada: korekta wyniku wyznaczana po pomiarze z~obwodów o~znanym wyniku (tabela~\ref{tab:introduction:map}).
 
 \begin{table}[tb]
 \centering

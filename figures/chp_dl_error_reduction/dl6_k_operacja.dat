@@ -1,0 +1,106 @@
+# Rysunek fig:dl:operation (PHD-TS-171, k6, 2026-12-14): korekta po operacji na zakodowanym obrazie 8x8.
+# Źródło: eksperymenty/korekta-po-operacji/results/porownania.csv, kompilacja = zlozenie, porównania tab_L
+#   (hipotezy P1a, P2a, P2b), reg_L (P1b, P3-L) i siec_L (P3-N): kolumny iloraz, ci_dolny, ci_gorny, klasa;
+#   circuits.csv (zlozenie, harmonogram 1): dwukubitowe_dodane; skrypt eksperymenty/_build/PHD-TS-171/k6/dane_operacja.py.
+# wiersz: operacja (1 rozjaśnienie całego obrazu O1, 2 obrót O2, 3 rozjaśnienie prawej połowy O5, 4 odbicie dolnej
+#   połowy O6, 5 przesunięcie o kolumnę O4a, 6 przesunięcie o kolumnę i wiersz O7); metoda: 1 tablica PDU, 2 regresja
+#   L-PDU, 3 sieć N-PDU (wszystkie z obwodu bez operacji, iloraz do tej samej korekty wyznaczonej na obwodzie z operacją);
+# y = wiersz + przesunięcie metody; em, ep: odległość końców 95% przedziału bootstrap od ilorazu; klasa: wynik kryterium przenoszenia (przenosi, nie_przenosi, nierozstrzygnieta).
+# g: grupa serii = 10 * metoda + 1 (8192 pomiary, znacznik pusty) albo + 2 (100 000 pomiarów, znacznik pełny).
+wiersz metoda g y iloraz em ep poziom pomiary hipoteza klasa
+1 1 11 0.74 1.02530 0.00972 0.00980 fez 8192 P1a przenosi
+1 1 12 0.74 1.11582 0.01000 0.01036 fez 100000 P1a nierozstrzygnieta
+1 1 11 0.74 0.96195 0.01012 0.00994 fez_idle 8192 P1a przenosi
+1 1 12 0.74 1.13505 0.01024 0.01007 fez_idle 100000 P1a nierozstrzygnieta
+1 1 11 0.74 0.95697 0.00931 0.00940 param_x1 8192 P1a przenosi
+1 1 12 0.74 0.92637 0.00860 0.00904 param_x1 100000 P1a nierozstrzygnieta
+2 1 11 1.74 1.06689 0.00972 0.00963 fez 8192 P1a nierozstrzygnieta
+2 1 12 1.74 1.21483 0.01080 0.01071 fez 100000 P1a nierozstrzygnieta
+2 1 11 1.74 1.68588 0.01787 0.01757 fez_idle 8192 P1a nie_przenosi
+2 1 12 1.74 3.65210 0.03760 0.03850 fez_idle 100000 P1a nie_przenosi
+2 1 11 1.74 1.02168 0.00824 0.00808 param_x1 8192 P1a przenosi
+2 1 12 1.74 0.98799 0.00737 0.00768 param_x1 100000 P1a przenosi
+3 1 11 2.74 1.11149 0.01167 0.01197 fez 8192 P2a nierozstrzygnieta
+3 1 12 2.74 1.18635 0.00906 0.00878 fez 100000 P2a nie_przenosi
+3 1 11 2.74 1.11433 0.00941 0.00970 fez_idle 8192 P2a nierozstrzygnieta
+3 1 12 2.74 1.23577 0.00718 0.00706 fez_idle 100000 P2a nierozstrzygnieta
+3 1 11 2.74 1.07314 0.00997 0.01001 param_x1 8192 P2a nierozstrzygnieta
+3 1 12 2.74 1.22985 0.01002 0.01032 param_x1 100000 P2a nierozstrzygnieta
+4 1 11 3.74 1.19836 0.00995 0.01027 fez 8192 P2b nie_przenosi
+4 1 12 3.74 1.97127 0.01488 0.01486 fez 100000 P2b nierozstrzygnieta
+4 1 11 3.74 1.41881 0.01364 0.01407 fez_idle 8192 P2b nie_przenosi
+4 1 12 3.74 2.67087 0.02629 0.02637 fez_idle 100000 P2b nie_przenosi
+4 1 11 3.74 1.12544 0.00887 0.00893 param_x1 8192 P2b nie_przenosi
+4 1 12 3.74 1.65898 0.01217 0.01235 param_x1 100000 P2b nie_przenosi
+5 1 11 4.74 1.20349 0.01097 0.01130 fez 8192 P2b nie_przenosi
+5 1 12 4.74 1.66984 0.01246 0.01294 fez 100000 P2b nie_przenosi
+5 1 11 4.74 1.43011 0.01464 0.01517 fez_idle 8192 P2b nie_przenosi
+5 1 12 4.74 2.51034 0.02480 0.02600 fez_idle 100000 P2b nie_przenosi
+5 1 11 4.74 1.05585 0.00745 0.00752 param_x1 8192 P2b przenosi
+5 1 12 4.74 1.23720 0.00890 0.00896 param_x1 100000 P2b nie_przenosi
+6 1 11 5.74 1.21308 0.00990 0.00983 fez 8192 P2b nie_przenosi
+6 1 12 5.74 1.92309 0.01559 0.01535 fez 100000 P2b nie_przenosi
+6 1 11 5.74 1.71403 0.01552 0.01604 fez_idle 8192 P2b nie_przenosi
+6 1 12 5.74 3.38203 0.03753 0.03891 fez_idle 100000 P2b nierozstrzygnieta
+6 1 11 5.74 1.06039 0.00788 0.00805 param_x1 8192 P2b przenosi
+6 1 12 5.74 1.63829 0.01155 0.01186 param_x1 100000 P2b nierozstrzygnieta
+1 2 21 1.00 1.11609 0.02137 0.02163 fez 8192 P1b nierozstrzygnieta
+1 2 22 1.00 1.21704 0.03348 0.03401 fez 100000 P1b nie_przenosi
+1 2 21 1.00 1.07958 0.01961 0.02003 fez_idle 8192 P1b przenosi
+1 2 22 1.00 1.54554 0.04416 0.04390 fez_idle 100000 P1b nie_przenosi
+1 2 21 1.00 1.04605 0.01986 0.02090 param_x1 8192 P1b przenosi
+1 2 22 1.00 1.07036 0.02160 0.02291 param_x1 100000 P1b nierozstrzygnieta
+2 2 21 2.00 1.00035 0.01532 0.01589 fez 8192 P1b przenosi
+2 2 22 2.00 0.94102 0.01550 0.01593 fez 100000 P1b przenosi
+2 2 21 2.00 1.02064 0.01295 0.01308 fez_idle 8192 P1b przenosi
+2 2 22 2.00 0.98366 0.01765 0.01767 fez_idle 100000 P1b przenosi
+2 2 21 2.00 0.92113 0.01652 0.01677 param_x1 8192 P1b przenosi
+2 2 22 2.00 1.00200 0.01578 0.01645 param_x1 100000 P1b przenosi
+3 2 21 3.00 1.04188 0.01985 0.02053 fez 8192 P3-L przenosi
+3 2 22 3.00 1.09276 0.02380 0.02446 fez 100000 P3-L nierozstrzygnieta
+3 2 21 3.00 1.07009 0.02173 0.02166 fez_idle 8192 P3-L przenosi
+3 2 22 3.00 1.04288 0.02042 0.02094 fez_idle 100000 P3-L przenosi
+3 2 21 3.00 0.97658 0.02036 0.02093 param_x1 8192 P3-L przenosi
+3 2 22 3.00 1.06479 0.02090 0.02117 param_x1 100000 P3-L przenosi
+4 2 21 4.00 1.07153 0.01968 0.02089 fez 8192 P3-L przenosi
+4 2 22 4.00 1.02114 0.01687 0.01682 fez 100000 P3-L przenosi
+4 2 21 4.00 0.97521 0.01514 0.01541 fez_idle 8192 P3-L przenosi
+4 2 22 4.00 1.01367 0.01614 0.01666 fez_idle 100000 P3-L przenosi
+4 2 21 4.00 0.95124 0.01220 0.01286 param_x1 8192 P3-L przenosi
+4 2 22 4.00 1.00817 0.01541 0.01594 param_x1 100000 P3-L przenosi
+5 2 21 5.00 1.07599 0.01599 0.01674 fez 8192 P3-L przenosi
+5 2 22 5.00 1.03100 0.01575 0.01580 fez 100000 P3-L przenosi
+5 2 21 5.00 1.06130 0.01563 0.01588 fez_idle 8192 P3-L przenosi
+5 2 22 5.00 1.08258 0.01799 0.01806 fez_idle 100000 P3-L nierozstrzygnieta
+5 2 21 5.00 0.96090 0.01611 0.01670 param_x1 8192 P3-L przenosi
+5 2 22 5.00 1.09016 0.01545 0.01614 param_x1 100000 P3-L nierozstrzygnieta
+6 2 21 6.00 1.03864 0.01893 0.01983 fez 8192 P3-L przenosi
+6 2 22 6.00 1.15760 0.01787 0.01874 fez 100000 P3-L nie_przenosi
+6 2 21 6.00 1.01712 0.01726 0.01758 fez_idle 8192 P3-L przenosi
+6 2 22 6.00 1.08326 0.01788 0.01787 fez_idle 100000 P3-L nierozstrzygnieta
+6 2 21 6.00 0.91476 0.01560 0.01537 param_x1 8192 P3-L przenosi
+6 2 22 6.00 1.09033 0.01831 0.01922 param_x1 100000 P3-L nierozstrzygnieta
+3 3 31 3.26 1.10888 0.02602 0.02599 fez 8192 P3-N nierozstrzygnieta
+3 3 32 3.26 1.18089 0.03344 0.03468 fez 100000 P3-N nie_przenosi
+3 3 31 3.26 1.13146 0.03145 0.03229 fez_idle 8192 P3-N nierozstrzygnieta
+3 3 32 3.26 1.14281 0.02939 0.03007 fez_idle 100000 P3-N nierozstrzygnieta
+3 3 31 3.26 0.98378 0.02417 0.02496 param_x1 8192 P3-N przenosi
+3 3 32 3.26 1.19507 0.02804 0.02973 param_x1 100000 P3-N nie_przenosi
+4 3 31 4.26 0.95244 0.02219 0.02331 fez 8192 P3-N przenosi
+4 3 32 4.26 1.06756 0.02176 0.02235 fez 100000 P3-N nierozstrzygnieta
+4 3 31 4.26 0.97900 0.01993 0.02130 fez_idle 8192 P3-N przenosi
+4 3 32 4.26 1.00407 0.01903 0.01968 fez_idle 100000 P3-N przenosi
+4 3 31 4.26 0.96790 0.01595 0.01648 param_x1 8192 P3-N przenosi
+4 3 32 4.26 0.98950 0.01890 0.02002 param_x1 100000 P3-N przenosi
+5 3 31 5.26 1.03132 0.02192 0.02257 fez 8192 P3-N przenosi
+5 3 32 5.26 1.05330 0.02278 0.02361 fez 100000 P3-N przenosi
+5 3 31 5.26 0.99792 0.02173 0.02282 fez_idle 8192 P3-N przenosi
+5 3 32 5.26 1.02887 0.02156 0.02161 fez_idle 100000 P3-N przenosi
+5 3 31 5.26 0.95330 0.01980 0.02045 param_x1 8192 P3-N przenosi
+5 3 32 5.26 1.11070 0.01962 0.02017 param_x1 100000 P3-N nierozstrzygnieta
+6 3 31 6.26 1.02069 0.02300 0.02377 fez 8192 P3-N przenosi
+6 3 32 6.26 1.02601 0.02418 0.02520 fez 100000 P3-N przenosi
+6 3 31 6.26 0.95250 0.02215 0.02243 fez_idle 8192 P3-N przenosi
+6 3 32 6.26 0.90335 0.01628 0.01664 fez_idle 100000 P3-N przenosi
+6 3 31 6.26 0.87286 0.01618 0.01620 param_x1 8192 P3-N przenosi
+6 3 32 6.26 1.04135 0.02678 0.02687 param_x1 100000 P3-N przenosi

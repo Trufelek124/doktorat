@@ -1,0 +1,44 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:cls:mismatch (PHD-TS-171, agent k8, 2026-12-14): niedopasowanie kalibracji korekty AR (regresja całego wektora Blocha)
+% w modelach M2 i M1 przy odstrojeniu; wartość w komórce: zmiana dokładności po korekcie względem wyniku bez korekty przy tym samym
+% natężeniu testu, w punktach procentowych (zaokrąglona do całości).
+% Dane: figures/chp_classification/cls_k_niedopasowanie_m2.dat i _m1.dat, wygenerowane skryptem eksperymenty/_build/PHD-TS-171/k8/dane_rysunkow.py
+%   z pliku eksperymenty/krzywe-degradacji/klasyfikator/wyniki/niedopasowanie.csv (skladowa odstrojenie, strzaly 1024, warianty
+%   b2_afin_wprost i bez_korekty, kolumna dokl; różnica równa polu dokl_delta); pokazano 9 z 12 natężeń siatki (bez 0, 0,0013 i 0,005).
+% Barwy: mapa dwubarwna z białym środkiem, plotblue dla zysku, plotorange dla straty (zasada map ciepła PHD-TS-171); wartości ze znakiem
+%   wpisane w komórki, więc mapa daje się odczytać w skali szarości; ramka: kalibracja przy natężeniu testu.
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\begin{tikzpicture}
+\pgfplotsset{
+  clsmmaxis/.style={
+    scale only axis,
+    width=6.2cm,
+    height=3.5cm,
+    enlargelimits=false,
+    xmin=-0.5, xmax=8.5, ymin=-0.5, ymax=8.5,
+    xtick={0,...,8}, ytick={0,...,8},
+    xticklabels={{0,01},{0,02},{0,03},{0,05},{0,07},{0,1},{0,2},{0,3},{0,5}},
+    yticklabels={{0,01},{0,02},{0,03},{0,05},{0,07},{0,1},{0,2},{0,3},{0,5}},
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    title style={font=\footnotesize, yshift=-1mm},
+    tick style={draw=none},
+    xlabel={odstrojenie przy kalibracji},
+    colormap={clsmmdiv}{color=(plotorange!70) color=(white) color=(plotblue!70)},
+    point meta min=-32, point meta max=32,
+  },
+  clsmmnum/.style={only marks, mark=none, point meta=explicit symbolic, nodes near coords={$\pgfplotspointmeta$}, nodes near coords align={center},
+    nodes near coords style={font=\tiny, inner sep=0pt, text=black}},
+}
+\def\clsmmpanel#1{%
+  \addplot[matrix plot*, mesh/cols=9, mesh/rows=9, point meta=explicit, draw=white, line width=0.3pt] table[x=ix, y=iy, meta=d] {figures/chp_classification/cls_k_niedopasowanie_#1.dat};
+  \addplot[clsmmnum] table[x=ix, y=iy, meta=lab] {figures/chp_classification/cls_k_niedopasowanie_#1.dat};
+  \pgfplotsinvokeforeach{0,...,8}{\draw[kolOdniesienie, semithick] (axis cs:##1-0.5,##1-0.5) rectangle (axis cs:##1+0.5,##1+0.5);}
+}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=0.9cm}, clsmmaxis]
+\nextgroupplot[title={(a) model M2}, ylabel={odstrojenie przy teście}]
+\clsmmpanel{m2}
+\nextgroupplot[title={(b) model M1}, yticklabels={}]
+\clsmmpanel{m1}
+\end{groupplot}
+\end{tikzpicture}

@@ -13,12 +13,15 @@ Zmiany w zadaniu PHD-TS-150 (2026-12-09, ostrożne skróty rozdziału 8): z podr
 PHD-TS-155 (2026-12-10): dopisano zdania przeniesione dosłownie z rozdziału 8: o standaryzacji, punkcie kontrolnym i testach eksperymentu porównawczego (z 8.3 do akapitu Protokół badań) oraz definicję wariantu FZB (z 8.2 do akapitu Korekta odczytu i eksperyment porównawczy); wykaz w eksperymenty/_build/PHD-TS-155/d/zmiany.md.
 Pytanie do autora (recenzja a, I3): nazwa korekta odczytu w akapicie i podpisach tabel tego dodatku (korekta wektorów Blocha wzorowana na PDU) może się mylić z korektą błędu odczytu macierzą kalibracyjną; jeśli autor zmieni nazwę w rozdziale 8 (na przykład na korekta odczytu fazowego albo korekta wektora Blocha), zmienić ją tu w tych samych miejscach.
 PHD-TS-160 (2026-12-13): sekcja we wzorcu krótkim; wykaz usunięć w eksperymenty/_build/PHD-TS-160/h/zmiany.md, poprawki po recenzji r4 w eksperymenty/_build/PHD-TS-160/poprawki/r4/zmiany.md.
+PHD-TS-171 (2026-12-14): do akapitu Wyniki szczegółowe przeniesiono z podrozdziału 8.4.3 tabelę tab:cls:training (z etykietą i komentarzem źródłowym, z jednym zdaniem zapowiedzi), bo w tekście głównym zastępuje ją rysunek fig:cls:training; wykaz w eksperymenty/_build/PHD-TS-171/k8/zmiany.md.
+PHD-TS-173 (2026-12-14): do akapitu Wyniki szczegółowe przeniesiono z podrozdziału 8.4.2 rysunek fig:cls:pdu-curves (podpis, etykieta i komentarz źródłowy bez zmian, z jednym zdaniem zapowiedzi), a do tabeli tab:cls:app:comparison dopisano trzy szczegóły z 8.4.3 (błąd azymutu w ziarnie ze spadkiem, poziomy 0,01 i ibm_fez przy dużej głębokości, skutek odstrojenia przy małej głębokości); tekst główny opiera się teraz także na wierszach Model M7, Model M2: wariant FZB i Odzysk na progu spadku tabeli tab:cls:app:verdicts, na tabelach tab:cls:models, tab:cls:hw-results, tab:cls:pdu-recovery, tab:cls:app:series, tab:cls:training, tab:cls:app:family i tab:cls:app:comparison oraz na zdaniu o stracie w akapicie Zestawienia; wykaz w eksperymenty/_build/PHD-TS-173/d/zmiany.md.
+PHD-TS-173 (2026-12-15): poziom D2 sprawdzony bez usunięć (wszystkie tabele i rysunek sekcji są tabelą werdyktów, obiektami chronionymi albo przywołanymi z tekstu głównego); wykaz w eksperymenty/_build/PHD-TS-173/h/zmiany.md.
 }
 
 Sekcja zestawia modele klasyfikatora i~szczegóły protokołu z~podrozdziałów~\ref{sec:cls:classifier} i~\ref{sec:cls:methodology} oraz liczby, do których odsyła podrozdział~\ref{sec:cls:results}.
 Wyniki z~urządzenia ibm\_fez pochodzą z~przebiegów modeli M1--M11 i~ich zapisanych pomiarów, a~pozostałe są wynikami symulacji.
 Odczyt modelu M2 korzysta też z~kąta biegunowego $\theta_j$, którego warianty fazowe nie zmieniają, dlatego dla tego modelu stosuje się też wariant FZB: azymut jak w~wariancie FZ, a~kąt biegunowy według $\hat{\theta}_j=\theta_j'-\phaseerr_j^{\mathrm{b}}(\theta_j')$, z~funkcją zbudowaną analogicznie z~błędów $\theta_j'-\theta_j$.
-% ŹRÓDŁO: eksperymenty/krzywe-degradacji/klasyfikator/korekta.py, wariant FZB pod nazwą a2_pdu_slepa_polar (funkcje polar_fit i polar_eval: przedziały [0, pi], waga = iloczyn promieni obu wektorów, do każdego przedziału pseudoobserwacja o globalnym błędzie kubitu, interpolacja np.interp po środkach przedziałów, strata walidacji krzyżowej = kwadrat reszty, wynik obcinany do [0, pi]); w eksperymencie porównawczym ta sama konstrukcja pod nazwą a3_pdu_slepa_biegun (trening-w-szumie/gleboka/korekta_a3.py). Zdanie przeniesione dosłownie z podrozdziału 8.2 (akapit Warianty korekty odczytu) w zadaniu PHD-TS-155; w tekście głównym zostało zdanie o wyniku wariantu FZB w 8.4.2 z odsyłaczem tutaj.
+% ŹRÓDŁO: eksperymenty/krzywe-degradacji/klasyfikator/korekta.py, wariant FZB pod nazwą a2_pdu_slepa_polar (funkcje polar_fit i polar_eval: przedziały [0, pi], waga = iloczyn promieni obu wektorów, do każdego przedziału pseudoobserwacja o globalnym błędzie kubitu, interpolacja np.interp po środkach przedziałów, strata walidacji krzyżowej = kwadrat reszty, wynik obcinany do [0, pi]); w eksperymencie porównawczym ta sama konstrukcja pod nazwą a3_pdu_slepa_biegun (trening-w-szumie/gleboka/korekta_a3.py). Zdanie przeniesione dosłownie z podrozdziału 8.2 (akapit Warianty korekty odczytu) w zadaniu PHD-TS-155; w tekście głównym zostało zdanie o wyniku wariantu FZB w 8.4.2 z odsyłaczem tutaj, a od PHD-TS-173 wynik wariantu FZB podaje tylko wiersz Model M2: wariant FZB tabeli tab:cls:app:verdicts (tekst główny wariantu nie wymienia).
 
 \paragraph{Werdykty.}
 Tabela~\ref{tab:cls:app:verdicts} zestawia wyniki, które ocenia rozdział~\ref{chapter:classification}; poza rodziną główną eksperymentu porównawczego nie mają one kryterium przyjętego przed obliczeniami.
@@ -42,7 +45,7 @@ Model M1: korekta odczytu na zapisanych pomiarach & opisowo & walidacja krzyżow
 Odzysk na progu spadku (tabela~\ref{tab:cls:pdu-recovery}) & opisowo & odstrojenie: AR $75$--$100\%$, FZ $11$--$32\%$; depolaryzacja: AR i~FZ od $-14$ do $+32\%$ & skuteczny AR, a~nie FZ; depolaryzacji korekta nie odwraca \\
 Model M2: wariant FZB & opisowo & odstrojenie na poziomie progowym: odzysk $41\%$, przedział ufności przyrostu $[+0{,}010;\,+0{,}038]$ & o~połowę mniej niż AR \\
 Model M2: AR, kalibracja przy innym odstrojeniu & opisowo & $\cohangle=0{,}1$ (bez korekty $0{,}225$): kalibracja przy $0{,}05$ i~$0{,}1$ daje $0{,}422$, przy $0{,}2$ tylko $0{,}282$; $\cohangle=0{,}02$ ($0{,}440$): przy $0{,}2$ daje $0{,}167$; przy $\cohangle=0{,}2$ słabsza i~silniejsza kalibracja zachowują około połowy zysku & skalibrowany przy innym szumie bywa szkodliwy \\
-Model M1: to samo, $\cohangle=0{,}2$ & opisowo & bez korekty $0{,}142$; kalibracja zgodna $0{,}321$ (pięć powtórzeń; w~tabeli~\ref{tab:cls:pdu-recovery}, z~dziesięciu, $0{,}319$), przy $0{,}1$ i~$0{,}3$: $0{,}166$ i~$0{,}195$ & zysk znika na obu sąsiednich poziomach \\
+Model M1: to samo, $\cohangle=0{,}2$ & opisowo & bez korekty $0{,}142$; kalibracja zgodna $0{,}321$ (pięć powtórzeń; w~tabeli~\ref{tab:cls:pdu-recovery}, z~dziesięciu, $0{,}319$), przy $0{,}1$ i~$0{,}3$: $0{,}166$ i~$0{,}195$ & zysk maleje na obu sąsiednich poziomach z~$18$ do $2$ i~$5$ punktów procentowych \\
 \addlinespace
 \multicolumn{4}{@{}l}{\emph{Symulacja: eksperyment porównawczy (pięć ziaren, $\nshots=1024$)}} \\
 Rodzina główna (tabela~\ref{tab:cls:app:family}) & istotność po poprawce Holma & test t-Studenta dla par, po pięć porównań w~każdej konfiguracji: przedział ufności bez zera w~$0$ z~$10$, $p_{\mathrm{H}}$ od $0{,}45$ do $1$ & testy nie rozstrzygają \\
@@ -173,6 +176,17 @@ M3 & odstrojenie & $0{,}237$ & $0{,}3$ & $0{,}90$ & $0{,}329$ & $0{,}366$ ($30$)
 % ŹRÓDŁO tabeli: eksperymenty/krzywe-degradacji/klasyfikator/wyniki/progi.csv (2000 próbek testowych, średnie z dziesięciu powtórzeń; siła progowa z interpolacji liniowej w logarytmie siły), wiersze o strzaly = 1024 modeli c7_f200_q6_b15 (M1), c7_f200_q3_b13_d2 (M2) i c6_f300_q5_b3 (M3): sila_progowa, poziom_siatki, promien_analityczny, dokl_zero_szumu, dokl_bez_korekty, dokl_a2 i odzysk_a2, dokl_b i odzysk_b, dokl_b2 i odzysk_b2; te same wartości z większą liczbą cyfr w pliku krzywe.csv (dokl, odzysk_dokl); wiersz M3, tłumienie fazy: progi.csv, spadek_przy_sile_maks = -0,0016. Zaokrąglenia połówek w górę (na przykład 0,31885 to 0,319). Pominięte dla budżetu stron wiersze przebiegu mieszanego (siła = krotność poziomu ibm_fez; próg, poziom, promień, bez korekty, FZ, AO, AR z odzyskiem w procentach): M1 12,7; 20; 0,06; 0,234; 0,260 (18); 0,201 (-23); 0,238 (3); M2 22,6; 50; 0,02; 0,169; 0,160 (-3); 0,165 (-1); 0,155 (-5); M3 28,6; 50; 0,19; 0,309; 0,378 (47); 0,446 (95); 0,452 (99).
 % ŹRÓDŁO: eksperymenty/krzywe-degradacji/klasyfikator/README.md (sekcje Modele i dane, Metoda) i korekta.py (N_FOLDS = 5); progi.csv (2000 próbek testowych, średnie z dziesięciu powtórzeń); w modelu M1 podzbiór kalibracyjny jest ustalony (400 próbek). Przeniesione z podrozdziału 8.3 w zadaniu PHD-TS-126.
 
+Rysunek~\ref{fig:cls:pdu-curves} pokazuje dokładność modelu M2 w~całym zakresie natężeń każdej składowej szumu.
+% PHD-TS-173: rysunek z podpisem, etykietą i komentarzem źródłowym przeniesiono bez zmian z podrozdziału 8.4.2 (akapit Symulacja: krzywe degradacji i odzysk dokładności, w którym zostało odwołanie do panelu c); zdanie zapowiedzi nowe, bez liczb.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/chp_classification/cls_pdu_curves.tex}
+\caption[Dokładność modelu M2 w funkcji natężenia szumu bez korekty odczytu i z korektą]{Dokładność modelu M2 w eksperymencie symulacyjnym w funkcji natężenia jednej składowej szumu ($\nshots=1024$), bez korekty odczytu i z korektą w wariantach FZ i AR. Gruba linia bez znaczników: bez korekty, wartości dokładne; linia kropkowana: najlepsza stała predykcja (najliczniejsza klasa); pionowa linia przerywana: poziom ibm\_fez (w~panelu~(b) jej nie ma, bo na tym poziomie $\qphase=0$). Przy odstrojeniu wariant AR przywraca w~całym zakresie, w~którym szum obniża dokładność, większą część utraconej dokładności, a~wariant FZ niewielką; depolaryzacji żaden wariant nie odwraca. Opracowanie własne.}
+\label{fig:cls:pdu-curves}
+\end{figure}
+% ŹRÓDŁO zdania-wniosku w podpisie (PHD-TS-126): cls_pdu_m2_odstrojenie_1024.csv (dokl_bez, dokl_a2, dokl_b2 przy sile 0,07--0,5; bez szumu 0,4366): odzysk AR 65--94%, FZ 11--29% (poprawione po recenzji rozdzial-8-nowa-kompozycja.md, D4; było: 65--92%); do natężenia 0,05 szum nie obniża dokładności, a AR obniża ją o 0,001--0,007; cls_pdu_m2_depolaryzacja_1024.csv: AR przy sile 0,1 poniżej wartości bez korekty, od 0,2 stała predykcja 0,153; FZ najwyżej +0,022 (siła 0,1).
+
 \begin{table}[!htbp]
 \centering
 \caption[Klasyfikator na zaszumionym symulatorze wobec sieci MLP]{Klasyfikator na zaszumionym symulatorze wobec sieci MLP (wyniki symulacji). Seria wyników z~symulatora: $16$ typów problemu ($K$ od $3$ do $6$, $d$ od $100$ do $400$) w~obu wariantach bloku, czyli $32$ konfiguracje uczone osobno na każdym z~$50$ zbiorów serii trudności, z~dokładnością w~ostatniej epoce uczenia i~w~punkcie kontrolnym; klasyfikator uczono i~oceniano na zaszumionym symulatorze, a~sieć MLP o~jednej warstwie ukrytej z~$64$ neuronami bez szumu. Natężenia odstrojenia, tłumienia fazy i~depolaryzacji wynoszą $0{,}05$, $0{,}10$ i~$0{,}01$ dla $K=3$ i~$K=4$, $0{,}10$, $0{,}10$ i~$0$ dla $K=5$ oraz $0{,}10$, $0{,}01$ i~$0{,}01$ dla $K=6$. Model M1 nie ma odniesienia w~postaci sieci MLP.}
@@ -213,6 +227,36 @@ W~eksperymencie porównawczym części uczącą, walidacyjną i~testową tworzą
 Poziom $0{,}05$ rodziny głównej konfiguracji o~dużej głębokości (tabela~\ref{tab:cls:app:family}) wybrano po wynikach konfiguracji o~małej głębokości: w~istniejących danych modelu M2 rzut wektora Blocha na płaszczyznę $xy$ maleje przy $0{,}10$ do około $0{,}05$, wielkości porównywalnej z~niepewnością statystyczną składowej ($1/\sqrt{1024}\approx0{,}03$), a~przy $0{,}05$ wynosi około $0{,}15$.
 % ŹRÓDŁO: eksperymenty/trening-w-szumie/gleboka/OPIS.md, punkt 9 (uzasadnienie wyboru E2); /Users/krzysztofwerner/git/quantum-classifier/runs/run_13_512_512_256_128_256_torus_c7_f200_d2_universal_noise444_23-09-2026-09-49-24/replay_sim_23-09-2026-22-39-57/summary.json (poziom 0,10) i replay_sim_23-09-2026-22-39-55/summary.json (poziom 0,05): sources.trained_noisy_levels.m_mean 0,0475 i 0,1488 (sprawdzone przez agenta h). Przeniesione z podrozdziału 8.3 w zadaniu PHD-TS-124 (agent g, budżet objętości).
 
+Tabela~\ref{tab:cls:training} podaje wartości z~rysunku~\ref{fig:cls:training}.
+% PHD-TS-171 (agent k8, 2026-12-14): tabelę przeniesiono z podrozdziału 8.4.3 z etykietą i komentarzem ŹRÓDŁO; w tekście głównym zastępuje ją rysunek fig:cls:training; zdanie zapowiedzi nowe.
+
+\begin{table}[!htbp]
+\centering
+\caption[Uczenie na zaszumionym symulatorze a korekta po pomiarze: dokładność na pięciu ziarnach]{Uczenie na zaszumionym symulatorze a korekta po pomiarze w eksperymencie porównawczym: dokładność na części testowej, średnia $\pm$ odchylenie standardowe po pięciu ziarnach, $\nshots=1024$, w wierszach (d) wartości dokładne. Szum testu: trzy składowe na poziomie stopniowanym albo jedna o natężeniu $0{,}10$ (odstr.: odstrojenie, depol.: depolaryzacja). Bez działań, FZ i AR: model uczony bez szumu, bez korekty i z korektą odczytu; uczenie na zaszumionym symulatorze: model uczony na poziomie szumu testu. Gwiazdka: rodzina główna; pominięto poziomy, przy których wartości różnią się od wiersza bez szumu najwyżej o $0{,}01$ ($0{,}01$, przy małej głębokości także $0{,}05$); rysunek~\ref{fig:cls:training}.}
+\label{tab:cls:training}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Głębokość & Szum testu & Bez działań & FZ & AR & \begin{tabular}[b]{@{}c@{}}Uczenie na zaszumionym\\symulatorze\end{tabular} \\
+\midrule
+mała & brak & $0{,}785\pm0{,}012$ & -- & -- & -- \\
+ & $0{,}10$\,$^{\ast}$ & $0{,}737\pm0{,}089$ & $0{,}768\pm0{,}029$ & $0{,}786\pm0{,}012$ & $0{,}783\pm0{,}024$ \\
+ & odstr. $0{,}10$ & $0{,}770\pm0{,}026$ & $0{,}782\pm0{,}007$ & $0{,}785\pm0{,}013$ & -- \\
+ & depol. $0{,}10$ & $0{,}784\pm0{,}012$ & $0{,}784\pm0{,}012$ & $0{,}786\pm0{,}012$ & -- \\
+\addlinespace
+duża & brak & $0{,}365\pm0{,}039$ & -- & -- & -- \\
+(M2) & $0{,}05$\,$^{\ast}$ & $0{,}312\pm0{,}071$ & $0{,}309\pm0{,}060$ & $0{,}338\pm0{,}043$ & $0{,}371\pm0{,}041$ \\
+ & $0{,}10$ & $0{,}163\pm0{,}018$ & $0{,}177\pm0{,}028$ & $0{,}171\pm0{,}010$ & $0{,}310\pm0{,}043$ \\
+ & $0{,}10$ (d) & $0{,}187\pm0{,}063$ & $0{,}246\pm0{,}098$ & $0{,}334\pm0{,}043$ & $0{,}367\pm0{,}055$ \\
+ & odstr. $0{,}10$ & $0{,}187\pm0{,}056$ & $0{,}229\pm0{,}043$ & $0{,}360\pm0{,}043$ & -- \\
+ & depol. $0{,}10$ & $0{,}223\pm0{,}037$ & $0{,}239\pm0{,}040$ & $0{,}217\pm0{,}039$ & -- \\
+ & depol. $0{,}10$ (d) & $0{,}346\pm0{,}040$ & $0{,}347\pm0{,}038$ & $0{,}357\pm0{,}034$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: eksperymenty/trening-w-szumie/wyniki/komorki.csv (konfiguracja płytka) i eksperymenty/trening-w-szumie/gleboka/wyniki/komorki.csv (głęboka): tryb strzaly albo dokladny, kalibracja uczaca, T = 0 (bez działań, FZ = korekta a2, AR = korekta b2) albo T = poziom testu (trening w szumie, korekta brak), E = E0, E1, E2, E3, det3, dep3; kolumny dokl_srednia, dokl_sd. Wiersze E1 (poziom 0,01) pominięte w tabeli: płytka 0,785 +- 0,012; 0,785 +- 0,012; 0,785 +- 0,012; 0,781 +- 0,006; głęboka 0,365 +- 0,039; 0,364 +- 0,038; 0,364 +- 0,038; 0,374 +- 0,032 (bez działań, FZ, AR, trening w szumie); wiersz E2 (poziom 0,05) konfiguracji płytkiej: 0,783 +- 0,010; 0,783 +- 0,010; 0,785 +- 0,012; 0,786 +- 0,021.
+
 \begin{table}[!htbp]
 \centering
 \caption[Porównania rodziny głównej eksperymentu porównawczego]{Porównania rodziny głównej eksperymentu porównawczego (wyniki symulacji, $\nshots=1024$, pięć ziaren): średnia różnica dokładności liczona parami po ziarnach, $95$-procentowy przedział ufności z rozkładu t-Studenta i $p$-wartość testu t-Studenta dla par po poprawce Holma w rodzinie pięciu porównań danej konfiguracji ($p_{\mathrm{H}}$). Konfiguracja o małej głębokości: szum testu na poziomie $0{,}10$; o dużej głębokości (model M2): na poziomie $0{,}05$. FZ i AR: model uczony bez szumu z korektą odczytu.}
@@ -247,7 +291,8 @@ Analiza & Głębokość & Wynik \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Szum testu na poziomie stopniowanym}} \\
 Bez działań, poziomy $0{,}01$ i~$0{,}05$ & mała & zmiana dokładności najwyżej $0{,}001$ \\
-Ziarno ze spadkiem przy $0{,}10$, bez działań (d) & mała & $0{,}556$ wobec $0{,}781$ bez szumu; w~tym ziarnie każda strategia istotnie poprawia wynik \\
+Bez działań, poziomy $0{,}01$ i~ibm\_fez & duża & nie zmieniają dokładności \\
+Ziarno ze spadkiem przy $0{,}10$, bez działań (d) & mała & $0{,}556$ wobec $0{,}781$ bez szumu; błąd azymutu $45^{\circ}$ wobec $13^{\circ}$--$17^{\circ}$ w~pozostałych ziarnach; w~tym ziarnie każda strategia istotnie poprawia wynik \\
 Inne ziarno, uczenie na zaszumionym symulatorze (d) & mała & $0{,}740$ wobec $0{,}783$ bez działań, $p=0{,}033$ \\
 AR w~ziarnie bez spadku przy $0{,}05$ (d) & duża & $0{,}427\to0{,}398$, $p=0{,}007$ \\
 Sieć MLP wobec modelu bez działań (d) & mała & $0{,}793\pm0{,}016$ wobec $0{,}785\pm0{,}012$ \\
@@ -258,6 +303,7 @@ FZ przed korektą i~po niej; kontrola & duża & $0{,}187\to0{,}246$; kontrola $0
 AR po korekcie; kontrola & duża & $0{,}334$ (przy $8192$ pomiarach $0{,}244$); kontrola $0{,}151$, czyli wybór losowy \\
 \multicolumn{3}{@{}l}{\emph{Jedna składowa o~natężeniu $0{,}10$, bez nowego uczenia}} \\
 Bez działań: depolaryzacja i~odstrojenie & duża & zmiana dokładności $-0{,}142$ i~$-0{,}178$ \\
+Bez działań: odstrojenie & mała & zmiana dokładności $-0{,}015$ $[-0{,}045;\,+0{,}015]$; nie odróżnia się od zera \\
 Odstrojenie: korekta FZ i~FZB & duża & przyrost dokładności $0{,}04$ i~$0{,}12$ \\
 Tłumienie fazy & obie & spadek dokładności najwyżej $0{,}007$ \\
 Depolaryzacja: promień wektora Blocha & mała / duża & $0{,}31$, prawie bez zmiany decyzji / $0{,}06$ \\
@@ -271,7 +317,7 @@ Odstrojenie $0{,}10$: zmiana dokładności po korekcie & obie & najwyżej $0{,}0
 \end{table}
 % Wiersze tabeli przeniesione w PHD-TS-160 ze zdań akapitu Szczegóły eksperymentu porównawczego (z komentarzami ŹRÓDŁO):
 % ŹRÓDŁO: eksperymenty/trening-w-szumie/wyniki/porownania.csv, rodzina warunek_wstepny_H0, tryb strzaly (E1 -0,0002; E2 -0,0014; E3 -0,0481 [-0,1558; +0,0596]) i dokladnosc.csv (T0, tryb dokladny, ziarno 43: E0 0,781, E3 0,556, faza_st 44,9; pozostałe ziarna przy E3: faza_st 13,29--17,50, czyli 17,4995 w ziarnie 42, zaokrąglone do 17 stopni); gleboka/wyniki/porownania.csv, warunek_wstepny_H0, strzaly (E1 -0,0003; E2 -0,0526 [-0,1126; +0,0074], 1/4 ziaren; E3 -0,2019 [-0,2486; -0,1551], 0/5; E4 -0,0008) i komorki.csv (T0, strzaly, E3 0,1632; T0, dokladny, E0 0,3640).
-% Przeniesione z podrozdziału 8.4.3 (akapit Spadek dokładności bez działań) w zadaniu PHD-TS-150.
+% Przeniesione z podrozdziału 8.4.3 (akapit Spadek dokładności bez działań) w zadaniu PHD-TS-150. PHD-TS-173: z 8.4.3 przeniesiono też dosłownie błąd azymutu w ziarnie ze spadkiem (faza_st 44,9 wobec 13,29--17,50, czyli 45 wobec 13--17 stopni) i zdanie, że przy dużej głębokości poziomy 0,01 i ibm_fez nie zmieniają dokładności (E1 -0,0003; E4 -0,0008); źródło w komentarzu wyżej.
 % ŹRÓDŁO (PHD-TS-142, sprawdzenie rozbieżności z tabelą tab:cls:training): eksperymenty/trening-w-szumie/gleboka/wyniki/komorki.csv, T = 0, E0, korekta brak: tryb dokladny 0,364 +- 0,0402, tryb strzaly 0,36504 +- 0,0390; wyniki/komorki.csv (mała głębokość): dokladny 0,7848 +- 0,0116, strzaly 0,78485 +- 0,0119. Obie liczby są poprawne i dotyczą różnych wielkości; różnicę 0,132 wobec sieci MLP liczy się dla wartości dokładnych.
 % ŹRÓDŁO: wyniki/mlp.csv obu katalogów (dokl_testowa, klasyfikator_kwantowy_T0_E0_dokladny; głęboka, ziarno 42: 0,502 i 0,376); test t sparowany po ziarnach policzony dodatkowo (głęboka: różnice 0,126; 0,184; 0,159; 0,113; 0,076, p = 0,0021); płytka: README.md (różnica +0,008, p = 0,44); istniejące przebiegi modelu M2: runs/run_13_..._d2_universal_noise444_23-09-2026-09-49-24/hardware_ibm_fez_23-09-2026-11-02-36/experiment.json (checkpoint.test_accuracy 0,4390; mlp.best_test_accuracy 0,5195; uczenie na poziomie ibm_fez, część testowa 2000 próbek). Sieć MLP jest lepsza w czterech z pięciu ziaren w konfiguracji płytkiej i we wszystkich w głębokiej.
 % Przeniesione z podrozdziału 8.4.3 (akapit Klasyczny punkt odniesienia) w zadaniu PHD-TS-150; w tekście głównym zostały różnice 0,008 i 0,132 oraz zastrzeżenia.
@@ -281,7 +327,7 @@ Odstrojenie $0{,}10$: zmiana dokładności po korekcie & obie & najwyżej $0{,}0
 % Przeniesione z podrozdziału 8.4.3 (akapit Silny szum w konfiguracji o dużej głębokości) w zadaniu PHD-TS-150; 0,334 i 0,244 podaje też akapit Perspektywy w 8.5.
 % ŹRÓDŁO (PHD-TS-142, liczba zamiast słowa odporne): eksperymenty/trening-w-szumie/gleboka/wyniki/komorki.csv, T = 0, E = det3, kalibracja walidacyjna wobec uczaca, kolumna dokl_srednia: tryb strzaly b2 0,35751 wobec 0,36022, a2 0,22972 wobec 0,22901, a3 0,30430 wobec 0,31088 (największa różnica 0,0066); strzaly8192: b2 0,35998 wobec 0,36147, a2 0,23299 wobec 0,23122, a3 0,30765 wobec 0,31411; dokladny: b2 0,3602 wobec 0,3618, a2 0,2352 wobec 0,2328, a3 0,3090 wobec 0,3146; wyniki/komorki.csv (mała głębokość), strzaly: b2 0,78466 wobec 0,78471, a2 0,78296 wobec 0,78236.
 % ŹRÓDŁO: gleboka/wyniki/porownania.csv, rodzina kanaly_osobno, strzaly, det3 (b2: +0,1735 [+0,1004; +0,2467], 5/0; a2: +0,0423; a3: +0,1242), dep3 (b2: -0,0063); gleboka/wyniki/tabela.md, tabela 7 (det3: błąd azymutu 33,6, kąta biegunowego 41,2, r 0,787; dep3: r 0,062); komorki.csv, dep3 bez korekty: dokladny 0,3458, strzaly8192 0,3078, strzaly 0,2232; deph3: 0,358 (strzaly, głęboka) wobec 0,365 przy E0, mała głębokość 0,7848 wobec 0,7848 (model bez działań i bez korekty; sprawdzone przez orkiestratora PHD-TS-160 przy recenzji r4, stąd obie w wierszu o tłumieniu fazy); konfiguracja płytka: README.md, tabela mechanizmu (depolaryzacja poziom 3: r 0,306; dokl. 0,785) i komorki.csv (det3, deph3, dep3). Policzone w zadaniu PHD-TS-99 z plików dokladnosc.csv obu katalogów (model T0, różnice sparowane po ziarnach, przedział t): spadek względem E0 w konfiguracji głębokiej: det3 -0,1748 (dokladny) i -0,1784 [-0,2543; -0,1024] (strzaly), dep3 -0,0182 (dokladny) i -0,1419 [-0,1758; -0,1080] (strzaly); w płytkiej det3 -0,0147 [-0,0448; +0,0154] (strzaly); promień r w konfiguracji głębokiej, tryb dokladny: E0 0,8816, det3 0,7868; kalibracja walidacyjna, strzaly, głęboka: dep3 b2 0,1722 (różnica -0,0510 [-0,0907; -0,0112], 0/5), E2 b2 +0,0010 [-0,0347; +0,0366], det3 b2 +0,1708. Zdanie o wariancie AR przy samym odstrojeniu (0,187 -> 0,360, +0,174 [+0,100; +0,247], promień 0,79 wobec 0,88): od PHD-TS-126 w tekście wstępnym sekcji 8.4.
-% Przeniesione z podrozdziału 8.4.3 (akapit Składowe szumu) w zadaniu PHD-TS-150, razem z oboma komentarzami ŹRÓDŁO; w tekście głównym zostało jedno zdanie (odstrojenie -0,175 wobec -0,018 dla wartości dokładnych, skutek odstrojenia przy małej głębokości -0,015 [-0,045; +0,015], depolaryzacja przy 1024 pomiarach, promień 0,06).
+% Przeniesione z podrozdziału 8.4.3 (akapit Składowe szumu) w zadaniu PHD-TS-150, razem z oboma komentarzami ŹRÓDŁO; w tekście głównym zostało jedno zdanie (odstrojenie -0,175 wobec -0,018 dla wartości dokładnych, skutek odstrojenia przy małej głębokości -0,015 [-0,045; +0,015], depolaryzacja przy 1024 pomiarach, promień 0,06). PHD-TS-173: skutek odstrojenia przy małej głębokości (w płytkiej det3 -0,0147 [-0,0448; +0,0154], strzaly; źródło w komentarzu wyżej) przeniesiono z 8.4.3 do wiersza tabeli Bez działań: odstrojenie, mała.
 
 \paragraph{Zastrzeżenia.}
 \begin{itemize}

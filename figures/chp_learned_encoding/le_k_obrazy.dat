@@ -1,0 +1,16 @@
+# Rys. fig:le:images (PHD-TS-171, k7): MAE obrazu na zbiorze K10 (model A9, przebieg H2) na obraz.
+# sym: symulator poziomu 4, rozkład dokładny -- krzywe-degradacji/autoenkoder/wyniki/per_obraz_A.npz, mae_x[szum=poziom4, pomiary=0, wariant=surowe]
+# urz: ibm_fez, zadanie początkowe, 16 384 pomiary -- pdu-ibm-fez/autoenkoder/wyniki/h2_metryki_obrazy.csv, zbior='H2 zadanie bazowe', mae_surowe
+# jedn: obraz jednolity (średnia kanału obrazu ocenianego) -- z krzywe-degradacji/autoenkoder/dane_pomocnicze/zbiory.npz, X[role=A-test]
+# lancuch: łańcuch kubitów rejestru w H2 (h2_metryki_obrazy.csv); skrypt eksperymenty/_build/PHD-TS-171/k7/dane_rysunkow.py
+obraz lancuch sym urz jedn
+1 0 0.067554 0.086816 0.061882
+2 1 0.027062 0.060032 0.020070
+3 2 0.049492 0.072624 0.060593
+4 3 0.083270 0.091095 0.087457
+5 4 0.091401 0.122741 0.101335
+6 0 0.084520 0.095166 0.090886
+7 1 0.080282 0.103606 0.084922
+8 2 0.085888 0.108861 0.097460
+9 3 0.084002 0.090224 0.061763
+10 4 0.133498 0.178107 0.167094

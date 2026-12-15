@@ -9,13 +9,15 @@
 %   z dawną tabelą tab:pdui:variants i z tabelami tab:pdui:app:x2a8, tab:pdui:app:x2a16; krotność 1,8--16; 9 wzrostów, 6 spadków, 1 bez zmiany r).
 % Wariantu O (znającego oryginał) celowo nie rysuje się (decyzja autora z 2026-11-29; jego liczby są w tabelach dodatku app:results:pdui).
 % Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+% PHD-TS-171 (2026-12-14): barwy ról z config/my-settings.tex: bez korekty kolBezKorekty (znaczniki puste), po korekcie bez znajomości
+% oryginału kolPDU (znaczniki pełne); odcinki zmiany jasnoszare; kształt znacznika (koło, kwadrat) nadal rozróżnia liczbę pomiarów.
 \def\pduicvdat{figures/chp_pdu_images/pdui_c5_variants.dat}
 \begin{tikzpicture}
 \pgfplotsset{
-  pduicvbez/.style={only marks, mark size=1.5pt, mark options={draw=black, fill=white, line width=0.45pt}},
-  pduicvz/.style={only marks, mark size=1.5pt, mark options={draw=black, fill=black, line width=0.45pt}},
+  pduicvbez/.style={only marks, mark size=1.5pt, mark options={draw=kolBezKorekty, fill=white, line width=0.55pt}},
+  pduicvz/.style={only marks, mark size=1.5pt, mark options={draw=kolPDU, fill=kolPDU, line width=0.45pt}},
   pduicvseg/.style={draw=none, mark=none, forget plot, error bars/x dir=both, error bars/x explicit, error bars/error mark=none,
-    error bars/error bar style={black!55, line width=0.6pt}},
+    error bars/error bar style={black!30, line width=0.6pt}},
   pduicvgr/.style={restrict expr to domain={\thisrow{grupa}}{#1:#1}},
   pduicvblok/.style={restrict expr to domain={\thisrow{blok}}{#1:#1}},
   pduicvmse/.style={xmin=0.02, xmax=1, xtick={0.02,0.05,0.1,0.2,0.5,1}},

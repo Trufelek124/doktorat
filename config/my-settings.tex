@@ -48,9 +48,43 @@ escapeinside={@*}{*@},%
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \floatname{algorithm}{Algorytm}
-\usetikzlibrary{arrows.meta,calc,positioning,quantikz2}
+\usetikzlibrary{arrows.meta,calc,positioning,quantikz2,patterns}
 \usepgfplotslibrary{groupplots}
 \pgfplotsset{compat=1.18}
+% Paleta barw rysunków (PHD-TS-171, 2026-12-14; prośba autora o kolorowe wykresy).
+% Sześć barw palety Okabe–Ito (dobranej z myślą o zaburzeniach widzenia barw) i dwie barwy ciemne.
+% Wszystkie pary barw są rozróżnialne przy widzeniu prawidłowym, a poza parą plotteal–plotmagenta także
+% przy zaburzeniach widzenia barw (tej pary nie stawiać obok siebie bez innego rozróżnienia). Jasność barw
+% w skali szarości: fiolet 79, brąz 85, niebieski 109, czerwony 130, morski 139, purpurowy 147, błękitny 171,
+% pomarańczowy 173 (0--255), więc serie rozróżnia zawsze także kształt znacznika, rodzaj linii albo wzór.
+\definecolor{plotblue}{HTML}{0072B2}
+\definecolor{plotorange}{HTML}{E69F00}
+\definecolor{plotteal}{HTML}{009E73}
+\definecolor{plotred}{HTML}{D55E00}
+\definecolor{plotmagenta}{HTML}{CC79A7}
+\definecolor{plotsky}{HTML}{56B4E9}
+\definecolor{plotviolet}{HTML}{5B3A9E}
+\definecolor{plotbrown}{HTML}{7A4A12}
+\definecolor{plotgray}{HTML}{666666}
+% Role barw stałe w całej pracy: barwa idzie za tym, co seria przedstawia, nie za kolejnością serii.
+\colorlet{kolOdniesienie}{black}        % wartość idealna, oryginał, symulator idealny, progi i linie odniesienia
+\colorlet{kolBezKorekty}{plotgray}      % wynik bez korekty
+\colorlet{kolPDU}{plotblue}             % korekta PDU (tablica) i jej najbliższy odpowiednik; rodzina „redukcja”
+\colorlet{kolRedukcja}{plotblue}
+\colorlet{kolRegresja}{plotorange}      % regresja liniowa
+\colorlet{kolSiec}{plotteal}            % sieć neuronowa po PDU
+\colorlet{kolSiecBezPDU}{plotbrown}     % sieć neuronowa bez PDU
+\colorlet{kolKorektaWazona}{plotsky}    % korekta ważona niepewnością
+\colorlet{kolJPEG}{plotbrown}           % kompresja JPEG i inne odniesienia klasyczne
+\colorlet{kolKorekcja}{plotviolet}      % rodzina „korekcja”
+\colorlet{kolMitygacja}{plotbrown}      % rodzina „mitygacja”
+\colorlet{kolUrzadzenie}{plotred}       % wynik z urządzenia
+\colorlet{kolSymulator}{plotviolet}     % zaszumiony symulator
+\colorlet{kolKwantowa}{plotviolet}      % część kwantowa na schematach
+\colorlet{kolKlasyczna}{plotteal}       % część klasyczna na schematach
+\colorlet{kolKorzystny}{plotteal}       % werdykt korzystny
+\colorlet{kolNiekorzystny}{plotred}     % werdykt niekorzystny
+\colorlet{kolNierozstrzygniety}{black!30} % werdykt nierozstrzygnięty
 \usepackage{cleveref}
 
 \makeindex[

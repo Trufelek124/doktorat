@@ -1,0 +1,48 @@
+% !TeX root = ./../../main.tex
+% MAE rekonstrukcji każdego obrazu zbioru K10 na symulatorze poziomu 4 i na urządzeniu (podrozdział 7.4.2, rys. fig:le:images).
+% Wykres własny (PHD-TS-171, agent k7, 2026-12-14), w pgfplots, z plików wynikowych w eksperymenty/ (bez nowych przebiegów i symulacji).
+% Dane: figures/chp_learned_encoding/le_k_obrazy.dat ze skryptu eksperymenty/_build/PHD-TS-171/k7/dane_rysunkow.py:
+%   sym  -- eksperymenty/krzywe-degradacji/autoenkoder/wyniki/per_obraz_A.npz, mae_x[szum=poziom4, pomiary=0 (rozkład dokładny), wariant=surowe];
+%   urz  -- eksperymenty/pdu-ibm-fez/autoenkoder/wyniki/h2_metryki_obrazy.csv, zbior 'H2 zadanie bazowe', kolumna mae_surowe (16 384 pomiary);
+%   jedn -- obraz jednolity (średnia kanału obrazu ocenianego) z obrazów K10 w eksperymenty/krzywe-degradacji/autoenkoder/dane_pomocnicze/zbiory.npz
+%           (X dla role = A-test; średnia 0,083346 równa punkty_odniesienia.csv, A, plaski_kolor_wlasny, mae_x).
+% Skrypt sprawdza zgodność z drukiem: średnie 0,1009, 0,0787 i 0,0833; urządzenie minus symulator +0,0222 [+0,0153; +0,0295], 10 z 10;
+%   urządzenie minus obraz jednolity +0,0176 [+0,0112; +0,0247], 10 z 10; symulator minus obraz jednolity -0,0046 [-0,0135; +0,0039], 7 z 10
+%   (bootstrap 10 000 losowań, ziarno 0, jak w tab:le:paired); kolejność obrazów jest więc w obu plikach ta sama.
+% Obraz średni nie ma w eksperymenty/ wartości na obraz (pliki podają tylko średnią 0,1329), więc nie jest rysowany: linia średniej
+%   na wykresie obraz po obrazie sugerowałaby 9 z 10 obrazów zamiast 7 z 10 z porównania parami.
+% Barwy (paleta z config/my-settings.tex): symulator kolSymulator, urządzenie kolUrzadzenie, obraz jednolity kolOdniesienie;
+%   serie odróżnia też kształt znacznika (okrąg, koło, kreska pozioma), więc wykres jest czytelny w skali szarości.
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,
+  height=3.7cm,
+  xmin=0.4, xmax=10.6,
+  ymin=0, ymax=0.19,
+  xtick={1,...,10},
+  xtick pos=bottom,
+  ytick={0,0.05,0.10,0.15},
+  yticklabels={0,{0,05},{0,10},{0,15}},
+  scaled y ticks=false,
+  xlabel={obraz zbioru K10},
+  xlabel shift=-1mm,
+  ylabel={MAE},
+  ymajorgrids,
+  grid style={black!12},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  legend style={font=\scriptsize, legend columns=3, draw=none, at={(0.5,1.03)}, anchor=south, legend cell align=left, /tikz/every even column/.append style={column sep=3mm}},
+]
+% odcinki symulator -> urządzenie (słupek błędu w górę o różnicę urz - sym, bez znaczników końców)
+\addplot[forget plot, draw=none, mark=none, error bars/.cd, y dir=plus, y explicit, error mark=none, error bar style={draw=black!35, thick}]
+  table[x=obraz, y=sym, y error expr=\thisrow{urz}-\thisrow{sym}] {figures/chp_learned_encoding/le_k_obrazy.dat};
+% kreska obrazu jednolitego rysowana przed znacznikami, żeby ich nie zakrywała (odczyt niezależny, PHD-TS-171); wpis legendy na końcu
+\addplot[forget plot, only marks, mark=-, mark size=4.2pt, kolOdniesienie, very thick] table[x=obraz, y=jedn] {figures/chp_learned_encoding/le_k_obrazy.dat};
+\addplot[only marks, mark=o, mark size=1.9pt, kolSymulator, thick] table[x=obraz, y=sym] {figures/chp_learned_encoding/le_k_obrazy.dat};
+\addlegendentry{symulator poziomu 4 (rozkład dokładny)}
+\addplot[only marks, mark=*, mark size=1.9pt, kolUrzadzenie] table[x=obraz, y=urz] {figures/chp_learned_encoding/le_k_obrazy.dat};
+\addlegendentry{urządzenie ibm\_fez (16\,384 pomiary)}
+\addlegendimage{only marks, mark=-, mark size=4.2pt, kolOdniesienie, very thick}
+\addlegendentry{obraz jednolity}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% PHD-TS-171 (k4): mediana ilorazu po 6 zestawach (3 punkty bazowe x 2 zadania) dla każdego k; źródło jak w pdu_k_sim_h3.dat.
+k med
+0 440.842
+0.25 7.14665
+0.5 0.825619
+0.75 0.102633
+0.9 0.0185861
+1 0.0067898
+1.1 0.0119674
+1.25 0.0359238
+1.5 0.0911254
+2 0.199533
+3 0.350666

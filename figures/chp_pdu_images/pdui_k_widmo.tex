@@ -1,0 +1,75 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:pdui:spectrum (podrozdział 5.5.7, PHD-TS-171, 2026-12-14; zastępuje zakresy ilorazów wyliczane w zdaniach o B1--B3):
+% iloraz MSE widma mocy obrazu fazowego w 10 komórkach realistycznych dla hipotez B1, B2 i B3, przy skalach fazy 1 i pi,
+% w obu postaciach korekty (bez wartości ujemnych: znaczniki pełne; z odwróceniem macierzy: puste); koło 8192, kwadrat 100 000 pomiarów.
+% ŹRÓDŁO: eksperymenty/pdu-algorytmy/wyniki/b_wyniki.csv, realistyczna=1: hipoteza B1, B2, B3 (wariant nnls) i B1_dodatkowe,
+%   B2_dodatkowe, B3_dodatkowe (wariant odwr), pola skala, strzaly, iloraz (średnia geometryczna z 30 powtórzeń).
+%   Dane: figures/chp_pdu_images/pdui_k_widmo.dat, wygenerowane skryptem eksperymenty/_build/PHD-TS-171/k5/rysunki_k5.py
+%   (wydruk kontrolny k5/rysunki_k5.out: liczby komórek i zakresy zgodne z tabelą tab:pdui:app:spectrum i ze zdaniami 5.5.7).
+% Barwy (PHD-TS-171): obie postaci korekty to użycie tablicy PDU jako modelu odpowiedzi, więc kolPDU; linia 1 kolOdniesienie.
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\def\pduikwdat{figures/chp_pdu_images/pdui_k_widmo.dat}
+\begin{tikzpicture}
+\pgfplotsset{
+  pduikwpel/.style={only marks, mark size=1.25pt, mark options={draw=kolPDU, fill=kolPDU, line width=0.4pt}},
+  pduikwpus/.style={only marks, mark size=1.25pt, mark options={draw=kolPDU, fill=white, line width=0.55pt}},
+  pduikwkod/.style={restrict expr to domain={\thisrow{kod}*10+\thisrow{pom}+0.5}{#1:#1.9}}, % +0,5: filtr dokładny {n:n} gubi punkty przez zaokrąglenie
+}
+% Seria panelu #1 (1 B1, 2 B2, 3 B3): dwie skale fazy, dwie postaci korekty, dwie liczby pomiarów.
+\def\pduikwskala#1#2{%
+  \addplot[pduikwpel, mark=*, pduikwkod=#1#211] table[x=iloraz, y=y] {\pduikwdat};
+  \addplot[pduikwpel, mark=square*, pduikwkod=#1#212] table[x=iloraz, y=y] {\pduikwdat};
+  \addplot[pduikwpus, mark=o, pduikwkod=#1#221] table[x=iloraz, y=y] {\pduikwdat};
+  \addplot[pduikwpus, mark=square, pduikwkod=#1#222] table[x=iloraz, y=y] {\pduikwdat};
+}
+\def\pduikwseries#1{%
+  \pduikwskala{#1}{1}%
+  \pduikwskala{#1}{2}%
+  \draw[kolOdniesienie, line width=0.5pt] (axis cs:1,0.45) -- (axis cs:1,2.55);
+  \draw[black!25, line width=0.3pt] (rel axis cs:0,0.5) -- (rel axis cs:1,0.5);
+}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=0.22cm, y descriptions at=edge left},
+  scale only axis,
+  width=4.35cm,
+  height=1.75cm,
+  xmode=log,
+  ymin=0.45, ymax=2.55,
+  ytick={1,2},
+  yticklabels={{$\phasescale=\pi$}, {$\phasescale=1$}},
+  ytick pos=left,
+  xtick pos=bottom,
+  tick align=outside,
+  major tick length=1.5pt,
+  minor tick length=0pt,
+  xmajorgrids,
+  grid style={black!12},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\scriptsize, yshift=-1.2mm},
+  log basis x=10,
+]
+% ---------- B1 ----------
+\nextgroupplot[xmin=2e-4, xmax=3, xtick={1e-3,1e-2,1e-1,1}, title={B1: po korekcie / bez korekty}]
+\pduikwseries{1}
+% ---------- B2 ----------
+\nextgroupplot[xmin=5e-3, xmax=3e3, xtick={1e-2,1e-1,1,1e1,1e2,1e3}, title={B2: skorygowane / widmo średnie},
+  xlabel={iloraz MSE widma (skala logarytmiczna)},
+  legend to name=pduikwlegend, legend columns=4,
+  legend style={font=\scriptsize, draw=black!40, fill=white, inner sep=2pt, /tikz/every even column/.append style={column sep=2.5mm}},
+  legend cell align=left]
+\addlegendimage{only marks, mark=*, mark size=1.25pt, mark options={draw=black, fill=black}}
+\addlegendentry{$\nshots=8192$}
+\addlegendimage{only marks, mark=square*, mark size=1.25pt, mark options={draw=black, fill=black}}
+\addlegendentry{$\nshots=100\,000$}
+\addlegendimage{only marks, mark=*, mark size=1.25pt, mark options={draw=kolPDU, fill=kolPDU}}
+\addlegendentry{korekta bez wartości ujemnych}
+\addlegendimage{only marks, mark=o, mark size=1.25pt, mark options={draw=kolPDU, fill=white, line width=0.55pt}}
+\addlegendentry{korekta z odwróceniem macierzy}
+\pduikwseries{2}
+% ---------- B3 ----------
+\nextgroupplot[xmin=2e-3, xmax=6e2, xtick={1e-2,1e-1,1,1e1,1e2}, title={B3: droga 1 / droga 2}]
+\pduikwseries{3}
+\end{groupplot}
+\node[anchor=north] at ([yshift=-0.5mm]current bounding box.south) {\pgfplotslegendfromname{pduikwlegend}};
+\end{tikzpicture}

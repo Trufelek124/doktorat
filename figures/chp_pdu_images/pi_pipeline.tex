@@ -3,10 +3,12 @@
 % Rysunek własny, narysowany w TikZ na potrzeby rozprawy; nie jest kopią rysunku z artykułów.
 % Treść odpowiada definicji def:tb:qimg:lpiqe (operator rekonstrukcji) oraz definicjom def:pdui:function i def:pdui:correction.
 % Wymaga bibliotek TikZ: arrows.meta, calc, positioning (wczytane w config/my-settings.tex).
+% PHD-TS-171 (2026-12-14): część kwantowa (bloki kodowania i odczytu) plotviolet (obramowanie plotviolet, wypełnienie plotviolet!15),
+% jak część kwantowa schematu tb06_hybrid w rozdziale 2; bloki klasyczne białe, strzałki, linie i tekst czarne.
 \begin{tikzpicture}[
   nohyph/.style={execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}},
   box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, nohyph, minimum height=13mm, text width=31mm, inner sep=2.5pt},
-  qbox/.style={box, fill=black!10},
+  qbox/.style={box, draw=kolKwantowa, fill=kolKwantowa!15},
   cbox/.style={box, fill=white},
   arr/.style={-{Stealth[length=2mm]}, semithick},
   lab/.style={font=\footnotesize\itshape, inner sep=1.5pt},

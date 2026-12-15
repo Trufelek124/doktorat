@@ -2,10 +2,12 @@
 % Miejsce ingerencji trzech rodzin metod w proces obliczeń (podrozdział 2.3, rys. fig:tb03:taxonomy).
 % Rysunek własny (TikZ): górny wiersz to etapy obliczeń opartych na próbkowaniu,
 % trzy pasy poniżej leżą pod etapami, które zmienia korekcja, mitygacja i redukcja błędów.
+% PHD-TS-171 (2026-12-14): pasy w barwach ról rodzin z config/my-settings.tex (obramowanie barwą roli, wypełnienie <rola>!12):
+% korekcja kolKorekcja, mitygacja kolMitygacja, redukcja kolRedukcja; etapy i tekst czarne.
 \begin{tikzpicture}[
   font=\footnotesize,
   stage/.style={draw, rounded corners=2pt, minimum height=0.8cm, text width=3.0cm, align=center, inner sep=2pt},
-  band/.style={draw, fill=black!8, inner sep=2.5pt, align=center, minimum height=0.8cm},
+  band/.style={draw, line width=0.6pt, inner sep=2.5pt, align=center, minimum height=0.8cm},
   >={Stealth[length=2mm]}]
   % etapy obliczeń
   \node[stage] (circ) at (0,0)    {obwód kwantowy\\zadania};
@@ -16,10 +18,10 @@
   \draw[->] (meas) -- (post);
   \draw[->] (post) -- (res);
   % pasy: zakres ingerencji metod (szerokość pasa = etapy, które metoda zmienia)
-  \node[band, text width=6.6cm, minimum height=1.45cm, anchor=north] (qec) at (1.85,-0.65)
+  \node[band, draw=kolKorekcja, fill=kolKorekcja!12, text width=6.6cm, minimum height=1.45cm, anchor=north] (qec) at (1.85,-0.65)
     {\textbf{korekcja (QEC):} w~trakcie obliczeń;\\nadmiarowe kubity, pomiar syndromu,\\operacje naprawcze};
-  \node[band, text width=6.6cm, minimum height=1.45cm, anchor=north] (red) at (9.25,-0.65)
+  \node[band, draw=kolRedukcja, fill=kolRedukcja!12, text width=6.6cm, minimum height=1.45cm, anchor=north] (red) at (9.25,-0.65)
     {\textbf{redukcja:} wyłącznie po pomiarze;\\korekta wyniku modelem z~kalibracji\\lub danych; obwód zadania bez zmian};
-  \node[band, text width=10.3cm, anchor=north] (qem) at (3.7,-2.25)
+  \node[band, draw=kolMitygacja, fill=kolMitygacja!12, text width=10.3cm, anchor=north] (qem) at (3.7,-2.25)
     {\textbf{mitygacja:} przed pomiarem zmienia obwód albo sposób jego\\wykonania; wyniki tych wykonań może potem obrabiać klasycznie};
 \end{tikzpicture}

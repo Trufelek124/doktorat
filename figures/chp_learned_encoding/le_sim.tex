@@ -16,6 +16,9 @@
 %     A8 0,064395 - 0,132313 = -0,067918; A9 0,078697 - 0,132940 = -0,054243; A16 0,073623 - 0,126098 = -0,052475;
 %     A16K 0,107809 - 0,186074 = -0,078265 (eval_results.json, model.mae i mean_baseline.mae; hw_results.json, run2_finetune.methods)
 % Punkty odróżnia kształt znacznika, a nie barwa (druk czarno-biały).
+% PHD-TS-171 (2026-12-14, k7): koła (różnica wobec obrazu jednolitego z przedziałem ufności) w barwach werdyktu z reguły bilansu (koniec 7.3):
+%   kolKorzystny, gdy przedział nie obejmuje zera (A8, A16, A16K), kolNierozstrzygniety z ciemniejszym obrysem, gdy obejmuje (A9);
+%   okręgi i trójkąty bez zmian; wpis legendy dla kół jest czarny (\addlegendimage), a znaczenie barw podaje podpis rysunku.
 \begin{tikzpicture}
 \begin{axis}[
   width=0.92\textwidth,
@@ -36,14 +39,18 @@
   legend style={font=\scriptsize, legend columns=3, draw=none, at={(0.5,1.03)}, anchor=south, legend cell align=left, /tikz/every even column/.append style={column sep=3mm}},
 ]
 \draw[black!60, dashed] (axis cs:0,0.45) -- (axis cs:0,4.55);
-\addplot[black, only marks, mark=*, mark size=1.8pt, error bars/.cd, x dir=both, x explicit]
+\addlegendimage{only marks, mark=*, mark size=1.8pt, black}
+\addlegendentry{wobec obrazu jednolitego (z przedziałem ufności)}
+\addplot[kolKorzystny, only marks, mark=*, mark size=1.8pt, forget plot, error bars/.cd, x dir=both, x explicit]
   coordinates {
     (-0.01754,4) += (0.00752,0) -= (0.00842,0)
-    (-0.00465,3) += (0.00860,0) -= (0.00883,0)
     (-0.01587,2) += (0.00685,0) -= (0.00879,0)
     (-0.09606,1) += (0.00209,0) -= (0.00215,0)
   };
-\addlegendentry{wobec obrazu jednolitego (z przedziałem ufności)}
+\addplot[black!55, only marks, mark=*, mark size=1.8pt, mark options={fill=kolNierozstrzygniety, draw=black!60}, forget plot, error bars/.cd, x dir=both, x explicit]
+  coordinates {
+    (-0.00465,3) += (0.00860,0) -= (0.00883,0)
+  };
 \addplot[black, only marks, mark=o, mark size=1.8pt] coordinates {(-0.009945,4) (0.001912,3) (0.007806,2) (-0.088178,1)};
 \addlegendentry{to samo przy $\nshots=8192$}
 \addplot[black!55, only marks, mark=triangle*, mark size=2.1pt] coordinates {(-0.067918,4) (-0.054243,3) (-0.052475,2) (-0.078265,1)};

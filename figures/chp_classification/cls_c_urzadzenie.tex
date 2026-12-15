@@ -7,13 +7,15 @@
 %   przedziały: 95-procentowy bootstrap, bez poprawki na wielokrotność porównań; kolumny *_lo i *_hi w pliku danych to odległości końców od wartości.
 % Modele M2--M11 według tabeli tab:cls:models (identyfikatory i liczby bramek CZ sprawdza skrypt); M2 i M3 wieloblokowe, M4--M11 jednoblokowe.
 % Zgodność: zgodność predykcji z symulatorem zaszumionym tak jak przy uczeniu (podrozdział 8.2, akapit Warianty korekty odczytu).
-% Punkty odróżnia kształt i wypełnienie znacznika, a nie barwa (druk czarno-biały).
+% Punkty odróżnia kształt i wypełnienie znacznika (druk w skali szarości); PHD-TS-171 (agent k8, 2026-12-14): wariant FO, który odczytuje
+%   funkcję błędu fazy w fazie oczekiwanej (odpowiednik wariantu znającego oryginał), ma barwę neutralną black!55 i znacznik pusty,
+%   wariant AO (odwrotność odwzorowania afinicznego) barwę plotmagenta (przypisanie rozdziału 8 w eksperymenty/_build/PHD-TS-171/k8/zmiany.md).
 % Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
 \begin{tikzpicture}
 \pgfplotsset{
-  clscFO/.style={only marks, mark=o, mark size=1.8pt, black, mark options={fill=white}},
-  clscAO/.style={only marks, mark=square*, mark size=1.6pt, black},
-  clscerr/.style={error bars/x dir=both, error bars/x explicit, error bars/error bar style={black, thin}, error bars/error mark options={black, mark size=1.4pt}},
+  clscFO/.style={only marks, mark=o, mark size=1.8pt, black!55, thick, mark options={fill=white}},
+  clscAO/.style={only marks, mark=square*, mark size=1.6pt, plotmagenta},
+  clscerr/.style={error bars/x dir=both, error bars/x explicit, error bars/error bar style={thin}, error bars/error mark options={mark size=1.4pt}},
 }
 \begin{groupplot}[
   group style={group size=2 by 1, horizontal sep=0.35cm, y descriptions at=edge left},

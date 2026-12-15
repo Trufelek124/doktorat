@@ -1,7 +1,10 @@
 % !TeX root = ./../../main.tex
 % Rysunek fig:dl:verdicts (podrozdział 6.5, PHD-TS-169, 2026-12-14; zastępuje tabelę tab:dl:verdicts): werdykty dwunastu
 % hipotez o sieci N-PDU; słupki: odsetek jednostek (16 komórek realistycznych, w H6a i H6b 68 par komórek) korzystnych,
-% nierozstrzygniętych i niekorzystnych (czarne, szare, białe; opis w podpisie, bez legendy); obok liczby k/n/nr, zakres ilorazu średnich MSE sieci do odniesienia i werdykt.
+% nierozstrzygniętych i niekorzystnych (opis w podpisie, bez legendy); obok liczby k/n/nr, zakres ilorazu średnich MSE sieci do odniesienia i werdykt.
+% Barwy (PHD-TS-171, k6, 2026-12-14; role z config/my-settings.tex): korzystne pełne kolKorzystny (zielone, w skali szarości ciemne),
+%   nierozstrzygnięte pełne kolNierozstrzygniety (jasnoszare), niekorzystne kreskowane ukośnie kolNiekorzystny na jasnym tle
+%   (czerwone; w skali szarości jasne z kreskami), więc kategorie rozróżnia też jasność i wzór; dawniej czarne, szare i białe.
 % Linie przerywane 25% i 75%: progi reguły werdyktu z podrozdziału sec:dl:protocol. Wynik symulacji; rysunek własny.
 % Dane: figures/chp_dl_error_reduction/dl6_c_werdykty.dat, wygenerowane skryptem eksperymenty/_build/PHD-TS-169/c6/dane_rysunkow.py
 %   z plików eksperymenty/pix2pix-po-pdu/results/hypotheses.csv (kolumny kategoria_jednostki i iloraz porównania
@@ -38,9 +41,9 @@
   tick label style={font=\scriptsize},
   xticklabel={\pgfmathprintnumber{\tick}\,\%},
 ]
-\addplot[dlcbar, fill=black!80] table[x=pk, y=wiersz] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
-\addplot[dlcbar, fill=black!20] table[x=pr, y=wiersz] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
-\addplot[dlcbar, fill=white] table[x=pn, y=wiersz] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
+\addplot[dlcbar, fill=kolKorzystny] table[x=pk, y=wiersz] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
+\addplot[dlcbar, fill=kolNierozstrzygniety] table[x=pr, y=wiersz] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
+\addplot[dlcbar, fill=kolNiekorzystny!12, postaction={pattern=north east lines, pattern color=kolNiekorzystny}] table[x=pn, y=wiersz] {figures/chp_dl_error_reduction/dl6_c_werdykty.dat};
 \node[anchor=base east, font=\scriptsize\itshape, inner sep=0pt] at ([xshift=-1mm, yshift=1.8mm]axis description cs:0,1) {sieć N-PDU ma mniejszy MSE niż};
 \end{axis}
 % progi reguły werdyktu (25% i 75%) nad słupkami, rysowane po osi: biała linia pod czarną przerywaną, widoczna na każdym wypełnieniu

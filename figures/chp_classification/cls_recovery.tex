@@ -6,11 +6,13 @@
 %   z pliku eksperymenty/krzywe-degradacji/klasyfikator/wyniki/progi.csv (kolumny odzysk_a2, odzysk_b2, delta_a2_ci_lo/hi,
 %   delta_b2_ci_lo/hi, dokl_zero_szumu, dokl_bez_korekty); kolumny *_lo i *_hi to odległości końców przedziału od wartości (w punktach procentowych).
 % Kolumna skladowa: 0 odstrojenie, 1 tłumienie fazy, 2 depolaryzacja; w modelu M3 tłumienie fazy nie osiąga progu (brak wiersza).
+% PHD-TS-171 (agent k8, 2026-12-14): barwy ról z config/my-settings.tex; FZ (funkcja błędu fazy, najbliższa funkcji PDU) słupek jasny
+%   z obrysem kolPDU, AR (regresja liniowa) słupek ciemny kolRegresja; różnica jasności wypełnienia zostaje (druk w skali szarości); dane bez zmian.
 % Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
 \begin{tikzpicture}
 \pgfplotsset{
-  clsrecfz/.style={draw=black, fill=white, bar width=7pt, bar shift=-4pt, area legend},
-  clsrecar/.style={draw=black, fill=black!55, bar width=7pt, bar shift=4pt, area legend},
+  clsrecfz/.style={draw=kolPDU, fill=kolPDU!25, bar width=7pt, bar shift=-4pt, area legend},
+  clsrecar/.style={draw=kolRegresja!70!black, fill=kolRegresja, bar width=7pt, bar shift=4pt, area legend},
   clsrecerr/.style={error bars/y dir=both, error bars/y explicit, error bars/error bar style={black, thin}, error bars/error mark options={black, mark size=1.5pt, rotate=90}},
 }
 \begin{groupplot}[

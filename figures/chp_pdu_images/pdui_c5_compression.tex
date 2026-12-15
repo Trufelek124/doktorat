@@ -12,11 +12,27 @@
 %   (wydruk kontrolny c5/rysunki_c5.out: wiersze skrajne zgodne z komentarzem źródłowym dawnej tabeli tab:pdui:compression w rozdziale).
 % Wariantu O (znającego oryginał) nie rysuje się (decyzja autora z 2026-11-29).
 % Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+% PHD-TS-171 (2026-12-14): barwa wiersza według metody (PDU kolPDU, korekta ważona kolKorektaWazona),
+% linia JPEG 50 kolJPEG (przerywana); rozmiar obrazu nadal rozróżnia kształt i wypełnienie znacznika (8x8 koło pełne, 16x16 kwadrat pusty).
 \def\pduiccdat{figures/chp_pdu_images/pdui_c5_compression.dat}
 \begin{tikzpicture}
 \pgfplotsset{
   pduiccbar/.style={only marks, mark size=1.4pt, error bars/x dir=plus, error bars/x explicit, error bars/error mark=none},
   pduiccblok/.style={restrict expr to domain={\thisrow{blok}}{#1:#1}},
+  pduiccwiersz/.style 2 args={restrict expr to domain={\thisrow{blok}*10+\thisrow{wiersz}+0.5}{#1:#2.9}}, % +0,5: filtr dokładny gubi punkty
+}
+% Odcinek i znaczniki krańców zakresu dla wierszy o kluczu (10 blok + wiersz) od #1 do #2 w barwie #3 metody;
+% 8x8 (klucz < 100): koło pełne i odcinek w pełnej barwie, 16x16: kwadrat pusty i odcinek cienki w pełnej barwie (rozjaśniony błękit korekty ważonej był w skali szarości prawie niewidoczny).
+\def\pduiccwiersze#1#2#3{%
+  \ifnum#1<100
+    \addplot[pduiccbar, mark=*, mark options={draw=#3, fill=#3}, error bars/error bar style={#3, line width=0.9pt}, pduiccwiersz={#1}{#2}, forget plot] table[x=il_min, y=y, x error expr={\thisrow{il_max}-\thisrow{il_min}}] {\pduiccdat};
+    \addplot[only marks, mark=*, mark size=1.4pt, mark options={draw=#3, fill=#3}, pduiccwiersz={#1}{#2}, forget plot] table[x=il_max, y=y] {\pduiccdat};
+  \else
+    \addplot[pduiccbar, mark=square*, mark options={draw=#3, fill=white, line width=0.5pt}, error bars/error bar style={#3, line width=0.45pt}, pduiccwiersz={#1}{#2}, forget plot] table[x=il_min, y=y, x error expr={\thisrow{il_max}-\thisrow{il_min}}] {\pduiccdat};
+    \addplot[only marks, mark=square*, mark size=1.4pt, mark options={draw=#3, fill=white, line width=0.5pt}, pduiccwiersz={#1}{#2}, forget plot] table[x=il_max, y=y] {\pduiccdat};
+  \fi
+}
+\pgfplotsset{
   pduicccol/.style={hide axis, scale only axis, xmin=0, xmax=1, ymin=0.5, ymax=6.5, height=2.5cm, clip=false,
     title style={font=\scriptsize, align=center, yshift=-1.5mm}},
   pduicctxt/.style={only marks, mark=none, nodes near coords, point meta=explicit symbolic,
@@ -37,14 +53,15 @@
   xlabel={MSE\,/\,MSE kodeka JPEG o jakości $50$ (skala logarytmiczna)}, label style={font=\footnotesize}, xlabel style={yshift=0.8mm},
   legend style={font=\scriptsize, draw=black!40, fill=white, inner sep=1pt, at={(0.995,0.03)}, anchor=south east, row sep=-1pt},
   legend cell align=left]
-\draw[black, dashed, thin] (axis cs:1,0.5) -- (axis cs:1,6.5);
+\draw[kolJPEG, dashed, line width=0.6pt] (axis cs:1,0.5) -- (axis cs:1,6.5);
 \node[font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:1,6.5) {JPEG $50$};
-\addplot[pduiccbar, mark=*, mark options={draw=black, fill=black}, error bars/error bar style={black, line width=0.9pt}, pduiccblok=8] table[x=il_min, y=y, x error expr={\thisrow{il_max}-\thisrow{il_min}}] {\pduiccdat};
+\addlegendimage{only marks, mark=*, mark size=1.4pt, mark options={draw=black, fill=black}}
 \addlegendentry{$8\times8$}
-\addplot[pduiccbar, mark=square*, mark options={draw=black, fill=white}, error bars/error bar style={black!55, line width=0.9pt}, pduiccblok=16] table[x=il_min, y=y, x error expr={\thisrow{il_max}-\thisrow{il_min}}] {\pduiccdat};
+\addlegendimage{only marks, mark=square*, mark size=1.4pt, mark options={draw=black, fill=white}}
 \addlegendentry{$16\times16$}
-\addplot[only marks, mark=*, mark size=1.4pt, mark options={draw=black, fill=black}, pduiccblok=8, forget plot] table[x=il_max, y=y] {\pduiccdat};
-\addplot[only marks, mark=square*, mark size=1.4pt, mark options={draw=black, fill=white}, pduiccblok=16, forget plot] table[x=il_max, y=y] {\pduiccdat};
+% wiersze 1, 2 i 4: PDU (kolPDU); wiersze 3, 5 i 6: korekta ważona (kolKorektaWazona); #1 od, #2 do (10 blok + wiersz), #3 barwa
+\pduiccwiersze{81}{82}{kolPDU}\pduiccwiersze{84}{84}{kolPDU}\pduiccwiersze{83}{83}{kolKorektaWazona}\pduiccwiersze{85}{86}{kolKorektaWazona}
+\pduiccwiersze{161}{162}{kolPDU}\pduiccwiersze{164}{164}{kolPDU}\pduiccwiersze{163}{163}{kolKorektaWazona}\pduiccwiersze{165}{166}{kolKorektaWazona}
 % ---------- kolumny: zakresy ilorazu i Q_JPEG dla 8x8 i 16x16 ----------
 \nextgroupplot[pduicccol, width=0.95cm, title={$8\times8$\\iloraz}]
 \addplot[pduicctxt, pduiccblok=8] table[x expr=1, y=yc, meta=tekst_il] {\pduiccdat};

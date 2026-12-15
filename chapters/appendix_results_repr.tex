@@ -6,34 +6,26 @@
 \agentinfo{
 Sekcja utworzona w zadaniu PHD-TS-115 (2026-12-01): wyniki eksperymentu X6b, porównania utraty danych w reprezentacjach FRQI, NEQR i LPIQE oraz w kodowaniu uczonym na symulatorze, na wspólnych obrazach, modelach szumu i liczbach pomiarów.
 Decyzja autora z 2026-12-01: powstaje sam dodatek; tekstu głównego rozdziału 5 nie zmieniano, bo jego część oparta na artykułach (podrozdziały 5.5.1 i 5.5.2) czeka na decyzję autora.
-SEKCJA NIE JEST JESZCZE PRZYWOŁYWANA W TEKŚCIE GŁÓWNYM: do wykorzystania przy przepisywaniu części rozdziału 5 opartej na artykułach (utrata danych w reprezentacjach, eksperymenty U1 i U2) oraz w rozdziale 7, w miejscu oznaczonym zadaniem o eksperymencie X6b \agentref{chapters/learned_encoding.tex}.
+Dawna notatka (nieaktualna, stan z 2026-12-01): sekcja nie była przywoływana w tekście głównym. Stan z 2026-12-15 (PHD-TS-173): sekcję przywołują ogólnie, bez odwołań do jej tabel, trzy zdania rozdziału 5 \agentref{chapters/pdu_images.tex} (odsyłacz po porównanie reprezentacji, pochodzenie wyniku FRQI i odpowiedź na pierwszą część PB3 z zakresami MSE FRQI i LPIQE ze skalą 1, które stoją w tabeli tab:pdui:app:repr:mse, i z werdyktami H3b i H2 z tabeli werdyktów), zdanie w podrozdziale 2.5 \agentref{chapters/theoretical_background_05_QIMG.tex}, zdanie w rozdziale 7 \agentref{chapters/learned_encoding.tex} (porównanie ilościowe z innym modelem uczonym: kolumna sieci w tabeli MSE i hipoteza H5) oraz mapa rozprawy w rozdziale 1.
 Źródła: \agentref{eksperymenty/porownanie-kodowan/reprezentacje/OPIS.md} \agentref{eksperymenty/porownanie-kodowan/reprezentacje/README.md} i pliki CSV i JSON w katalogu wyniki tego eksperymentu; raport niezależnej weryfikacji \agentref{eksperymenty/_build/weryfikacja-x6b/RAPORT.md} (werdykt: wyniki zgodne z zastrzeżeniami; zastrzeżenia do sformułowań uwzględniono: H3b jako mieszczenie się w marginesie przy istotnej przewadze LPIQE ze skalą pi, H4a osobno dla obu liczb pomiarów, kreska zamiast r 0,04, koszt kalibracji PDU, mechanizmy jako interpretacje).
 Wszystkie liczby pochodzą wprost z plików wynikowych (zaokrąglenia z CSV, nie z README); zestaw z plikiem, wierszem, filtrem, kolumną i wartością niezaokrągloną: \agentref{eksperymenty/weryfikacja-liczb/rozdzial-5-x6b.csv} (opis: rozdzial-5-x6b.md obok).
 Plik jest składany skryptem \agentref{eksperymenty/weryfikacja-liczb/rozdzial-5-x6b-skrypty/liczby.py} z szablonu appendix_results_repr.szablon.tex w tym samym katalogu; poprawki liczb wprowadzać w szablonie albo skrypcie i złożyć plik ponownie.
 Nazwy w tekście a warianty eksperymentu: NEQR = neqr4_dominanta; LPIQE ze skalą 1 = lpiqe; wariant H3b = lpiqe_pi_war_u; Z = korekta PDU nieznająca oryginału (lpiqe_pdu, lpiqe_pi_pdu na odczycie z j0, frqi_pdu); kodowanie uczone = uczone (model L5_p0 z X6a), model uczony z szumem = uczone_p018.
 Pominięto celowo: wariant lpiqe_kod (zakres faz z kodu oryginalnego repozytorium; sprawa oryginalnego kodu czeka na decyzję autora), wariant lpiqe_pdu16, pozostałe reguły odczytu NEQR poza jednym zdaniem, poziomy pośrednie w zdaniach, wielkości pochodne liczone tylko w raportach weryfikacji (udziały wyników zgodnych z idealnym w NEQR, przekłamania bitów, próg 0,20--0,25) i porównania z liczbami opublikowanych prac autora.
 Obwody FRQI i NEQR są własne; pakiet GEQIE (Apache 2.0; pochodzenie i licencja w \agentref{eksperymenty/porownanie-kodowan/reprezentacje/kod_geqie/POCHODZENIE.md}) posłużył wyłącznie do kontroli K7 zgodności z definicją i nie jest wymieniony w tekście, bo w bibliografii nie ma jego zweryfikowanego wpisu.
-Niezweryfikowane niezależnie: głębokości i szacowane wierności w tabeli obwodów (weryfikacja sprawdziła tylko liczby bramek dwukubitowych i kubity pomiaru).
+Niezweryfikowane niezależnie: głębokości i szacowane wierności w tabeli obwodów (weryfikacja sprawdziła tylko liczby bramek dwukubitowych i kubity pomiaru); tabela obwodów od PHD-TS-173 nie jest drukowana (liczby w zestawie rozdzial-5-x6b.csv, klucze c:*).
 PROPOZYCJA TABELI DO TEKSTU GŁÓWNEGO (około pół strony, do podrozdziału o utracie danych w rozdziale 5): obrazy 8x8, 8192 pomiary; wiersze FRQI, NEQR q = 4, LPIQE ze skalą 1, LPIQE ze skalą 1 po PDU w wariancie Z, LPIQE ze skalą pi po PDU w wariancie Z, kodowanie uczone (oznaczone: korzysta ze zbioru uczącego); kolumny: kubity, bramki dwukubitowe po transpilacji dla ibm_fez, MSE bez szumu, zakres MSE w komórkach realistycznych przy 8192 i przy 100 000 pomiarach, liczba komórek, w których wariant ma istotnie mniejszy MSE niż FRQI; punkty odniesienia (obraz średni, średnia klasy) w podpisie; obok jedno zdanie o werdyktach H2 i H4a i odesłanie do tej sekcji.
 Wiersz input dla tego pliku dopisuje orkiestrator w pliku chapters/appendix_results.tex po wierszu z appendix_results_pdui.tex.
-Etykiety: app:results:repr, tab:pdui:app:repr:hyp (werdykty), tab:pdui:app:repr:circuits, tab:pdui:app:repr:mse, tab:pdui:app:repr:r, tab:pdui:app:repr:components (składniki błędu, rozkład różnicy LPIQE i FRQI, rozdzielczość jasności; od PHD-TS-160).
+Etykiety: app:results:repr, tab:pdui:app:repr:hyp (werdykty), tab:pdui:app:repr:circuits (od PHD-TS-173 usunięta z druku), tab:pdui:app:repr:mse, tab:pdui:app:repr:r (od PHD-TS-173 usunięta z druku), tab:pdui:app:repr:components (składniki błędu, rozkład różnicy LPIQE i FRQI, rozdzielczość jasności; od PHD-TS-160, od PHD-TS-174 usunięta z druku).
+PHD-TS-173 (2026-12-15): poziom D2, usunięto tabele tab:pdui:app:repr:circuits i tab:pdui:app:repr:r nieprzywoływane z tekstu głównego (opis kodowania opartego na sieci neuronowej z podpisu tabeli obwodów jest teraz w podpisie tabeli MSE, uwaga o stałej rekonstrukcji LPIQE ze skalą 1 z podpisu tabeli r jest ostatnim punktem Zastrzeżeń; tabele werdyktów, MSE i składników zostały: tabela MSE ma zakresy, które podaje rozdział 5, a tabela składników była do PHD-TS-174 jedynym miejscem rozdzielczości jasności, do której odnosi się dawny punkt Zastrzeżeń); wykaz w eksperymenty/_build/PHD-TS-173/g/zmiany.md.
+PHD-TS-174 (2026-12-15): decyzja autora Tak, 9 tabel; tabelę tab:pdui:app:repr:components zastąpiono zdaniami w akapicie Wyniki szczegółowe (składniki metody, próbkowania i szumu, rozkład różnicy MSE między LPIQE ze skalą 1 a FRQI, definicja i wartości rozdzielczości jasności) i punktem listy Zastrzeżenia (rozkład na składniki jest opisowy, bo interakcja jest największa po korekcie Z i w NEQR); wykaz w eksperymenty/_build/PHD-TS-174/g/zmiany.md.
 PHD-TS-160 (2026-12-13): sekcja we wzorcu krótkim; wykaz usunięć w eksperymenty/_build/PHD-TS-160/d/zmiany.md; poprawki po recenzji \agentref{eksperymenty/recenzje/dodatek-b-wzorzec-krotki-r3.md} (B10-1 do B10-3, B10-5 do B10-7 i nagłówek tabeli werdyktów; B10-4 do decyzji autora): wykaz eksperymenty/_build/PHD-TS-160/poprawki/r3/zmiany.md.
 }
 
 Sekcja porównuje utratę danych w~reprezentacjach FRQI, NEQR i~LPIQE (podrozdział~\ref{sec:tb:qimg}) oraz w~kodowaniu opartym na sieci neuronowej przy wspólnych obrazach, modelach szumu i~liczbach pomiarów; wszystkie liczby są wynikami symulacji macierzy gęstości, a~nie pomiarami na urządzeniach.
 Użyto 269 obrazów testowych $8\times8$, poziomów szumu z~podrozdziału~\ref{subsec:pdui:results:variants}, $\nshots=8192$ i~$100\,000$ pomiarów na obraz oraz 20 powtórzeń losowania pomiarów i~kalibracji; \glslink{realistic-cell}{komórek realistycznych} jest $10$, a~dla NEQR, której obwód o~$10$ kubitach nie mieści się w~procesorze Nairobi, $8$.
 % ŹRÓDŁO: wyniki/miary_obrazy.csv, liczba różnych obrazów (klucz n:obrazy); wyniki/miary.csv, kolumna powtorzenia (klucz n:powt); poziomy i komórki realistyczne: OPIS.md X6b, punkty 3, 5.4 i 6; obwody.csv, kubity_logiczne neqr4 = 10.
-NEQR ma $q=4$ bity jasności i~odczyt dominantą, czyli wartością najczęstszą wśród pomiarów z~pozycją $j$, a~LPIQE (definicja~\ref{def:tb:qimg:lpiqe}) skalę fazy $\phasescale=1$ i~odczyt z~$\ket{j0}$ (pierwszy wariant wzoru~\eqref{eq:tb:qimg:lpiqe-pixel}) albo skalę $\phasescale=\pi$; wariant war.\ z~hipotezy H3b ma skalę $\pi$, odczyt warunkowy z~obu wyników kubitu pomocniczego, nie ma końcowej bramki $\mathrm{X}$, używa kubitów fizycznych FRQI i~bez szumu daje rozkład wyników FRQI.
-% ŹRÓDŁO: OPIS.md X6b, punkty 5.3 (warianty LPIQE i wyprowadzenie), 5.4 (NEQR q = 4, dominanta) i 16.2.13 (wspólne kubity pomiaru); kontrola K8 (README.md X6b); weryfikacja-x6b/RAPORT.md, punkt 1.
-Z oznacza korektę PDU w~wariancie~Z (definicja~\ref{def:pdui:correction}), bez znajomości oryginału, z~$K=6$ węzłami i~jedną serią kalibracyjną w~każdym powtórzeniu, która zużywa $6\nshots$ pomiarów wspólnych dla wszystkich obrazów, czyli 2,2\% pomiarów jednego obrazu; stosuje się ją do LPIQE przy obu skalach, z~odczytem z~$\ket{j0}$, i~opisowo do FRQI.
-% ŹRÓDŁO: OPIS.md X6b, punkt 5.6 i decyzja D11; 6/269 (klucz pdu:koszt); korekta nie zna oryginału, koszt: weryfikacja-x6b/RAPORT.md, punkt 4.
-Wariant A ma istotnie mniejszy MSE niż B, gdy dwustronny test Wilcoxona dla par obrazów (podrozdział~\ref{par:tb:ml:stats}) daje po poprawce Holma w~obrębie hipotezy $p<0{,}05$, a~estymator Hodgesa--Lehmanna, czyli mediana średnich par różnic, ma znak różnicy MSE komórki.
-% ŹRÓDŁO: OPIS.md X6b, punkty 3 i 10 oraz 16.2.14 (sparowany próg H5); weryfikacja-x6b/RAPORT.md, punkt 5 (logika werdyktów odtworzona niezależnie).
-
-\paragraph{Werdykty.}
-Tabela~\ref{tab:pdui:app:repr:hyp} podaje werdykty; istotne są wszystkie porównania z~poprawką Holma (68; największa p-wartość po poprawce $5{,}4\cdot10^{-9}$).
-% ŹRÓDŁO: wyniki/testy.csv, kolumna p_holm (klucze t:n, t:pmax); werdykty.json: nieistotny = 0 i sprzeczny_kierunek = 0 we wszystkich hipotezach.
-
+% PHD-TS-173 (2026-12-15, poziom D2, skład): tabele werdyktów i MSE stoją w źródle po drugim zdaniu wstępu, a nie po akapitach Werdykty i Wyniki szczegółowe, które je przywołują: po usunięciu tabel obwodów i współczynnika r obie trafiały na osobne strony z pustymi połówkami; treść i kolejność numerów tabel bez zmian.
 \begin{table}[!htbp]
 \centering
 \caption[Hipotezy porównania reprezentacji obrazu: werdykty]{Hipotezy w~komórkach realistycznych (H1: bez szumu urządzenia), kryteria, wyniki i~werdykty; kryterium ogólne: hipoteza jest potwierdzona, gdy wszystkie jej porównania są istotne w~kierunku przewidywanym, a~obalona, gdy choć jedno jest istotne przeciwnie.
@@ -63,42 +55,10 @@ H5: sieć neuronowa ${<}$ FRQI & ogólne & 10\,/\,0 z~10; iloraz 0,33--0,59 & ob
 \end{table}
 % ŹRÓDŁO tabeli: wyniki/testy.csv, kolumny hipoteza, lepszy, gorszy, wynik, rownowazny_90, iloraz (klucze h:<hipoteza>:*); werdykty z wyniki/werdykty.json (pole werdykt); wiersz progu: werdykty.json, H5.prog_srednia_klasy, pola spelniony, mse_uczone i mse_srednia_klasy (klucze h:H5:prog*); zestaw: rozdzial-5-x6b.csv. Wiersze składa skrypt liczby.py (blok tabela werdyktów, PHD-TS-160) z tych samych kluczy co dawna tabela i dawne zdania pod nią.
 % ŹRÓDŁO (dawne zdania pod tabelą, PHD-TS-160 w wierszach tabeli): H1 i H2: testy.csv (klucze h:H1:*, h:H2:*, w tym h:H2:fez); miary.csv, ideal, exact (klucz k:exact); werdykty.json, H2. NEQR z odczytem średnią: miary.csv, neqr4_srednia i frqi, fez, S8192 (klucze neqr:sr:fez, frqi:fez:8); weryfikacja-x6b/RAPORT.md, punkt 6.5. H3b: testy.csv, kolumny iloraz_ci90_lo, iloraz_ci90_hi, iloraz, p (klucze h:H3b:*); weryfikacja-x6b/RAPORT.md, punkt 8. H4a: testy.csv, kolumny iloraz i powtorzenia_z_przewidywanym_znakiem (klucze h:H4a:*); werdykty.json, H4a; sformułowanie dla 100 000 pomiarów: weryfikacja-x6b/RAPORT.md, punkty 6.2 i 8. H4b: testy.csv (klucze h:H4b:*); miary.csv, frqi i frqi_pdu, komórki realistyczne (klucz pdu:frqi:kr). H5: testy.csv (klucze h:H5:frqi:il, h:H5:lpiqe:il, h:H5:neqr:*); werdykty.json, H5.prog_srednia_klasy (klucze h:H5:prog, h:H5:prog:n; wersja sparowana i niesparowana zgodne w każdej komórce) i H5.porownanie_z_najblizszym_uczacym (klucz h:H5:nb).
-
-\paragraph{Zestawienia.}
-Rozmiary porównywanych obwodów podaje tabela~\ref{tab:pdui:app:repr:circuits}.
-
-\begin{table}[!htbp]
-\centering
-\caption[Rozmiary obwodów reprezentacji obrazu $8\times8$]{Obwody reprezentacji obrazu $8\times8$: liczba kubitów i bramek dwukubitowych przed transpilacją (log.) oraz po niej dla migawek ibm\_fez i Nairobi, głębokość dwukubitowa i całkowita oraz szacowana wierność bramek $F$, czyli iloczyn po bramkach różnic między jedynką a błędem bramki z migawki; dla każdej reprezentacji najlepsza według $F$ z $20$ transpilacji; NEQR z $q=8$ tylko bez szumu.
-Kodowanie oparte na sieci neuronowej: siedmiokubitowy obwód z~pięcioma blokami obrotów i~kontrolowanych bramek fazy, którego kąty wyznacza z~obrazu sieć klasyczna, a~odczyt wygładza konwolucja $3\times3$ (podrozdział~\ref{subsec:tb:qimg:scheme}); model o~747\,954 parametrach uczonych (10 w~konwolucji) uczono bez szumu na $1259$ obrazach części uczącej.
-Opracowanie własne.}
-\label{tab:pdui:app:repr:circuits}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lcccccccc@{}}
-\toprule
- & & & \multicolumn{4}{c}{\textbf{ibm\_fez}} & \multicolumn{2}{c}{\textbf{Nairobi}} \\
-\cmidrule(lr){4-7}\cmidrule(l){8-9}
-\textbf{Obwód} & \textbf{Kubity} & \textbf{2q log.} & \textbf{2q} & \textbf{gł.\ 2q} & \textbf{gł.} & $F$ & \textbf{2q} & \textbf{gł.\ 2q} \\
-\midrule
-FRQI & 7 & 64 & 109 & 96 & 369 & 0,72 & 124 & 109 \\
-LPIQE, $\phasescale\in\{1,\pi\}$ & 7 & 64 & 109 & 96 & 442 & 0,72 & 124 & 109 \\
-LPIQE bez bramki $\mathrm{X}$ (H3b) & 7 & 64 & 109 & 96 & 441 & 0,72 & 124 & 109 \\
-NEQR, $q=4$ & 10 & 256 & 523 & 397 & 1564 & 0,19 & -- & -- \\
-NEQR, $q=8$ (bez szumu) & 14 & 512 & 1239 & 987 & 3478 & 0,021 & -- & -- \\
-kodowanie oparte na sieci neuronowej & 7 & 60 & 60 & 28 & 196 & 0,80 & 88 & 56 \\
-\bottomrule
-\end{tabular}
-\end{table}
-% ŹRÓDŁO tabeli: wyniki/obwody.csv (w.N: numer wiersza, nagłówek w.1), kolumny kubity_logiczne, bramki_2q_logiczne, bramki_2q, glebokosc_2q, glebokosc, szac_wiernosc_bramek; FakeFez bez harmonogramu ALAP (te same liczby co z ALAP), FakeNairobiV2 z ALAP: frqi w.2 i w.4; lpiqe w.5 i w.7; lpiqe_bez_x w.8 i w.10; neqr4 w.11; neqr8 w.13; uczone w.14 i w.16. Szacowana wierność: iloczyn wartości 1 - błąd bramki z migawki po wszystkich bramkach (kod_x2a/lpiqe_pdu/execution.py, opis funkcji build_template); głębokości i wierności nie przeliczała żadna weryfikacja (weryfikacja-x6b/RAPORT.md, Czego nie zweryfikowano). Zestaw: rozdzial-5-x6b.csv, klucze c:*.
-% ŹRÓDŁO (opis kodowania opartego na sieci neuronowej w podpisie, PHD-TS-160 z dawnego akapitu Warianty; siedem kubitów i pięć bloków przywrócone po recenzji r3, ustalenie B10-6, bo zastrzeżenie o modelu uczonym z szumem mówi o blokach): OPIS.md X6b, punkty 4, 5.5 i 16.2.3; autoenkoder-szary/wyniki/sprawdzenie_symulatora.json, model.liczba_parametrow i model.parametry_splotu (klucze ucz:*); uczenie bez części testowej: weryfikacja-x6b/RAPORT.md, punkt 4.
-
-\paragraph{Wyniki szczegółowe.}
-Tabele~\ref{tab:pdui:app:repr:mse} i~\ref{tab:pdui:app:repr:r} podają MSE i~współczynnik $r$ wszystkich wariantów na każdym poziomie szumu, a~tabela~\ref{tab:pdui:app:repr:components} składniki błędu, rozkład różnicy między LPIQE i~FRQI oraz rozdzielczość jasności.
-
 \begin{table}[!htbp]
 \centering
 \caption[MSE reprezentacji obrazu w symulacji]{MSE (wzór~\eqref{eq:tb:qimg:errors}) obrazów testowych $8\times8$ po rzutowaniu na $[0,1]$, średnie po obrazach i~$20$ powtórzeniach; bez: bez korekty, Z: po korekcie~Z, NEQR: błąd względem obrazu przed kwantyzacją, sieć neur.: kodowanie oparte na sieci neuronowej$^{a}$; $^{*}$poziom komórki realistycznej; param.\ $\times k$: model o~$k$-krotnych medianach migawki ibm\_fez; bezcz.: z~relaksacją w~czasie bezczynności; kreska: obwód NEQR nie mieści się w~procesorze Nairobi; $^{a}$korzysta ze zbioru uczącego, podobnie jak punkty odniesienia: obraz średni części uczącej (MSE 0,0738), obraz średni klasy (0,0448) i~najbliższy w~sensie MAE obraz uczący (0,0199).
+Kodowanie oparte na sieci neuronowej: siedmiokubitowy obwód z~pięcioma blokami obrotów i~kontrolowanych bramek fazy, którego kąty wyznacza z~obrazu sieć klasyczna, a~odczyt wygładza konwolucja $3\times3$ (podrozdział~\ref{subsec:tb:qimg:scheme}); model o~747\,954 parametrach uczonych (10 w~konwolucji) uczono bez szumu na $1259$ obrazach części uczącej.
 Opracowanie własne.}
 \label{tab:pdui:app:repr:mse}
 \footnotesize
@@ -131,80 +91,30 @@ $\nshots$ & \textbf{Szum} & bez & Z & & bez & Z & war. & Z & \textbf{neur.}$^{a}
 \end{table}
 % ŹRÓDŁO tabeli: wyniki/miary.csv, kolumna mse; w.N: numer wiersza pliku, nagłówek w.1: frqi w.2--24; frqi_pdu w.26--48; neqr4_dominanta w.266--285; lpiqe w.50--72; lpiqe_pdu w.98--120; lpiqe_pi_war_u w.218--240; lpiqe_pi_pdu w.194--216; uczone w.329--351 (wiersze S8192 i S100000; bez wierszy exact). Zestaw: rozdzial-5-x6b.csv, klucze mse:*.
 % ŹRÓDŁO (dopiski w podpisie, PHD-TS-160 z dawnych akapitów Warunki porównania i Warianty): wzór i uśrednienie po powtórzeniach i obrazach: OPIS.md X6b, punkt 6; NEQR względem obrazu przed kwantyzacją: OPIS.md X6b, punkt 5.4; punkty odniesienia: miary.csv, obraz_sredni, srednia_klasy, najblizszy_uczacy (klucze ref:*), OPIS.md X6b, punkt 4.
+% ŹRÓDŁO (opis kodowania opartego na sieci neuronowej w podpisie, PHD-TS-160 z dawnego akapitu Warianty; siedem kubitów i pięć bloków przywrócone po recenzji r3, ustalenie B10-6, bo zastrzeżenie o modelu uczonym z szumem mówi o blokach; od PHD-TS-173 tutaj, wcześniej w podpisie usuniętej tabeli tab:pdui:app:repr:circuits): OPIS.md X6b, punkty 4, 5.5 i 16.2.3; autoenkoder-szary/wyniki/sprawdzenie_symulatora.json, model.liczba_parametrow i model.parametry_splotu (klucze ucz:*); uczenie bez części testowej: weryfikacja-x6b/RAPORT.md, punkt 4.
+NEQR ma $q=4$ bity jasności i~odczyt dominantą, czyli wartością najczęstszą wśród pomiarów z~pozycją $j$, a~LPIQE (definicja~\ref{def:tb:qimg:lpiqe}) skalę fazy $\phasescale=1$ i~odczyt z~$\ket{j0}$ (pierwszy wariant wzoru~\eqref{eq:tb:qimg:lpiqe-pixel}) albo skalę $\phasescale=\pi$; wariant war.\ z~hipotezy H3b ma skalę $\pi$, odczyt warunkowy z~obu wyników kubitu pomocniczego, nie ma końcowej bramki $\mathrm{X}$, używa kubitów fizycznych FRQI i~bez szumu daje rozkład wyników FRQI.
+% ŹRÓDŁO: OPIS.md X6b, punkty 5.3 (warianty LPIQE i wyprowadzenie), 5.4 (NEQR q = 4, dominanta) i 16.2.13 (wspólne kubity pomiaru); kontrola K8 (README.md X6b); weryfikacja-x6b/RAPORT.md, punkt 1.
+Z oznacza korektę PDU w~wariancie~Z (definicja~\ref{def:pdui:correction}), bez znajomości oryginału, z~$K=6$ węzłami i~jedną serią kalibracyjną w~każdym powtórzeniu, która zużywa $6\nshots$ pomiarów wspólnych dla wszystkich obrazów, czyli 2,2\% pomiarów jednego obrazu; stosuje się ją do LPIQE przy obu skalach, z~odczytem z~$\ket{j0}$, i~opisowo do FRQI.
+% ŹRÓDŁO: OPIS.md X6b, punkt 5.6 i decyzja D11; 6/269 (klucz pdu:koszt); korekta nie zna oryginału, koszt: weryfikacja-x6b/RAPORT.md, punkt 4.
+Wariant A ma istotnie mniejszy MSE niż B, gdy dwustronny test Wilcoxona dla par obrazów (podrozdział~\ref{par:tb:ml:stats}) daje po poprawce Holma w~obrębie hipotezy $p<0{,}05$, a~estymator Hodgesa--Lehmanna, czyli mediana średnich par różnic, ma znak różnicy MSE komórki.
+% ŹRÓDŁO: OPIS.md X6b, punkty 3 i 10 oraz 16.2.14 (sparowany próg H5); weryfikacja-x6b/RAPORT.md, punkt 5 (logika werdyktów odtworzona niezależnie).
 
-\begin{table}[!htbp]
-\centering
-\caption[Współczynnik korelacji reprezentacji obrazu w symulacji]{Średni współczynnik $r$ obrazów testowych po rzutowaniu na $[0,1]$, oznaczenia jak w tabeli~\ref{tab:pdui:app:repr:mse}; kreska przy LPIQE ze skalą $1$ i modelu o trzykrotnych medianach: rekonstrukcja jest stała i $r$ nieokreślony w 216 z 269 obrazów przy $8192$ pomiarach i w 269 przy $100\,000$.
-Opracowanie własne.}
-\label{tab:pdui:app:repr:r}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}llcccccccc@{}}
-\toprule
- & & \multicolumn{2}{c}{\textbf{FRQI}} & \textbf{NEQR} & \multicolumn{2}{c}{\textbf{LPIQE}, $\phasescale=1$} & \multicolumn{2}{c}{\textbf{LPIQE}, $\phasescale=\pi$} & \textbf{sieć} \\
-\cmidrule(lr){3-4}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
-$\nshots$ & \textbf{Szum} & bez & Z & & bez & Z & war. & Z & \textbf{neur.}$^{a}$ \\
-\midrule
-8192 & bez szumu & 1,00 & 1,00 & 1,00 & 0,98 & 0,96 & 1,00 & 0,98 & 0,94 \\
- & param.\ $\times0{,}1$ & 0,99 & 0,99 & 1,00 & 0,93 & 0,90 & 0,99 & 0,98 & 0,94 \\
- & param.\ $\times0{,}3$ & 0,99 & 0,98 & 1,00 & 0,86 & 0,82 & 0,99 & 0,96 & 0,94 \\
- & param.\ $\times1$$^{*}$ & 0,97 & 0,94 & 0,99 & 0,32 & 0,55 & 0,97 & 0,91 & 0,93 \\
- & param.\ $\times3$$^{*}$ & 0,67 & 0,62 & 0,31 & -- & 0,10 & 0,69 & 0,50 & 0,88 \\
- & ibm\_fez$^{*}$ & 0,98 & 0,96 & 1,00 & 0,75 & 0,72 & 0,98 & 0,94 & 0,93 \\
- & ibm\_fez, bezcz.$^{*}$ & 0,97 & 0,96 & 0,96 & 0,62 & 0,67 & 0,97 & 0,91 & 0,93 \\
- & Nairobi, bezcz.$^{*}$ & 0,72 & 0,72 & -- & 0,17 & 0,22 & 0,80 & 0,65 & 0,78 \\
-\addlinespace[2pt]
-100\,000 & bez szumu & 1,00 & 1,00 & 1,00 & 1,00 & 1,00 & 1,00 & 1,00 & 0,94 \\
- & param.\ $\times0{,}1$ & 1,00 & 1,00 & 1,00 & 0,99 & 0,98 & 1,00 & 1,00 & 0,94 \\
- & param.\ $\times0{,}3$ & 1,00 & 0,99 & 1,00 & 0,98 & 0,96 & 1,00 & 0,99 & 0,94 \\
- & param.\ $\times1$$^{*}$ & 0,99 & 0,98 & 1,00 & 0,35 & 0,87 & 0,99 & 0,98 & 0,94 \\
- & param.\ $\times3$$^{*}$ & 0,94 & 0,90 & 0,71 & -- & 0,37 & 0,95 & 0,84 & 0,90 \\
- & ibm\_fez$^{*}$ & 0,99 & 0,99 & 1,00 & 0,96 & 0,93 & 0,99 & 0,99 & 0,94 \\
- & ibm\_fez, bezcz.$^{*}$ & 0,98 & 0,98 & 0,98 & 0,78 & 0,89 & 0,99 & 0,97 & 0,94 \\
- & Nairobi, bezcz.$^{*}$ & 0,89 & 0,91 & -- & 0,19 & 0,57 & 0,92 & 0,85 & 0,80 \\
-\bottomrule
-\end{tabular}
-\end{table}
-% ŹRÓDŁO tabeli: wyniki/miary.csv, kolumna r (kreska przy LPIQE ze skalą 1 dla param_x3: kolumna r_nieokreslone_obrazy > 0; przy S = 8192 r z pozostałych 53 obrazów wynosi 0,04, README X6b i weryfikacja-x6b/RAPORT.md, punkt 6.7: nie interpretować); w.N: numer wiersza pliku, nagłówek w.1: frqi w.2--24; frqi_pdu w.26--48; neqr4_dominanta w.266--285; lpiqe w.50--72; lpiqe_pdu w.98--120; lpiqe_pi_war_u w.218--240; lpiqe_pi_pdu w.194--216; uczone w.329--351 (wiersze S8192 i S100000; bez wierszy exact). Zestaw: rozdzial-5-x6b.csv, klucze r:*.
+\paragraph{Werdykty.}
+Tabela~\ref{tab:pdui:app:repr:hyp} podaje werdykty; istotne są wszystkie porównania z~poprawką Holma (68; największa p-wartość po poprawce $5{,}4\cdot10^{-9}$).
+% ŹRÓDŁO: wyniki/testy.csv, kolumna p_holm (klucze t:n, t:pmax); werdykty.json: nieistotny = 0 i sprzeczny_kierunek = 0 we wszystkich hipotezach.
 
-\begin{table}[!htbp]
-\centering
-\caption[Składniki błędu, rozkład różnicy między LPIQE i~FRQI oraz rozdzielczość jasności]{Składniki MSE przy $\nshots=8192$ (metody: MSE bez szumu w~granicy nieskończonej liczby pomiarów; próbkowania: nadwyżka MSE bez szumu przy $8192$ pomiarach; szumu: nadwyżka MSE w~tej granicy przy danym szumie; $^{b}$interakcja: reszta, po korekcie~Z największa, dla NEQR przy nieliniowym odczycie i~modelu o~medianach, więc rozkład jest opisowy), rozdzielczość jasności i~rozkład różnicy MSE między LPIQE ze skalą $1$ a~FRQI na kolejne zmiany obwodu.
-Rozdzielczość: efektywna liczba bitów $\log_2\bigl(1/(\sqrt{12}\,\mathrm{RMSE})\bigr)$ na $256$ obrazach jednorodnych, gdzie RMSE jest pierwiastkiem MSE uśrednionego po intensywnościach, bliska $\log_2L$ dla kwantyzatora równomiernego o~$L$ poziomach (NEQR z~$q=8$ bez szumu: 7,99); $^{c}$po odwróceniu wspólnej dla pikseli charakterystyki przejścia, wyznaczonej z~innych powtórzeń niż oceniane.
-Kreska: miara nie obejmuje kodowania opartego na sieci neuronowej; puste pole: wielkości nie zestawiano.
-Opracowanie własne.}
-\label{tab:pdui:app:repr:components}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.6cm}cccc@{}}
-\toprule
- & \textbf{FRQI} & \textbf{LPIQE}, $\phasescale=1$ & \textbf{NEQR}, $q=4$ & \textbf{sieć neur.} \\
-\midrule
-\multicolumn{5}{@{}l}{\textit{Składniki MSE, $\nshots=8192$ (udziały: komórki realistyczne)}} \\
-składnik metody & 0 & 0 & 0,00014 & 0,016 \\
-składnik próbkowania & 0,00040 & 0,0044 & 0 & 0,00066 \\
-udział składnika szumu [\%] & 99,3--99,5 & & & \\
-udział interakcji: LPIQE po korekcie~Z, NEQR przy param.\ $\times1$ [\%]$^{b}$ & & 54--80 & 95 & \\
-\addlinespace[2pt]
-\multicolumn{5}{@{}l}{\textit{Rozdzielczość jasności [bity]}} \\
-bez szumu, $\nshots=8192$ & 3,3 & 1,6 & 3,9 & -- \\
-bez szumu, $\nshots=100\,000$ & 5,1 & 3,4 & 3,9 & -- \\
-ibm\_fez, $\nshots=8192$ i~$100\,000$ & 1,1 & & 3,9 & -- \\
-ibm\_fez$^{c}$, $\nshots=8192$ & 2,2 & & & -- \\
-ibm\_fez$^{c}$, $\nshots=100\,000$ & 3,6 & & & -- \\
-param.\ $\times3$ i~Nairobi, bez odwrócenia & \multicolumn{3}{c}{najwyżej 0,61} & -- \\
-\addlinespace[2pt]
-\multicolumn{5}{@{}l}{\textit{Rozkład różnicy MSE między LPIQE ($\phasescale=1$) a~FRQI, komórki realistyczne [\%]}} \\
-zakres kąta ($\phasescale$: $1\to\pi$), zmieniany najpierw & \multicolumn{2}{c}{93--102} & & \\
-zakres kąta, zmieniany po regule odczytu & \multicolumn{2}{c}{100--133} & & \\
-reguła odczytu (z~$\ket{j0}$ na warunkowy) & \multicolumn{2}{c}{od $-28$ do 11} & & \\
-etykiety i~układ kubitów & \multicolumn{2}{c}{0--1} & & \\
-budowa obwodu & \multicolumn{2}{c}{od $-0{,}61$ do $-4{,}8$} & & \\
-\bottomrule
-\end{tabular}
-\end{table}
-% ŹRÓDŁO tabeli: składniki: OPIS.md X6b, punkt 8 (definicje); wyniki/rozklad_bledu.csv, kolumny metoda i probkowanie, poziom fez, S8192 (wartości te same na każdym poziomie; klucze rb:met:*, rb:prob:*; metoda FRQI i LPIQE poniżej 1e-20, w dawnym brzmieniu: zerowy). Rozdzielczość: OPIS.md X6b, punkty 5.9 i 16.2.15 (siatka środków przedziałów); rozdzielczosc.csv, kolumna bity, poziom ideal (klucze rz:frqi:id:*, rz:lpiqe:id:*, rz:neqr:id) i neqr8 (klucz rz:neqr8). Rozkład różnicy: OPIS.md X6b, punkt 5.3 (kroki i dwie kolejności); rozklad_lpiqe_frqi.csv, kolumna udzial_w_roznicy, komórki realistyczne (klucze rl:*); weryfikacja-x6b/RAPORT.md, punkt 6.4.
-% ŹRÓDŁO (wiersze udziałów i rozdzielczości przy szumie, PHD-TS-160 z dawnych zdań przy tabeli): rozklad_bledu.csv, frqi, szum_urzadzenia / calkowity (klucz rb:szum:frqi); rozklad_bledu.csv, lpiqe_pdu, interakcja / calkowity, komórki realistyczne S8192 (klucz rb:int:lpdu) i neqr4_dominanta, param_x1, S8192 (klucz rb:int:neqr); kontrola K12 (README.md X6b); rozdzielczosc.csv, kolumny bity i bity_po_odwroceniu (klucze rz:frqi:fez*, rz:neqr:fez, rz:max); procedura odwracania: OPIS.md X6b, punkty 16.2.6 i 16.3.3; rz:max: warianty frqi, lpiqe, lpiqe_pi, lpiqe_pi_war, neqr4_*, poziomy param_x3 i nairobi_idle.
+% PHD-TS-173 (2026-12-15, poziom D2): usunięto tabelę tab:pdui:app:repr:circuits (rozmiary obwodów, nieprzywoływana z tekstu głównego) razem z nagłówkiem Zestawienia i zdaniem, które ją wprowadzało; opis kodowania opartego na sieci neuronowej z jej podpisu przeniesiono bez zmian do podpisu tabeli tab:pdui:app:repr:mse (zastrzeżenie o modelu uczonym z szumem mówi o blokach, a rozdział 7 odsyła tu po porównanie z innym modelem uczonym); źródło usuniętego fragmentu: eksperymenty/_build/PHD-TS-173/g/usuniete/tab-pdui-app-repr-circuits.tex.
+
+\paragraph{Wyniki szczegółowe.}
+Tabela~\ref{tab:pdui:app:repr:mse} podaje MSE wszystkich wariantów na każdym poziomie szumu.
+Bez szumu MSE FRQI i~LPIQE ze skalą $1$ pochodzi wyłącznie z~próbkowania (0,00040 i~0,0044 przy $8192$ pomiarach), NEQR wyłącznie ze składnika metody, czyli MSE w~granicy nieskończonej liczby pomiarów (0,00014), a~kodowania opartego na sieci neuronowej głównie z~niego (0,016 wobec 0,00066); w~komórkach realistycznych składnik szumu (nadwyżka MSE w~tej granicy przy szumie) stanowi 99,3--99,5\% MSE FRQI przy $8192$ pomiarach.
+Z~różnicy MSE między LPIQE ze skalą $1$ a~FRQI w~komórkach realistycznych, rozłożonej na kolejne zmiany obwodu, na zakres kąta (skalę fazy z~$1$ na $\pi$) przypada 93--102\%, gdy zmienia się go jako pierwszy, i~100--133\%, gdy po regule odczytu, na regułę odczytu (z~$\ket{j0}$ na warunkowy) od $-28$ do 11\%, na etykiety i~układ kubitów 0--1\%, a~na budowę obwodu od $-4{,}8$ do $-0{,}61$\%.
+% ŹRÓDŁO: składniki: OPIS.md X6b, punkt 8 (definicje); wyniki/rozklad_bledu.csv, kolumny metoda, probkowanie, szum_urzadzenia i calkowity, poziom fez (metoda i próbkowanie: wartości te same na każdym poziomie), S8192 (klucze rb:met:*, rb:prob:*, rb:szum:frqi; metoda FRQI i LPIQE poniżej 1e-20, w dawnym brzmieniu: zerowy). Rozkład różnicy: OPIS.md X6b, punkt 5.3 (kroki i dwie kolejności); rozklad_lpiqe_frqi.csv, kolumna udzial_w_roznicy, komórki realistyczne (klucze rl:*); weryfikacja-x6b/RAPORT.md, punkt 6.4. PHD-TS-174 (2026-12-15): oba zdania zastępują wiersze składników i rozkładu różnicy usuniętej tabeli tab:pdui:app:repr:components; źródło usuniętego fragmentu: eksperymenty/_build/PHD-TS-174/g/usuniete/tab-pdui-app-repr-components.tex.
+Rozdzielczość jasności to efektywna liczba bitów $\log_2\bigl(1/(\sqrt{12}\,\mathrm{RMSE})\bigr)$ na $256$ obrazach jednorodnych (RMSE: pierwiastek MSE uśrednionego po intensywnościach; dla kwantyzatora równomiernego o~$L$ poziomach bliska $\log_2L$, dla NEQR z~$q=8$ bez szumu 7,99); kodowania opartego na sieci neuronowej ta miara nie obejmuje.
+Bez szumu wynosi ona przy $8192$ i~$100\,000$ pomiarach 3,3 i~5,1 bitu dla FRQI, 1,6 i~3,4 dla LPIQE ze skalą $1$ oraz 3,9 dla NEQR, a~przy migawce ibm\_fez 1,1 dla FRQI i~3,9 dla NEQR (obie liczby pomiarów; FRQI po odwróceniu wspólnej dla pikseli charakterystyki przejścia, wyznaczonej z~innych powtórzeń niż oceniane: 2,2 i~3,6); przy modelu o~trzykrotnych medianach i~migawce Nairobi bez odwrócenia nie przekracza 0,61 dla FRQI, LPIQE i~NEQR.
+% ŹRÓDŁO: rozdzielczość: OPIS.md X6b, punkty 5.9 i 16.2.15 (siatka środków przedziałów); rozdzielczosc.csv, kolumny bity i bity_po_odwroceniu, poziomy ideal, fez, param_x3 i nairobi_idle (klucze rz:frqi:id:*, rz:lpiqe:id:*, rz:neqr:id, rz:frqi:fez*, rz:neqr:fez, rz:max) i neqr8 (klucz rz:neqr8); procedura odwracania: OPIS.md X6b, punkty 16.2.6 i 16.3.3; rz:max: warianty frqi, lpiqe, lpiqe_pi, lpiqe_pi_war, neqr4_*, poziomy param_x3 i nairobi_idle. PHD-TS-174 (2026-12-15): oba zdania zastępują wiersze rozdzielczości i podpis usuniętej tabeli tab:pdui:app:repr:components (kodowania opartego na sieci neuronowej ta miara nie obejmuje).
+
+% PHD-TS-173 (2026-12-15, poziom D2): usunięto tabelę tab:pdui:app:repr:r (średni współczynnik korelacji r wszystkich wariantów, nieprzywoływana z tekstu głównego; hipotezy dotyczą MSE); uwagę z jej podpisu o stałej rekonstrukcji LPIQE ze skalą 1 przy modelu o trzykrotnych medianach przeniesiono do Zastrzeżeń; źródło usuniętego fragmentu: eksperymenty/_build/PHD-TS-173/g/usuniete/tab-pdui-app-repr-r.tex.
 
 \paragraph{Zastrzeżenia.}
 \begin{itemize}
@@ -213,6 +123,10 @@ budowa obwodu & \multicolumn{2}{c}{od $-0{,}61$ do $-4{,}8$} & & \\
 \item NEQR ma tylko $q=4$, jedną syntezę o~4,8 razy większej liczbie bramek dwukubitowych niż FRQI i~dekoder nieliniowy wybrany na walidacji, czyli przewagę wyboru niedostępną pozostałym reprezentacjom: dominantę wybrano przed obliczeniami na części testowej spośród dominanty, mediany i~średniej na 100 obrazach walidacyjnych (średnie MSE w~$8$ komórkach realistycznych bez migawki Nairobi: 0,032, 0,061 i~0,085).
 \item Kodowanie oparte na sieci neuronowej, w~przeciwieństwie do pozostałych reprezentacji, korzysta ze zbioru uczącego i~klasycznej konwolucji, a~uczono je bez szumu: model tej samej budowy uczony na zaszumionym symulatorze, z~kanałem depolaryzującym po każdym bloku, ma przy $8192$ pomiarach MSE 0,048 wobec 0,069 przy modelu o~trzykrotnych medianach i~0,058 wobec 0,085 przy migawce Nairobi, lecz 0,027 wobec 0,016 bez szumu.
 \item W~H3b równoważność oznacza mieszczenie się w~przyjętym marginesie, a~nie brak różnicy: wariant war.\ ma istotnie mniejszy MSE niż FRQI, a~przyczyny tej przewagi nie badano.
+\item Rozkład MSE na składniki jest opisowy, bo reszta, czyli interakcja, jest przy $8192$ pomiarach największa w~LPIQE ze skalą $1$ po korekcie~Z (54--80\% MSE w~komórkach realistycznych) i~w~NEQR przy nieliniowym odczycie i~modelu o~medianach (95\%).
+% ŹRÓDŁO: rozklad_bledu.csv, lpiqe_pdu, interakcja / calkowity, komórki realistyczne S8192 (klucz rb:int:lpdu) i neqr4_dominanta, param_x1, S8192 (klucz rb:int:neqr); kontrola K12 (README.md X6b). PHD-TS-174 (2026-12-15): punkt zastępuje wiersz udziału interakcji i zdanie podpisu usuniętej tabeli tab:pdui:app:repr:components (interakcja jako reszta, rozkład opisowy).
 \item Rozdzielczość jasności liczona na obrazach jednorodnych nie ujawnia błędów przenoszących prawdopodobieństwo między pikselami, więc jest dla FRQI i~LPIQE optymistyczna.
+\item Przy LPIQE ze skalą $1$ i~modelu o~trzykrotnych medianach rekonstrukcja jest stała i~współczynnik $r$ nieokreślony w~216 z~269 obrazów przy $8192$ pomiarach i~w~269 przy $100\,000$.
+% PHD-TS-173 (2026-12-15, poziom D2): uwaga przeniesiona z podpisu usuniętej tabeli tab:pdui:app:repr:r (dawniej objaśnienie kreski); ŹRÓDŁO: wyniki/miary.csv, lpiqe, param_x3, S8192 i S100000, kolumna r_nieokreslone_obrazy (klucze r:lpiqe:x3:8:nund, r:lpiqe:x3:1:nund); liczba obrazów: miary_obrazy.csv (klucz n:obrazy).
 \end{itemize}
 % ŹRÓDŁO: OPIS.md X6b, punkty 4, 5.5, 5.9 i 15 (ograniczenia; model uczony z depolaryzacją p = 0,018 po bloku); obwody.csv, bramki_2q neqr4 i frqi, FakeFez (klucz c:neqr:fr); miary.csv, uczone_p018 i uczone, S8192 (klucze u18:*, u0:*); weryfikacja-x6b/RAPORT.md, punkt 8. Wybór odczytu NEQR: OPIS.md X6b, punkty 5.4 i 14 (D1, D2); wyniki/wybor_odczytu_neqr.json, idx_val i srednie_mse z 8 komórek realistycznych bez Nairobi (klucze neqr:nwal, neqr:wyb:*); wybór przed testem: weryfikacja-x6b/RAPORT.md, punkt 4. H3b: weryfikacja-x6b/RAPORT.md, punkt 8; README.md X6b, Czego nie zweryfikowano (przyczyna niezbadana).

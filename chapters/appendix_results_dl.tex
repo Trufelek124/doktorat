@@ -11,13 +11,15 @@ UWAGA DO ZASADY 7 ZLECENIA: zakres 20--61 procent dla M7 samej PDU (raport weryf
 MSE podano do dwóch cyfr znaczących, jak w dodatkach app:results:pdui i app:results:repr; ilorazy do trzech miejsc po przecinku (w części D do dwóch); wartości niezaokrąglone są w zestawie liczb.
 Pominięto dla objętości (są w results/tables.md i w plikach eksperymentu): miary M2 (r), M4 (odchylenie standardowe błędu) i M6 (równoważna jakość JPEG), przedziały ufności MSE poza siecią P-MS, korelację odchyleń wariantów innych niż N-PDU, p-wartości poza komórką graniczną H3b, tabelę cyfr znanych 0--4 w części C (podano liczby komórek), obraz surowy, regresję, K-STAŁE i N-RAW w części D, wyniki przenoszenia dla poszczególnych par (podano zakresy i pary niekorzystne), krzywe uczenia i przykłady obrazów.
 Odwołania tylko do etykiet chapter:dl_error_reduction, sec:dl:protocol i sec:dl:results w rozdziale 6 (podrozdziały 6.5.x zmieniały etykiety w czasie pisania) oraz chapter:pdu_images i app:results:pdui.
-Etykiety: app:results:dl, tab:dl:app:mse, tab:dl:app:hyp1, tab:dl:app:hyp2, tab:dl:app:transfer, tab:dl:app:classes, tab:dl:app:ood, tab:dl:app:pms, tab:dl:app:cost oraz tab:dl:arch (tabela przeniesiona z rozdziału 6, etykieta bez zmian); od PHD-TS-160 także tab:dl:app:verdicts (tabela werdyktów).
+Etykiety: app:results:dl, tab:dl:app:mse, tab:dl:app:hyp1, tab:dl:app:hyp2, tab:dl:app:transfer, tab:dl:app:classes, tab:dl:app:ood, tab:dl:app:pms oraz tab:dl:arch (tabela przeniesiona z rozdziału 6, etykieta bez zmian); od PHD-TS-160 także tab:dl:app:verdicts (tabela werdyktów).
 Zmiany w zadaniu PHD-TS-122 (2026-12-02; recenzje eksperymenty/recenzje/rozdzial-6-sekcje-6.5.3-6.7-dodatek.md i rozdzial-6-sekcje-6.1-6.5.2.md; wykaz eksperymenty/_build/PHD-TS-122/h/zmiany.md): skrypt czyta też results/runs/**/meta.json; zakres najlepszych epok sieci N-RAW liczony z tych plików zamiast stałej 282--298 z raportu weryfikacji (I3); zastrzeżenia o normalizacji przy ocenie P-MS i o losowaniach wspólnych z eksperymentem adaptacji korekty (I4); zdanie o czasie epoki (D8) i o pomiarze czasu wnioskowania (D7); odesłanie do dodatku app:results:pdui w podpisie tabeli MSE i skrót bezcz. (D13); twarde spacje po jednoliterowych słowach (D14); ziarna w komórkach kontekstowych (recenzja 6.1--6.5.2, D2). Liczby z raportu weryfikacji, których nie ma w plikach wynikowych: przedział i losowania E1 oraz ilorazy E3 w losowaniach (b/RAPORT.md, punkt 7), 53 przebiegi i 92 epoki (Z16).
 PHD-TS-125 (2026-12-02, nowa kompozycja rozdziału 6; pilotaż przyjęty przez autora tego samego dnia; wykaz eksperymenty/_build/PHD-TS-125/p/zmiany.md): dopisano zdania z liczbami, które zniknęły z podrozdziału 6.5, a nie było ich w dodatku: korelacja odchyleń N-PDU a PDU i a obraz jednolity (część A), sieć przeniesiona a obraz średni i a sieć uczona w komórce docelowej (część B), komórki porażek H7 i H7_znane wobec H2 oraz iloraz na cyfrach 5--9 a 0--4, odsetki M7 sieci i regresji (część C), obraz jednolity na losowych pikselach (część D), czasy G-L1 i N-PDU w parach przebiegów (koszt), K5 jako krotność MSE obrazu średniego (kontrole). Runda 2 (recenzja pilotażu eksperymenty/recenzje/rozdzial-6-pilotaz-kompozycji.md): zdanie o korelacji odchyleń bez oceny (D10), PDU a obraz średni i krotności H1 według rozmiaru (I2), rozłączność komórek korzystnych H2 i H4 (I3), 23 z 58 par H6b (I2), 6 par niekorzystnych H6b ze zmianą liczby pomiarów (I6). Klucze z przedrostkami a:pdu_gt_rsr, a:pdu_rsr16, h1:krot*, c4:*, b:H6b:niek:pom, b:H6b:tylko*, a:rdev:*, b:rsr:*, b:wB8*, c:sr:n, c:gorzej*, m7:n04*, m7:l04*, d:H8a:kst, k:gl1:*, k5:r* w zestawie liczb (kopia: eksperymenty/_build/PHD-TS-125/p/rozdzial-6.csv).
 PHD-TS-138 (2026-12-04): część D zweryfikowano niezależnie (zestawienie orkiestratora eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md, raport weryfikatora eksperymenty/_build/weryfikacja-x2b-ood/a/RAPORT.md: zgodne z zastrzeżeniami); zasada ze zlecenia PHD-TS-47 o niezweryfikowanej części D przestała obowiązywać, odsetki M7 dla sieci pozostają niezweryfikowane. W akapicie o części D dopisano skalę przewagi obrazu jednolitego nad siecią (klucze d:H8a:kst:o16 i d:H8a:kst:o8), odniesienie do obrazu średniego dla cyfr z innego zbioru 16x16 (klucze d:H8c:rsr16 i d:H8c:rsr16:fez) oraz cztery zdania o weryfikacji: odtworzenie wyników, nowe losowania pomiarów, sposób odwracania charakterystyki piksela i jasność obrazów. Liczby z trzech ostatnich zdań pochodzą z analiz weryfikatora spoza protokołu eksperymentu (pliki w eksperymenty/_build/weryfikacja-x2b-ood/a/wyniki/), nie z plików wynikowych X2b, i są wpisane w szablonie na stałe; autor zdecydował 2026-12-04, że te trzy zdania zostają w dodatku.
 PHD-TS-142 (2026-12-07; wykaz eksperymenty/_build/PHD-TS-142/e/zmiany.md): do akapitu o sieci P-MS przeniesiono z podrozdziału 6.3 zdanie o wyłączaniu dropoutu przy ocenie; zdanie usunięte z podrozdziału 6.5.3 (iloraz na cyfrach 5--9 większy niż na cyfrach 0--4) i liczby miary M7 pominięte po skróceniu w podrozdziale 6.6 były już w akapicie o części C; liczby parametrów sieci przeliczono niezależnie z definicji warstw (pix2pix_po_pdu/modele.py i config.py; skrypty eksperymenty/_build/PHD-TS-142/a/liczby_x2b.py i eksperymenty/_build/PHD-TS-142/e/liczby_e.py: zgodne z koszt.csv we wszystkich 16 wierszach), więc zdania o braku niezależnej weryfikacji w akapitach o koszcie i o kontrolach dotyczą już tylko czasów, odsetków M7 dla sieci i obliczeń eksperymentu korekty obrazów; w akapicie o części C opisy porównań zamiast słów wygrywa i przegrywa.
 PHD-TS-148 (2026-12-09; wykaz eksperymenty/_build/PHD-TS-148/a/zmiany.md): tabelę tab:dl:arch (sieć pix2pix w preprincie i w eksperymencie, z trzema wierszami ŹRÓDŁO) przeniesiono bez zmian z podrozdziału 6.3 do akapitu o sieci P-MS (część E), żeby w rozdziale 6 zmieścić akapit par:dl:operation o korekcie po operacji na zakodowanym obrazie (dodatek app:results:x15); rozdział 6 odwołuje się do niej nadal przez tab:dl:arch.
 PHD-TS-160 (2026-12-13): sekcja we wzorcu krótkim; wykaz usunięć w eksperymenty/_build/PHD-TS-160/e/zmiany.md. Od tego zadania nie ma akapitu o sieci P-MS: tabela tab:dl:arch stoi w akapicie Zestawienia, a zdania o wyłączaniu dropoutu przy ocenie (przeniesionego tu w PHD-TS-142) w sekcji nie ma (do decyzji autora). Poprawki po recenzji \agentref{eksperymenty/recenzje/dodatek-b-wzorzec-krotki-r3.md} (B11-1, B11-2, B11-4 do B11-6, B11-9 do B11-11; B11-3 do wglądu, B11-7 i B11-8 do decyzji autora): wykaz eksperymenty/_build/PHD-TS-160/poprawki/r3/zmiany.md.
+PHD-TS-173 (2026-12-14): dopisano dwa zdania przeniesione z rozdziału 6 (szczegóły warstw sieci P-MAŁA z podpisu rysunku fig:dl:arch w akapicie Zestawienia; iloraz na cyfrach 5--9 a 0--4 w części C w akapicie Wyniki szczegółowe, w brzmieniu sprzed PHD-TS-160), jednakowo w pliku i w szablonie; wykaz w eksperymenty/_build/PHD-TS-173/c/zmiany.md.
+PHD-TS-173 (2026-12-15): poziom D2, usunięto tabelę tab:dl:app:cost (koszt sieci: parametry, czasy uczenia i wnioskowania, obwody danych) nieprzywoływaną z tekstu głównego; wykaz w eksperymenty/_build/PHD-TS-173/h/zmiany.md. Zdanie o czasach G-L1 i N-PDU w parach przebiegów zostaje bez członu odsyłającego do tej tabeli; plik koszt.csv czyta już tylko skrypt (klucze k:* zostają w zestawie liczb jako liczby kontrolne).
 }
 
 Sekcja podaje dla każdej komórki wyniki eksperymentu z~rozdziału~\ref{chapter:dl_error_reduction}, do których odsyła podrozdział~\ref{sec:dl:results}.
@@ -96,6 +98,8 @@ P-MS wobec P-MAŁA & opisowo & mniejszy MSE tylko w~odpowiedniku E1 (iloraz 0,90
 
 \paragraph{Zestawienia.}
 Tabela~\ref{tab:dl:arch} porównuje sieć pix2pix z~preprintu z~sieciami P-MS i~P-MAŁA eksperymentu.
+W~sieci P-MAŁA (rysunek~\ref{fig:dl:arch}) konwolucja $4\times4$ bloków wypełnionych ma w~generatorze krok $2$, a~w~dyskryminatorze krok $1$, LeakyReLU ma nachylenie $0{,}2$, wyjście generatora daje konwolucja transponowana z~funkcją $\tanh$, a~logity trzecia konwolucja $4\times4$ dyskryminatora.
+% ŹRÓDŁO (PHD-TS-173, 2026-12-14: zdanie przeniesione z podpisu rysunku fig:dl:arch w rozdziale 6): eksperymenty/pix2pix-po-pdu/pix2pix_po_pdu/modele.py, klasy Down (konwolucja 4x4, krok 2, LeakyReLU 0,2), UNet (ostatnia konwolucja transponowana bez normalizacji, tanh), PatchSmall (trzy konwolucje 4x4, krok 1, dopełnienie 1; trzecia daje logity); jak komentarz ŹRÓDŁO rysunku w dl_error_reduction.tex.
 
 \begin{table}[!htbp]
 \centering
@@ -184,6 +188,8 @@ ibm\_fez, bezcz.$^{*}$ & 0,67 & 0,25 & 0,041 & 0,044 & 0,14 & 0,081 & 0,082 & 0,
 % ŹRÓDŁO dopisku w podpisie (PHD-TS-122, recenzja rozdziału 6, sekcje 6.5.3--6.7, D13): losowanie 0 wejść testowych to zbiory eksperymentu korekty obrazów, z których pochodzą tabele dodatku app:results:pdui (kontrola K1, kontrole.json, dane.komorki.*.k1, różnica najwyżej 3e-8; weryfikacja-x2b/b/RAPORT.md, punkt 2); przykład: 8x8, ibm_fez, 8192: PDU 0,076 w app:results:pdui wobec średniej 0,083 z pięciu losowań tutaj.
 
 Tabele~\ref{tab:dl:app:hyp1} i~\ref{tab:dl:app:hyp2} podają ilorazy MSE w~porównaniach hipotez H1--H5 w~każdej komórce realistycznej, a~tabele~\ref{tab:dl:app:transfer}, \ref{tab:dl:app:classes}, \ref{tab:dl:app:ood} i~\ref{tab:dl:app:pms} wyniki części B--E.
+W~części C iloraz MSE sieci do MSE obrazu średniego cyfr 0--4 jest na cyfrach 5--9 większy niż na cyfrach 0--4 we wszystkich 10 komórkach $8\times8$ i~w~3 z~6 komórek $16\times16$.
+% ŹRÓDŁO (PHD-TS-173, 2026-12-14: człon zdania przeniesiony z podrozdziału 6.5.3, w brzmieniu tego dodatku sprzed PHD-TS-160): hypotheses.csv, hipotezy H7 i H7_znane, porownanie n_pdu_c04~r_sr04, kolumna iloraz: iloraz(H7) > iloraz(H7_znane) (klucze c:gorzej8 = 10 i c:gorzej16 = 3; kontrola w skrypcie).
 
 \begin{table}[!htbp]
 \centering
@@ -368,7 +374,7 @@ ibm\_fez, bezcz. & 0,20 & 0,22 & 1,07$^{-}$ & 0,16 & 0,21 & 1,28$^{-}$ & 0,25 & 
 % ŹRÓDŁO tabeli: results/metrics.csv, czesc d, typ_ood piksele, figury, cyfry2, warianty pdu i n_pdu, kolumna mse (w.651--985 (96 wierszy)); results/hypotheses.csv, H8a, H8b, H8c, kolumny iloraz i kategoria; część D zweryfikowana niezależnie 2026-12-04 (eksperymenty/_build/weryfikacja-x2b-ood/RAPORT.md, PHD-TS-138). Zestaw: rozdzial-6.csv, klucze d:*.
 % ŹRÓDŁO zdania w podpisie: metrics.csv, czesc d, wariant r_sr (taki sam w każdej komórce danego rozmiaru i rodzaju; klucze d:rsr:*).
 
-W~parach przebiegów o~tych samych komórkach realistycznych i~ziarnach generator G-L1 uczył się średnio 12,5~min wobec 26,6~min sieci N-PDU dla obrazów $8\times8$ (30 par) i~46,0 wobec 103,1~min dla $16\times16$ (18 par), czyli około dwa razy krócej; średnie N-PDU w~tabeli kosztu~\ref{tab:dl:app:cost} obejmują też komórki kontekstowe.
+W~parach przebiegów o~tych samych komórkach realistycznych i~ziarnach generator G-L1 uczył się średnio 12,5~min wobec 26,6~min sieci N-PDU dla obrazów $8\times8$ (30 par) i~46,0 wobec 103,1~min dla $16\times16$ (18 par), czyli około dwa razy krócej.
 % ŹRÓDŁO (PHD-TS-125, liczby przeniesione z podrozdziału 6.5.2): results/runs/<rozmiar>/<poziom>/<pomiary>/{g_l1,n_pdu}/ziarno<k>/meta.json, pole sekundy (klucze k:gl1:*; dawniej eksperymenty/_build/PHD-TS-122/g/liczby_g.py, punkt 4).
 
 \begin{table}[!htbp]
@@ -392,45 +398,6 @@ E4 & $8\times8$, Nairobi, bezcz., $8192$ & N-PDU & 0,093 & [0,090; 0,095] & 0,07
 \end{tabular}
 \end{table}
 % ŹRÓDŁO tabeli: results/metrics.csv, czesc e (p_ms_raw, p_ms_pdu: mse, mse_ci_dolny, mse_ci_gorny) i czesc a w tej samej komórce (n_raw albo n_pdu: mse, mse_ziarna; pdu: mse); w.986, w.298, w.289, w.987, w.88, w.79, w.988, w.299, w.289, w.989, w.89, w.79; iloraz = mse P-MS / mse P-MAŁA. Zestaw: rozdzial-6.csv, klucze e:*.
-
-\begin{table}[!htbp]
-\centering
-\caption[Koszt sieci: parametry, czas i~dane uczące]{Koszt sieci: liczba przebiegów (wszystkie zaplanowane są gotowe), parametry uczone generatora (G) i~dyskryminatora (D), czas uczenia przebiegu (średnia i~zakres) i~wnioskowania na obraz (dla wszystkich sieci na procesorze, w~jednym wątku), liczba obwodów danych uczących i~walidacyjnych i~jej krotność względem $6$ obwodów kalibracji PDU (dane uczące; z~walidacyjnymi); P-MS w~odpowiednikach E1--E4 z~tabeli~\ref{tab:dl:app:pms}; sieć K-STAŁE uczy się na samych oryginałach.
-Opracowanie własne.}
-\label{tab:dl:app:cost}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lcrrcrrr@{}}
-\toprule
- & & \multicolumn{2}{c}{\textbf{Parametry}} & \multicolumn{2}{c}{\textbf{Czas}} & \multicolumn{2}{c}{\textbf{Obwody danych}} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
-\textbf{Wariant} & \textbf{Przebiegi} & G & D & uczenie [min] & [ms/obraz] & ucz.; walid. & krotność \\
-\midrule
-\multicolumn{8}{@{}l}{\textit{P-MAŁA, $8\times8$, procesor}} \\
-N-PDU & 36 & 1\,445\,505 & 135\,489 & 24,5 (6,7--56,7) & 0,38 & 1\,259; 269 & 210; 255 \\
-N-RAW & 36 & 1\,445\,505 & 135\,489 & 28,3 (6,7--56,8) & 0,38 & 1\,259; 269 & 210; 255 \\
-G-L1 & 30 & 1\,445\,505 & -- & 12,5 (2,9--27,2) & 0,38 & 1\,259; 269 & 210; 255 \\
-K-STAŁE & 3 & 1\,445\,505 & 135\,489 & 29,2 (20,3--45,8) & 0,38 & -- & -- \\
-N-PDU (0--4) & 30 & 1\,445\,505 & 135\,489 & 5,4 (3,4--8,9) & 0,38 & 631; 135 & 105; 128 \\
-N-RAW (0--4) & 30 & 1\,445\,505 & 135\,489 & 8,0 (3,5--10,5) & 0,38 & 631; 135 & 105; 128 \\
-\multicolumn{8}{@{}l}{\textit{P-MAŁA, $16\times16$, procesor}} \\
-N-PDU & 26 & 4\,067\,969 & 135\,489 & 85,0 (26,8--209,4) & 1,04 & 1\,400; 300 & 233; 283 \\
-N-RAW & 26 & 4\,067\,969 & 135\,489 & 89,8 (25,3--208,8) & 1,04 & 1\,400; 300 & 233; 283 \\
-G-L1 & 18 & 4\,067\,969 & -- & 46,0 (20,8--77,7) & 1,04 & 1\,400; 300 & 233; 283 \\
-K-STAŁE & 3 & 4\,067\,969 & 135\,489 & 139,8 (107,2--191,7) & 1,04 & -- & -- \\
-N-PDU (0--4) & 18 & 4\,067\,969 & 135\,489 & 13,9 (13,4--14,9) & 1,04 & 700; 150 & 117; 142 \\
-N-RAW (0--4) & 18 & 4\,067\,969 & 135\,489 & 14,3 (13,2--16,0) & 1,04 & 700; 150 & 117; 142 \\
-\multicolumn{8}{@{}l}{\textit{P-MS, procesor graficzny}} \\
-E1, N-RAW & 1 & 54\,407\,809 & 2\,764\,545 & 237,0 & 33,8 & 1\,400; 300 & 233; 283 \\
-E2, N-RAW & 1 & 54\,407\,809 & 2\,764\,545 & 95,4 & 32,8 & 1\,259; 269 & 210; 255 \\
-E3, N-PDU & 1 & 54\,407\,809 & 2\,764\,545 & 247,4 & 33,8 & 1\,400; 300 & 233; 283 \\
-E4, N-PDU & 1 & 54\,407\,809 & 2\,764\,545 & 102,3 & 32,8 & 1\,259; 269 & 210; 255 \\
-\bottomrule
-\end{tabular}
-\end{table}
-% ŹRÓDŁO tabeli: results/koszt.csv, w.2--17 (16 wierszy), kolumny przebiegi_gotowe, przebiegi_oczekiwane, parametry_generatora_uczone, parametry_dyskryminatora_uczone, sekundy_uczenia_srednia, _min, _max (podzielone przez 60), urzadzenie_uczenia (cpu, mps), ms_wnioskowania_na_obraz, obwody_uczace, obwody_walidacyjne, krotnosc_kalibracji_uczace, krotnosc_kalibracji_z_walidacja; czasy niezweryfikowane niezależnie (weryfikacja-x2b/RAPORT.md), liczby parametrów przeliczone z definicji warstw (PHD-TS-142, eksperymenty/_build/PHD-TS-142/e/liczby_e.py). Zestaw: rozdzial-6.csv, klucze k:*.
-% ŹRÓDŁO: koszt.csv (kolumny w źródle tabeli); OPIS.md X2b, sekcja 6.1 (12 procesów), zmiany Z14 i Z16; tables.md, sekcja 10 (czas wnioskowania mierzony na procesorze jednym wątkiem, także dla P-MS); weryfikacja-x2b/RAPORT.md, ,,Czego nie zweryfikowano''.
-% ŹRÓDŁO (PHD-TS-142, liczby parametrów): przeliczenie z definicji warstw w pix2pix_po_pdu/modele.py (klasy Down, Up, UNet, PatchSmall, Patch70) i config.py (CHANNELS, DISC_CHANNELS), bez uruchamiania sieci: eksperymenty/_build/PHD-TS-142/a/liczby_x2b.py i niezależnie eksperymenty/_build/PHD-TS-142/e/liczby_e.py, punkt 1 (1 445 505, 4 067 969, 135 489, 54 407 809, 2 764 545: zgodne z koszt.csv we wszystkich 16 wierszach).
 
 \paragraph{Analizy eksploracyjne.}
 Wyniki części D (tabela~\ref{tab:dl:app:ood}) odtworzono w~niezależnej weryfikacji osobnym kodem z~zapisanych rozkładów dokładnych, parametrów regresji i~wag sieci; symulacji obwodów, uczenia sieci ani dopasowania regresji nie powtarzano.

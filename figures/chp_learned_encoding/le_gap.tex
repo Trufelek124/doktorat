@@ -12,6 +12,10 @@
 % Składniki: 0.003167 (14,2%), 0.007547 (33,9%), 0.011516 (51,8%) różnicy 0.022230;
 % te same wartości w eksperymenty/weryfikacja-liczb/rozdzial-7.csv, wiersze 248-251.
 % Składniki odróżnia odcień szarości (druk czarno-biały).
+% PHD-TS-171 (2026-12-14, k7): barwy palety z config/my-settings.tex: składniki, które wyjaśniają modele symulatora (szum próbkowania,
+%   jednorodna depolaryzacja bliźniaka), w odcieniach kolSymulator (plotviolet!15 i plotviolet!50), reszta dzieląca bliźniaka od urządzenia
+%   w kolUrzadzenie (plotred!85); w skali szarości jasności około 90, 70 i 51 procent. Punkty odniesienia kolOdniesienie różnym rodzajem linii:
+%   obraz jednolity kropkowana (jak na rys. fig:le:shots i fig:le:pdu:curves), obraz średni przerywana. Napisy czarne.
 \begin{tikzpicture}
 \begin{axis}[
   width=\textwidth,
@@ -29,28 +33,28 @@
   clip=false,
 ]
 % punkty odniesienia
-\draw[dashed] (axis cs:0.083346,-0.78) -- (axis cs:0.083346,0.72);
-\draw[dashed] (axis cs:0.132940,-0.78) -- (axis cs:0.132940,0.72);
+\draw[kolOdniesienie, densely dotted, thick] (axis cs:0.083346,-0.78) -- (axis cs:0.083346,0.72);
+\draw[kolOdniesienie, dashed] (axis cs:0.132940,-0.78) -- (axis cs:0.132940,0.72);
 \node[anchor=north, font=\scriptsize, inner sep=1pt] at (axis cs:0.083346,-0.84) {obraz jednolity: 0,0833};
 \node[anchor=north east, font=\scriptsize, inner sep=1pt] at (axis cs:0.1338,-0.84) {obraz średni: 0,1329};
 % składniki różnicy
-\draw[fill=white]    (axis cs:0.078697,-0.42) rectangle (axis cs:0.081864,0.42);
-\draw[fill=black!22] (axis cs:0.081864,-0.42) rectangle (axis cs:0.089411,0.42);
-\draw[fill=black!62] (axis cs:0.089411,-0.42) rectangle (axis cs:0.100927,0.42);
-\draw[dashed] (axis cs:0.083346,-0.42) -- (axis cs:0.083346,0.42);
+\draw[fill=kolSymulator!15] (axis cs:0.078697,-0.42) rectangle (axis cs:0.081864,0.42);
+\draw[fill=kolSymulator!50] (axis cs:0.081864,-0.42) rectangle (axis cs:0.089411,0.42);
+\draw[fill=kolUrzadzenie!85] (axis cs:0.089411,-0.42) rectangle (axis cs:0.100927,0.42);
+\draw[kolOdniesienie, densely dotted, thick] (axis cs:0.083346,-0.42) -- (axis cs:0.083346,0.42);
 \node[font=\scriptsize, inner sep=0pt] at (axis cs:0.0802805,0) {14\%};
 \node[font=\scriptsize, inner sep=0pt] at (axis cs:0.0866,0) {34\%};
-\node[font=\scriptsize, inner sep=0pt, text=white] at (axis cs:0.095169,0) {52\%};
+\node[font=\scriptsize, inner sep=0pt] at (axis cs:0.095169,0) {52\%};
 % końce słupka
 \node[anchor=east, font=\scriptsize, align=right, inner sep=2pt] at (axis cs:0.078697,0) {symulator\\poziomu 4\\0,0787};
 \node[anchor=west, font=\scriptsize, align=left, inner sep=2pt] at (axis cs:0.100927,0) {urządzenie\\ibm\_fez\\0,1009};
 % legenda (kolejne pozycje ustawiane względem poprzednich, żeby napisy się nie nakładały)
 \coordinate (leg) at (rel axis cs:0.12,0.955);
-\draw[fill=white] ($(leg)+(0mm,-1.05mm)$) rectangle ++(3.2mm,2.1mm);
+\draw[fill=kolSymulator!15] ($(leg)+(0mm,-1.05mm)$) rectangle ++(3.2mm,2.1mm);
 \node[anchor=west, font=\scriptsize, inner sep=0pt] (l1) at ($(leg)+(4.4mm,0mm)$) {szum próbkowania: $+0{,}0032$};
-\draw[fill=black!22] ($(l1.east)+(6mm,-1.05mm)$) rectangle ++(3.2mm,2.1mm);
+\draw[fill=kolSymulator!50] ($(l1.east)+(6mm,-1.05mm)$) rectangle ++(3.2mm,2.1mm);
 \node[anchor=west, font=\scriptsize, inner sep=0pt] (l2) at ($(l1.east)+(10.4mm,0mm)$) {jednorodna depolaryzacja: $+0{,}0075$};
-\draw[fill=black!62] ($(l2.east)+(6mm,-1.05mm)$) rectangle ++(3.2mm,2.1mm);
+\draw[fill=kolUrzadzenie!85] ($(l2.east)+(6mm,-1.05mm)$) rectangle ++(3.2mm,2.1mm);
 \node[anchor=west, font=\scriptsize, inner sep=0pt] (l3) at ($(l2.east)+(10.4mm,0mm)$) {reszta: $+0{,}0115$};
 \end{axis}
 \end{tikzpicture}

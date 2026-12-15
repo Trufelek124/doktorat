@@ -11,9 +11,11 @@ Plik składa skrypt \agentref{eksperymenty/weryfikacja-liczb/rozdzial-8-x3-skryp
 STAN: uzgodniona 2026-12-02 z raportem niezależnej weryfikacji eksperymentu \agentref{eksperymenty/_build/weryfikacja-x3/RAPORT.md} (zgodne z zastrzeżeniami; raporty szczegółowe a/RAPORT.md i b/RAPORT.md) i z częścią X3 w \agentref{eksperymenty/_indeks/WYNIKI.md}: przyczyna niskiej dokładności RAW (nasycenie albo przesunięcie tła), opis klasyfikatora z odczytem fazowym (obwód bez parametrów uczonych, limit 60 epok, sama PDU w protokole b mu szkodzi), ponowna kalibracja jako nowe losowanie pomiarów przy stałym szumie, iloraz MSE tej samej sieci (1,01--4,83), zależność werdyktów od poprawki Holma, H6 na progu, punkty kontrolne sieci w epoce 2--7, zakres niezweryfikowanego. Liczby spoza plików wynikowych (przesunięcie wspólne, tło 0,72--0,74, przebiegi na limicie epok, punkty kontrolne) pochodzą z raportu weryfikacji (klucze w:* zestawu; przebiegi na limicie epok z pliku weryfikacji b/s07c_fbs_epoki.json, pole limit). Po recenzji eksperymenty/recenzje/rozdzial-8-sekcje-8.4.4-8.6.md wprowadzono I10 (bez numeru E4, oznaczenia hipotez niezależne od rozdziału 6), D2, D8, D12--D15 i D19 (wykaz: eksperymenty/_build/PHD-TS-86/p/zmiany.md, część Po recenzji). Numeracja hipotez H1a--H6: w chwili pisania agent w nie podał innej (brak w/zmiany.md).
 Zasady pisania o tym eksperymencie (wiążące także tu): wnioski tylko w zbadanym zakresie (symulacja, szum stały w czasie, skala fazy 1, cyfry 8x8 i 16x16, 16 komórek realistycznych, klasyfikatory i ziarna jak w opisie); nierozstrzygnięta znaczy różnicę mniejszą od wykrywalnej, nie brak różnicy; werdykty dotyczą klasyfikatora konwolucyjnego, pozostałe klasyfikatory opisowo; klasyfikator z odczytem fazowym działał bez szumu obwodu; wariantu korekty znającego oryginał nie użyto; redukcja to metody działające wyłącznie po pomiarze; niską dokładność RAW w protokole (a) tłumaczy nasycenie pikseli albo przesunięcie tła (WYNIKI.md, X3), nie zawsze nasycenie; o klasyfikatorze z odczytem fazowym nie pisać, że odczyt fazowy korzysta z redukcji (ten klasyfikator przy tym budżecie uczenia zyskiwał na sieci); nie pisać, że RAW-N jest co najmniej tak dobry ani że klasyfikator uczy się zniekształceń sam; werdykty podawać z liczbami komórek (zależą od poprawki Holma; H6 na progu).
 Oznaczenia: warianty jak w rozdziale 6 (sec:dl:protocol), nowe ORY, RAW-MM i RAW-N objaśnione w akapicie o danych; obcięcie do przedziału [0,1] nazwane jak w rozdziale 6 (w opisie eksperymentu: rzutowanie); hipotezy H1a--H6 według opisu eksperymentu (w rozdziale 8 w chwili pisania nieużywane; jeśli podrozdział 8.4.4 nada inne, zmienić słownik HN w skrypcie i złożyć plik ponownie); miar nie numeruje się (M1--M11 to w rozdziale 8 modele klasyfikatora), a kontroli nie przytacza się z numerami K1--K11 (K oznacza w rozdziale 8 liczbę klas); protokoły (a) i (b) jak w opisie eksperymentu.
-Pominięto dla objętości (są w zestawie liczb): przedziały bootstrap dokładności i różnic, p-wartości, zgodność decyzji z decyzją na oryginale, udział najczęstszej klasy i entropię rozkładu klas, odzysk, w tabeli komórek warianty L-RAW, F-PDU, B-GK0, B-G i G-L1 w (a) oraz RAW (obcięty), L-RAW, F-PDU i warianty opisowe w (b) (obrazy w próbie, pełna sieć, po ponownej kalibracji), w tabeli pozostałych klasyfikatorów RAW w (a), L-PDU w (b) i rozbicie na liczby pomiarów, wyniki komórek dla klasyfikatorów innych niż konwolucyjny, macierze pomyłek, ilorazy MSE obrazów uczących w poszczególnych komórkach.
-Etykiety: app:results:cls:x3, tab:cls:app:x3:werdykty (od PHD-TS-160), tab:cls:app:x3:komorki, tab:cls:app:x3:hip, tab:cls:app:x3:inne, tab:cls:app:x3:o4.
+Pominięto dla objętości (są w zestawie liczb): przedziały bootstrap dokładności i różnic, p-wartości, zgodność decyzji z decyzją na oryginale, udział najczęstszej klasy i entropię rozkładu klas, odzysk, w tabeli komórek warianty L-RAW, F-PDU, B-GK0, B-G i G-L1 w (a) oraz RAW (obcięty), L-RAW, F-PDU i warianty opisowe w (b) (obrazy w próbie, pełna sieć, po ponownej kalibracji), od PHD-TS-173 całą tabelę dokładności pozostałych klasyfikatorów, od PHD-TS-174 różnice dokładności klasyfikatora konwolucyjnego w poszczególnych komórkach hipotez i porównań opisowych (dawna tabela hipotez; zostały liczby komórek w tabeli liczb komórek, zakresy różnic w komórkach niekorzystnych i listy komórek odwróconych), wyniki komórek dla klasyfikatorów innych niż konwolucyjny, macierze pomyłek, ilorazy MSE obrazów uczących w poszczególnych komórkach.
+Etykiety: app:results:cls:x3, tab:cls:app:x3:werdykty (od PHD-TS-160), tab:cls:images (od PHD-TS-171), tab:cls:app:x3:komorki, tab:cls:app:x3:liczby (od PHD-TS-174), tab:cls:app:x3:o4; tabeli tab:cls:app:x3:hip nie ma od PHD-TS-174 (etykiety nie używać).
 PHD-TS-160 (2026-12-13): sekcja we wzorcu krótkim; wykaz usunięć w eksperymenty/_build/PHD-TS-160/i/zmiany.md, poprawki po recenzji r4 w eksperymenty/_build/PHD-TS-160/poprawki/r4/zmiany.md.
+PHD-TS-173 (2026-12-15): poziom D2, usunięto tabelę tab:cls:app:x3:inne (dokładność klasyfikatora z odczytem fazowym, sieci MLP i regresji logistycznej, także na oryginałach) nieprzywoływaną z tekstu głównego; wykaz w eksperymenty/_build/PHD-TS-173/h/zmiany.md. Zdanie o klasyfikatorze z odczytem fazowym po PDU w protokole (a) zostaje bez członu zapowiadającego tabelę; klucze gl:* zostają w zestawie liczb, a skrypt nadal składa wiersze tabeli (fragment tab_inne), choć szablon go nie wstawia.
+PHD-TS-174 (2026-12-15): decyzja autora Tak, 9 tabel; tabelę tab:cls:app:x3:hip zastąpiła mniejsza tabela liczb komórek tab:cls:app:x3:liczby (bez różnic w komórkach), zdanie o zakresach różnic w komórkach niekorzystnych i wiersze tabeli werdyktów (nowy wiersz N-PDU wobec B-P, komórki odwrócone wymienione z nazwy); tabela tab:cls:app:x3:o4 zostaje (po przeglądzie orkiestratora: zdania zajmowały prawie tyle miejsca co tabela); wykaz w eksperymenty/_build/PHD-TS-174/h/zmiany.md. Skrypt nadal składa fragment tab_hip i wykonuje jego kontrole, choć szablon go nie wstawia.
 }
 \agenttaskDONE{Po raportach niezależnej weryfikacji eksperymentu X3 uzgodnić akapity Statystyka, Kontrole i Zastrzeżenia oraz liczby, których dotyczą poprawki. Wykonano 2026-12-02 (agent p, PHD-TS-86; wykaz eksperymenty/_build/PHD-TS-86/p/zmiany.md).}
 
@@ -46,22 +48,47 @@ H2. (a) N-PDU lepsza od PDU. & $k\geq12$, $m=0$ & 6/0/10 & \textbf{częściowo p
 H3. (a) N-PDU lepsza od L-PDU. & $k\geq12$, $m=0$ & 3/1/12 & \textbf{nierozstrzygnięta} \\
 H4. (b) PDU lepsza od RAW-N. & $k\geq12$, $m=0$ & 0/2/14; różnica ujemna w~14 z~16 komórek; wykrywalna różnica w~H4 i~H5 od 0,03 do 0,22, więc równoważności nie wykazano & \textbf{nierozstrzygnięta} \\
 H5. (b) N-PDU lepsza od RAW-N. & $k\geq12$, $m=0$ & 0/1/15; różnica ujemna w~13 z~16 komórek & \textbf{nierozstrzygnięta} \\
-H6. Klasyfikator uczony na oryginałach i~oceniany na N-PDU lepszy od uczonego na RAW-N, na tych samych obrazach testowych. & $k\geq12$, $m=0$ & 0/4/12; obalona dokładnie przy czterech komórkach niekorzystnych, z~których jedna ma $p$-wartość po poprawce 0,044 & \textbf{obalona} \\
+H6. Klasyfikator uczony na oryginałach i~oceniany na N-PDU lepszy od uczonego na RAW-N, na tych samych obrazach testowych. & $k\geq12$, $m=0$ & 0/4/12; różnica ujemna w~15 z~16 komórek; obalona dokładnie przy czterech komórkach niekorzystnych, z~których jedna ma $p$-wartość po poprawce 0,044 & \textbf{obalona} \\
 \addlinespace
 \multicolumn{4}{@{}l}{\textit{wyniki opisowe}} \\
 N-PDU wobec N-RAW, (a). & opisowo & 1/7/8; niekorzystna w~6 z~10 komórek $8\times8$ & -- \\
-Komórki odwrócone (kategorie według dokładności i~według MSE z~rozdziału~\ref{chapter:dl_error_reduction} rozstrzygnięte i~przeciwne), (a): N-PDU i~B-P. & opisowo & 3 z~5 komórek rozstrzygniętych w~obu miarach ($^{\ast}$ w~tabeli~\ref{tab:cls:app:x3:hip}): sieć ma mniejszy MSE, a~mniejszą dokładność & -- \\
-Komórki odwrócone, (a): pozostałe pary. & opisowo & N-PDU i~L-PDU: 1 (większy MSE, a~większa dokładność); PDU i~RAW, N-PDU i~PDU, N-PDU i~N-RAW: 0 przy 11, 6 i~8 rozstrzygniętych & -- \\
-Klasyfikator fazowy: sieć N-PDU i~sama PDU. & opisowo & przy tym budżecie uczenia zyskiwał na sieci N-PDU częściej niż konwolucyjny (tabela~\ref{tab:cls:app:x3:hip}), a~sama PDU w~(b) mu szkodziła (H4: 0/4/12) & -- \\
+N-PDU wobec B-P, (a). & opisowo & 1/4/11; niekorzystna w~4 z~10 komórek $8\times8$ & -- \\
+Komórki odwrócone (kategorie według dokładności i~według MSE z~rozdziału~\ref{chapter:dl_error_reduction} rozstrzygnięte i~przeciwne), (a): N-PDU i~B-P. & opisowo & 3 z~5 komórek rozstrzygniętych w~obu miarach ($8\times8$, 8192, param.\ $\times3$; $8\times8$, $100\,000$, param.\ $\times1$; $8\times8$, $100\,000$, Nairobi, bezcz.): sieć ma mniejszy MSE, a~mniejszą dokładność, o~0,022--0,058 & -- \\
+Komórki odwrócone, (a): pozostałe pary. & opisowo & N-PDU i~L-PDU: 1 z~3 ($16\times16$, $100\,000$, ibm\_fez: większy MSE, a~większa dokładność, o~0,100); PDU i~RAW, N-PDU i~PDU, N-PDU i~N-RAW: 0 przy 11, 6 i~8 rozstrzygniętych & -- \\
+Klasyfikator fazowy: sieć N-PDU i~sama PDU. & opisowo & przy tym budżecie uczenia zyskiwał na sieci N-PDU częściej niż konwolucyjny (tabela~\ref{tab:cls:app:x3:liczby}), a~sama PDU w~(b) mu szkodziła (H4: 0/4/12) & -- \\
 Klasyfikator fazowy wobec sieci MLP, (b). & opisowo & uczy się z~RAW-N i~PDU wyraźnie słabiej (np.\ $8\times8$, ibm\_fez, 8192, RAW-N: 0,671 wobec 0,852) & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
-% ŹRÓDŁO tabeli: hipotezy: hypotheses.csv, kolumny roznica, kategoria, oznaczona_K9, mde, p_holm (klucze hc:<hipoteza>:spl:wsz, hc:H1a:spl:bezK9, hc:*:spl:werdykt, h1b:k:rawmm, hs:H4:spl:ujemne, hs:H5:spl:ujemne, mde:H4H5, h:H6:spl:8:8192:nairobi_idle:p); liczby komórek i werdykty zgodne z hypotheses.json; w trzech komórkach niekorzystnych H1b różnica regresji logistycznej i klasyfikatora z odczytem fazowym dodatnia (klucze h1b:n:lr, h1b:n:fbs).
-% ŹRÓDŁO (odwrócenia): o1_odwrocenia.csv, kolumny kategoria_dokladnosc, kategoria_mse_x2b, odwrocona, roznica_dokladnosci (klucze o1:*, o1r:*); liczby zgodne z hypotheses.json, pole O1; kategoria dokładności zgodna z hypotheses.csv (H1a, H2, H3 i porównania opisowe).
+% ŹRÓDŁO tabeli: hipotezy: hypotheses.csv, kolumny roznica, kategoria, oznaczona_K9, mde, p_holm (klucze hc:<hipoteza>:spl:wsz, hc:H1a:spl:bezK9, hc:*:spl:werdykt, h1b:k:rawmm, hs:H4:spl:ujemne, hs:H5:spl:ujemne, mde:H4H5, h:H6:spl:8:8192:nairobi_idle:p; porównania opisowe: hc:O_n_pdu~n_raw:spl:*, hc:O_n_pdu~b_p:spl:*); liczby komórek i werdykty zgodne z hypotheses.json; w trzech komórkach niekorzystnych H1b różnica regresji logistycznej i klasyfikatora z odczytem fazowym dodatnia (klucze h1b:n:lr, h1b:n:fbs).
+% ŹRÓDŁO (odwrócenia): o1_odwrocenia.csv, kolumny kategoria_dokladnosc, kategoria_mse_x2b, odwrocona, roznica_dokladnosci (klucze o1:*, o1r:*; listy komórek odwróconych: o1:<para>:kom, do PHD-TS-174 gwiazdki w tabeli tab:cls:app:x3:hip); liczby zgodne z hypotheses.json, pole O1; kategoria dokładności zgodna z hypotheses.csv (H1a, H2, H3 i porównania opisowe).
 % ŹRÓDŁO (klasyfikator z odczytem fazowym): metrics.csv, kolumna dokladnosc, wariant raw_n (klucze m:b:fbs:8:8192:fez:raw_n, m:b:mlp:8:8192:fez:raw_n); hypotheses.csv, kolumny kategoria i roznica dla klasyfikatora fbs (klucze hc:*:fbs:*).
 
 \paragraph{Wyniki szczegółowe.}
+Tabela~\ref{tab:cls:images} podaje wartości średnie z~rysunku~\ref{fig:cls:images}.
+% PHD-TS-171 (agent k8, 2026-12-14): tabelę przeniesiono z tekstu głównego rozdziału 8 (sekcja 8.4) z etykietą i źródłem; zdanie zapowiedzi nowe.
+
+\begin{table}[!htbp]
+\centering
+\caption[Dokładność klasyfikacji cyfr odtworzonych z~pomiarów]{Dokładność klasyfikatora konwolucyjnego na obrazach testowych: średnia po poziomach szumu komórek realistycznych, ziarnach klasyfikatora i, w~protokole (a), losowaniach pomiarów i~ziarnach sieci; (a): uczony na oryginałach, (b): na obrazach wariantu (N-PDU i~L-PDU z~modeli częściowych); rysunek~\ref{fig:cls:images}. Na oryginałach: 0,975 i~0,952; wybór losowy: $0{,}10$. Opracowanie własne.}
+\label{tab:cls:images}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{10}{c}@{}}
+\toprule
+ & \multicolumn{6}{c}{Protokół (a)} & \multicolumn{4}{c}{Protokół (b)} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-11}
+Obraz, $\nshots$ & RAW-MM & PDU & L-PDU & N-RAW & N-PDU & B-P & RAW-N & PDU & L-PDU & N-PDU \\
+\midrule
+$8\times8$, $8192$ & 0,458 & 0,448 & 0,491 & 0,555 & 0,509 & 0,522 & 0,586 & 0,554 & 0,563 & 0,546 \\
+$8\times8$, $100\,000$ & 0,631 & 0,727 & 0,760 & 0,835 & 0,767 & 0,811 & 0,835 & 0,818 & 0,822 & 0,819 \\
+$16\times16$, $8192$ & 0,102 & 0,107 & 0,101 & 0,101 & 0,101 & 0,102 & 0,117 & 0,112 & 0,115 & 0,113 \\
+$16\times16$, $100\,000$ & 0,111 & 0,133 & 0,200 & 0,242 & 0,224 & 0,160 & 0,297 & 0,268 & 0,264 & 0,282 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ŹRÓDŁO tabeli: eksperymenty/klasyfikacja-obrazow/results/metrics.csv, kolumna dokladnosc, klasyfikator spl, średnia po poziomach komórek realistycznych danego rozmiaru i liczby pomiarów (pięciu dla 8x8, trzech dla 16x16); zestaw eksperymenty/weryfikacja-liczb/rozdzial-8-x3.csv, klucze gl:<a|b>:spl:<8|16>:<8192|100000>:<wariant> (raw_mm, pdu, l_pdu, n_raw, n_pdu, b_p w a; raw_n, pdu, l_pdu, n_pdu w b, losowanie 0) oraz ory:spl:8 i ory:spl:16; przeliczone też skryptem eksperymenty/_build/PHD-TS-86/w/liczby_w.py (zgodne). Zakresy po poziomach: klucze z przyrostkiem :zakres. Od PHD-TS-171 tabela stoi w dodatku, a w tekście głównym zastępuje ją rysunek fig:cls:images (dane cls_k_obrazy.dat, skrypt eksperymenty/_build/PHD-TS-171/k8/dane_rysunkow.py, który sprawdza zgodność z tą tabelą).
+
 W~protokole (a) (tabela~\ref{tab:cls:app:x3:komorki}) obraz RAW daje w~każdej komórce od 0,100 do 0,202: w~pięciu komórkach $^{\dagger}$ co najmniej 97,8\% jego pikseli ma po obcięciu wartość $1$, w~7 kolejnych od 52,4 do 79,3\%, a~w~czterech komórkach $8\times8$ ibm\_fez i~ibm\_fez, bezcz.\ tylko od 12,4 do 16,5\%, lecz tło (piksele zerowe w~oryginale) ma tam średnio od 0,72 do 0,74 zamiast $0$, więc niska dokładność wynika z~nasycenia pikseli albo z~przesunięcia tła.
 % ŹRÓDŁO: metrics.csv, kolumna dokladnosc (klucz zk:a:spl:wsz:raw); kontrole/01_<komórka>.json, K9.raw, pole odsetek_pikseli_1_po_rzutowaniu (klucze k9:sat:oz, k9:sred:n, k9:sat:sred, k9:sat:nisk); średnia wartość tła: weryfikacja-x3/a/RAPORT.md, wniosek 2 (klucze w:tlo:a, w:tlo:b); przyczyna niskiej dokładności RAW według WYNIKI.md, część X3; lista komórek oznaczonych: kontrole.json, 01_podsumowanie.json.oznaczone_w_H1a, zgodna z hypotheses.json i kolumną oznaczona_K9.
 
@@ -104,16 +131,18 @@ ibm\_fez, bezcz. & 0,101 & 0,100 & 0,125 & 0,154 & 0,125 & 0,100 & 0,126 & 0,249
 % ŹRÓDŁO tabeli: results/metrics.csv, klasyfikator spl, kolumna dokladnosc (protokół a: warianty raw, raw_mm, pdu, l_pdu, b_p, n_raw, n_pdu; protokół b, losowanie 0: raw_n, pdu, l_pdu, n_pdu); ORY i R-SR w podpisie (ta sama wartość w każdej komórce, sprawdzone); oznaczenie komórek: kontrole.json, 01_podsumowanie.json.oznaczone_w_H1a; klucze m:<protokół>:spl:<rozmiar>:<pomiary>:<poziom>:<wariant>, ory:spl:*, rsr:*:spl:* w eksperymenty/weryfikacja-liczb/rozdzial-8-x3.csv (tam też warianty pominięte w tabeli).
 % ŹRÓDŁO (modele częściowe w podpisie): OPIS.md X3, sekcje 4 (decyzja D3) i 17.2; kontrole.json, 00_kontrole.json.K1_K3_podzial.<rozmiar>_sumy_kontrolne.liczebnosci_b1.
 
-Tabela~\ref{tab:cls:app:x3:hip} podaje różnice dokładności w~komórkach; strona (a) hipotezy H6 jest uśredniona tylko po ziarnach na losowaniu $0$, więc nie jest równa wartości z~tabeli~\ref{tab:cls:app:x3:komorki}.
+Strona (a) hipotezy H6 jest uśredniona tylko po ziarnach na losowaniu $0$, więc nie jest równa wartości N-PDU w~protokole (a) z~tabeli~\ref{tab:cls:app:x3:komorki}.
 % ŹRÓDŁO: hypotheses.csv, porównanie H6, kolumna dokladnosc_wariant różna od metrics.csv w 64 z 64 wierszy (klucz h6:strona_a_rozna).
+W~komórkach niekorzystnych (liczby komórek w~tabeli~\ref{tab:cls:app:x3:liczby}) wariant jest gorszy od odniesienia o~0,016--0,063 w~H1b, o~0,028 w~H3, o~0,057 w~H4, o~0,069 w~H5 i~o~0,078--0,119 w~H6, a~w~porównaniach opisowych o~0,010--0,160 (N-PDU wobec N-RAW) i~o~0,022--0,127 (wobec B-P).
+% ŹRÓDŁO: hypotheses.csv, klasyfikator spl, kolumny kategoria i roznica (klucze hr:<porównanie>:spl:n, moduł różnicy w komórkach niekorzystnych); do PHD-TS-174 w tabeli tab:cls:app:x3:hip (źródło: eksperymenty/_build/PHD-TS-174/h/usuniete/).
 Znak różnicy jest ten sam co dla klasyfikatora konwolucyjnego w~86 ze 112 par komórek hipotez H1a--H6 dla sieci MLP, w~84 dla regresji logistycznej i~w~61 dla klasyfikatora z~odczytem fazowym, a~przeciwne kategorie rozstrzygnięte wystąpiły tylko w~H1b dla tego ostatniego (3 komórki).
 % ŹRÓDŁO: hypotheses.csv, kolumny kategoria i roznica dla klasyfikatorów fbs, mlp, lr (klucze o2:*); liczby O2 zgodne z hypotheses.json, pole O2.
 
 \begin{table}[!htbp]
 \centering
-\caption[Hipotezy dla klasyfikatora konwolucyjnego]{Różnica dokładności klasyfikatora konwolucyjnego (wariant minus odniesienie) w~hipotezach H1a--H6 i~w~porównaniach opisowych w~protokole (a); $^{+}$ komórka korzystna, $^{-}$ niekorzystna, bez znaku nierozstrzygnięta, $^{\ast}$ odwrócona (tabela~\ref{tab:cls:app:x3:werdykty}); w~ostatnich wierszach liczby komórek korzystnych, niekorzystnych i~nierozstrzygniętych (k/n/nr) i~werdykt, a~dla pozostałych klasyfikatorów liczby komórek (opisowo); fazowy: klasyfikator z~odczytem fazowym, logistyczny: regresja logistyczna; $^{\dagger}$jak w~tabeli~\ref{tab:cls:app:x3:komorki}.
+\caption[Liczby komórek w~hipotezach i~porównaniach opisowych]{Liczby komórek korzystnych, niekorzystnych i~nierozstrzygniętych (k/n/nr; w~nagłówku wariant $-$ odniesienie): klasyfikator konwolucyjny według rozmiaru obrazu (razem i~werdykty w~tabeli~\ref{tab:cls:app:x3:werdykty}), pozostałe klasyfikatory razem, opisowo; fazowy: klasyfikator z~odczytem fazowym, logistyczny: regresja logistyczna.
 Opracowanie własne.}
-\label{tab:cls:app:x3:hip}
+\label{tab:cls:app:x3:liczby}
 \scriptsize
 \setlength{\tabcolsep}{1.8pt}
 \begin{tabular}{@{}l*{9}{c}@{}}
@@ -121,72 +150,20 @@ Opracowanie własne.}
  & \textbf{H1a} & \textbf{H1b} & \textbf{H2} & \textbf{H3} & \textbf{H4} & \textbf{H5} & \textbf{H6} & \multicolumn{2}{c}{\textbf{opisowo}} \\
 \cmidrule(lr){2-8}\cmidrule(l){9-10}
  & (a) & (a) & (a) & (a) & (b) & (b) & (a), (b) & (a) & (a) \\
-\textbf{Szum} & \begin{tabular}[b]{@{}c@{}}PDU\\$-$RAW\end{tabular} & \begin{tabular}[b]{@{}c@{}}PDU\\$-$RAW-MM\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$PDU\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$L-PDU\end{tabular} & \begin{tabular}[b]{@{}c@{}}PDU\\$-$RAW-N\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$RAW-N\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$RAW-N\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$N-RAW\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$B-P\end{tabular} \\
+\textbf{Klasyfikator} & \begin{tabular}[b]{@{}c@{}}PDU\\$-$RAW\end{tabular} & \begin{tabular}[b]{@{}c@{}}PDU\\$-$RAW-MM\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$PDU\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$L-PDU\end{tabular} & \begin{tabular}[b]{@{}c@{}}PDU\\$-$RAW-N\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$RAW-N\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$RAW-N\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$N-RAW\end{tabular} & \begin{tabular}[b]{@{}c@{}}N-PDU\\$-$B-P\end{tabular} \\
 \midrule
-\multicolumn{10}{@{}l}{\textit{$8\times8$, $\nshots=8192$}} \\
-param.\ $\times1$ & $0{,}419^{+}$ & $-0{,}049^{-}$ & $0{,}115^{+}$ & $0{,}022$ & $-0{,}057^{-}$ & $-0{,}044$ & $-0{,}042$ & $-0{,}109^{-}$ & $-0{,}005$ \\
-param.\ $\times3$$^{\dagger}$ & $0{,}038$ & $-0{,}013$ & $-0{,}039$ & $0{,}000$ & $-0{,}035$ & $-0{,}069^{-}$ & $-0{,}083^{-}$ & $-0{,}007$ & $-0{,}022^{-\ast}$ \\
-ibm\_fez & $0{,}550^{+}$ & $-0{,}063^{-}$ & $0{,}097^{+}$ & $0{,}017$ & $-0{,}025$ & $-0{,}022$ & $-0{,}025$ & $-0{,}065^{-}$ & $-0{,}014$ \\
-ibm\_fez, bezcz. & $0{,}458^{+}$ & $-0{,}003$ & $0{,}149^{+}$ & $0{,}041^{+}$ & $-0{,}019$ & $-0{,}005$ & $-0{,}023$ & $-0{,}069^{-}$ & $-0{,}012$ \\
-Nairobi, bezcz. & $0{,}091^{+}$ & $0{,}079^{+}$ & $-0{,}018$ & $0{,}010$ & $-0{,}024$ & $-0{,}059$ & $-0{,}078^{-}$ & $0{,}022$ & $-0{,}013$ \\
-\multicolumn{10}{@{}l}{\textit{$8\times8$, $\nshots=100\,000$}} \\
-param.\ $\times1$ & $0{,}825^{+}$ & $-0{,}016^{-}$ & $0{,}006$ & $0{,}004$ & $0{,}004$ & $-0{,}001$ & $-0{,}010$ & $-0{,}012$ & $-0{,}024^{-\ast}$ \\
-param.\ $\times3$$^{\dagger}$ & $0{,}231^{+}$ & $0{,}097^{+}$ & $0{,}026$ & $-0{,}024$ & $-0{,}032$ & $-0{,}044$ & $-0{,}110^{-}$ & $-0{,}151^{-}$ & $-0{,}127^{-}$ \\
-ibm\_fez & $0{,}760^{+}$ & $-0{,}004$ & $-0{,}002$ & $-0{,}002$ & $-0{,}005$ & $-0{,}006$ & $-0{,}013$ & $-0{,}006$ & $-0{,}008$ \\
-ibm\_fez, bezcz. & $0{,}727^{+}$ & $0{,}021$ & $0{,}026^{+}$ & $0{,}007$ & $-0{,}002$ & $-0{,}005$ & $-0{,}015$ & $-0{,}010^{-}$ & $-0{,}003$ \\
-Nairobi, bezcz. & $0{,}385^{+}$ & $0{,}382^{+}$ & $0{,}147^{+}$ & $0{,}053^{+}$ & $-0{,}050$ & $-0{,}022$ & $-0{,}027$ & $-0{,}160^{-}$ & $-0{,}058^{-\ast}$ \\
-\multicolumn{10}{@{}l}{\textit{$16\times16$, $\nshots=8192$}} \\
-param.\ $\times1$$^{\dagger}$ & $0{,}005$ & $0{,}004$ & $-0{,}007$ & $-0{,}002$ & $0{,}011$ & $0{,}004$ & $0{,}008$ & $-0{,}002$ & $-0{,}004$ \\
-ibm\_fez & $0{,}011$ & $0{,}006$ & $-0{,}008$ & $0{,}001$ & $-0{,}024$ & $-0{,}020$ & $-0{,}049$ & $0{,}002$ & $-0{,}001$ \\
-ibm\_fez, bezcz. & $0{,}006$ & $0{,}005$ & $-0{,}005$ & $0{,}001$ & $-0{,}001$ & $0{,}005$ & $-0{,}002$ & $0{,}000$ & $0{,}001$ \\
-\multicolumn{10}{@{}l}{\textit{$16\times16$, $\nshots=100\,000$}} \\
-param.\ $\times1$$^{\dagger}$ & $0{,}007$ & $0{,}004$ & $-0{,}004$ & $0{,}001$ & $-0{,}023$ & $-0{,}021$ & $-0{,}044$ & $0{,}003$ & $-0{,}006$ \\
-ibm\_fez$^{\dagger}$ & $0{,}065^{+}$ & $0{,}035^{+}$ & $0{,}279^{+}$ & $0{,}100^{+\ast}$ & $-0{,}057^{-}$ & $-0{,}026$ & $-0{,}044$ & $-0{,}083^{-}$ & $0{,}198^{+}$ \\
-ibm\_fez, bezcz. & $0{,}025^{+}$ & $0{,}025$ & $0{,}000$ & $-0{,}028^{-}$ & $-0{,}007$ & $0{,}003$ & $-0{,}119^{-}$ & $0{,}026^{+}$ & $0{,}000$ \\
-\midrule
-\multicolumn{10}{@{}l}{\textit{liczby komórek k/n/nr}} \\
-$8\times8$ & 9/0/1 & 3/3/4 & 5/0/5 & 2/0/8 & 0/1/9 & 0/1/9 & 0/3/7 & 0/6/4 & 0/4/6 \\
-$16\times16$ & 2/0/4 & 1/0/5 & 1/0/5 & 1/1/4 & 0/1/5 & 0/0/6 & 0/1/5 & 1/1/4 & 1/0/5 \\
-razem & 11/0/5 & 4/3/9 & 6/0/10 & 3/1/12 & 0/2/14 & 0/1/15 & 0/4/12 & 1/7/8 & 1/4/11 \\
-werdykt & częśc.\ potw. & nierozstrz. & częśc.\ potw. & nierozstrz. & nierozstrz. & nierozstrz. & obalona & -- & -- \\
-\multicolumn{10}{@{}l}{\textit{pozostałe klasyfikatory, razem k/n/nr (opisowo)}} \\
+konwolucyjny, $8\times8$ & 9/0/1 & 3/3/4 & 5/0/5 & 2/0/8 & 0/1/9 & 0/1/9 & 0/3/7 & 0/6/4 & 0/4/6 \\
+konwolucyjny, $16\times16$ & 2/0/4 & 1/0/5 & 1/0/5 & 1/1/4 & 0/1/5 & 0/0/6 & 0/1/5 & 1/1/4 & 1/0/5 \\
 fazowy & 7/0/9 & 7/0/9 & 10/0/6 & 8/0/8 & 0/4/12 & 6/0/10 & 7/0/9 & 0/9/7 & 9/0/7 \\
 MLP & 13/0/3 & 5/1/10 & 7/1/8 & 4/1/11 & 0/0/16 & 0/0/16 & 0/2/14 & 1/7/8 & 1/5/10 \\
 logistyczny & 12/0/4 & 7/0/9 & 4/0/12 & 4/1/11 & 0/1/15 & 0/0/16 & 1/2/13 & 1/6/9 & 1/4/11 \\
 \bottomrule
 \end{tabular}
 \end{table}
-% ŹRÓDŁO tabeli: results/hypotheses.csv, kolumny roznica i kategoria (klasyfikator spl; hipotezy H1a-H6, porównania O_n_pdu~n_raw i O_n_pdu~b_p); liczby komórek i werdykty zgodne z hypotheses.json (werdykt odtworzony regułą z OPIS.md, sekcja 12); H1a bez komórek oznaczonych w tekście; klucze h:<hipoteza>:spl:<komórka>[:kat], hc:<hipoteza>:<klasyfikator>:<8|16|wsz>, hc:*:werdykt w eksperymenty/weryfikacja-liczb/rozdzial-8-x3.csv.
+% ŹRÓDŁO tabeli: results/hypotheses.csv, kolumna kategoria (hipotezy H1a-H6, porównania O_n_pdu~n_raw i O_n_pdu~b_p; klasyfikatory spl według rozmiaru, fbs, mlp i lr razem); liczby komórek zgodne z hypotheses.json; klucze hc:<porównanie>:<klasyfikator>:<8|16|wsz> w eksperymenty/weryfikacja-liczb/rozdzial-8-x3.csv; do PHD-TS-174 w tabeli tab:cls:app:x3:hip (źródło: eksperymenty/_build/PHD-TS-174/h/usuniete/).
 
-Tabela~\ref{tab:cls:app:x3:inne} podaje dokładność pozostałych klasyfikatorów, także na oryginałach testowych; w~protokole (a) klasyfikator z~odczytem fazowym ma po PDU mniejszą dokładność niż każdy klasyfikator klasyczny we wszystkich 10 komórkach $8\times8$.
+W~protokole (a) klasyfikator z~odczytem fazowym ma po PDU mniejszą dokładność niż każdy klasyfikator klasyczny we wszystkich 10 komórkach $8\times8$.
 % ŹRÓDŁO: metrics.csv, kolumna dokladnosc, wariant pdu, protokół a, 8x8 (klucze zk:a:*:8:pdu, fbs:pdu:8:nizsza).
-
-\begin{table}[!htbp]
-\centering
-\caption[Dokładność pozostałych klasyfikatorów]{Dokładność klasyfikatora z~odczytem fazowym, sieci MLP i~regresji logistycznej: średnia po komórkach realistycznych danego rozmiaru, przy obu liczbach pomiarów (dziesięciu dla $8\times8$, sześciu dla $16\times16$), w~protokole (b) losowanie $0$.
-Opracowanie własne.}
-\label{tab:cls:app:x3:inne}
-\scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{@{}l*{10}{c}@{}}
-\toprule
- & \multicolumn{7}{c}{\textbf{protokół (a)}} & \multicolumn{3}{c}{\textbf{protokół (b)}} \\
-\cmidrule(lr){2-8}\cmidrule(l){9-11}
-\textbf{Obraz} & ORY & RAW-MM & PDU & L-PDU & N-RAW & N-PDU & B-P & RAW-N & PDU & N-PDU \\
-\midrule
-\multicolumn{11}{@{}l}{\textit{klasyfikator z~odczytem fazowym}} \\
-$8\times8$ & 0,953 & 0,193 & 0,257 & 0,510 & 0,664 & 0,591 & 0,435 & 0,541 & 0,521 & 0,624 \\
-$16\times16$ & 0,833 & 0,100 & 0,099 & 0,117 & 0,162 & 0,144 & 0,115 & 0,131 & 0,106 & 0,145 \\
-\multicolumn{11}{@{}l}{\textit{sieć MLP}} \\
-$8\times8$ & 0,973 & 0,549 & 0,587 & 0,616 & 0,689 & 0,633 & 0,671 & 0,684 & 0,669 & 0,673 \\
-$16\times16$ & 0,883 & 0,108 & 0,138 & 0,161 & 0,172 & 0,169 & 0,148 & 0,190 & 0,178 & 0,200 \\
-\multicolumn{11}{@{}l}{\textit{regresja logistyczna}} \\
-$8\times8$ & 0,952 & 0,524 & 0,607 & 0,623 & 0,684 & 0,635 & 0,680 & 0,679 & 0,664 & 0,674 \\
-$16\times16$ & 0,873 & 0,121 & 0,145 & 0,166 & 0,174 & 0,175 & 0,160 & 0,198 & 0,166 & 0,207 \\
-\bottomrule
-\end{tabular}
-\end{table}
-% ŹRÓDŁO tabeli: results/metrics.csv, klasyfikatory fbs, mlp, lr, kolumna dokladnosc, średnia po komórkach realistycznych danego rozmiaru przy obu liczbach pomiarów; klucze gl:<protokół>:<klasyfikator>:<rozmiar>:oba:<wariant> (osobno dla liczby pomiarów: gl:<protokół>:<klasyfikator>:<rozmiar>:<pomiary>:<wariant>; zakresy: :zakres) w eksperymenty/weryfikacja-liczb/rozdzial-8-x3.csv.
 
 Ponowna kalibracja (losowania 1--4, tabela~\ref{tab:cls:app:x3:o4}) oznacza tu nowe losowanie pomiarów obrazów testowych i~obwodów kalibracji przy tym samym, stałym szumie, bez dryfu; obrazy po PDU przesuwają się wtedy wspólnie dla wszystkich pikseli o~0,069--0,248 (średnia kwadratowa po pikselach), a~obraz odtworzony tylko o~0,0023--0,021.
 Porównania obrazów uczących N-PDU w~próbie i~poza próbą oraz oceny na wyjściach pełnej sieci i~sieci częściowych nie mają komórki rozstrzygniętej (największa różnica 0,024 i~0,029), choć MSE tej samej pełnej sieci na obrazach testowych i~na jej obrazach uczących różnią się (iloraz w~komórkach $8\times8$ od 1,01 do 4,83, w~komórkach $16\times16$ od 0,98 do 1,05).

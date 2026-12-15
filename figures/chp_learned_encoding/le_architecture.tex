@@ -3,21 +3,23 @@
 % Rysunek własny (PHD-TS-76), narysowany na podstawie kodu autoencoder7.py, hybrid_autoencoder7.py i circuit.py
 % z katalogu best_results_package; plik autoencoder_architecture.png był tylko wzorcem układu.
 % Odcienie szarości i rodzaje linii dobrano tak, aby rysunek był czytelny w druku czarno-białym.
+% PHD-TS-171 (2026-12-14, k7): wypełnienia w barwach palety z config/my-settings.tex, oszczędnie: część klasyczna (sieć, odczyt, konwolucja końcowa)
+%   plotteal!15, część kwantowa (obwód, pomiar) plotviolet!40; w skali szarości część kwantowa nadal jest ciemniejsza (około 76 wobec 91 procent jasności).
 \begin{tikzpicture}[
   font=\footnotesize,
   >={Stealth[length=2mm]},
   node distance=0.38cm,
   box/.style={draw, rounded corners=2pt, align=center, minimum height=0.9cm, inner sep=2.5pt}, % PHD-TS-98: wysokość pól zmniejszona z 1,0 cm, odstęp wierszy z 1,25 cm
   data/.style={box, fill=white},
-  cls/.style={box, fill=gray!12},
-  qnt/.style={box, fill=gray!35},
+  cls/.style={box, fill=kolKlasyczna!15},
+  qnt/.style={box, fill=kolKwantowa!40},
   flow/.style={->, thick},
   frame/.style={draw, dashed, rounded corners=3pt, gray!40!black},
   lbl/.style={font=\scriptsize, align=center, text=gray!20!black, inner sep=1pt},
 ]
 % --- wiersz górny: sieć klasyczna ---
 \node[data]                             (in)   {obraz $\mathbf{x}$\\$3\times W\times W$};
-\node[cls, dashed, right=0.55cm of in]  (conv) {splot $4\times4$\\+ ReLU};
+\node[cls, dashed, right=0.55cm of in]  (conv) {konwolucja\\$4\times4$, ReLU};
 \node[cls, right=of conv]               (enc)  {część kodująca\\MLP + ReLU};
 \node[cls, very thick, right=of enc]    (bot)  {wąskie\\gardło};
 \node[cls, right=of bot]                (dec)  {wyznaczanie kątów\\MLP + ReLU};
@@ -28,13 +30,13 @@
 \draw[flow] (bot) -- (dec);
 \draw[flow] (dec) -- (head);
 \draw[frame] ($(conv.north west)+(-0.12,0.12)$) rectangle ($(head.south east)+(0.12,-0.12)$);
-\node[lbl, anchor=south] at ($(conv.north west)!0.5!(head.north east)+(0,0.16)$) {sieć klasyczna $\Theta_{\mathbf{w}}$ (uczona); splot na wejściu tylko w części konfiguracji};
+\node[lbl, anchor=south] at ($(conv.north west)!0.5!(head.north east)+(0,0.16)$) {sieć klasyczna $\Theta_{\mathbf{w}}$ (uczona); konwolucja na wejściu tylko w części konfiguracji};
 
 % --- wiersz dolny: obwód, pomiar, przetwarzanie końcowe ---
 \node[qnt, below=1.1cm of head.south east, anchor=north east] (circ) {obwód, $n+1$ kubitów:\\$\mathrm{H}$, $L$ bloków, $\mathrm{H}$};
 \node[qnt, left=of circ]            (meas) {pomiar,\\$\nshots$ powtórzeń};
 \node[cls, left=0.8cm of meas]      (read) {odczyt $\tilde{u}_j$\\(połowa $a=1$)};
-\node[cls, left=of read]            (smo)  {splot $3\times3$\\na kanał};
+\node[cls, left=of read]            (smo)  {konwolucja\\$3\times3$ na kanał};
 \node[data]                         (out)  at (in |- circ) {obraz\\odtworzony};
 \draw[flow] (head.south) -- node[left, font=\scriptsize] {kąty $\boldsymbol{\theta}=\Theta_{\mathbf{w}}(\mathbf{x})\in(-\pi,\pi)^{4nL}$} (head.south |- circ.north);
 \draw[flow] (circ) -- (meas);

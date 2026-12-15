@@ -1,6 +1,6 @@
 % !TeX root = ./../main.tex
 % Dodatek B, część do rozdziału 7 (zadanie PHD-TS-98, 2026-11-27; rozszerzona w PHD-TS-126, 2026-12-03, przyjęta przez autora tego samego dnia).
-% Tabele tab:le:data, tab:le:hw i tab:le:paired oraz rysunek fig:le:shots przeniesiono z pliku learned_encoding.tex bez zmiany liczb i etykiet;
+% Tabele tab:le:data, tab:le:hw i tab:le:paired oraz rysunek fig:le:shots przeniesiono z pliku learned_encoding.tex bez zmiany liczb i etykiet (rysunek fig:le:shots wrócił do rozdziału 7 w PHD-TS-171, 2026-12-14);
 % w PHD-TS-126 dołączyły tabele tab:le:configs i tab:le:sim (bez zmian) oraz szczegóły metodyki i wyników przeniesione z tekstu rozdziału.
 % wiersz \input{chapters/appendix_results_le.tex} dopisuje do appendix_results.tex orkiestrator.
 % PHD-TS-160 (2026-12-13, agent g): sekcja we wzorcu krótkim (nagłówek, Werdykty, Zestawienia, Wyniki szczegółowe, Zastrzeżenia); liczby z prozy przeszły do tabel tab:le:app:parametry i tab:le:app:przebiegi, a werdykty bilansu rozdziału 7 do tabeli tab:le:app:werdykty.
@@ -16,6 +16,9 @@ Tabeli wszystkich wariantów korekty z podrozdziału 7.4.4 tu nie ma: czeka na d
 PHD-TS-150 (2026-12-09): przy skracaniu rozdziału 7 dopisano bez zmiany liczb zdania przeniesione z tekstu rozdziału: w akapicie Symulatory i przebiegi na urządzeniu wniosek z pomiaru kontrolnego przesłuchu, obciążenie estymatora wierności, definicję i wartość wierności znormalizowanej oraz wierność H1 według łańcuchów; w akapicie Przebieg H2 porównanie zmiany po dostrojeniu z dryfem, wyniki sieci dostrojonej względem obrazu jednolitego i na symulatorze oraz opis i wniosek próby generalnej; wykaz w eksperymenty/_build/PHD-TS-150/e/zmiany.md.
 PHD-TS-155 (2026-12-10): przy skracaniu rozdziału 7 dopisano dosłownie, w akapicie Konfiguracje, dane i uczenie, zdanie o wpływie wyboru epoki na MAE (z akapitu par:le:leakage); wykaz w eksperymenty/_build/PHD-TS-155/c/zmiany.md.
 PHD-TS-160 (2026-12-13): sekcja we wzorcu krótkim; wykaz usunięć w eksperymenty/_build/PHD-TS-160/g/zmiany.md, poprawki po recenzji r4 w eksperymenty/_build/PHD-TS-160/poprawki/r4/zmiany.md.
+PHD-TS-171 (2026-12-14): rysunek fig:le:shots przeniesiono bez zmiany danych do podrozdziału 7.4.1, a zdanie w akapicie Wyniki szczegółowe odsyła do niego i do kolumn MAE tabeli tab:le:sim; wykaz w eksperymenty/_build/PHD-TS-171/k7/zmiany.md.
+PHD-TS-173 (2026-12-14): przy skracaniu rozdziału 7 dopisano bez zmiany liczb zdanie o czasie uczenia A9 z szumem (akapit Zestawienia, dosłownie z akapitu Perspektywy w 7.5), zdanie o różnicy MAE z szumem poziomu 4 i bez niego (z 7.4.3) i zdanie o korekcie addytywnej i odwróceniu depolaryzacji na symulatorze (z 7.4.4; oba w akapicie Wyniki szczegółowe), a w tabeli tab:le:app:parametry wiersz o rozkładzie w dostrajaniu cytuje pracę o bliźniaku (cytowanie usunięte z 7.3); wykaz w eksperymenty/_build/PHD-TS-173/c/zmiany.md.
+PHD-TS-173 (2026-12-15): poziom D2 sprawdzony bez usunięć; tabela tab:le:app:przebiegi zostaje, bo stoją w niej wyniki, które rozdział 7 zapowiada przy odsyłaczach do tej sekcji (szczegóły H1, dostrajanie, kontrola syntetyczna, udziały w MSE), i liczby, na które powołują się tabela werdyktów i zastrzeżenia; wykaz w eksperymenty/_build/PHD-TS-173/h/zmiany.md.
 }
 
 Sekcja podaje parametry badań (podrozdział~\ref{sec:le:methodology}) i pełne wyniki rozdziału~\ref{chapter:learned_encoding}: symulacji, przebiegów H1 i H2 na procesorze ibm\_fez i korekt wyniku.
@@ -66,6 +69,8 @@ W katalogu danych 21 kafli części walidacyjnej eksportu występuje dwukrotnie 
 % ŹRÓDŁO: skróty SHA-256 plików w positive/positive/{train,valid,test}/images pakietu: 106, 21 i 16 plików, 122 różne treści, 21 treści wspólnych dla train i valid (przeliczone ponownie w zadaniu PHD-TS-92); eksperymenty/weryfikacja-liczb/rozdzial-7.md, część o przeciekach (143 pliki, 122 treści, 21 par).
 Sam wybór epoki zmienia MAE względem ostatniej epoki o najwyżej $0{,}00015$ dla kafli i $0{,}0011$ dla KITTI.
 % ŹRÓDŁO: eksperymenty/weryfikacja-liczb/rozdzial-7.md, część o przeciekach (w. 181: najmniejsza strata walidacyjna minus strata w ostatniej epoce: -0,00015 dla 8x8, -0,00006 dla 16x16, -0,00005 dla 9x9 i -0,0011 dla KITTI; runs/*/metrics.json); zdanie przeniesione dosłownie z akapitu par:le:leakage w PHD-TS-155 (2026-12-10), gdzie zostało słowne podsumowanie i zastrzeżenie o pozostałych czynnikach.
+Uczenie A9 z szumem trwało około 37 godzin na symulatorze macierzy gęstości.
+% ŹRÓDŁO: article/data/hw_results.json, run2_finetune.pretraining (400 epok po 330,0 s, 36,66 godziny; eksperymenty/weryfikacja-liczb/rozdzial-7.md, część 7.4.1); zdanie przeniesione dosłownie z akapitu par:le:perspectives w PHD-TS-173 (2026-12-14).
 
 \begin{table}[!htbp]
 \centering
@@ -127,7 +132,7 @@ H1: pomiary rejestrów & 12 pojedynczych po 8192; 24 obwody po 9 rejestrów po 4
 H1: obwody echa & 12 (obwód i jego odwrotność); jedno z kryteriów dopasowania $c_{\mathrm{kal}}$ (podrozdział~\ref{subsec:le:results:hardware}) \\
 H2: zadania & początkowe: K10 po 16\,384 pomiary; 5 dostrajania po 8192 pomiary 35 obrazów uczących i 5 walidacyjnych z części uczącej pierwotnego treningu \\
 % ŹRÓDŁO wierszy dostrajania (opis zgodny z kodem, recenzja PHD-TS-85, ustalenie I8): hw_finetune/core.py, klasa ResidualTwinLayer (wyjście = bliźniak + stała poprawka); hw_finetune/cli.py, cmd_finetune (jeden pomiar zbioru uczącego na epokę dla wag z jej początku, residual = train_hw - twin_probs; candidates = range(1, epochs + 1)) i train_one_epoch (kroki epoki na stałej poprawce); obrazy walidacyjne z części uczącej pierwotnego treningu: hw_run2_finetune/plan.json.
-H2: rozkład w dostrajaniu & bliźniak dopasowany do zadania początkowego, przesunięty o różnicę między pomiarem a bliźniakiem \\
+H2: rozkład w dostrajaniu & bliźniak~\cite{wright_deep_2022} dopasowany do zadania początkowego, przesunięty o różnicę między pomiarem a bliźniakiem \\
 H2: poprawka; wybór epoki & raz na epokę, dla wag z jej początku; według MAE zmierzonego na obrazach walidacyjnych \\
 H1 i H2: czas procesora; limit & 67 s i 136 s; 10 minut na 28 dni w pakiecie qiskit-ibm-runtime~\cite{qiskit_ibm_runtime_2026} \\
 % ŹRÓDŁO wierszy symulatora korekt: krzywe-degradacji/autoenkoder/PROTOKOL.md, punkt 4 (siatka p, liczby pomiarów N, powtórzenia losowania); wartości p i N w krzywe.csv (s/liczby_s.py, wydruk wartości szum i pomiary).
@@ -140,7 +145,9 @@ SSIM: okno; stałe & gaussowskie $5\times5$ o odchyleniu standardowym 1; $C_1=0{
 \end{table}
 
 \paragraph{Wyniki szczegółowe.}
-Tabela~\ref{tab:le:sim} podaje wartości pokazane na rys.~\ref{fig:le:sim}, a rys.~\ref{fig:le:shots} błąd w funkcji liczby pomiarów.
+Tabela~\ref{tab:le:sim} podaje wartości pokazane na rys.~\ref{fig:le:sim}, a z jej kolumn MAE wynika przyrost błędu przy 8192 pomiarach widoczny na rys.~\ref{fig:le:shots}: $0{,}0076$ (A8), $0{,}0066$ (A9), $0{,}0237$ (A16) i~$0{,}0079$ (A16K).
+% ŹRÓDŁO przyrostów: dane rysunku fig:le:shots (figures/chp_learned_encoding/le_shots.tex): A8 0,071991 - 0,064395; A9 0,085258 - 0,078697; A16 0,097301 - 0,073623; A16K 0,115692 - 0,107809 (odczyt niezależny PHD-TS-171, eksperymenty/recenzje/rysunki-kolor-r2.md).
+% PHD-TS-171 (2026-12-14): rysunek fig:le:shots przeniesiono bez zmiany danych do podrozdziału 7.4.1 (subsec:le:results:sim); wykaz w eksperymenty/_build/PHD-TS-171/k7/zmiany.md.
 
 \begin{table}[!htbp]
 \centering
@@ -166,14 +173,9 @@ A16K & brak & 0,1078 & 17,01 & 0,457 & 0,1861 & 0,2039 & $[-0{,}0982;\,-0{,}0940
 \end{tabular}
 \end{table}
 
-\begin{figure}[!htb]
-\centering
-\input{figures/chp_learned_encoding/le_shots.tex}
-\caption[Błąd rekonstrukcji w funkcji liczby pomiarów]{MAE rekonstrukcji w funkcji liczby pomiarów $\nshots$ (oś pozioma; średnia z trzech losowań, obie osie logarytmiczne, zakres osi pionowej osobny dla każdego panelu) na tle wartości dokładnej i obu punktów odniesienia; znacznik pusty: jedno losowanie przy 16\,384 pomiarach, jak w przebiegu H2. Opracowanie własne.}
-\label{fig:le:shots}
-\end{figure}
-
 Tabela~\ref{tab:le:hw} podaje wyniki przebiegu H2 według źródła rozkładu wyników, a tabela~\ref{tab:le:paired} wszystkie porównania parami na zbiorze K10.
+Różnica MAE modelu A9 na zbiorze K10 między symulatorem poziomu 4 a symulatorem idealnym wynosi $-0{,}0008$, z przedziałem ufności $[-0{,}0022;\,+0{,}0007]$ (uczenie na zaszumionym symulatorze, podrozdział~\ref{subsec:le:results:training}).
+% ŹRÓDŁO: article/data/hw_results.json, run2_finetune.methods.sim_level4 i sim_ideal (mae; różnica sparowana wyliczona z mae_per_image, spoza zestawu zweryfikowanego); liczby przeniesione z podrozdziału 7.4.3 w PHD-TS-173 (2026-12-14).
 
 \begin{table}[!htbp]
 \centering
@@ -234,6 +236,8 @@ urządzenie, sieć dostrojona $-$ obraz jednolity & $+0{,}0161$ & $[+0{,}0081;\,
 Wierność znormalizowana H1 równa $0{,}478$ (tabela~\ref{tab:le:app:przebiegi}) oznacza, że zmierzony rozkład leży mniej więcej w połowie drogi między jednostajnym a idealnym.
 % ŹRÓDŁO: article/data/hw_results.json, run1_fidelity.fidelity_all.normalized_mean (zestaw: wiersz 128); zdanie przeniesione z początku podrozdziału 7.4 w PHD-TS-150.
 Według kontroli syntetycznej z tej tabeli samo wzmocnienie szumu próbkowania nie tłumaczy wyniku korekt na siedmiu sprawnych łańcuchach, a skurczenia dwóch najsłabszych kontrola nie odtwarza.
+Na symulatorze przy $\qdep=0{,}018$ i 4096 pomiarach po korekcie addytywnej zmiany MAE na zbiorze K10 nie wykazano ($[-0{,}0035;\,+0{,}0016]$), a odwrócenie depolaryzacji szkodzi też przy rozkładzie dokładnym ($0{,}0896\to0{,}1079$; podrozdział~\ref{subsec:le:results:pdu}).
+% ŹRÓDŁO: krzywe-degradacji/autoenkoder/wyniki/krzywe.csv, konfiguracja A, p=0.018, miara mae_x: pomiary 4096, wariant PDU-S (roznica_ci95_lo, roznica_ci95_hi); pomiary inf, warianty surowe i depol (srednia); liczby przeniesione z podrozdziału 7.4.4 w PHD-TS-173 (2026-12-14).
 
 \begin{table}[!htbp]
 \centering

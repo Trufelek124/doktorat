@@ -11,10 +11,13 @@
 % Dane (b), funkcja dwóch zmiennych (eksperyment E5): 243 iteracje z wartościami oczekiwanymi dla x+y (tabela tab:pdu:corr):
 %   eksperymenty/weryfikacja-liczb/rozdzial-4-dane-skrypty/c/c1_e5_zbiory_wynik.txt, sekcja 11 (łącznie 0,584 -> 0,397).
 % Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+% PHD-TS-171 (k4, 2026-12-14): barwy według palety z config/my-settings.tex (wartości i układ bez zmian): przed korektą znaczniki puste
+%   w barwie kolBezKorekty, po korekcie funkcją PDU znaczniki pełne w barwie kolPDU; zbiory rozróżnia kształt znacznika (koło: zbiór pracy
+%   magisterskiej, kwadrat: zbiór artykułu ICCS 2022), odcinki łączące w odcieniach szarości jak dotąd.
 \begin{tikzpicture}
 \begin{groupplot}[
   group style={group size=2 by 1, horizontal sep=1.6cm},
-  height=4.6cm,
+  height=3.6cm, % PHD-TS-173 (2026-12-14, pozycja M4.60): było 4.6cm
   ymajorgrids,
   grid style={black!15},
   tick label style={font=\footnotesize},
@@ -55,14 +58,14 @@
 \addplot[black!55, forget plot] coordinates {(7.18,0.979) (7.18,0.988)};
 \addplot[black!55, forget plot] coordinates {(8.18,0.876) (8.18,0.971)};
 % zbiór pracy magisterskiej: przed korektą i po korekcie
-\addplot[only marks, mark=o, mark size=2.2pt, black, fill=white] coordinates {(0.82,0.979) (1.82,0.836) (2.82,0.646) (3.82,0.896) (4.82,0.855) (5.82,0.913) (6.82,0.875) (7.82,0.798)};
+\addplot[only marks, mark=*, mark size=2.2pt, kolBezKorekty, mark options={fill=white, line width=0.6pt}] coordinates {(0.82,0.979) (1.82,0.836) (2.82,0.646) (3.82,0.896) (4.82,0.855) (5.82,0.913) (6.82,0.875) (7.82,0.798)};
 \addlegendentry{zbiór pracy magisterskiej, przed korektą}
-\addplot[only marks, mark=*, mark size=2.2pt, black] coordinates {(0.82,0.982) (1.82,0.966) (2.82,0.978) (3.82,0.979) (4.82,0.976) (5.82,0.994) (6.82,0.991) (7.82,0.979)};
+\addplot[only marks, mark=*, mark size=2.2pt, kolPDU] coordinates {(0.82,0.982) (1.82,0.966) (2.82,0.978) (3.82,0.979) (4.82,0.976) (5.82,0.994) (6.82,0.991) (7.82,0.979)};
 \addlegendentry{zbiór pracy magisterskiej, po korekcie}
 % zbiór artykułu ICCS 2022: przed korektą i po korekcie
-\addplot[only marks, mark=square, mark size=2pt, black!55] coordinates {(1.18,0.979) (2.18,0.836) (3.18,0.887) (4.18,0.898) (5.18,0.821) (6.18,0.954) (7.18,0.979) (8.18,0.876)};
+\addplot[only marks, mark=square*, mark size=2pt, kolBezKorekty, mark options={fill=white, line width=0.6pt}] coordinates {(1.18,0.979) (2.18,0.836) (3.18,0.887) (4.18,0.898) (5.18,0.821) (6.18,0.954) (7.18,0.979) (8.18,0.876)};
 \addlegendentry{zbiór artykułu ICCS 2022, przed korektą}
-\addplot[only marks, mark=square*, mark size=2pt, black!55] coordinates {(1.18,0.982) (2.18,0.966) (3.18,0.971) (4.18,0.971) (5.18,0.964) (6.18,0.984) (7.18,0.988) (8.18,0.971)};
+\addplot[only marks, mark=square*, mark size=2pt, kolPDU!65!black] coordinates {(1.18,0.982) (2.18,0.966) (3.18,0.971) (4.18,0.971) (5.18,0.964) (6.18,0.984) (7.18,0.988) (8.18,0.971)};
 \addlegendentry{zbiór artykułu ICCS 2022, po korekcie}
 % ---------- (b) funkcja dwóch zmiennych ----------
 \nextgroupplot[
@@ -81,8 +84,8 @@
 \addplot[black, forget plot] coordinates {(3,0.567) (3,0.310)};
 \addplot[black, forget plot] coordinates {(4,0.713) (4,0.554)};
 \addplot[black, forget plot] coordinates {(5,0.584) (5,0.397)};
-\addplot[only marks, mark=o, mark size=2.2pt, black, fill=white] coordinates {(1,0.375) (2,0.728) (3,0.567) (4,0.713) (5,0.584)};
-\addplot[only marks, mark=*, mark size=2.2pt, black] coordinates {(1,0.271) (2,0.479) (3,0.310) (4,0.554) (5,0.397)};
+\addplot[only marks, mark=*, mark size=2.2pt, kolBezKorekty, mark options={fill=white, line width=0.6pt}] coordinates {(1,0.375) (2,0.728) (3,0.567) (4,0.713) (5,0.584)};
+\addplot[only marks, mark=*, mark size=2.2pt, kolPDU] coordinates {(1,0.271) (2,0.479) (3,0.310) (4,0.554) (5,0.397)};
 \end{groupplot}
 \node[anchor=north] at ($(group c1r1.south)!0.5!(group c2r1.south)+(0,-1.25cm)$) {\pgfplotslegendfromname{pdupearsonlegend}};
 \end{tikzpicture}

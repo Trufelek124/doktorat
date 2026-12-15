@@ -9,6 +9,8 @@
 % Wersja pełna, ze sferą Blocha, jest w pliku tb01_interference.tex (nieużywana).
 % PHD-TS-139 (2026-12-06, uwaga autora): legenda z tytułem „widzialność interferencji v” i dopiskiem „bez szumu”;
 % żeby się zmieściła w szerokości tekstu, wykres zwężono z 0.62 do 0.56 szerokości minipage, a legendę przysunięto (1.12 -> 1.1).
+% PHD-TS-171 (2026-12-14, kolory według palety z config/my-settings.tex): v = 1 kolOdniesienie (czarna, ciągła),
+% v = 0,6 kolBezKorekty (szara, przerywana), v = 0,6 i vartheta = pi/4 plotred (kropkowana; dawniej szara ciągła).
 \begin{minipage}[c]{0.315\textwidth}
   \centering
   \begin{quantikz}[column sep=0.2cm]
@@ -34,11 +36,11 @@
       ]
       \addlegendimage{empty legend}
       \addlegendentry{\hspace{-2.2em}widzialność interferencji $v$:}
-      \addplot[thick, black] {(1+cos(deg(x)))/2};
+      \addplot[thick, kolOdniesienie] {(1+cos(deg(x)))/2};
       \addlegendentry{$v=1$ (bez szumu)}
-      \addplot[thick, black, densely dashed] {(1+0.6*cos(deg(x)))/2};
+      \addplot[thick, kolBezKorekty, densely dashed] {(1+0.6*cos(deg(x)))/2};
       \addlegendentry{$v=0{,}6$}
-      \addplot[thick, gray] {(1+0.6*cos(deg(x)+45))/2};
+      \addplot[line width=1.1pt, plotred, dotted] {(1+0.6*cos(deg(x)+45))/2};
       \addlegendentry{$v=0{,}6$, $\cohangle=\pi/4$}
     \end{axis}
   \end{tikzpicture}

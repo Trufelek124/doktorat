@@ -11,9 +11,11 @@ Bramka U3 ma tu tę samą postać co w rozdziale 7 (learned_encoding.tex, objaś
 PHD-TS-127 (2026-12-03, przyjęte przez autora i przeniesione do rozprawy tego samego dnia): obwód z przykładu ex:tb01:interference nazwano przykładem przewodnim (zdanie zapowiadające po przykładzie, w miejsce zdania o PDU przed przykładem) i przywrócono jego rysunek fig:tb01:interference, do którego odwołują się 2.1.4 i 2.2.3; odesłania do klasyfikatora z 2.1.3 i 2.1.4 przeniesiono do akapitu Wykorzystanie w pracy na końcu podrozdziału. Wykaz zmian: \agentref{eksperymenty/_build/PHD-TS-127/a/zmiany.md}.
 PHD-TS-127, runda 2 po recenzji \agentref{eksperymenty/recenzje/rozdzial-2-przyklad-przewodni.md}: rysunek bez podpodpisów (a), (b) i z widoczną etykietą osi; podpis bez pojęć sprzed definicji; zdanie zapowiadające podzielone (PDU koryguje wynik, nie obwód; odesłanie do LPIQE); akapit końcowy bez rady o treściach podręcznikowych, z opisem bramek i transpilacji oraz przykładem; w 2.1.3 zdanie o błędzie sprzętowym na rysunku.
 UWAGI AUTORA 2026-12-06 (PHD-TS-139; wersja do uwag z 2026-12-04, str. 9--13, w. 268--376), wykonane: aparat zamienione na pojęcia; stany bazowe, amplitudy prawdopodobieństwa, wstawione jest; zdanie o superpozycji według brzmienia autora; zdanie po co faza globalna, faza lokalna i wektor Blocha; zdanie o korelacjach wyników w stanie splątanym; zdanie o fizycznej realizacji bramki (impuls mikrofalowy, krantz_quantum_2019); trzy zapisy bramki X w nowym równaniu eq:tb01:xgate (macierz, notacja Diraca, symbol quantikz; przesuwa numery dalszych wzorów rozdziału 2 o jeden) i zdanie, jak zapisuje się bramki w pracy (głównie notacja Diraca, obwody na schematach; sprawdzone w kopiach czysty: macierzy bramek nie ma poza tym równaniem, operatory diagonalne przez diag); Pauli jako obroty o pi; ogólną zamienione na uniwersalną z dopowiedzeniem; CNOT przy splątaniu przeredagowane ściśle (splątanie, gdy kubit kontrolny jest w superpozycji, a U zmienia stan docelowego nie tylko o fazę) z przykładem splątania maksymalnego i częściowego; rozkład SWAP na trzy CNOT jako równanie w wierszu; głębokość, czas wykonania i dekoherencja rozdzielone na dwa zdania; dopowiedzenie o przenoszeniu fazy na moduły amplitud; odesłanie dekomputacji do obwodu szeregu dwuskładnikowego (2.4.2, rozdział 4); kwantowego; szyk nie ujawnia fazy lokalnej; Obwód z rysunku; widzialność interferencji zdefiniowana w 2.1.2 (hasło słownika visibility), w legendzie i podpisie rysunku; w 2.1.4 wzór na widzialność zastąpiony odesłaniem; indeks m we wzorze na obserwablę; objaśnienie estymatora nieobciążonego; nawias przy 0,005; symulator idealny; krzywe na rysunku nazwane po wartościach z legendy; słowo przed numerem wzoru (R5). Pytanie o [121] i o głębokość oraz dekoherencję: odpowiedzi w wykazie \agentref{eksperymenty/_build/PHD-TS-139/b/zmiany.md}.
+PHD-TS-171 (2026-12-14): rysunek fig:tb01:interference w barwach palety z config/my-settings.tex (v = 1 czarna ciągła, v = 0,6 szara przerywana, v = 0,6 z przesunięciem o pi/4 czerwona kropkowana zamiast szarej ciągłej), więc w zdaniu o błędzie sprzętowym w subsec:tb:measurement słowo szarej zamieniono na kropkowanej; obwody quantikz (fig:tb01:techniques, symbol bramki X w eq:tb01:xgate) zostają bez barw; wykaz \agentref{eksperymenty/_build/PHD-TS-171/k2/zmiany.md}.
+PHD-TS-173 (2026-12-14): skrócono wstęp 2.1 do zdania o notacji (wypadła zapowiedź z słowem pojęcia z uwagi autora), opis bramki ECR (bez członu z dokładnością do bramek jednokubitowych; rozwinięcie skrótu zostało), zdanie o fazie globalnej (bez bramek kontrolowanych; przeniesienie fazy opisuje 2.1.1), przykład 1 (bez analogii z interferometrem Macha--Zehndera), 2.1.2 (bez zdania o obwodach korzystających z zamiany fazy na prawdopodobieństwo i bez wzoru na zmianę wyniku przy zniekształceniu fazy), 2.1.3 (bez odchylenia estymatora wartości oczekiwanej Pauliego, które podaje 8.2, i bez uwagi o błędzie statystycznym samej korekty), 2.1.4 (bez wniosku o błędzie odczytanej fazy i bez przykładu stanu Bella przy śladzie częściowym) i podpis rysunku fig:tb01:techniques; usunięto zdanie o korekcie wyznaczanej eksperymentalnie po transpilacji (założenie Z5 i ponowna kalibracja są w 4.2); objaśnienia dopisane po uwagach autora z 2026-12-06 bez zmian; wykaz w eksperymenty/_build/PHD-TS-173/a/zmiany.md.
 }
 
-Podrozdział wprowadza pojęcia informatyki kwantowej w zakresie potrzebnym dalej; notacja i pominięte dowody pochodzą z podręcznika~\cite{NielsenChuang2010}.
+Notacja i pominięte dowody pochodzą z podręcznika~\cite{NielsenChuang2010}.
 
 \glsdisp{qubit}{Kubit} jest układem kwantowym o dwóch stanach bazowych, a jego stan jest wektorem jednostkowym przestrzeni Hilberta $\hilbert\cong\mathbb{C}^2$, zapisywanym w notacji Diraca~\cite{dirac_new_1939}: $\ket{\psi}$ jest wektorem kolumnowym, $\bra{\psi}=\ket{\psi}^\dagger$ wektorem wierszowym ($\dagger$ oznacza sprzężenie hermitowskie), $\braket{\psi'|\psi}$ iloczynem skalarnym, a $\ket{\psi}\bra{\psi'}$ operatorem liniowym.
 W bazie obliczeniowej, złożonej ze stanów bazowych $\ket{0}=(1,0)^{\top}$ i $\ket{1}=(0,1)^{\top}$, stan ma postać $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$, gdzie liczby zespolone $\alpha$ i $\beta$ są amplitudami prawdopodobieństwa, a $|\alpha|^2$ i $|\beta|^2$ prawdopodobieństwami wyników 0 i 1 pomiaru (podrozdział~\ref{subsec:tb:measurement}), więc $|\alpha|^2+|\beta|^2=1$.
@@ -64,21 +66,20 @@ Od głębokości zależy czas wykonania obwodu, a przez cały ten czas stan podl
 \begin{figure}[tb]
   \centering
   \input{figures/chp_theoretical_background/tb01_techniques.tex}
-  \caption[Przeniesienie fazy, dekomputacja i rozkład bramki $\mathrm{CP}(\varphi)$]{(a)~Przeniesienie fazy: wynik 0 ma prawdopodobieństwo $(1+\cos\lambda)/2$; (b)~dekomputacja: ostatni kubit przyjmuje stan $\ket{f(x)}$; (c)~rozkład bramki $\mathrm{CP}(\varphi)$ na bramki $\mathrm{CNOT}$ i przesunięcia fazy, tłumaczone dalej na bramki natywne.
+  \caption[Przeniesienie fazy, dekomputacja i rozkład bramki $\mathrm{CP}(\varphi)$]{(a)~Przeniesienie fazy; (b)~dekomputacja; (c)~rozkład bramki $\mathrm{CP}(\varphi)$ na bramki $\mathrm{CNOT}$ i przesunięcia fazy.
   Opracowanie własne.}
   \label{fig:tb01:techniques}
 \end{figure}
 
 Urządzenie wykonuje tylko bramki natywne, a bramki dwukubitowe tylko między kubitami połączonymi fizycznie; \glsdisp{transpilation}{transpilacja} przekształca obwód logiczny w równoważny obwód spełniający te ograniczenia i obejmuje w bibliotece Qiskit wybór kubitów fizycznych, trasowanie (wstawianie bramek $\mathrm{SWAP}$), tłumaczenie na bramki natywne i optymalizację~\cite{javadi-abhari_quantum_2024,qiskit-optimization-level}.
-W procesorach IBM natywne bramki jednokubitowe to $R_z(\theta)$, $\mathrm{SX}=\sqrt{\mathrm{X}}$ i $\mathrm{X}$, a natywną bramką dwukubitową jest, zależnie od procesora, $\mathrm{CNOT}$, $\mathrm{CZ}$ albo ECR~\cite{qiskit_ibm_runtime_2026} (ang. \emph{echoed cross-resonance}; bramka splątująca równoważna $\mathrm{CNOT}$ z dokładnością do bramek jednokubitowych).
+W procesorach IBM natywne bramki jednokubitowe to $R_z(\theta)$, $\mathrm{SX}=\sqrt{\mathrm{X}}$ i $\mathrm{X}$, a natywną bramką dwukubitową jest, zależnie od procesora, $\mathrm{CNOT}$, $\mathrm{CZ}$ albo bramka ECR (ang. \emph{echoed cross-resonance}), równoważna $\mathrm{CNOT}$ z~dokładnością do bramek jednokubitowych~\cite{qiskit_ibm_runtime_2026}.
 % ŹRÓDŁO (PHD-TS-142): pakiet qiskit-ibm-runtime 0.49.0, pliki fake_provider/backends/<urządzenie>/conf_<urządzenie>.json, pole basis_gates: fez i torino [cz, id, rz, sx, x], brisbane [ecr, id, rz, sx, x], lima, belem, quito i manila [cx, id, rz, sx, x, ...] (kopia pakietu w eksperymenty/klasyfikacja-obrazow/.venv); dawne cytowanie raubitzek_quantum_noise zastąpione dokumentacją urządzeń (audyt eksperymenty/_build/PHD-TS-142/c/bibliografia.md, grupa 2, p. 4).
 Pozostałe bramki rozkłada się na natywne, jak $\mathrm{CP}(\varphi)$ na rys.~\ref{fig:tb01:techniques:transpile}, a operator zadany macierzą, jak operatory kodowania obrazu w rozdziale~\ref{chapter:pdu_images}, jest rozkładany automatycznie, przy czym liczba bramek dwukubitowych w rozkładzie ogólnego operatora na $n$ kubitach rośnie wykładniczo z $n$~\cite{shende_synthesis_2006}.
 Transpilacja wpływa więc na błąd wyniku, ponieważ zmienia liczbę bramek dwukubitowych, zwykle najistotniejszego źródła błędów, a jej rezultat zależy od poziomu optymalizacji, wyboru kubitów fizycznych i losowych heurystyk trasowania~\cite{qiskit-optimization-level,javadi-abhari_quantum_2024}.
-Korekta wyniku wyznaczana eksperymentalnie, jak w metodzie PDU (rozdział~\ref{chapter:pdu}), wymaga zatem, aby kalibracja i obliczenia korzystały z tych samych kubitów fizycznych i tej samej struktury obwodu po transpilacji.
 
 \subsection{Faza globalna i lokalna, interferencja}\label{subsec:tb:phase}
 
-\glsdisp{global-phase}{Faza globalna}, czyli czynnik $\mathrm{e}^{\mathrm{i}\chi}$ wspólny dla wszystkich składowych stanu kwantowego, nie wpływa na wynik żadnego pomiaru, więc operatory różniące się takim czynnikiem, jak $\mathrm{P}(\varphi)$ i $R_z(\varphi)$, opisują tę samą bramkę; nie dotyczy to bramek kontrolowanych, w których faza globalna operatora docelowego staje się fazą lokalną kubitu kontrolnego.
+\glsdisp{global-phase}{Faza globalna}, czyli czynnik $\mathrm{e}^{\mathrm{i}\chi}$ wspólny dla wszystkich składowych stanu kwantowego, nie wpływa na wynik żadnego pomiaru, więc operatory różniące się takim czynnikiem, jak $\mathrm{P}(\varphi)$ i $R_z(\varphi)$, opisują tę samą bramkę, choć ich wersje kontrolowane się różnią.
 \glsdisp{local-phase}{Faza lokalna} (względna) jest różnicą faz składowych superpozycji: w stanie rejestru o amplitudach $c_x=|c_x|\mathrm{e}^{\mathrm{i}\varphi_x}$ znaczenie mają różnice $\varphi_x-\varphi_{x'}$.
 Sam pomiar w bazie obliczeniowej nie ujawnia fazy lokalnej: stany $(\ket{0}+\mathrm{e}^{\mathrm{i}\varphi}\ket{1})/\sqrt{2}$ dają wyniki 0 i 1 z prawdopodobieństwem $1/2$ niezależnie od $\varphi$.
 Odczytuje się ją dzięki \glsdisp{interference}{interferencji}: amplituda wyniku jest sumą amplitud prowadzących do niego ścieżek obliczenia, a dla dwóch ścieżek $|a+b|^2=|a|^2+|b|^2+2|a||b|\cos(\arg b-\arg a)$.
@@ -91,8 +92,7 @@ Obwód złożony z bramek $\mathrm{H}$, $\mathrm{P}(\varphi)$ i $\mathrm{H}$ prz
   \prob(\ket{0})=\frac{1+\cos\varphi}{2},\quad
   \prob(\ket{1})=\frac{1-\cos\varphi}{2}.
 \end{equation}
-Do wyniku 0 prowadzą dwie ścieżki o amplitudach $1/2$ i $\mathrm{e}^{\mathrm{i}\varphi}/2$, więc faza lokalna przekłada się na prawdopodobieństwo wyniku; obwód jest kubitowym odpowiednikiem interferometru Macha--Zehndera z bramkami $\mathrm{H}$ w roli dzielników wiązki~\cite{cleve_quantum_1998}.
-% ŹRÓDŁO (PHD-TS-142): cleve_quantum_1998, rozdz. 1 i rys. 1 (półprzepuszczalne zwierciadła utożsamione z bramką Hadamarda, przesuwnik fazy jako bramka jednokubitowa, sieć odpowiadająca interferometrowi Macha-Zehndera), arXiv:quant-ph/9708016 (ar5iv); dawniej cytowano tu wereszczynski_cosine_2020.
+Do wyniku 0 prowadzą dwie ścieżki o amplitudach $1/2$ i $\mathrm{e}^{\mathrm{i}\varphi}/2$, więc faza lokalna przekłada się na prawdopodobieństwo wyniku.
 \end{Example}
 
 \begin{figure}[tb]
@@ -106,8 +106,6 @@ Do wyniku 0 prowadzą dwie ścieżki o amplitudach $1/2$ i $\mathrm{e}^{\mathrm{
 
 Obwód z~rysunku~\ref{fig:tb01:interference} jest przykładem przewodnim rozdziału.
 Rysunek pokazuje też dwa skutki szumu: zmniejszenie \glsdisp{visibility}{widzialności interferencji}, czyli względnego zakresu zmian $\prob(\ket{0})$ przy zmianie fazy, $v=(\prob_{\max}-\prob_{\min})/(\prob_{\max}+\prob_{\min})$, gdzie $\prob_{\max}$ i~$\prob_{\min}$ to skrajne wartości $\prob(\ket{0})$ (bez szumu $v=1$), oraz przesunięcie krzywej przez błąd koherentny, czyli dodatkowy obrót o~kąt $\cohangle$ (podrozdział~\ref{subsec:tb:noise:channels}).
-Tę samą zamianę fazy na prawdopodobieństwo wykorzystują obwody, których wynik koryguje PDU (rozdział~\ref{chapter:pdu}), odczyt obrazu w~LPIQE (podrozdział~\ref{subsec:tb:qimg:lpiqe}) i~odczyt klasyfikatora (rozdział~\ref{chapter:classification}).
-Zniekształcenie fazy $\varphi\mapsto\varphi+\delta\varphi$ zmienia wynik o $\delta\prob(\ket{0})\approx-\frac{1}{2}\sin\varphi\,\delta\varphi$, czyli najsilniej przy $\varphi=\pi/2$ i $3\pi/2$, a w przybliżeniu liniowym wcale przy $\varphi\in\{0,\pi\}$; ten sam błąd fazy daje więc błąd wyniku zależny od argumentu, co jest jednym z powodów wyznaczania korekty PDU jako funkcji argumentu.
 
 \subsection{Pomiar i estymacja rozkładu wyników}\label{subsec:tb:measurement}
 
@@ -122,7 +120,7 @@ Liczba $n_x$ ma rozkład dwumianowy, więc częstość względna jest nieobcią�
   \mathbb{E}\,\tilde{\prob}(\ket{x})=\prob(\ket{x}),\qquad
   \mathrm{Var}\,\tilde{\prob}(\ket{x})=\frac{\prob(\ket{x})\bigl(1-\prob(\ket{x})\bigr)}{\nshots}.
 \end{equation}
-Odchylenie standardowe estymatora nie przekracza $1/(2\sqrt{\nshots})$ (np. $0{,}005$ dla $\nshots=10^4$), a dla estymatora $\langle\sigma_a\rangle$, równego różnicy dwóch częstości, $1/\sqrt{\nshots}$.
+Odchylenie standardowe estymatora nie przekracza $1/(2\sqrt{\nshots})$ (np. $0{,}005$ dla $\nshots=10^4$).
 Gdy $2^n$ stanów bazowych ma prawdopodobieństwa rzędu $2^{-n}$, błąd względny pojedynczej częstości wynosi około $\sqrt{2^n/\nshots}$, co ma znaczenie przy odtwarzaniu pikseli obrazu z prawdopodobieństw stanów bazowych (rozdziały~\ref{chapter:pdu_images} i~\ref{chapter:learned_encoding}).
 
 Niech $\prob_{\mathrm{id}}$ oznacza rozkład idealny, a $\probnoisy$ rozkład, z którego faktycznie losuje urządzenie obarczone szumem; wtedy
@@ -133,8 +131,8 @@ Niech $\prob_{\mathrm{id}}$ oznacza rozkład idealny, a $\probnoisy$ rozkład, z
 \end{equation}
 Błąd statystyczny, nazywany dalej \glslink{shot-noise}{szumem próbkowania}, jest losowy, ma wartość oczekiwaną zero, maleje jak $1/\sqrt{\nshots}$ i występuje także na symulatorze idealnym, czyli losującym wyniki z rozkładu $\prob_{\mathrm{id}}$.
 Błąd sprzętowy, czyli \glslink{systematic-error}{składowa systematyczna} błędu wyniku, wynika ze źródeł opisanych w podrozdziale~\ref{sec:tb:noise}, zmienia się wraz z dryfem parametrów urządzenia i nie maleje ze wzrostem $\nshots$.
-Na rysunku~\ref{fig:tb01:interference} błąd sprzętowy to odstęp krzywych $v=0{,}6$ (przerywanej i~szarej) od krzywej $v=1$ (bez szumu).
-Redukcja błędów, w tym metoda PDU, ma usuwać składową systematyczną, a składowa statystyczna wyznacza dolną granicę błędu po korekcie, przy czym sama korekta, wyznaczana z pomiarów kalibracyjnych, ma własny błąd statystyczny.
+Na rysunku~\ref{fig:tb01:interference} błąd sprzętowy to odstęp krzywych $v=0{,}6$ (przerywanej i~kropkowanej) od krzywej $v=1$ (bez szumu).
+Redukcja błędów, w tym metoda PDU, ma usuwać składową systematyczną, a składowa statystyczna wyznacza dolną granicę błędu po korekcie.
 
 \subsection{Stany mieszane i macierz gęstości}\label{subsec:tb:density}
 
@@ -147,9 +145,9 @@ Każdą macierz gęstości kubitu można zapisać jako
 \end{equation}
 więc stany czyste leżą na sferze Blocha, a mieszane w jej wnętrzu.
 Azymut $\blochvec$ jest fazą lokalną, długość rzutu na płaszczyznę $xy$, równa $2|\rho_{01}|$, mierzy zachowaną koherencję, a $\Tr\rho^2=(1+\|\blochvec\|^2)/2$.
-Szum tłumiący koherencje ogranicza interferencję: jeśli w przykładzie~\ref{ex:tb01:interference} przed drugą bramką $\mathrm{H}$ koherencje zostaną pomnożone przez $v\in[0,1]$, to $\prob(\ket{0})=(1+v\cos\varphi)/2$, czyli widzialność interferencji (podrozdział~\ref{subsec:tb:phase}) maleje z 1 do $v$ (rysunek~\ref{fig:tb01:interference}), a ten sam błąd statystyczny daje większy błąd odczytanej fazy.
+Szum tłumiący koherencje ogranicza interferencję: jeśli w przykładzie~\ref{ex:tb01:interference} przed drugą bramką $\mathrm{H}$ koherencje zostaną pomnożone przez $v\in[0,1]$, to $\prob(\ket{0})=(1+v\cos\varphi)/2$, czyli widzialność interferencji (podrozdział~\ref{subsec:tb:phase}) maleje z 1 do $v$ (rysunek~\ref{fig:tb01:interference}).
 
-Stan podukładu $A$ układu $AB$, nazywany stanem zredukowanym, opisuje ślad częściowy $\rho_A=\Tr_B\rho_{AB}$; dla stanu Bella $\rho_A=\identity/2$, czyli każdy kubit jest w stanie maksymalnie mieszanym, i w ten sam sposób splątanie kubitu z otoczeniem prowadzi do dekoherencji (podrozdział~\ref{sec:tb:noise}).
+Stan podukładu $A$ układu $AB$, nazywany stanem zredukowanym, opisuje ślad częściowy $\rho_A=\Tr_B\rho_{AB}$; splątanie kubitu z otoczeniem czyni jego stan zredukowany mieszanym, czyli prowadzi do dekoherencji (podrozdział~\ref{sec:tb:noise}).
 Zgodność stanu $\rho$ z czystym stanem docelowym $\ket{\psi}$ mierzy wierność $\fidelity=\bra{\psi}\rho\ket{\psi}\in[0,1]$~\cite{jozsa_fidelity_1994}.
 
 \paragraph{Wykorzystanie w~pracy.}

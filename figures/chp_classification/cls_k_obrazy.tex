@@ -1,0 +1,74 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:cls:images (PHD-TS-171, agent k8, 2026-12-14): dokładność klasyfikatora konwolucyjnego na cyfrach odtworzonych z pomiarów,
+% w protokole (a) (uczony na oryginałach) i (b) (uczony na obrazach wariantu); zastępuje w tekście głównym tabelę tab:cls:images
+% (od PHD-TS-171 w dodatku app:results:cls:x3).
+% Dane: figures/chp_classification/cls_k_obrazy.dat, wygenerowane skryptem eksperymenty/_build/PHD-TS-171/k8/dane_rysunkow.py
+%   z pliku eksperymenty/klasyfikacja-obrazow/results/metrics.csv (klasyfikator spl, kolumna dokladnosc); znacznik: średnia po komórkach
+%   realistycznych danego rozmiaru i liczby pomiarów (wartości tabeli tab:cls:images, sprawdzone przez skrypt), odcinek: najmniejsza
+%   i największa wartość komórki (wartości komórek: tabela tab:cls:app:x3:komorki); linia ciągła: oryginały ORY (wiersze x = 0 pliku
+%   danych: 0,97546 i 0,952), kropkowana: wybór losowy (10 klas).
+% Barwy według wariantu (role z config/my-settings.tex, przypisanie rozdziału 8 w eksperymenty/_build/PHD-TS-171/k8/zmiany.md);
+%   liczbę pomiarów rozróżnia wypełnienie znacznika, a wariant położenie na osi (druk w skali szarości).
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\begin{tikzpicture}
+\pgfplotsset{
+  clskp1/.style={only marks, mark=o, mark size=1.7pt, thick, mark options={fill=white}},
+  clskp2/.style={only marks, mark=*, mark size=1.7pt},
+  clskerr/.style={error bars/y dir=both, error bars/y explicit, error bars/error bar style={thin, solid}, error bars/error mark=none},
+}
+% \clskwar{grupa}{x}{barwa}: grupa 1 (8x8, 8192 pomiarów) albo 3 (16x16, 8192); następna grupa to 100 000 pomiarów
+\def\clskwar#1#2#3{%
+  \addplot[clskp1, #3, clskerr, restrict expr to domain={(\thisrow{g}==#1)*(\thisrow{x}==#2)}{0.5:1.5}] table[x expr=\thisrow{x}-0.17, y=sr, y error minus=dlo, y error plus=dhi] {figures/chp_classification/cls_k_obrazy.dat};
+  \addplot[clskp2, #3, clskerr, restrict expr to domain={(\thisrow{g}==#1+1)*(\thisrow{x}==#2)}{0.5:1.5}] table[x expr=\thisrow{x}+0.17, y=sr, y error minus=dlo, y error plus=dhi] {figures/chp_classification/cls_k_obrazy.dat};
+}
+\def\clskpanel#1#2{%
+  \draw[kolOdniesienie, thin] (axis cs:0.4,#2) -- (axis cs:12.6,#2);
+  \draw[kolOdniesienie, densely dotted, thin] (axis cs:0.4,0.1) -- (axis cs:12.6,0.1);
+  \draw[black!45, densely dashed] (axis cs:8,0) -- (axis cs:8,1.16);
+  \node[font=\scriptsize, anchor=north] at (axis cs:4.5,1.16) {protokół (a)};
+  \node[font=\scriptsize, anchor=north] at (axis cs:10.5,1.16) {protokół (b)};
+  \clskwar{#1}{1}{kolBezKorekty}
+  \clskwar{#1}{2}{kolBezKorekty}
+  \clskwar{#1}{3}{kolPDU}
+  \clskwar{#1}{4}{kolRegresja}
+  \clskwar{#1}{5}{kolSiecBezPDU}
+  \clskwar{#1}{6}{kolSiec}
+  \clskwar{#1}{7}{kolKorektaWazona}
+  \clskwar{#1}{9}{kolBezKorekty}
+  \clskwar{#1}{10}{kolPDU}
+  \clskwar{#1}{11}{kolRegresja}
+  \clskwar{#1}{12}{kolSiec}
+}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=0.45cm, y descriptions at=edge left},
+  scale only axis,
+  width=6.75cm,
+  height=3.3cm,
+  xmin=0.4, xmax=12.6,
+  ymin=0, ymax=1.16,
+  xtick={1,2,3,4,5,6,7,9,10,11,12},
+  xticklabels={RAW,RAW-MM,PDU,L-PDU,N-RAW,N-PDU,B-P,RAW-N,PDU,L-PDU,N-PDU},
+  xticklabel style={rotate=90, anchor=east, font=\scriptsize},
+  ytick={0,0.2,0.4,0.6,0.8,1.0},
+  yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma},
+  ymajorgrids,
+  grid style={black!12},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize, yshift=-1mm},
+  xtick style={draw=none},
+  legend style={font=\scriptsize, draw=none, fill=white, legend columns=2, /tikz/every even column/.append style={column sep=2mm}},
+  legend cell align=left,
+]
+\nextgroupplot[title={obrazy $8\times8$}, ylabel={dokładność}, legend to name=clskleg]
+\addlegendimage{clskp1, black}\addlegendentry{$\nshots=8192$}
+\addlegendimage{clskp2, black}\addlegendentry{$\nshots=100\,000$}
+\addlegendimage{kolOdniesienie, thin}\addlegendentry{oryginały (ORY)}
+\addlegendimage{kolOdniesienie, densely dotted, thin}\addlegendentry{wybór losowy}
+\clskpanel{1}{0.97546}
+\nextgroupplot[title={obrazy $16\times16$}]
+\clskpanel{3}{0.952}
+% legenda w wolnej części panelu obrazów 16x16: wartości dla obrazów 16x16 nie przekraczają 0,53
+\node[anchor=north, inner sep=1pt] at (axis cs:6.5,0.88) {\pgfplotslegendfromname{clskleg}};
+\end{groupplot}
+\end{tikzpicture}

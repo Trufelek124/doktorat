@@ -13,6 +13,10 @@
 % Linie odróżnia rodzaj kreski, a nie barwa (druk czarno-biały).
 % Każdy panel ma własny zakres osi pionowej (poprawka PHD-TS-92 po recenzji PHD-TS-85, ustalenie D23): przy wspólnym zakresie
 % od 0,055 do 0,40 linie 0,0787 i 0,0833 oraz znacznik pusty w panelu A9 były prawie nierozróżnialne. Dane bez zmian.
+% PHD-TS-171 (2026-12-14, k7): rysunek przeniesiony z dodatku B.13 do podrozdziału 7.4.1; barwy palety z config/my-settings.tex:
+%   model na symulatorze idealnym (A8, A16, A16K) i punkty odniesienia kolOdniesienie (rodzaj linii bez zmian), model na symulatorze
+%   poziomu 4 (panel A9: krzywa, wartość dokładna i znacznik pusty) kolSymulator; wartość dokładna w panelach symulatora idealnego
+%   nadal cienka linia ciągła black!45, żeby różniła się od krzywej modelu także bez barwy.
 % Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
 \begin{tikzpicture}
 \begin{groupplot}[
@@ -38,19 +42,19 @@
 \nextgroupplot[title={A8 (K16)}, ylabel={MAE}, ymin=0.058, ymax=0.20, ytick={0.06,0.08,0.1,0.15}, yticklabels={{0,06},{0,08},{0,10},{0,15}}, legend to name=leshotslegend]
 \addplot[black, mark=*, mark size=1.5pt] coordinates {(256,0.175991) (1024,0.107354) (4096,0.079337) (8192,0.071991) (32768,0.067199) (131072,0.065364)};
 \addlegendentry{model, $\nshots$ pomiarów}
-\addplot[black, dashed, domain=181:185364, samples=2] {0.132313};
+\addplot[kolOdniesienie, dashed, domain=181:185364, samples=2] {0.132313};
 \addlegendentry{obraz średni}
 \addplot[black!45, thin, domain=181:185364, samples=2] {0.064395};
 \addlegendentry{model, wartość dokładna}
-\addplot[black, densely dotted, thick, domain=181:185364, samples=2] {0.081936};
+\addplot[kolOdniesienie, densely dotted, thick, domain=181:185364, samples=2] {0.081936};
 \addlegendentry{obraz jednolity}
 % ---------- A9, symulator poziomu 4, zbiór K10 ----------
 \nextgroupplot[title={A9, poziom 4 (K10)}, ymin=0.072, ymax=0.19, ytick={0.08,0.1,0.15}, yticklabels={{0,08},{0,10},{0,15}}]
-\addplot[black!45, thin, domain=181:185364, samples=2] {0.078697};
+\addplot[kolSymulator!60, thin, domain=181:185364, samples=2] {0.078697};
 \addplot[black, dashed, domain=181:185364, samples=2] {0.132940};
 \addplot[black, densely dotted, thick, domain=181:185364, samples=2] {0.083346};
-\addplot[black, mark=*, mark size=1.5pt] coordinates {(256,0.176297) (1024,0.113524) (4096,0.090848) (8192,0.085258) (32768,0.080415) (131072,0.079308)};
-\addplot[black, only marks, mark=o, mark size=1.9pt] coordinates {(16384,0.081864)};
+\addplot[kolSymulator, mark=*, mark size=1.5pt] coordinates {(256,0.176297) (1024,0.113524) (4096,0.090848) (8192,0.085258) (32768,0.080415) (131072,0.079308)};
+\addplot[kolSymulator, only marks, mark=o, mark size=1.9pt, thick] coordinates {(16384,0.081864)};
 % ---------- A16, zbiór K12 ----------
 \nextgroupplot[title={A16 (K12)}, ymin=0.066, ymax=0.38, ytick={0.08,0.1,0.15,0.2,0.3}, yticklabels={{0,08},{0,10},{0,15},{0,20},{0,30}}]
 \addplot[black!45, thin, domain=181:185364, samples=2] {0.073623};

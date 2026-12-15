@@ -1,0 +1,66 @@
+% !TeX root = ./../../main.tex
+% Rysunek fig:pdu:alg (podrozdział 4.7.6, subsec:pdu:results:alg; PHD-TS-171, k4, 2026-12-14): zastępuje w tekście głównym tabelę tab:pdu:alg,
+%   przeniesioną bez zmian do dodatku app:results:pdu4 (B.5).
+% Iloraz MSE każdej komórki realistycznej w wierszach tabeli tab:pdu:alg (wiersze A1--A5: obwody F(n), wiersze C1--C3: obwody G(n,k))
+%   (A1--A3, C1, C2: MSE po korekcie do MSE bez korekty; A4: MSE przy PDU do MSE przy uproszczonej macierzy odpowiedzi; A5, C3: MSE estymaty przy
+%   tablicy do MSE przy modelu porównawczym, 7 migawek, koszt kalibracji rozłożony na 15 serii); kształt i barwa znacznika: werdykt albo klasa
+%   przenoszenia z tabeli (koło pełne: pomaga, przenosi się albo tablica lepsza; trójkąt pusty: przenosi się częściowo; kwadrat: szkodzi, nie przenosi się
+%   albo tablica gorsza; romb: nierozstrzygnięte).
+% ŹRÓDŁO: eksperymenty/pdu-algorytmy/wyniki/a_wyniki.csv, c_wyniki.csv, a_estymacja.csv, c_estymacja.csv (kolumny iloraz, pdu_do_metody,
+%   mse_c_do_mse_estymatora, werdykt, klasa, werdykt_pdu, werdykt_c); zbiory wierszy jak w eksperymenty/weryfikacja-liczb/rozdzial-4-x10-skrypty/liczby.py
+%   (klucze m:a1 ... m:c3:3). Dane w pliku pdu_k_alg.dat wygenerowane skryptem eksperymenty/_build/PHD-TS-171/k4/rysunki_k4.py
+%   (sprawdza liczności, granice zakresów i zliczenia wobec tabeli tab:pdu:alg; wydruk k4/rysunki_k4_wynik.txt). Nie poprawiać liczb ręcznie.
+% Barwy (paleta z config/my-settings.tex): kolKorzystny, kolNiekorzystny, kolNierozstrzygniety; linia 1 czarna (kolOdniesienie).
+\begin{tikzpicture}[
+  pkor/.style={only marks, mark=*, mark size=1.15pt, mark options={draw=kolKorzystny, draw opacity=0.85, line width=0.25pt, fill=kolKorzystny, fill opacity=0.35}},
+  pczesc/.style={only marks, mark=triangle, mark size=1.5pt, mark options={draw=kolKorzystny, line width=0.4pt}},
+  pniekor/.style={only marks, mark=square*, mark size=1.15pt, mark options={draw=kolNiekorzystny, draw opacity=0.9, line width=0.25pt, fill=kolNiekorzystny, fill opacity=0.45}},
+  pnier/.style={only marks, mark=diamond*, mark size=1.7pt, mark options={draw=black!70, line width=0.25pt, fill=kolNierozstrzygniety}},
+]
+\begin{axis}[
+  name=pa,
+  scale only axis, width=10.0cm, height=3.35cm,
+  xmode=log, xmin=3e-5, xmax=6e4,
+  ymin=0.45, ymax=12.55,
+  xtick={1e-4,1e-3,1e-2,1e-1,1,1e1,1e2},
+  xticklabels={$0{,}0001$, $0{,}001$, $0{,}01$, $0{,}1$, $1$, $10$, $100$},
+  ytick={1,...,12},
+  yticklabels={
+    {\makebox[5mm][l]{}$n=3$ (7)},
+    {\makebox[5mm][l]{C3}estymacja amplitudy, $n=2$ (7)},
+    {\makebox[5mm][l]{}algorytm Grovera, $M>1$ (96)},
+    {\makebox[5mm][l]{C2}inna głębokość (192)},
+    {\makebox[5mm][l]{C1}własna tablica, $k\ge1$ (192)},
+    {\makebox[5mm][l]{A5}estymacja fazy, $n=5$ (7)},
+    {\makebox[5mm][l]{}$n=3$, $4$, $5$ (36)},
+    {\makebox[5mm][l]{A4}macierz odpowiedzi, $n=2$ (12)},
+    {\makebox[5mm][l]{A3}stały budżet kalibracji (60)},
+    {\makebox[5mm][l]{}inna budowa (120)},
+    {\makebox[5mm][l]{A2}ta sama budowa (60)},
+    {\makebox[5mm][l]{A1}własna tablica (60)}},
+  xticklabel style={font=\footnotesize},
+  yticklabel style={font=\scriptsize, text width=4.8cm, align=left, inner xsep=1pt},
+  ytick style={draw=none},
+  xmajorgrids, grid style={black!12},
+  label style={font=\footnotesize},
+  xlabel={iloraz MSE},
+  xlabel style={font=\footnotesize, at={(rel axis cs:1,0)}, anchor=north east, yshift=-1.5pt, inner xsep=0pt},
+  clip=false,
+  filter discard warning=false,
+  legend style={font=\scriptsize, draw=black!40, fill=white, inner sep=1.5pt, row sep=-1.5pt, at={(0.995,0.985)}, anchor=north east},
+  legend cell align=left,
+]
+\foreach \g in {2.5,4.5,6.5,8.5,9.5,11.5} {\edef\tmp{\noexpand\draw[black!30] (axis cs:3e-5,\g) -- (axis cs:6e4,\g);}\tmp}
+\draw[black!70] (axis cs:3e-5,5.5) -- (axis cs:6e4,5.5);
+\addplot[dashed, kolOdniesienie, forget plot] coordinates {(1,0.45) (1,12.55)};
+\addplot[pkor, forget plot] table[x=q_kor, y expr=13-\thisrow{x}] {figures/chp_pdu/pdu_k_alg.dat};
+\addplot[pczesc, forget plot] table[x=q_czesc, y expr=13-\thisrow{x}] {figures/chp_pdu/pdu_k_alg.dat};
+\addplot[pniekor, forget plot] table[x=q_niekor, y expr=13-\thisrow{x}] {figures/chp_pdu/pdu_k_alg.dat};
+\addplot[pnier, forget plot] table[x=q_nier, y expr=13-\thisrow{x}] {figures/chp_pdu/pdu_k_alg.dat};
+\addlegendimage{pkor}\addlegendentry{pomaga, przenosi się, lepsza}
+\addlegendimage{pczesc}\addlegendentry{przenosi się częściowo}
+\addlegendimage{pniekor}\addlegendentry{szkodzi albo gorsza}
+\addlegendimage{pnier}\addlegendentry{nierozstrzygnięte}
+\addlegendimage{dashed, kolOdniesienie}\addlegendentry{iloraz $1$}
+\end{axis}
+\end{tikzpicture}

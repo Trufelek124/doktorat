@@ -1,0 +1,69 @@
+% !TeX root = ./../../main.tex
+% Korekty wyniku w przebiegu H2 z kalibracją przeniesioną z H1 i z tego samego dnia (podrozdział 7.4.4, rys. fig:le:transfer).
+% Wykres własny (PHD-TS-171, agent k7, 2026-12-14), w pgfplots, z zapisanych pomiarów z ibm_fez (bez nowych przebiegów).
+% Dane: figures/chp_learned_encoding/le_k_kalibracja.dat ze skryptu eksperymenty/_build/PHD-TS-171/k7/dane_rysunkow.py, który kopiuje
+%   z eksperymenty/pdu-ibm-fez/autoenkoder/wyniki/h2_podsumowanie.csv kolumny mae_obraz_roznica, mae_obraz_ci95_lo i mae_obraz_ci95_hi
+%   (różnica MAE obrazu po korekcie i bez korekty, 95-procentowy przedział ufności, bootstrap po 10 obrazach) i sprawdza liczby z 7.4.4:
+%   zbiory 'H2 zadanie bazowe' (panel a) i 'H2 drugi pomiar' (panel b); kalibracja [kal. H1] (znacznik pusty) i [kal. H2, ten sam dzien] (pełny);
+%   odwrócenie krzywej błędu = PDU-V/glob, odwrócenie depolaryzacji = depol/glob, korekta addytywna = PDU-S/glob z H1 i PDU-S/lancuch
+%   z tego samego dnia (jak w tekście 7.4.4; z H1 da się przenieść tylko kalibrację wspólną dla łańcuchów).
+% Wiersze pliku (indeks \coordindex): 4*(3-y) + 2*(panel-1) + (src-1); y: 3 krzywa, 2 depolaryzacja, 1 addytywna.
+% Barwy wariantów jak na rys. fig:le:chains (plotorange, plotmagenta, plotblue; przypisanie w eksperymenty/_build/PHD-TS-171/k7/zmiany.md);
+%   źródło kalibracji odróżnia wypełnienie znacznika, a wariant także kształt (koło, trójkąt, kwadrat), więc rysunek jest czytelny w skali szarości.
+% Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
+\begin{tikzpicture}
+\pgfplotsset{
+  lekbar/.style={error bars/x dir=both, error bars/x explicit, error bars/error mark options={mark size=1.4pt}},
+  lekV/.style={only marks, mark=*, mark size=1.8pt, plotorange, lekbar, mark options={draw=plotorange!55!black}},
+  lekD/.style={only marks, mark=triangle*, mark size=2.3pt, plotmagenta, lekbar},
+  lekS/.style={only marks, mark=square*, mark size=1.6pt, plotblue, lekbar},
+  lekH1/.style={mark options={fill=white, solid}},
+}
+\def\lekpt#1#2#3{% #1 indeks wiersza, #2 styl wariantu, #3 przesunięcie pionowe (H1 nad, tego dnia pod)
+  \addplot[#2, restrict expr to domain={\coordindex}{#1:#1}]
+    table[x=roznica, y expr=\thisrow{y}+#3, x error minus=el, x error plus=eh] {figures/chp_learned_encoding/le_k_kalibracja.dat};}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=4mm, yticklabels at=edge left},
+  width=0.37\textwidth,
+  height=3.3cm,
+  xmin=-0.012, xmax=0.072,
+  ymin=0.45, ymax=3.55,
+  xtick={0,0.02,0.04,0.06},
+  xticklabels={0,{0,02},{0,04},{0,06}},
+  scaled x ticks=false,
+  ytick={1,2,3},
+  yticklabels={{korekta addytywna},{odwrócenie depolaryzacji},{odwrócenie krzywej błędu}},
+  xlabel={zmiana MAE po korekcie},
+  xlabel shift=-1mm,
+  xmajorgrids,
+  grid style={black!12},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize, yshift=-1.5mm},
+  legend style={font=\scriptsize, legend columns=2, draw=none, legend cell align=left, /tikz/every even column/.append style={column sep=3mm}},
+]
+% ---------- (a) zadanie początkowe ----------
+\nextgroupplot[title={(a) zadanie początkowe}, legend to name=leklegenda]
+\draw[kolOdniesienie, thin] (axis cs:0,0.45) -- (axis cs:0,3.55);
+\addlegendimage{only marks, mark=o, mark size=1.8pt, black}
+\addlegendentry{kalibracja z przebiegu H1 (72 dni wcześniej)}
+\addlegendimage{only marks, mark=*, mark size=1.8pt, black}
+\addlegendentry{kalibracja z tego samego dnia}
+\lekpt{0}{lekV, lekH1}{0.14}
+\lekpt{1}{lekV}{-0.14}
+\lekpt{4}{lekD, lekH1}{0.14}
+\lekpt{5}{lekD}{-0.14}
+\lekpt{8}{lekS, lekH1}{0.14}
+\lekpt{9}{lekS}{-0.14}
+% ---------- (b) powtórny pomiar po 14 minutach ----------
+\nextgroupplot[title={(b) powtórny pomiar}]
+\draw[kolOdniesienie, thin] (axis cs:0,0.45) -- (axis cs:0,3.55);
+\lekpt{2}{lekV, lekH1}{0.14}
+\lekpt{3}{lekV}{-0.14}
+\lekpt{6}{lekD, lekH1}{0.14}
+\lekpt{7}{lekD}{-0.14}
+\lekpt{10}{lekS, lekH1}{0.14}
+\lekpt{11}{lekS}{-0.14}
+\end{groupplot}
+\node[anchor=north] at ($(group c1r1.outer south)!0.5!(group c2r1.outer south)+(0,0.05cm)$) {\pgfplotslegendfromname{leklegenda}};
+\end{tikzpicture}

@@ -10,14 +10,17 @@
 %   korekta addytywna = PDU-S/lancuch, kontrola bez pomiaru = prior/glob (jak w tekście: F 0,935, MAE 0,183).
 % Szare pasy: łańcuchy 5 i 8, najsłabsze (wierność bez korekty 0,776 i 0,656; PROTOKOL.md, punkt 8).
 % Punkty odróżnia kształt i wypełnienie znacznika, a nie barwa (druk czarno-biały).
+% PHD-TS-171 (2026-12-14, k7): barwy wariantów korekty jednakowe w całym rozdziale 7 (eksperymenty/_build/PHD-TS-171/k7/zmiany.md):
+%   odwrócenie krzywej błędu plotorange, odwrócenie depolaryzacji plotmagenta, korekta addytywna plotblue, kontrola bez pomiaru plotbrown;
+%   przedziały ufności w barwie znacznika; kształty i wypełnienia bez zmian, szare pasy i linia zera bez barwy.
 % Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
 \begin{tikzpicture}
 \pgfplotsset{
-  lecV/.style={only marks, mark=*, mark size=1.5pt, black},
-  lecD/.style={only marks, mark=triangle, mark size=2.0pt, black, mark options={fill=white}},
-  lecS/.style={only marks, mark=square*, mark size=1.4pt, black!55},
-  lecP/.style={only marks, mark=diamond, mark size=2.1pt, black, mark options={fill=white}},
-  lecerr/.style={error bars/y dir=both, error bars/y explicit, error bars/error bar style={black, thin}, error bars/error mark options={black, mark size=1.2pt, rotate=90}},
+  lecV/.style={only marks, mark=*, mark size=1.5pt, plotorange, mark options={draw=plotorange!55!black, fill=plotorange}},
+  lecD/.style={only marks, mark=triangle, mark size=2.0pt, plotmagenta, thick, mark options={fill=white}},
+  lecS/.style={only marks, mark=square*, mark size=1.4pt, plotblue},
+  lecP/.style={only marks, mark=diamond, mark size=2.1pt, plotbrown, thick, mark options={fill=white}},
+  lecerr/.style={error bars/y dir=both, error bars/y explicit, error bars/error bar style={thin}, error bars/error mark options={mark size=1.2pt, rotate=90}},
 }
 \begin{groupplot}[
   group style={group size=2 by 1, horizontal sep=1.05cm},

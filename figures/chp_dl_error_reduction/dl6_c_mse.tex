@@ -9,18 +9,21 @@
 % Linie pionowe: metrics.csv, wariant r_sr (8x8 0,07385; 16x16 0,04768) i k_stale (8x8 0,1417; 16x16 0,07354), stałe
 %   we wszystkich komórkach danego rozmiaru (kontrola w skrypcie, także zgodności tych liczb z tym plikiem).
 % Wiersze: 1--5 przy 8192 pomiarach, 6--10 przy 100 000 pomiarów, poziomy szumu w kolejności dodatku app:results:dl.
+% Barwy (PHD-TS-171, k6, 2026-12-14; role z config/my-settings.tex): PDU kolPDU, L-PDU kolRegresja, N-PDU kolSiec, N-RAW
+%   kolSiecBezPDU, B-P (korekta ważona) kolKorektaWazona, linie R-SR i K-STAŁE kolOdniesienie (kropkowana
+%   i przerywana; dawniej K-STAŁE szara); kształty znaczników bez zmian (kwadrat i koło pełne, trójkąt, romb i koło puste).
 % Wymaga: pgfplots z biblioteką groupplots (wczytane w config/my-settings.tex).
 \begin{tikzpicture}
 \pgfplotsset{
   dlcmse/.style={only marks, mark size=1.3pt, error bars/x dir=both, error bars/x explicit,
-    error bars/error bar style={black, thin}, error bars/error mark options={black, mark size=1pt, rotate=90}},
-  dlcpdu/.style={dlcmse, mark=square*, mark options={draw=black, fill=black!40}},
-  dlclpdu/.style={dlcmse, mark=triangle, mark options={draw=black, fill=white}, mark size=1.55pt},
-  dlcbp/.style={dlcmse, mark=diamond, mark options={draw=black, fill=white}, mark size=1.55pt},
-  dlcnraw/.style={dlcmse, mark=o, mark options={draw=black, fill=white}},
-  dlcnpdu/.style={dlcmse, mark=*, mark options={draw=black, fill=black}},
-  dlcrsr/.style={black, densely dotted, thick},
-  dlckst/.style={black!55, dashed},
+    error bars/error bar style={thin}, error bars/error mark options={mark size=1pt, rotate=90}},
+  dlcpdu/.style={dlcmse, color=kolPDU, mark=square*, mark options={fill=kolPDU}},
+  dlclpdu/.style={dlcmse, color=kolRegresja, mark=triangle, mark options={fill=white, line width=0.45pt}, mark size=1.55pt},
+  dlcbp/.style={dlcmse, color=kolKorektaWazona, mark=diamond, mark options={fill=white, line width=0.45pt}, mark size=1.55pt},
+  dlcnraw/.style={dlcmse, color=kolSiecBezPDU, mark=o, mark options={fill=white, line width=0.55pt}},
+  dlcnpdu/.style={dlcmse, color=kolSiec, mark=*, mark options={fill=kolSiec}},
+  dlcrsr/.style={kolOdniesienie, densely dotted, thick},
+  dlckst/.style={kolOdniesienie, dashed},
 }
 \begin{groupplot}[
   group style={group size=2 by 1, horizontal sep=4mm, y descriptions at=edge left},
