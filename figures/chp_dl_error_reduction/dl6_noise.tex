@@ -14,7 +14,7 @@
 \begin{groupplot}[
   group style={group size=2 by 1, horizontal sep=1.6cm},
   width=0.5\textwidth,
-  height=3.7cm,
+  height=3.35cm,
   ymode=log,
   ymin=3e-4, ymax=1,
   xmin=-0.3, xmax=4.3,
@@ -30,7 +30,7 @@
 ]
 % ---------- (a) 8x8 ----------
 \nextgroupplot[ylabel={MSE}, legend columns=5, legend style={at={(1.08,1.04)}, anchor=south, /tikz/every even column/.append style={column sep=2mm}}]
-\node[font=\footnotesize, anchor=north west] at (rel axis cs:0.01,0.99) {(a) $8\times8$};
+\node[font=\footnotesize, anchor=south east] at (rel axis cs:0.99,0.01) {(a) $8\times8$};
 \addplot[kolPDU!60, dashed, mark=square, mark size=1.8pt, mark options={solid, fill=white}] coordinates {(0,0.01222) (1,0.03098) (2,0.05546) (3,0.1358) (4,0.3050)};
 \addlegendentry{PDU, $8192$}
 \addplot[kolPDU, mark=square*, mark size=1.8pt] coordinates {(0,0.0006724) (1,0.007211) (2,0.01450) (3,0.03979) (4,0.1838)};
@@ -43,7 +43,7 @@
 \addlegendentry{R-SR}
 % ---------- (b) 16x16 ----------
 \nextgroupplot
-\node[font=\footnotesize, anchor=north west] at (rel axis cs:0.01,0.99) {(b) $16\times16$};
+\node[font=\footnotesize, anchor=south east] at (rel axis cs:0.99,0.01) {(b) $16\times16$};
 \addplot[kolPDU!60, dashed, mark=square, mark size=1.8pt, mark options={solid, fill=white}] coordinates {(0,0.03077) (1,0.1502) (2,0.2644) (3,0.3793) (4,0.3876)};
 \addplot[kolPDU, mark=square*, mark size=1.8pt] coordinates {(0,0.002704) (1,0.03673) (2,0.09393) (3,0.3286) (4,0.4004)};
 \addplot[kolSiec!60, dashed, mark=o, mark size=2pt, mark options={solid, fill=white}] coordinates {(0,0.007812) (1,0.02553) (2,0.04570) (3,0.05098) (4,0.05105)};

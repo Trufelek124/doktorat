@@ -2,6 +2,7 @@
 
 \section{Kwantowe reprezentacje obrazów}\label{sec:tb:qimg}
 \agentinfo{
+PHD-TS-178 (2026-12-18): zwięźlejsze brzmienia do progu strony; wykaz w eksperymenty/_build/PHD-TS-178/a/zmiany.md.
 Stan (PHD-TS-95, 2026-11-27): podrozdział poprawiony po recenzji \agentref{eksperymenty/recenzje/rozdzial-2-sekcje-2.5-2.6.md} i skrócony (liczba pomiarów NEQR, błąd próbkowania FRQI i jego porównanie z LPIQE, rysunek obwodu LPIQE, zdanie o miarach używanych w rozdziałach; reprezentacje FRQI i NEQR bez własnego nagłówka); dopisano współczynniki korelacji rangowej; lista zmian w \agentref{eksperymenty/recenzje/rozdzial-2-skracanie.md}.
 Ustalenie autora (2026-11-26): podrozdział krótki, ograniczony do tego, czego potrzebują rozdziały 5 i 7; bez przeglądu rodziny reprezentacji i bez tabeli zbiorczej.
 Notacja LPIQE uporządkowana względem artykułów KES i CoDIT (stan znormalizowany, unitarny operator rekonstrukcji, permutacja jako bramka X na kubicie pomocniczym) i zgodna z implementacją \agentref{eksperymenty/lpiqe-pdu-pix2pix/lpiqe_pdu/lpiqe.py}, w której domyślny jest pierwszy wariant wzoru odczytu.
@@ -96,7 +97,7 @@ MAE jest mniej wrażliwy na pojedyncze duże błędy, a PSNR wyraża MSE w skali
 
 Współczynnik korelacji Pearsona $r$ między $p_j$ i $\tilde{p}_j$ (nieokreślony, gdy jeden z obrazów jest stały) mierzy liniowy związek rekonstrukcji z oryginałem niezależnie od przesunięcia i skali intensywności, więc wysoka korelacja przy dużym MSE wskazuje na błąd systematyczny o charakterze afinicznym: rekonstrukcja jest wtedy w przybliżeniu oryginałem pomnożonym przez stałą i przesuniętym o stałą.
 Współczynniki korelacji rangowej mierzą zależność monotoniczną, w której większej wartości jednej wielkości odpowiada zawsze większa (albo zawsze mniejsza) wartość drugiej, i nie zmieniają się przy rosnących przekształceniach nieliniowych: $r_{\mathrm{S}}$ Spearmana jest współczynnikiem Pearsona rang obu ciągów, a $\tau$ Kendalla różnicą udziałów par obserwacji uporządkowanych zgodnie i niezgodnie~\cite{bib:statistics_wilc}.
-P-wartości tych współczynników dotyczą hipotezy o braku korelacji i zakładają niezależność obserwacji; sąsiednie piksele są skorelowane, więc p-wartości liczone na pikselach są orientacyjne.
+P-wartości tych współczynników (dla hipotezy o braku korelacji) zakładają niezależność obserwacji, więc przy skorelowanych sąsiednich pikselach są orientacyjne.
 
 Miara SSIM (ang.\ \emph{structural similarity index measure})~\cite{wang_image_2004} porównuje lokalne średnie, wariancje i kowariancję intensywności w odpowiadających sobie oknach $x$ i $y$ obu obrazów:
 \begin{equation}\label{eq:tb:qimg:ssim}

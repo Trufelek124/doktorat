@@ -2,6 +2,7 @@
 
 \section{Uczenie maszynowe}\label{sec:tb:ml}
 \agentinfo{
+PHD-TS-178 (2026-12-18): zwięźlejsze brzmienia do progu strony; wykaz w eksperymenty/_build/PHD-TS-178/a/zmiany.md.
 Stan (PHD-TS-95, 2026-11-27): podrozdział skrócony i poprawiony po recenzji \agentref{eksperymenty/recenzje/rozdzial-2-sekcje-2.5-2.6.md}; usunięto rysunek modelu pix2pix, miary klasyfikacji poza dokładnością, własności gry GAN, jądro kwantowe, wzór reguły przesunięcia parametru i przegląd sieci ekwiwariantnych; dopisano akapit o porównaniach sparowanych i wnioskowaniu statystycznym (etykieta par:tb:ml:stats) oraz gradient z modelu zastępczego; lista zmian w \agentref{eksperymenty/recenzje/rozdzial-2-skracanie.md}.
 Zakres: wyłącznie pojęcia używane w rozdziałach 4 i 6--8 oraz w sekcjach 3.5 i 3.7; podrozdział 2.6.5 łączy dawne podrozdziały 2.1.6 i 2.6.5 (etykiety subsec:tb:lie, subsec:tb:ml:lie, eq:tb:ml:lie; wzór o dawnej etykiecie eq:tb01:generator jest od PHD-TS-150 wpisany w zdanie) i służy tylko akapitom par:lr:noise:generators i par:lr:cls:lie (zdanie o kwantowych sieciach ekwiwariantnych w sekcji 3.7 usunięto w PHD-TS-173).
 Architektury, hiperparametry i liczby z eksperymentów opisują rozdziały 6--8; tutaj tylko definicje.
@@ -30,9 +31,9 @@ Model $f_{\mathbf{w}}$ o parametrach (wagach) $\mathbf{w}$ wyznacza predykcję $
 Dla wartości ciągłych stratą $\ell$ jest średni błąd bezwzględny (MAE), zwany wtedy stratą L1 i oznaczany $\ell_{\mathrm{L1}}$, albo błąd średniokwadratowy (wzór~\eqref{eq:tb:qimg:errors}).
 Dla klasyfikatora zwracającego rozkład prawdopodobieństwa klas $\hat{\mathbf{y}}$ stratą jest entropia krzyżowa $-\sum_{k}y_k\ln\hat{y}_k$, gdzie $\mathbf{y}$ jest etykietą w kodzie jeden z~$K$.
 
-Dane dzieli się na rozłączne zbiory: uczący $\trainset$, walidacyjny $\valset$, na którym dobiera się hiperparametry (ustawienia nieuczone, np. liczbę warstw) i wybiera punkt kontrolny modelu (zapisany stan wag), oraz testowy $\testset$, używany jednokrotnie do oceny końcowej, ponieważ wybór najlepszego z wielu wariantów na podstawie wyniku na danym zbiorze zawyża ten wynik.
-\Gls{overfitting} zachodzi, gdy model dopasowuje się do szczegółów i szumu zbioru uczącego: strata na $\trainset$ maleje, a na $\valset$ rośnie; ryzyko to jest tym większe, im większa jest pojemność modelu względem liczby próbek~\cite{goodfellow2016deep}.
-Od przeuczenia trzeba odróżnić \glsdisp{data-leakage}{przeciek danych} (ang.~\emph{data leakage}): wpływ informacji ze zbioru ocenianego na uczenie lub wybór modelu, który zawyża ocenę niezależnie od rzeczywistej zdolności uogólniania~\cite{kapoor_leakage_2023}.
+Dane dzieli się na rozłączne zbiory: uczący $\trainset$, walidacyjny $\valset$, na którym dobiera się hiperparametry (ustawienia nieuczone, np. liczbę warstw) i wybiera punkt kontrolny modelu (zapisany stan wag), oraz testowy $\testset$, używany raz do oceny końcowej, ponieważ wybór najlepszego z wielu wariantów na podstawie wyniku na danym zbiorze zawyża ten wynik.
+\Gls{overfitting} zachodzi, gdy model dopasowuje się do szczegółów i szumu zbioru uczącego: strata na $\trainset$ maleje, a na $\valset$ rośnie; ryzyko rośnie z pojemnością modelu względem liczby próbek~\cite{goodfellow2016deep}.
+Od przeuczenia odróżnia się \glsdisp{data-leakage}{przeciek danych} (ang.~\emph{data leakage}): wpływ informacji ze zbioru ocenianego na uczenie lub wybór modelu, zawyżający ocenę niezależnie od faktycznej zdolności uogólniania~\cite{kapoor_leakage_2023}.
 W rozdziałach~\ref{chapter:learned_encoding} i~\ref{chapter:classification} ważne są trzy jego formy: te same lub niemal te same próbki w zbiorze uczącym i ocenianym, parametry przetwarzania wstępnego wyznaczone przed podziałem danych oraz dobór hiperparametrów lub punktu kontrolnego na zbiorze, na którym podaje się wynik.
 
 Klasyfikator ocenia się dokładnością (odsetkiem poprawnie sklasyfikowanych próbek) i porównuje z losowym zgadywaniem, które przy $K$ równolicznych klasach daje $1/K$.
@@ -43,7 +44,7 @@ Przedział ufności średniej różnicy to przedział wyznaczany z danych proced
 Wyznacza się go z rozkładu t-Studenta o liczbie stopni swobody o jeden mniejszej od liczby par (test t-Studenta dla par sprawdza wtedy hipotezę o zerowej średniej różnicy i zakłada normalny rozkład różnic) albo metodą bootstrap~\cite{efron_bootstrap_1979}, czyli z rozkładu średnich obliczonych na próbach losowanych ze zwracaniem spośród zaobserwowanych różnic.
 Testy nieparametryczne nie zakładają rozkładu normalnego~\cite{bib:statistics_wilc}: dokładny test znaków korzysta tylko ze znaków różnic (przy braku różnicy między metodami liczba różnic dodatnich ma rozkład dwumianowy z prawdopodobieństwem $1/2$), test Wilcoxona także z rang modułów różnic, test permutacyjny wyznacza rozkład statystyki przez losowe zamiany metod w parach, a test McNemara~\cite{mcnemar_note_1947} porównuje dwa klasyfikatory na podstawie liczby próbek, które poprawnie rozpoznał tylko jeden z nich.
 W rodzinie $k$ testów rośnie szansa, że któryś da wynik istotny przypadkiem; poprawka Holma~\cite{holm_simple_1979} ogranicza prawdopodobieństwo choćby jednego fałszywego odrzucenia w rodzinie do poziomu istotności $\alpha$: p-wartości uporządkowane rosnąco porównuje się kolejno z coraz łagodniejszymi progami $\alpha/k$, $\alpha/(k-1)$, \dots, $\alpha$ i odrzuca hipotezy aż do pierwszej p-wartości powyżej progu, a tę i wszystkie następne pozostawia nieodrzucone.
-Przedział ufności współczynnika korelacji $r$ z $N$ obserwacji wyznacza się przekształceniem Fishera ($\operatorname{artanh}r$ ma w przybliżeniu rozkład normalny o odchyleniu standardowym $1/\sqrt{N-3}$), a współczynnik determinacji $R^2$ jest udziałem wariancji danych wyjaśnionym przez dopasowany model.
+Przekształcenie Fishera daje przedział ufności współczynnika korelacji $r$ z $N$ obserwacji ($\operatorname{artanh}r$ ma w przybliżeniu rozkład normalny o odchyleniu standardowym $1/\sqrt{N-3}$), a współczynnik determinacji $R^2$ to udział wariancji danych wyjaśniony przez model.
 
 \subsection{Sieci neuronowe i sieci konwolucyjne}\label{subsec:tb:ml:cnn}
 
@@ -85,7 +86,7 @@ Klasyfikator odczytuje klasę z faz lokalnych kubitów, a obwód z przykładu~\r
 \centering
 \input{figures/chp_theoretical_background/tb06_hybrid.tex}
 \caption[Hybrydowy model kwantowo-klasyczny z obwodem o stałej strukturze]{Hybrydowy model kwantowo-klasyczny z obwodem o stałej strukturze; blok $\channel$ oznacza szum (model szumu w symulatorze albo szum urządzenia).
-Opracowanie własne.}
+Opracowanie własne. \rysunekAI}
 \label{fig:tb:ml:hybrid}
 \end{figure}
 

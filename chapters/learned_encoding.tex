@@ -43,6 +43,7 @@ Ustalenia nazewnicze z sekcji 7.1--7.3, obowiązujące w wynikach:
 (11) W wynikach parametr depolaryzacji modelu warstwowego podaje się jako qdep na blok i kubit (parametryzacja PennyLane, ta sama w treningu, w dopasowaniach H1 i w bliźniaku H2); wartości zmierzone: 0,0202 (H1, sama depolaryzacja), 0,0181 (H1, dopasowanie łączne), 0,015 (H2, bliźniak) wobec 0,0030 w poziomie 4.
 (12) Warianty korekty (definicje od PHD-TS-126 w akapicie par:le:corrections sekcji 7.3; wzory w tekście, bez numerów) nazywają się korekta addytywna, odwrócenie krzywej błędu, odwrócenie depolaryzacji, kontrola bez pomiaru, kontrole z tasowaniem i korekta uczona (odpowiedniki w plikach wynikowych podaje konspekt podrozdziału 7.4.4); wynik skorygowany oznacza się daszkiem nad symbolem rozkładu, jak wynik skorygowany w rozdziale 4; błąd względem rekonstrukcji bezszumowej to błąd wniesiony przez szum i próbkowanie, w odróżnieniu od błędu względem obrazu wejściowego.
 PHD-TS-150 (2026-12-09): skrócono notkę otwierającą (bez liczb 18--47 procent i 78 procent oraz liczb korekty uczonej, które stoją w 7.4 i 7.5), podsumowanie 7.6 i podrozdział 7.4.3, a wierność znormalizowaną, obciążenie estymatora wierności, wierność H1 według łańcuchów i pomiar kontrolny przesłuchu podaje tylko dodatek app:results:le; wykaz w eksperymenty/_build/PHD-TS-150/e/zmiany.md.
+PHD-TS-178 (2026-12-18): zwięźlejsze brzmienia do progu strony; wykaz w eksperymenty/_build/PHD-TS-178/c/zmiany.md.
 }
 
 Architektura autoenkodera, kod jego uczenia i oba przebiegi na procesorze ibm\_fez pochodzą z badań prowadzonych przez autora rozprawy wspólnie ze współautorami nieopublikowanego manuskryptu roboczego.
@@ -101,13 +102,13 @@ Model jest autoenkoderem hybrydowym opisanym w podrozdziale~\ref{subsec:tb:ml:qm
 \begin{figure}[tb]
 \centering
 \input{figures/chp_learned_encoding/le_architecture.tex}
-\caption[Hybrydowy autoenkoder z kodowaniem opartym na sieci neuronowej]{Hybrydowy autoenkoder z kodowaniem opartym na sieci neuronowej. Uczone są wagi tej sieci i konwolucji końcowej, a obwód ma stałą strukturę. Opracowanie własne.}
+\caption[Hybrydowy autoenkoder z kodowaniem opartym na sieci neuronowej]{Hybrydowy autoenkoder z kodowaniem opartym na sieci neuronowej. Uczone są wagi tej sieci i konwolucji końcowej, a obwód ma stałą strukturę. Opracowanie własne. \rysunekAI}
 \label{fig:le:architecture}
 \end{figure}
 
 Wejściem jest obraz RGB o boku $W$ pikseli, czyli $N=3W^2$ intensywności $p_j\in[0,1]$.
-Część kodująca sieci $\Theta_{\mathbf{w}}$ składa się z opcjonalnych warstw konwolucyjnych o jądrze $4\times4$ i z perceptronu wielowarstwowego z funkcją ReLU, zakończonego warstwą nazywaną dalej wąskim gardłem.
-Część wyznaczająca kąty ma te same szerokości warstw w odwrotnej kolejności i $4nL$ wyjść, normalizowanych w obrębie warstwy~\cite{ba_layer_2016}, przekształcanych funkcją $\tanh$ i mnożonych przez $\pi$.
+Część kodująca sieci $\Theta_{\mathbf{w}}$ składa się z opcjonalnych warstw konwolucyjnych i perceptronu wielowarstwowego, zakończonego warstwą zwaną dalej wąskim gardłem.
+Część wyznaczająca kąty ma te same szerokości warstw w odwrotnej kolejności i $4nL$ wyjść, normalizowanych w obrębie warstwy~\cite{ba_layer_2016}, przekształcanych przez $\tanh$ i mnożonych przez $\pi$.
 
 Rejestr ma $n+1$ kubitów ułożonych w łańcuch i ponumerowanych $w=0,\dots,n$, gdzie $n$ jest najmniejszą liczbą spełniającą $2^n\ge N$, a kubit $0$ jest kubitem pomocniczym, oznaczanym $a$.
 Między dwiema warstwami bramek Hadamarda działa $L$ bloków, z których każdy przechodzi wzdłuż łańcucha (rys.~\ref{fig:le:circuit}):
@@ -126,7 +127,7 @@ Obwód ma $4nL$ kątów i $nL$ bramek $\mathrm{CP}$, z których każda wymaga dw
 \begin{figure}[tb]
 \centering
 \input{figures/chp_learned_encoding/le_circuit.tex}
-\caption[Obwód kodowania opartego na sieci neuronowej z jednym blokiem ansatzu]{Obwód kodowania opartego na sieci neuronowej dla $n+1$ kubitów ($n=8$ dla obrazów $8\times8$ i~$9\times9$, $n=10$ dla $16\times16$). Blok $U_\ell$ ($4n$ kątów) powtarza się $L$ razy z innymi kątami; połączone kropki oznaczają bramkę $\mathrm{CP}$, a indeks $a$ kubit pomocniczy. Opracowanie własne.}
+\caption[Obwód kodowania opartego na sieci neuronowej z jednym blokiem ansatzu]{Obwód kodowania opartego na sieci neuronowej dla $n+1$ kubitów ($n=8$ dla obrazów $8\times8$ i~$9\times9$, $n=10$ dla $16\times16$). Blok $U_\ell$ ($4n$ kątów) powtarza się $L$ razy z innymi kątami; połączone kropki oznaczają bramkę $\mathrm{CP}$, a indeks $a$ kubit pomocniczy. Opracowanie własne. \rysunekAI}
 \label{fig:le:circuit}
 \end{figure}
 
@@ -265,9 +266,9 @@ Na symulatorze model zmniejsza MAE względem obrazu średniego o $51\%$ (A8), $4
 % ŹRÓDŁO: article/data/eval_results.json, c8 / c16_best / c16_kitti2000: model.mae i mean_baseline.mae; article/data/hw_results.json, run2_finetune.methods.sim_level4 i mean_train_image (mae, mae_per_image) (zestaw: wiersze 009, 030, 051, 104).
 Obraz średni jest jednak słabym punktem odniesienia: na kaflach lotniczych obraz jednolity jest od niego lepszy o $29$--$38\%$.
 % ŹRÓDŁO: (mean_baseline.mae - own_colour.mae)/mean_baseline.mae: A8 0,381, A16 0,290 (eval_results.json, hw_results.json, own_colour_baseline), A9 0,373 (run2_finetune.methods.mean_train_image i flat_own_colour); dla A16K obraz jednolity jest gorszy od obrazu średniego (0,2039 wobec 0,1861); s/liczby_s3.py, punkt 1.
-Od obrazu jednolitego A8 i A16 są lepsze o $0{,}0175$ i $0{,}0159$, czyli o około jedną piątą jego błędu (na 15 z 16 i 12 z 12 obrazów), a A16K na 1497 z 1500 obrazów KITTI, z przedziałami ufności różnic wykluczającymi zero.
+Od obrazu jednolitego A8 i A16 są lepsze o $0{,}0175$ i $0{,}0159$, czyli o około jedną piątą jego błędu (na 15 z 16 i 12 z 12 obrazów), a A16K na 1497 z 1500 obrazów KITTI.
 % ŹRÓDŁO: article/data/hw_results.json, own_colour_baseline.c8, .c16_best i .c16_kitti2000: own_colour.mae, model_vs_own_colour (mean_diff, ci95, n_better) (zestaw: wiersze 010-012, 031-033 i tabela 7.4.1 w rozdzial-7.md); pełne wartości: tabela tab:le:sim w dodatku.
-Te konfiguracje przenoszą więc informację ponad średnią barwę obrazu, choć w A16 SSIM obrazu jednolitego ($0{,}400$) nie jest niższy niż SSIM modelu ($0{,}394$).
+Przenoszą więc informację ponad średnią barwę obrazu, choć w A16 SSIM obrazu jednolitego ($0{,}400$) nie jest niższy niż SSIM modelu ($0{,}394$).
 % ŹRÓDŁO: article/data/hw_results.json, own_colour_baseline.c16_best.own_colour.ssim; article/data/eval_results.json, c16_best.model.ssim (zestaw: wiersze 028, 033).
 Wyniki dotyczą rozkładu dokładnego, a dla A8 i A16 zbiorów oceny z dwóch zdjęć, nakładających się z kaflami uczącymi.
 
@@ -279,9 +280,9 @@ W przebiegu H1 średnia wierność Hellingera 228 zmierzonych rozkładów (wzór
 
 Korekta uczona zmniejsza na symulatorze, przy depolaryzacji $\qdep=0{,}018$ z pasma $0{,}015$--$0{,}020$ dopasowań do urządzenia (podrozdział~\ref{subsec:le:results:hardware}) i 4096 pomiarach, MAE na zbiorze K10 z $0{,}0984$ do $0{,}0859$ (przedział ufności różnicy $[-0{,}0188;\,-0{,}0056]$).
 % ŹRÓDŁO: krzywe-degradacji/autoenkoder/wyniki/krzywe.csv i korekta_uczona.csv, konfiguracja A, szum p=0.018, pomiary 4096, miara mae_x, warianty surowe i CNN (srednia, roznica_ci95_lo, roznica_ci95_hi); pasmo dopasowań 0,015--0,0202: podrozdział 7.4.2.
-Spełnia przy tym trzy kryteria protokołu: kontrola z tasowaniem i kontrola bez pomiaru mają MAE $0{,}138$ i $0{,}135$, wyższy niż bez korekty, więc zysk pochodzi z informacji w pomiarze.
+Spełnia trzy kryteria protokołu: kontrola z tasowaniem i kontrola bez pomiaru mają MAE $0{,}138$ i $0{,}135$, wyższy niż bez korekty, więc zysk pochodzi z informacji w pomiarze.
 % ŹRÓDŁO: korekta_uczona.csv, konfiguracja A, p=0.018, pomiary 4096, CNN[tas-obrazow], mae_x 0,1379 (różnica wobec surowych +0,0395 z przedziałem [+0,019; +0,065]); krzywe.csv, ten sam punkt, prior, mae_x 0,1347 (+0,036, [+0,019; +0,058]); kryteria: krzywe-degradacji/autoenkoder/PROTOKOL.md, punkt 8.
-Usuwa też $72\%$ błędu wniesionego przez szum i próbkowanie, liczonego w MSE względem rekonstrukcji bezszumowej, a dla rozkładu dokładnego przywraca MAE modelu bezszumowego ($0{,}0796$ wobec $0{,}0795$).
+Usuwa też $72\%$ błędu wniesionego przez szum i próbkowanie (w MSE), a dla rozkładu dokładnego przywraca MAE modelu bezszumowego ($0{,}0796$ wobec $0{,}0795$).
 % ŹRÓDŁO: krzywe-degradacji/autoenkoder/wyniki/korekta_uczona_udzial.csv, konfiguracja A, p=0.018, pomiary 4096: udzial_usuniety 0,718 z przedziałem [0,623; 0,785] (dla rozkładu dokładnego 0,970); korekta_uczona.csv, konfiguracja A, p=0.018, pomiary inf, CNN, mae_x 0,07957; punkty_odniesienia.csv, A, model_bezszumowy, mae_x 0,07954 (skrypt s/liczby_s.py, punkty 5 i 7).
 W siatce 12 wartości $\qdep>0$ (od $0{,}001$ do $0{,}05$) i 9 liczb pomiarów błąd wniesiony przez szum zmniejsza na obu zbiorach we wszystkich 108 komórkach, błąd względem obrazu wejściowego na obrazach KITTI także we wszystkich, a na K10 w 80.
 Pozostałe 28 komórek K10, wszystkie przy $\qdep\le0{,}01$ i co najmniej 16\,384 pomiarach, czyli przy słabym szumie, są nierozstrzygnięte.
@@ -314,26 +315,26 @@ PHD-TS-173 (2026-12-14): skrócono podpis rysunku fig:le:sim (bez zdania opisuj�
 \begin{figure}[tb]
 \centering
 \input{figures/chp_learned_encoding/le_sim.tex}
-\caption[Błąd rekonstrukcji na symulatorze na tle dwóch punktów odniesienia]{Różnica MAE modelu względem obrazu jednolitego, z 95-procentowym przedziałem ufności, dla rozkładu dokładnego (koło zielone, gdy przedział nie obejmuje zera, szare, gdy obejmuje) i przy $\nshots=8192$ (średnia z trzech losowań, bez przedziału) oraz względem obrazu średniego, na symulatorze (w nawiasach zbiory oceny; A9 z szumem poziomu 4); wartość ujemna oznacza mniejszy błąd modelu. Obraz średni A16K policzono z innej próby obrazów uczących niż w treningu; wartości MAE: tabela~\ref{tab:le:sim} w dodatku~\ref{app:results:le}. Opracowanie własne.}
+\caption[Błąd rekonstrukcji na symulatorze na tle dwóch punktów odniesienia]{Różnica MAE modelu względem obrazu jednolitego, z 95-procentowym przedziałem ufności, dla rozkładu dokładnego (koło zielone, gdy przedział nie obejmuje zera, szare, gdy obejmuje) i przy $\nshots=8192$ (średnia z trzech losowań, bez przedziału) oraz względem obrazu średniego, na symulatorze (w nawiasach zbiory oceny; A9 z szumem poziomu 4); wartość ujemna oznacza mniejszy błąd modelu. Obraz średni A16K policzono z innej próby obrazów uczących niż w treningu; wartości MAE: tabela~\ref{tab:le:sim} w dodatku~\ref{app:results:le}. Opracowanie własne. \rysunekAI}
 \label{fig:le:sim}
 \end{figure}
 
-Konfiguracja A9, jedyna zmierzona potem na urządzeniu, jest od obrazu jednolitego lepsza tylko o $0{,}0046$ ($5{,}6\%$), na 7 z 10 obrazów, z przedziałem ufności $[-0{,}0135;\,+0{,}0039]$ obejmującym zero (test znaków: $p=0{,}34$).
+Konfiguracja A9, jedyna zmierzona potem na urządzeniu, jest od obrazu jednolitego lepsza tylko o $0{,}0046$ ($5{,}6\%$), na 7 z 10 obrazów, z przedziałem ufności obejmującym zero (test znaków: $p=0{,}34$).
 % ŹRÓDŁO: article/data/hw_results.json, run2_finetune.paired.sim_level4_vs_flat_own_colour (zestaw: wiersze 105, 106).
-W mierze MAE rekonstrukcji A9 nie da się więc na zbiorze K10 odróżnić od kodu przenoszącego trzy liczby na obraz.
-Różnicy między A8 a A9 nie można przypisać uczeniu na zaszumionym symulatorze, bo konfiguracje różnią się też rozmiarem obrazu, wąskim gardłem i zbiorem oceny.
+A9 nie da się więc w~MAE na K10 odróżnić od kodu przenoszącego trzy liczby na obraz.
+Różnicy między A8 a A9 nie można przypisać uczeniu na zaszumionym symulatorze, bo różnią się też rozmiarem obrazu, wąskim gardłem i zbiorem oceny.
 
 \begin{figure}[tb]
 \centering
 \input{figures/chp_learned_encoding/le_shots.tex}
-\caption[Błąd rekonstrukcji w funkcji liczby pomiarów]{MAE rekonstrukcji w funkcji liczby pomiarów $\nshots$ (oś pozioma; średnia z trzech losowań, obie osie logarytmiczne, zakres osi pionowej osobny dla każdego panelu) na symulatorze idealnym, a w panelu A9 na symulatorze poziomu 4 (barwa fioletowa), na tle wartości dokładnej i obu punktów odniesienia; znacznik pusty: jedno losowanie przy 16\,384 pomiarach, jak w przebiegu H2. Opracowanie własne.}
+\caption[Błąd rekonstrukcji w funkcji liczby pomiarów]{MAE rekonstrukcji w funkcji liczby pomiarów $\nshots$ (średnia z trzech losowań, obie osie logarytmiczne) na symulatorze idealnym, a w panelu A9 na symulatorze poziomu 4 (barwa fioletowa), na tle wartości dokładnej i obu punktów odniesienia; znacznik pusty: jedno losowanie przy 16\,384 pomiarach, jak w przebiegu H2. Opracowanie własne. \rysunekAI}
 \label{fig:le:shots}
 \end{figure}
 % ŹRÓDŁO rysunku: jak w nagłówku pliku figures/chp_learned_encoding/le_shots.tex (article/data/eval_results.json, shots_mae, model.mae, mean_baseline.mae; article/data/hw_results.json, run2_finetune.shots_mae_level4, methods.*, own_colour_baseline); PHD-TS-171 (2026-12-14): rysunek przeniesiony z dodatku app:results:le bez zmiany danych.
 
 Skończona liczba pomiarów dodaje do błędu modelu szum próbkowania (rys.~\ref{fig:le:shots}): przy $\nshots=8192$ średni MAE A9 i A16 przekracza błąd obrazu jednolitego, a w średniej z trzech losowań, bez przedziału ufności w plikach, spada poniżej niego dopiero przy 32\,768 pomiarach.
 % ŹRÓDŁO: article/data/eval_results.json, c16_best.shots_mae; article/data/hw_results.json, run2_finetune.shots_mae_level4 (zestaw: wiersze 039, 040, 110, 111) oraz odniesienia jak w tabeli tab:le:sim. PHD-TS-171 (2026-12-14): przyrosty MAE przy 8192 pomiarach względem wartości dokładnej (0,0076 dla A8, 0,0066 dla A9, 0,0079 dla A16K i 0,0237 dla A16; eval_results.json, <klucz>.shots_mae['8192'] minus <klucz>.model.mae; hw_results.json, run2_finetune.shots_mae_level4['8192'] minus methods.sim_level4.mae; zestaw: wiersze 021, 042, 063, 114) usunięto z tekstu: widać je na rys. fig:le:shots, a wynikają z kolumn MAE i MAE przy 8192 pomiarach tabeli tab:le:sim w dodatku (przyrost A16 wobec A16K także w zastrzeżeniach dodatku); pełne brzmienie w eksperymenty/_build/PHD-TS-171/k7/zmiany.md.
-Zapas A9 nad obrazem jednolitym ($0{,}0046$) znika więc przy 8192 pomiarach przez sam szum próbkowania, a przy 16\,384 pomiarach, jak w przebiegu H2, szum próbkowania zużywa około dwóch trzecich tego zapasu.
+Przy 16\,384 pomiarach, jak w przebiegu H2, szum próbkowania zużywa około dwóch trzecich zapasu A9 nad obrazem jednolitym ($0{,}0046$).
 % ŹRÓDŁO: article/data/hw_results.json, run2_finetune.methods.sim_level4_sampled.mae = 0,081864 (jedno losowanie, 16 384 pomiary), sim_level4.mae = 0,078697, flat_own_colour.mae = 0,083346; (0,0819 - 0,0787)/(0,0833 - 0,0787) = 0,68 (obliczenie własne); zapas A9: 0,0833 - 0,0787 = 0,0046.
 
 \subsection{Degradacja na rzeczywistym urządzeniu}\label{subsec:le:results:hardware}
@@ -355,7 +356,7 @@ PHD-TS-173 (2026-12-14): skrócono podpisy rysunków fig:le:images i fig:le:gap 
 W przebiegu H2 MAE modelu A9 na zbiorze K10 wynosi na urządzeniu $0{,}1009$ wobec $0{,}0787$ na symulatorze poziomu 4 (rys.~\ref{fig:le:images}; pełne wyniki: tabele~\ref{tab:le:hw} i~\ref{tab:le:paired}).
 Wzrost o $0{,}0222$ ($28\%$), z przedziałem ufności $[+0{,}0153;\,+0{,}0295]$, występuje na wszystkich 10 obrazach (test znaków: $p=0{,}002$).
 % ŹRÓDŁO: hw_run2_finetune/baseline/hardware_vs_simulator.json (mean_diff, ci95, n_higher, sign_test_p); hw_run2_finetune/baseline/summary.csv, wiersz IBM hardware, kolumna mae_vs_reference_pct (zestaw: wiersze 243, 244); MSE i wierność H2 (0,0117 i 0,0171; 0,984 i 0,905): tabela tab:le:hw w dodatku.
-Od obrazu jednolitego wynik z urządzenia jest gorszy o $0{,}0176$ (przedział ufności $[+0{,}0112;\,+0{,}0247]$), na wszystkich 10 obrazach: trzy liczby na obraz odtwarzają go dokładniej niż 16\,384 pomiary dziewięciokubitowego rejestru.
+Od obrazu jednolitego wynik z urządzenia jest gorszy o $0{,}0176$ (przedział ufności $[+0{,}0112;\,+0{,}0247]$), na wszystkich 10 obrazach.
 % ŹRÓDŁO: article/data/hw_results.json, run2_finetune.paired.hw_vs_flat_own_colour (zestaw: wiersz 245).
 Nie ma zatem podstaw, by twierdzić, że na urządzeniu kodowanie przenosi coś ponad średnią barwę obrazu, a i ją przenosi z błędem, bo depolaryzacja ściąga ku szarości także barwę średnią (wzór~\eqref{eq:le:noise}; na symulatorze o około jedną trzecią).
 % ŹRÓDŁO: eksperymenty/krzywe-degradacji/autoenkoder/wyniki/skurczenie.csv, konfiguracja A, p=0.018: s_srednia_kanalu = 0,679, czyli skurczenie barwy o 0,32 (tylko symulator; na zliczeniach z urządzenia nie liczono).
@@ -363,7 +364,7 @@ Nie ma zatem podstaw, by twierdzić, że na urządzeniu kodowanie przenosi coś 
 \begin{figure}[tb]
 \centering
 \input{figures/chp_learned_encoding/le_k_obrazy.tex}
-\caption[Błąd rekonstrukcji obrazów zbioru K10 na symulatorze i na urządzeniu]{MAE rekonstrukcji każdego z dziesięciu obrazów zbioru K10 (model A9, przebieg H2) na symulatorze poziomu 4 dla rozkładu dokładnego (okrąg) i na procesorze ibm\_fez przy 16\,384 pomiarach (koło), połączone odcinkiem, na tle MAE obrazu jednolitego tego samego obrazu (kreska pozioma). Opracowanie własne.}
+\caption[Błąd rekonstrukcji obrazów zbioru K10 na symulatorze i na urządzeniu]{MAE rekonstrukcji każdego z dziesięciu obrazów zbioru K10 (model A9, przebieg H2) na symulatorze poziomu 4 i na procesorze ibm\_fez, połączone odcinkiem, na tle MAE obrazu jednolitego tego samego obrazu. Opracowanie własne. \rysunekAI}
 \label{fig:le:images}
 \end{figure}
 % ŹRÓDŁO rysunku (PHD-TS-171, 2026-12-14): figures/chp_learned_encoding/le_k_obrazy.dat ze skryptu eksperymenty/_build/PHD-TS-171/k7/dane_rysunkow.py: symulator z krzywe-degradacji/autoenkoder/wyniki/per_obraz_A.npz (mae_x, szum poziom4, pomiary 0, wariant surowe), urządzenie z pdu-ibm-fez/autoenkoder/wyniki/h2_metryki_obrazy.csv (H2 zadanie bazowe, mae_surowe), obraz jednolity z obrazów K10 w krzywe-degradacji/autoenkoder/dane_pomocnicze/zbiory.npz; skrypt odtwarza średnie 0,1009, 0,0787 i 0,0833 oraz porównania parami z tabeli tab:le:paired (+0,0222 [+0,0153; +0,0295], +0,0176 [+0,0112; +0,0247], -0,0046 [-0,0135; +0,0039], liczby obrazów 10, 10 i 7); obrazu średniego pliki w eksperymenty/ nie podają na obraz, więc go nie narysowano.
@@ -402,7 +403,7 @@ Udziały zależą od kolejności składników, bo MAE nie jest addytywny, a udzi
 \begin{figure}[tb]
 \centering
 \input{figures/chp_learned_encoding/le_gap.tex}
-\caption[Składniki różnicy błędu rekonstrukcji między urządzeniem a symulatorem]{Rozkład różnicy MAE między urządzeniem a symulatorem poziomu 4 (przebieg H2, zbiór K10) na szum próbkowania, jednorodną depolaryzację ponad poziom 4 i resztę o nieznanej strukturze; linie kropkowana i przerywana: punkty odniesienia. Opracowanie własne.}
+\caption[Składniki różnicy błędu rekonstrukcji między urządzeniem a symulatorem]{Rozkład różnicy MAE między urządzeniem a symulatorem poziomu 4 (przebieg H2, zbiór K10) na szum próbkowania, jednorodną depolaryzację ponad poziom 4 i resztę o nieznanej strukturze; linie kropkowana i przerywana: punkty odniesienia. Opracowanie własne. \rysunekAI}
 \label{fig:le:gap}
 \end{figure}
 
@@ -417,7 +418,7 @@ PHD-TS-150 (2026-12-09): podrozdział skrócono do werdyktów z liczbami, zastrz
 PHD-TS-173 (2026-12-14): skrócono oba werdykty: różnicę MAE z szumem i bez niego z przedziałem ufności przeniesiono do dodatku app:results:le (akapit Wyniki szczegółowe), a werdykt o dostrajaniu połączono ze zdaniem o szerokości przedziału (MAE obu sieci są w tabeli tab:le:hw, liczba obrazów i p-wartość w tabeli tab:le:paired); wykaz w eksperymenty/_build/PHD-TS-173/c/zmiany.md.
 }
 
-Uczenie na zaszumionym symulatorze (podrozdział~\ref{subsec:tb:ml:qml}), zastosowane w A9, dało wynik nierozstrzygnięty, bo w materiale nie ma modelu kontrolnego, a szum poziomu 4, o depolaryzacji od 5 do 7 razy słabszej od zmierzonej, jest dla modelu prawie niewidoczny: te same wagi mają bez niego MAE $0{,}0795$, a z nim $0{,}0787$.
+Uczenie na zaszumionym symulatorze (podrozdział~\ref{subsec:tb:ml:qml}), zastosowane w A9, dało wynik nierozstrzygnięty, bo w materiale nie ma modelu kontrolnego, a szum poziomu 4 jest dla modelu prawie niewidoczny: te same wagi mają bez niego MAE $0{,}0795$, a z nim $0{,}0787$.
 % ŹRÓDŁO: article/data/hw_results.json, run2_finetune.methods.sim_ideal i sim_level4 (mae) (zestaw: wiersze 182, 189); różnica sparowana wyliczona z mae_per_image, spoza zestawu (od PHD-TS-173 w dodatku app:results:le, akapit Wyniki szczegółowe); od 5 do 7 razy: podrozdział 7.4.2; model kontrolny: akapit par:le:perspectives.
 Dostrajanie na urządzeniu dało wynik nierozstrzygnięty: w zadaniu końcowym sieć dostrojona ma na zbiorze K10 MAE mniejszy o $0{,}0032$ ($3{,}1\%$) niż pierwotna, lecz przedział ufności tej różnicy, $[-0{,}0076;\,+0{,}0016]$, obejmuje zero, a przy 10 obrazach ten jednokrotny eksperyment nie mógł ani wykryć, ani wykluczyć efektu mniejszego niż około $0{,}005$ (połowa szerokości przedziału ufności), czyli $5\%$ błędu (dodatek~\ref{app:results:le}).
 % ŹRÓDŁO: hw_run2_finetune/final_best/original_vs_finetuned.json (mae); hw_run2_finetune/final_best/summary.csv (zestaw: wiersze 277, 284, 318-320); przedział ufności i liczba obrazów: original_vs_finetuned.json i tabela tab:le:paired w dodatku (7 z 10 obrazów, p = 0,34); MAE obu sieci w zadaniu końcowym: tabela tab:le:hw; połowa szerokości przedziału około 0,005; dryf i próba generalna: dodatek app:results:le, akapit Przebieg H2 (przeniesione w PHD-TS-150).
@@ -456,24 +457,24 @@ Stan po PHD-TS-126 (przyjęte przez autora 2026-12-03): akapity o H1, H2 i symul
 \begin{figure}[tb]
 \centering
 \input{figures/chp_learned_encoding/le_c_lancuchy.tex}
-\caption[Korekty wyniku na zliczeniach z urządzenia na dziewięciu łańcuchach kubitów]{Zmiana (a)~wierności Hellingera $\hfid$ i (b)~MAE obrazu po korekcie wyniku w przebiegu H1 względem wyniku bez korekty (linia pozioma), na każdym z dziewięciu łańcuchów kubitów (po $24$ rejestry, w łańcuchu~0 $36$) i dla $228$ rejestrów razem (z $95$-procentowym przedziałem ufności); szare pasy: najsłabsze łańcuchy 5 i~8. Rozbicie na łańcuchy dodano po obejrzeniu wyników. Opracowanie własne.}
+\caption[Korekty wyniku na zliczeniach z urządzenia na dziewięciu łańcuchach kubitów]{Zmiana (a)~wierności Hellingera $\hfid$ i (b)~MAE obrazu po korekcie wyniku w przebiegu H1 względem wyniku bez korekty (linia pozioma), na każdym z dziewięciu łańcuchów kubitów (po $24$ rejestry, w łańcuchu~0 $36$) i dla $228$ rejestrów razem (z $95$-procentowym przedziałem ufności); szare pasy: najsłabsze łańcuchy 5 i~8. Rozbicie na łańcuchy dodano po obejrzeniu wyników. Opracowanie własne. \rysunekAI}
 \label{fig:le:chains}
 \end{figure}
 % ŹRÓDŁO rysunku: pdu-ibm-fez/autoenkoder/wyniki/h1_podsumowanie_lancuchy.csv (metoda surowe, PDU-V/lancuch, depol/lancuch, PDU-S/lancuch, prior/glob; kolumny lancuch, n, F, mae_obraz; różnica wobec surowe w tym samym łańcuchu) i h1_podsumowanie.csv (roznica_vs_surowe, roznica_ci95_lo, roznica_ci95_hi dla F i mae_obraz); pliki danych figures/chp_learned_encoding/le_c_lancuchy.dat i le_c_lancuchy_razem.dat ze skryptu eksperymenty/_build/PHD-TS-169/c78/dane_rysunkow.py (sprawdza, że średnie ważone liczbą rejestrów odtwarzają wiersze h1_podsumowanie.csv, że wierność obu odwróceń maleje na każdym łańcuchu i że udział łańcuchów 5 i 8 we wzroście MAE wynosi 88 procent dla PDU-V i 95 procent dla depol); najsłabsze łańcuchy: PROTOKOL.md, punkt 8 (wierność bez korekty 0,776 i 0,656); analiza dodana po obejrzeniu wyników: notatka tej sekcji (PHD-TS-92) i PROTOKOL.md, punkt 9.
 
-Odwrócenie krzywej błędu, wskazane przed analizą jako wariant główny, pogarsza w przebiegu H1 wszystkie trzy miary główne: wierność spada z $0{,}832$ do $0{,}668$, TVD rośnie z $0{,}301$ do $0{,}408$, a MAE obrazu z $0{,}196$ do $0{,}235$ (przedział ufności różnicy: $[+0{,}028;\,+0{,}051]$).
+Odwrócenie krzywej błędu, wariant główny protokołu, pogarsza w przebiegu H1 wszystkie trzy miary główne: wierność spada z $0{,}832$ do $0{,}668$, TVD rośnie z $0{,}301$ do $0{,}408$, a MAE obrazu z $0{,}196$ do $0{,}235$ (przedział ufności różnicy: $[+0{,}028;\,+0{,}051]$).
 % ŹRÓDŁO: pdu-ibm-fez/autoenkoder/wyniki/h1_podsumowanie.csv, wiersze surowe i PDU-V/lancuch, miary F, TVD, mae_obraz (srednia, roznica_vs_surowe, roznica_ci95_lo, roznica_ci95_hi; dolna granica: kolumna podloga_srednia dla mae_obraz = 0,1542, to samo w wyniki.json, podloga_h1.mae_obraz); miary główne: pdu-ibm-fez/autoenkoder/PROTOKOL.md, punkt 4.
 Odwrócenie depolaryzacji działa tak samo ($[+0{,}022;\,+0{,}044]$), a w obu wariantach wierność i TVD pogarszają się na każdym łańcuchu (rys.~\ref{fig:le:chains}).
 Wzrost MAE pochodzi w około $90\%$ z dwóch najsłabszych łańcuchów, lecz na siedmiu pozostałych odwrócenie krzywej błędu nadal go zwiększa ($+0{,}0060$, przedział ufności $[+0{,}0033;\,+0{,}0088]$), a wzrostu TVD i MAE na tych łańcuchach nie tłumaczy samo wzmocnienie szumu próbkowania (kontrola syntetyczna: dodatek~\ref{app:results:le}).
 % ŹRÓDŁO: h1_podsumowanie.csv, wiersz depol/lancuch, mae_obraz (roznica_ci95_lo, roznica_ci95_hi); pdu-ibm-fez/autoenkoder/wyniki/h1_podsumowanie_lancuchy.csv (dla depol/lancuch i PDU-V/lancuch zmiana F ujemna, a TVD dodatnia na każdym łańcuchu; udział łańcuchów 5 i 8 we wzroście mae_obraz ważonym liczbą rejestrów: 95 procent dla depol/lancuch i 88 procent dla PDU-V/lancuch, obliczenie w eksperymenty/recenzje/_robocze/PHD-TS-92/01_h1.py); h1_podsumowanie_bez_slabych_lancuchow.csv, wiersze PDU-V/lancuch i depol/lancuch, mae_obraz; przedziały ufności i współczynniki skurczenia łańcuchów: dodatek app:results:le; analiza dodana po obejrzeniu wyników: PROTOKOL.md, punkt 9.
-Korekta addytywna zmniejsza w H1 MAE obrazu do $0{,}167$ ($[-0{,}032;\,-0{,}027]$), lecz kontrola bez pomiaru ma wyższą wierność ($0{,}935$) i~ustępuje jej tylko w MAE ($0{,}183$; różnica $[0{,}014;\,0{,}018]$), a z konstrukcji korekta usuwa wyłącznie średni błąd stanu bazowego, więc według kryteriów zapisanych przed analizą nie jest to wykazana redukcja błędu urządzenia.
+Korekta addytywna zmniejsza w H1 MAE do $0{,}167$ ($[-0{,}032;\,-0{,}027]$), lecz kontrola bez pomiaru ma wyższą wierność i~ustępuje jej tylko w MAE ($0{,}183$; różnica $[0{,}014;\,0{,}018]$), a z konstrukcji korekta usuwa tylko średni błąd stanu bazowego, więc według kryteriów protokołu nie jest to wykazana redukcja błędu urządzenia.
 % ŹRÓDŁO: pdu-ibm-fez/autoenkoder/wyniki/h1_podsumowanie.csv, wiersze PDU-S/lancuch (srednia, roznica_vs_surowe z przedziałem) i PDU-S/lancuch[tas-obrazow]; h1_porownania_metod.csv, wiersze PDU-S/lancuch wobec PDU-S/lancuch[tas-obrazow] (różnice rzędu 1e-18).
 % ŹRÓDŁO: pdu-ibm-fez/autoenkoder/wyniki/h1_podsumowanie.csv, wiersz prior/glob; h1_porownania_metod.csv, wiersze PDU-S/lancuch wobec prior/glob (F: -0,016 z przedziałem [-0,020; -0,011]; TVD: 0,177 wobec 0,179, różnica -0,003 z przedziałem [-0,008; +0,003]; mae_obraz: -0,016 z przedziałem [-0,018; -0,014]); kryteria: pdu-ibm-fez/autoenkoder/PROTOKOL.md, punkt 5.
 
 \begin{figure}[tb]
 \centering
 \input{figures/chp_learned_encoding/le_k_kalibracja.tex}
-\caption[Korekty wyniku w przebiegu H2 z kalibracją przeniesioną z H1 i z tego samego dnia]{Zmiana MAE na zbiorze K10 (model A9, przebieg H2) po korekcie wyniku względem wyniku bez korekty (linia pionowa), z 95-procentowym przedziałem ufności, w zadaniu początkowym (a) i w powtórnym pomiarze po 14 minutach (b), dla kalibracji z przebiegu H1 (znacznik pusty) i z zadań dostrajania z tego samego dnia (znacznik pełny); kalibracja jest wspólna dla łańcuchów, a w korekcie addytywnej z tego samego dnia osobna dla każdego łańcucha. Między H1 a H2 zmieniły się naraz czas, model i łańcuchy kubitów. Wynik korekty addytywnej w powtórnym pomiarze z kalibracją z tego samego dnia jest eksploracyjny. Opracowanie własne.}
+\caption[Korekty wyniku w przebiegu H2 z kalibracją przeniesioną z H1 i z tego samego dnia]{Zmiana MAE na zbiorze K10 (model A9, przebieg H2) po korekcie wyniku względem wyniku bez korekty (linia pionowa), z 95-procentowym przedziałem ufności, w zadaniu początkowym (a) i w powtórnym pomiarze po 14 minutach (b), dla kalibracji z przebiegu H1 (znacznik pusty) i z zadań dostrajania z tego samego dnia (znacznik pełny); kalibracja jest wspólna dla łańcuchów, a w korekcie addytywnej z tego samego dnia osobna dla każdego łańcucha. Wynik korekty addytywnej w powtórnym pomiarze z kalibracją z tego samego dnia jest eksploracyjny. Opracowanie własne. \rysunekAI}
 \label{fig:le:transfer}
 \end{figure}
 % ŹRÓDŁO rysunku (PHD-TS-171, 2026-12-14): figures/chp_learned_encoding/le_k_kalibracja.dat ze skryptu eksperymenty/_build/PHD-TS-171/k7/dane_rysunkow.py: pdu-ibm-fez/autoenkoder/wyniki/h2_podsumowanie.csv, zbiory H2 zadanie bazowe i H2 drugi pomiar, warianty PDU-V/glob, depol/glob, PDU-S/glob z dopiskiem kal. H1 oraz PDU-V/glob, depol/glob, PDU-S/lancuch z dopiskiem kal. H2, ten sam dzien; kolumny mae_obraz_roznica, mae_obraz_ci95_lo, mae_obraz_ci95_hi (skrypt sprawdza liczby z akapitów niżej i z ich komentarzy).
@@ -488,12 +489,12 @@ W powtórnym pomiarze po 14 minutach, dopisanym do protokołu przed policzeniem 
 \begin{figure}[tb]
 \centering
 \input{figures/chp_learned_encoding/le_pdu_curves.tex}
-\caption[Korekta wyniku na symulatorze i niejednorodne skurczenie rozkładu]{Korekta wyniku na symulatorze (model A9, zbiór K10): MAE (a)~w funkcji depolaryzacji $\qdep$ przy 4096 pomiarach (pasmo: dopasowania do urządzenia) i (b)~w funkcji liczby pomiarów przy $\qdep=0{,}018$ ($\infty$: rozkład dokładny); (c)~współczynnik skurczenia całego rozkładu (linia ciągła), średniej kanału, czyli barwy (przerywana), i odchyleń od niej, czyli detalu (kropkowana), oraz wartość z przebiegu H2. Panel~(c) dodano po obejrzeniu wyników. Opracowanie własne.}
+\caption[Korekta wyniku na symulatorze i niejednorodne skurczenie rozkładu]{Korekta wyniku na symulatorze (model A9, zbiór K10): MAE (a)~w funkcji depolaryzacji $\qdep$ (pasmo: dopasowania do urządzenia) i (b)~w funkcji liczby pomiarów ($\infty$: rozkład dokładny); (c)~współczynnik skurczenia całego rozkładu (linia ciągła), średniej kanału, czyli barwy (przerywana), i odchyleń od niej, czyli detalu (kropkowana), oraz wartość z przebiegu H2. Panel~(c) dodano po obejrzeniu wyników. Opracowanie własne. \rysunekAI}
 \label{fig:le:pdu:curves}
 \end{figure}
 % ŹRÓDŁO panelu (c) (PHD-TS-126): skurczenie.csv, konfiguracja A; analiza dodana po obejrzeniu wyników: krzywe-degradacji/autoenkoder/PROTOKOL.md, punkt 11.
 
-Na symulatorze przy $\qdep=0{,}018$ i 4096 pomiarach odwrócenie depolaryzacji podnosi MAE na zbiorze K10 z $0{,}0984$ do $0{,}1302$ (przedział ufności różnicy: $[+0{,}022;\,+0{,}041]$), a po korekcie addytywnej zmiany nie wykazano (rys.~\ref{fig:le:pdu:curves}).
+Na symulatorze przy $\qdep=0{,}018$ i 4096 pomiarach odwrócenie depolaryzacji podnosi MAE na zbiorze K10 z $0{,}0984$ do $0{,}1302$ (przedział ufności różnicy: $[+0{,}022;\,+0{,}041]$; rys.~\ref{fig:le:pdu:curves}).
 % ŹRÓDŁO: krzywe-degradacji/autoenkoder/wyniki/krzywe.csv, konfiguracja A, szum p=0.018, pomiary 4096, miara mae_x, warianty surowe, depol, PDU-S (srednia, roznica_ci95_lo, roznica_ci95_hi); przedział dla PDU-S: dodatek app:results:le, akapit Wyniki szczegółowe.
 Odwrócenie szkodzi też przy rozkładzie dokładnym, bo skurczenie nie jest jednorodne: barwa zachowuje $0{,}68$ odchylenia od szarości, detal $0{,}31$, a dzielenie przez współczynnik wspólny, $0{,}41$, zawyża barwę o dwie trzecie (analiza dodana po obejrzeniu wyników).
 % ŹRÓDŁO: krzywe-degradacji/autoenkoder/wyniki/krzywe.csv, konfiguracja A, p=0.018, pomiary inf, mae_x, warianty surowe i depol (MAE przy rozkładzie dokładnym: dodatek app:results:le, akapit Wyniki szczegółowe); skurczenie.csv, konfiguracja A, p=0.018: s_srednia_kanalu 0,679, s_detal 0,312, s_kalibracja 0,408; iloraz 0,679/0,408 = 1,67 (obliczenie własne); analiza dodana po obejrzeniu wyników: krzywe-degradacji/autoenkoder/PROTOKOL.md, punkt 11.
@@ -534,7 +535,7 @@ Korekta typu PDU nie przenosi się zatem wprost na odczyt rozkładu z obwodu, kt
 Decyzja autora (audyt spójności 2026-11-30, ustalenie I2): odwrócenie krzywej błędu z podrozdziału 7.4.4 jest tą samą operacją co wariant Z korekty z rozdziału 5 (definicja def:pdui:correction; od PHD-TS-114 podrozdział 7.4.4, a od PHD-TS-126 akapit par:le:corrections w 7.3, to mówi), a rozdział 5 nazywa ją PDU w wariancie Z. Ten rozdział traktuje ją jako sprzeczną z założeniem Z7 i za najbliższy odpowiednik PDU uznaje korektę addytywną, a rozdział 8 wariant FZ (funkcja błędu odczytywana dla fazy zmierzonej, bez odwracania). Czy wariant Z ma się nazywać PDU, i który wariant w rozdziałach 7 i 8 nazywać najbliższym odpowiednikiem PDU? Po decyzji ujednolicić zdanie o korekcie addytywnej w tym akapicie i zdanie o wariancie FZ w podrozdziale subsec:cls:results:pdu; do tego czasu wniosków nie zmieniano (PHD-TS-126: nowe zdania notki, bilansu i podsumowania nie nazywają żadnego wariantu odpowiednikiem PDU).
 }
 
-Do luki z podrozdziału~\ref{sec:le:scope} (najbliższy modelowi z tego rozdziału preprint~\cite{aoun_quantum_2026} ocenia kodowanie tylko na symulatorze wektora stanu) rozdział odnosi się w części dotyczącej redukcji błędów, w zakresie jednego modelu i jednego urządzenia: porównuje korekty wyniku na zapisanych zliczeniach z punktami odniesienia, które pomiaru nie wymagają, na tle rozkładu błędu na składniki.
+Do luki z podrozdziału~\ref{sec:le:scope} (najbliższy badanemu modelowi preprint~\cite{aoun_quantum_2026} ocenia kodowanie tylko na symulatorze wektora stanu) rozdział odnosi się w części dotyczącej redukcji błędów, w zakresie jednego modelu i jednego urządzenia: porównuje korekty wyniku na zapisanych zliczeniach z punktami odniesienia niewymagającymi pomiaru, na tle rozkładu błędu na składniki.
 Porównanie z reprezentacjami zadanymi wzorem jest jakościowe, a ilościowe, z innym modelem uczonym, wykonano tylko w symulacji (dodatek~\ref{app:results:repr}).
 \agenttask{
 Po wykonaniu eksperymentu porównawczego X6b (LPIQE, FRQI, NEQR i uczone kodowanie na wspólnych danych, katalog eksperymenty/porownanie-kodowan) zastąpić ostatnie zdanie akapitu liczbami: błąd bez szumu, liczba bramek dwukubitowych po transpilacji na łańcuch i błąd przy wspólnym modelu szumu oraz tej samej liczbie pomiarów, z przedziałami ufności; do tego czasu nie dopisywać porównań liczbowych między rozdziałami (rozdziały 5 i 6 używają obrazów w skali szarości i innych miar).
@@ -551,10 +552,10 @@ Symulator korekt ma tylko jednorodną depolaryzację, bez błędu odczytu, przes
 Obrazy są kolorowe, więc błędów nie należy porównywać liczbowo z wynikami rozdziałów~\ref{chapter:pdu_images}~i~\ref{chapter:dl_error_reduction}.
 
 \paragraph{Perspektywy.}\label{par:le:perspectives}
-Dane wskazują dwa dalsze eksperymenty, które nie wymagają nowych przebiegów na urządzeniu.
-Pierwszy sprawdza korektę uczoną na zapisanych zliczeniach H2: sieć uczoną na symulatorze przy depolaryzacji z pasma dopasowań albo na 200 rejestrach z zadań dostrajania stosuje się do zadania początkowego i powtórnego pomiaru zbioru K10.
-Rejestry z dostrajania mierzono jednak jednokrotnie, przy 8192 pomiarach i na zmieniających się wagach, a korekta uczona ma 11\,254 wagi, więc uczenie na nich grozi przeuczeniem.
-Rozstrzygnąłby on, czy zysk z symulatora zachodzi także dla tej połowy różnicy między urządzeniem a symulatorem, której jednorodna depolaryzacja nie wyjaśnia.
+Dane wskazują dwa eksperymenty bez nowych przebiegów na urządzeniu.
+Pierwszy sprawdza korektę uczoną na zapisanych zliczeniach H2: sieć uczoną na symulatorze przy depolaryzacji z pasma dopasowań albo na 200 rejestrach z zadań dostrajania stosuje się do zadania początkowego i powtórnego pomiaru K10.
+Rejestry te mierzono jednak raz, przy 8192 pomiarach i na zmieniających się wagach, a korekta uczona ma 11\,254 wagi, więc uczenie na nich grozi przeuczeniem.
+Rozstrzygnąłby, czy zysk z symulatora zachodzi także dla tej połowy różnicy z~rys.~\ref{fig:le:gap}, której jednorodna depolaryzacja nie wyjaśnia.
 Drugi to brakujący wariant kontrolny uczenia na zaszumionym symulatorze: model A9 uczony bez szumu i przy depolaryzacji bliskiej zmierzonej ($\qdep\approx0{,}018$ zamiast $0{,}0030$), oba ocenione na K10 przy depolaryzacji zmierzonej.
 Pokazałby, czy sieć uczona przy właściwym szumie dobiera kąty, dla których skurczenie rozkładu jest słabsze albo bardziej jednorodne, czego żadna korekta po pomiarze nie sprawdza.
 % ŹRÓDŁO: propozycje do decyzji autora (CLAUDE.md: eksperymenty tylko po akceptacji autora, etap 1 to opis); zapisane zliczenia i rejestry dostrajania: pdu-ibm-fez/autoenkoder/PROTOKOL.md, punkt 9 (200 rejestrów z epok dostrajania, rozkłady idealne z zapisanych kątów); brak treningu przy szumie zmierzonym: krzywe-degradacji/autoenkoder/README.md, „Co dałby ponowny trening modelu przy szumie (nie uruchomiono)”; zysk z symulatora (MAE 0,0984 i 0,0859) i czas uczenia A9 z szumem: początek podrozdziału 7.4 i dodatek app:results:le, akapit Zestawienia.

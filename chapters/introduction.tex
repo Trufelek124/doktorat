@@ -283,3 +283,37 @@ Opracowanie własne.}
 
 Rozdział~\ref{chapter:summary} zestawia wyniki, odnosi je do tez i~pytań badawczych z~podrozdziału~\ref{sec:introduction:theses}, omawia ograniczenia i~wskazuje kierunki dalszych badań.
 Dodatek~\ref{appendix:experiments} opisuje środowisko eksperymentalne i~dostępność danych, a~dodatek~\ref{appendix:results} zawiera wyniki uzupełniające.
+
+\section{Wykorzystanie narzędzi sztucznej inteligencji}\label{sec:introduction:ai}
+\agentinfo{
+Napisano 2026-12-18 (PHD-TS-176) na prośbę autora, według zasad Wydziału AEI o wykorzystaniu narzędzi AI w realizacji prac dyplomowych (strona wydziału wdrażająca Zarządzenie nr 5/2026 Rektora Politechniki Śląskiej z 15 stycznia 2026 r.; odczyt wersji polskiej i angielskiej 2026-12-18): osobny akapit w rozdziale 1 z wykazem narzędzi i sposobem ich użycia, dopisek na końcu podpisu rysunku utworzonego z użyciem AI (makro rysunekAI w config/my-settings.tex; 41 rysunków, bez 6 rysunków przeniesionych z wcześniejszych prac autora), opis pochodzenia kodu w dodatku A (akapit par:app:env:ai) i objaśnienie niezależnej weryfikacji na początku dodatku B.
+Fakty: narzędzie i modele z zapisów sesji projektu (claude-opus-5-5 i claude-fable-5-2; pomocniczo, w wywołaniach wewnętrznych narzędzia, modele haiku i sonnet 5.5); pierwsza sesja i pierwszy commit rozprawy 2026-11-26; zakres użycia według CLAUDE.md i dokumentów zadań w eksperymenty/_build/.
+Brzmienia zasad nie zmieniać bez sprawdzenia w źródle: dopisek w podpisie ma postać podaną na stronie wydziału.
+Jest to oświadczenie autora: brzmienie do jego przeglądu i do uzgodnienia z promotorem.
+ODPOWIEDZI AUTORA 2026-12-18 (PHD-TS-177): raport cytowań zlecił narzędziu Google Gemini; wcześniejsze prace (kod i artykuły) pisał sam, bez narzędzi AI; w badaniach do rozdziałów 7 i 8 korzystał z Claude w postaci czatu (nie Claude Code) przy kodzie modeli i uczenia, a kod ten poprawiał i uzupełniał; trzy zdania po wykazie i początek akapitu w dodatku A autor zatwierdził (Wpisz), razem z wnioskiem orkiestratora, że pozostały kod tych badań (przebiegi na urządzeniu, analizy) napisał autor.
+Zestawienie wymagań i stanu pracy: eksperymenty/_build/PHD-TS-176/ORKIESTRATOR.md.
+}
+
+W~pracy nad tekstem rozprawy i~nad eksperymentami wykonanymi na jej potrzeby korzystano od listopada 2026~r. z~narzędzia sztucznej inteligencji Claude Code firmy Anthropic, z~modelami językowymi z~rodziny Claude~5 (głównie Claude Opus~5.5 i~Claude Fable~5.2), w~następującym zakresie:
+% ŹRÓDŁO: zapisy sesji projektu (identyfikatory modeli claude-opus-5-5 i claude-fable-5-2, pomocniczo claude-haiku-5-5 i claude-sonnet-5-5; pierwsza sesja 2026-11-26); historia repozytorium rozprawy (pierwszy commit 2026-11-26).
+\begin{itemize}
+\item tekst wszystkich rozdziałów i~dodatków: przygotowanie i~redakcja kolejnych wersji, w~tym propozycji brzmienia tez, pytań badawczych i~wniosków, na podstawie prac autora, danych i~wyników eksperymentów, według wskazań i~poprawek autora;
+\item przegląd literatury (rozdział~\ref{chapter:literature_review} i~części przeglądowe pozostałych rozdziałów): wyszukiwanie i~streszczanie prac oraz sprawdzanie danych bibliograficznych w~źródłach;
+\item eksperymenty wykonane na potrzeby rozprawy (symulacje i~analizy zapisanych danych) i~wcześniejsze badania autora: przygotowanie planów i~kodu źródłowego, opracowanie wyników, odczyt zachowanego kodu i~ponowne przeliczenie wyników z~zachowanych danych (dodatek~\ref{appendix:experiments});
+\item sprawdzanie: niezależna weryfikacja, czyli sprawdzenie wyników eksperymentu osobnymi programami w~osobnym uruchomieniu narzędzia, a~nie przez inną osobę, kontrola zgodności liczb w~tekście z~plikami wynikowymi i~krytyczne odczyty tekstu;
+\item rysunki: wykresy i~schematy, oznaczone w~podpisach.
+\end{itemize}
+W~badaniach z~rozdziałów~\ref{chapter:learned_encoding} i~\ref{chapter:classification} kod modeli i~ich uczenia powstawał z~pomocą czatu Claude tej samej firmy; autor ten kod sprawdzał, poprawiał i~uzupełniał.
+Cytowania sprawdzono dodatkowo narzędziem Google Gemini.
+Prace źródłowe rozdziałów~\ref{chapter:pdu}--\ref{chapter:dl_error_reduction}, ich kod i~przeniesione z~nich rysunki powstały bez narzędzi sztucznej inteligencji.
+% ŹRÓDŁO trzech zdań: odpowiedzi autora z 2026-12-18 w rozmowie z orkiestratorem (PHD-TS-177); brzmienia zatwierdzone przez autora tego samego dnia (Wpisz). Raport cytowań: eksperymenty/_build/PHD-TS-142/i/raport-zewnetrzny.md.
+Kierunek i~zakres prac, brzmienie tez i~plany eksperymentów zatwierdzał autor, który odpowiada za treść rozprawy, poprawność wyników i~wnioski.
+% Po odczycie niezależnym (eksperymenty/recenzje/oswiadczenie-ai.md, 2026-12-18): zakres zawężono do pracy nad rozprawą od listopada 2026 r., dopisano propozycje brzmień, odczyt zachowanego kodu, przeliczenia z zachowanych danych i sprawdzanie, usunięto słowo obliczenia (polecenia w eksperymentach trzyetapowych uruchamiał autor) i zdanie o eksperymentach na urządzeniach (sugerowało, że w badaniach z rozdziałów 7 i 8 nie korzystano z narzędzi AI, czego zapisy nie potwierdzają).
+\agenttask{
+Do autora (PHD-TS-176 i PHD-TS-177, 2026-12-18).
+(1) Uzgodnić zakres użycia narzędzi sztucznej inteligencji z promotorem (zasady wydziału wymagają konsultacji z promotorem przed użyciem takich narzędzi) i potwierdzić, czy zasady pisane dla prac dyplomowych stosuje się do rozprawy doktorskiej wprost oraz czy uczelnia wymaga osobnego oświadczenia; pełnego tekstu Zarządzenia nr 5/2026 nie znaleziono w sieci.
+(2) Przeczytać wykaz i zdanie o zatwierdzaniu przez autora: będzie ono w pełni prawdziwe po przejrzeniu pozycji oznaczonych w CLAUDE.md jako do wglądu autora; trzy zdania po wykazie autor zatwierdził 2026-12-18.
+(3) Potwierdzić zdanie dodatku A, że kod eksperymentów wykonanych na potrzeby rozprawy wykorzystano w postaci, w jakiej powstał (bez fragmentów pisanych albo poprawianych ręcznie).
+(4) Według odczytu niezależnego historia pakietu autoenkodera ma commity z 13 i 14 grudnia 2026 r. ze współautorem Claude: jeśli powstawał wtedy kod badań, dopisać to do wykazu.
+(5) Wersja angielska zasad wymaga w podpisie rysunku także daty, a polska nie: przyjęto brzmienie polskie, a okres użycia narzędzia podaje pierwsze zdanie podrozdziału.
+}

@@ -34,7 +34,7 @@ Schemat odtworzono na zaszumionym symulatorze macierzy gęstości (tabela~\ref{t
 \centering
 \input{figures/chp_pdu_images/pdui_c5_variants.tex}
 \caption[Odtworzenie korekty obrazów na symulatorze]{MSE i średni $r$ obrazów testowych ($269$ dla $8\times8$, $300$ dla $16\times16$) w $16$ komórkach realistycznych bez korekty i po korekcie bez znajomości oryginału (wariant~Z); MSE bez korekty po rzutowaniu na $[0,1]$, $r$ bez rzutowania; param.\ $\times k$: model o~$k$-krotnych medianach migawki ibm\_fez; zmiana $r$ istotna poza komórką $16\times16$, param.\ $\times1$, $\nshots=100\,000$; wartości (także wariantu~O): tabele~\ref{tab:pdui:app:x2a8} i~\ref{tab:pdui:app:x2a16}.
-Opracowanie własne.}
+Opracowanie własne. \rysunekAI}
 \label{fig:pdui:variants}
 \end{figure}
 % ŹRÓDŁO rysunku fig:pdui:variants: eksperymenty/lpiqe-pdu-pix2pix/results/metrics.csv, subset=test (n_images: 269 dla 8x8, 300 dla 16x16), 16 komórek realistycznych (MSE bez korekty: variant=raw_clipped, mse_mean; r bez korekty: variant=raw, pearson_r_mean; wariant Z: variant=pdu, mse_mean i pearson_r_mean; zmiana r: wilcoxon_p_pearson_r wiersza pdu z poprawką Holma w rodzinie 16 komórek, największa p-wartość po poprawce wśród zmian istotnych 4,6e-4 dla 8x8, param_x3, 8192; bez istotnej zmiany: 16x16, param_x1, 100000, p = 0,89); dane figures/chp_pdu_images/pdui_c5_variants.dat ze skryptu eksperymenty/_build/PHD-TS-169/c5/rysunki_c5.py (wydruk rysunki_c5.out obok: zakresy w każdej grupie zgodne z dawną tabelą tab:pdui:variants, krotność 1,8--16, 9 wzrostów, 6 spadków i 1 bez zmiany r).
@@ -76,7 +76,7 @@ Pytanie PB7, czy MSE po korekcie osiąga poziom standardowej kompresji stratnej 
 \centering
 \input{figures/chp_pdu_images/pdui_c5_compression.tex}
 \caption[Korekta obrazów a kompresja JPEG]{Zakres ilorazu MSE do MSE kodeka JPEG o jakości $50$ w komórkach realistycznych ($10$ dla $8\times8$, $6$ dla $16\times16$), po prawej jego krańce i zakres jakości $\jpegq$ (${<}1$: gorzej niż jakość $1$); PDU w wariancie~Z; wiersz pierwszy: jedno losowanie, inne: średnie z pięciu; $^{a}$korzysta ze zbioru uczącego, $^{b}$zmiana kodowania.
-Opracowanie własne.}
+Opracowanie własne. \rysunekAI}
 \label{fig:pdui:compression}
 \end{figure}
 % ŹRÓDŁO rysunku fig:pdui:compression: iloraz = MSE wariantu / MSE kodeka JPEG o jakości 50 (eksperymenty/kompresja-t2/results/jpeg_curve.csv, subset=test, q=50, w.51 i w.251); wiersz 1: kompresja-t2/results/comparison.csv (variant=pdu, subset=test, rola=realistyczna; mse, q_eq); wiersze 2--6: pdu-adaptacje/results/part_a.csv, part_b.csv (variant=pdu i bayes_g), part_d.csv (variant=bayes_g, skala_fazy=pi), rola=realistyczna, mse i q_eq; dane figures/chp_pdu_images/pdui_c5_compression.dat ze skryptu eksperymenty/_build/PHD-TS-169/c5/rysunki_c5.py (wydruk rysunki_c5.out obok: wiersze skrajne i zakresy zgodne z komentarzem źródłowym dawnej tabeli niżej).
@@ -116,7 +116,7 @@ Poza kryteriami okno dobrane na obrazach walidacyjnych z korektą ważoną było
 \centering
 \input{figures/chp_pdu_images/pdui_k_okno.tex}
 \caption[Okno faz wybrane regułą w komórkach realistycznych]{Okno faz wybrane z samej tablicy PDU (cyfry; $5$ losowań) albo z rozkładem jasności własnego zbioru uczącego (Fashion-MNIST i negatywy; $20$ losowań): iloraz MSE do MSE przy skali fazy $\pi$ (a) i okna dobranego na obrazach walidacyjnych (b) w komórkach realistycznych; odcinki: $95$-procentowe przedziały ufności; znaczniki puste: druga konwencja odczytu fazy $0$ albo $\pi$ (z tolerancją), gdy daje inny iloraz; linia przerywana: próg $10\%$; na lewo od linii $1$ okno jest lepsze od odniesienia.
-Opracowanie własne.}
+Opracowanie własne. \rysunekAI}
 \label{fig:pdui:window}
 \end{figure}
 % ŹRÓDŁO rysunku fig:pdui:window: eksperymenty/okno-faz/results/porownania.csv (wariant W-kal; rodzina H1, odniesienie S-pi; rodzina H2, odniesienie W-wal; 16 komórek realistycznych, 5 losowań) i eksperymenty/okno-faz-potwierdzenie/results/porownania.csv (wariant W-kal-G, zbiory F i FN, konwencje B i T; rodziny G1 i G2; 26 komórek, 20 losowań), pola iloraz, iloraz_ci_lo, iloraz_ci_hi; dane figures/chp_pdu_images/pdui_k_okno.dat ze skryptu eksperymenty/_build/PHD-TS-171/k5/rysunki_k5.py (wydruk rysunki_k5.out obok: H1 4 lepsze i 3 gorsze z 16, H2 9 komórek z dolną granicą powyżej 1,10, FN zysk praktyczny w 9 z 10 komórek, iloraz 0,447--0,869). Fragmentów fotografii (opisowo, w dodatku) rysunek nie obejmuje.
@@ -132,7 +132,7 @@ Macierz $\mathbf{A}$ rozkładów zmierzonych dla $64$ wzorców o czystej często
 \centering
 \input{figures/chp_pdu_images/pdui_k_widmo.tex}
 \caption[Widmo obrazu fazowego: ilorazy MSE w komórkach realistycznych]{Iloraz MSE widma mocy obrazu fazowego dla hipotez B1--B3 (tytuły paneli) w~$10$ komórkach realistycznych (znacznik: komórka, średnia geometryczna ilorazu); na lewo od linii $1$ wariant jest lepszy; werdykty: tabela~\ref{tab:pdui:app:spectrum}.
-Opracowanie własne.}
+Opracowanie własne. \rysunekAI}
 \label{fig:pdui:spectrum}
 \end{figure}
 % ŹRÓDŁO rysunku fig:pdui:spectrum: eksperymenty/pdu-algorytmy/wyniki/b_wyniki.csv, realistyczna=1: hipoteza B1, B2, B3 (wariant nnls) i B1_dodatkowe, B2_dodatkowe, B3_dodatkowe (wariant odwr), pole iloraz; dane figures/chp_pdu_images/pdui_k_widmo.dat ze skryptu eksperymenty/_build/PHD-TS-171/k5/rysunki_k5.py (wydruk rysunki_k5.out obok: liczby komórek i zakresy zgodne z tabelą tab:pdui:app:spectrum i z komentarzem źródłowym dawnej tabeli tab:pdui:spectrum niżej).

@@ -2,6 +2,7 @@
 
 \section{Korekcja, mitygacja i redukcja błędów}\label{sec:tb:qec}
 \agentinfo{
+PHD-TS-178 (2026-12-18): zwięźlejsze brzmienia do progu strony; wykaz w eksperymenty/_build/PHD-TS-178/a/zmiany.md.
 Stan (PHD-TS-95, 2026-11-27): podrozdział skrócony (rysunek taksonomii, kod powtórzeniowy z rysunkiem, formalizm stabilizatorów, wzory ZNE i PEC) i poprawiony po recenzji \agentref{eksperymenty/recenzje/rozdzial-2-sekcje-2.3-2.4.md}; lista cięć w \agentref{eksperymenty/recenzje/rozdzial-2-skracanie.md}.
 Terminologia całej pracy: korekcja błędów oznacza wyłącznie QEC, poprawianie wyniku po stronie klasycznej to korekta wyniku, mitygacja to metody ingerujące przed pomiarem, redukcja to metody działające wyłącznie po pomiarze, a własne działania przed pomiarem (wybór reprezentacji i skali fazy, uczenie na zaszumionym symulatorze) nie są nazywane mitygacją (decyzja autora z 2026-12-01, zadanie PHD-TS-121; reguły i przypisanie metod do rodzin: eksperymenty/_build/PHD-TS-121/ZLECENIE.md).
 Metodę PDU definiuje rozdział 4; kryteria K1--K6 i tabela tab:tb03:cost służą rozdziałowi 4 i sekcji 3.2.
@@ -35,7 +36,7 @@ Granicą między mitygacją a~redukcją jest pomiar: mitygacja zmienia obwód za
 \begin{figure}[tb]
   \centering
   \input{figures/chp_theoretical_background/tb03_taxonomy.tex}
-  \caption[Miejsce ingerencji korekcji, mitygacji i redukcji błędów w proces obliczeń]{Miejsce ingerencji trzech rodzin metod w proces obliczeń; pas każdej rodziny leży pod etapami, w które ta rodzina ingeruje.}
+  \caption[Miejsce ingerencji korekcji, mitygacji i redukcji błędów w proces obliczeń]{Etapy obliczeń, w które ingerują trzy rodziny metod; pas każdej rodziny leży pod jej etapami. \rysunekAI}
   \label{fig:tb03:taxonomy}
 \end{figure}
 
@@ -103,8 +104,8 @@ Idealną operację przedstawia się jako kombinację liniową operacji wykonalny
 \paragraph{Dynamiczne odsprzęganie} (ang. \emph{dynamical decoupling}, DD)~\cite{viola_dynamical_1999,ezzell_dynamical_2023} wstawia w okresach bezczynności kubitu ciąg impulsów o złożeniu równym identyczności, uśredniający wolnozmienne sprzężenie z otoczeniem, bez dodatkowych wykonań obwodu.
 
 \paragraph{Korekta błędu odczytu macierzą kalibracyjną} (redukcja; w literaturze: mitygacja błędu odczytu)~\cite{maciejewski_mitigation_2020,bravyi_mitigating_2021}.
-Metoda odwraca klasyczny model błędu odczytu ze wzoru~\eqref{eq:tb:noise:readout}: kolumny macierzy $\confmat$ wyznacza się, przygotowując i mierząc kolejne stany bazowe, a wektor zmierzonych częstości mnoży się przez $\confmat^{-1}$, zastępując wynik z wartościami ujemnymi najbliższym rozkładem prawdopodobieństwa.
-Przy założeniu niezależności błędów odczytu poszczególnych kubitów macierz ma tylko $2n$ parametrów, a metoda zakłada pomijalny błąd przygotowania stanów bazowych.
+Metoda odwraca klasyczny model błędu odczytu ze wzoru~\eqref{eq:tb:noise:readout}: kolumny $\confmat$ wyznacza się, przygotowując i mierząc stany bazowe, a wektor zmierzonych częstości mnoży się przez $\confmat^{-1}$, zastępując wynik z wartościami ujemnymi najbliższym rozkładem prawdopodobieństwa.
+Gdy błędy odczytu kubitów są niezależne, macierz ma tylko $2n$ parametrów; metoda zakłada pomijalny błąd przygotowania stanów bazowych.
 
 \subsection{Wymagane zasoby jako kryterium porównania}\label{subsec:tb:qec:cost}
 
